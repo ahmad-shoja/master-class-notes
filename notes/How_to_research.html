@@ -1,0 +1,1992 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>راهنمای جامع روش پژوهش، گوگل اسکولار و کشف شکاف پژوهشی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Naskh+Arabic:wght@500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing style tokens: Editorial Warm Paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --btn-secondary-border: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-bg: #e8f0f3;
+      --tertiary: #785008;
+      --tag-bg: #f5e6c4;
+      --error: #b42318;
+      --error-bg: #fbeae8;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts (Persian first for RTL + monospace for numeric/LTR indices) */
+      --font-headline: 'Noto Naskh Arabic', 'Vazirmatn', serif;
+      --font-body: 'Vazirmatn', sans-serif;
+      --font-label: 'Geist Mono', 'Vazirmatn', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: 0;
+      --label-tracking: 0.06em;
+
+      /* 3. Shared tokens */
+      --positive: #2b6e52;
+      --positive-bg: #e7f3ed;
+      --warning: #785008;
+      --warning-bg: #f9efd8;
+      --focus: #1f4e5f;
+
+      /* Narrative type scale tuned for Persian readability */
+      --display-size: clamp(2rem, 1.35rem + 2.4vw, 3.1rem);
+      --headline-size: clamp(1.45rem, 1.15rem + 1.1vw, 2rem);
+      --subhead-size: clamp(1.1rem, 1rem + 0.45vw, 1.3rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.075rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.75;
+      letter-spacing: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-2xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography helpers */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    h1.title {
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.25;
+      margin-top: var(--space-sm);
+    }
+    h2.section-title {
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    h3.card-title {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 68ch;
+      color: var(--on-surface);
+    }
+    p:last-child { margin-bottom: 0; }
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--secondary);
+      margin-top: var(--space-sm);
+      max-width: 64ch;
+      line-height: 1.65;
+    }
+    .muted {
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+    .mono-num {
+      font-family: var(--font-label);
+      font-variant-numeric: lining-nums tabular-nums;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    .ltr-pill {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    /* Briefing Dossier Bars */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-body);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      direction: ltr;
+      display: inline-block;
+    }
+
+    /* Masthead & Navigation Jump Strip */
+    .masthead {
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--card-border);
+    }
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    /* Figure Cards Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .figure-card .fig-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.35rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .figure-card .fig-note {
+      font-size: 0.85rem;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    /* Section Architecture */
+    .section-block {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+    .narrative-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .narrative-split.wide-right {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.35fr);
+    }
+    .prose-col {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Warm Stone Sidebar / Methodology Callout */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .aside-title {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Interactive Panel (White Figure Card with Header) */
+    .interactive-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--card-border);
+      padding-bottom: var(--space-sm);
+    }
+
+    /* Buttons & Controls */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--btn-secondary-border);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn-secondary.is-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn-danger-outline {
+      background: var(--surface-container-low);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .btn-danger-outline:hover {
+      background: var(--error-bg);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Segmented Tabs inside Interactive Modules */
+    .segment-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .segment-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--btn-secondary-border);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .segment-btn:hover {
+      background: var(--surface-container);
+    }
+    .segment-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Tags & Status Chips */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 600;
+      background: var(--tag-bg);
+      color: var(--tertiary);
+    }
+    .tag-positive {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+    .tag-error {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+    .tag-secondary {
+      background: var(--secondary-bg);
+      color: var(--secondary);
+    }
+
+    /* Section 1: Scholar Explorer Card */
+    .scholar-result-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .scholar-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Section 2: h-index Lab */
+    .chart-wrap {
+      position: relative;
+      min-height: 320px;
+      width: 100%;
+    }
+    .kpi-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .kpi-mini {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .kpi-mini-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .kpi-mini-val {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--secondary);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .range-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .range-field label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--secondary);
+      min-height: 32px;
+      cursor: pointer;
+    }
+
+    /* Section 3: Tables & Venue Comparator */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--rounded-lg);
+      border: var(--card-border);
+      background: var(--surface-container-low);
+    }
+    table.editorial-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+      font-size: 0.925rem;
+    }
+    table.editorial-table thead th {
+      background: var(--surface-container-low);
+      border-bottom: var(--section-rule);
+      padding: var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+    }
+    table.editorial-table tbody td {
+      padding: var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+    }
+    table.editorial-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    table.editorial-table tbody tr.is-highlighted {
+      background: var(--surface-container);
+    }
+
+    .economics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .econ-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .econ-card.is-selected {
+      border-color: var(--secondary);
+      box-shadow: inset 0 0 0 1px var(--secondary);
+    }
+
+    /* Section 4: Enterprise Architecture Gap Matrix */
+    .param-toggle-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .param-checkbox {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: 1px solid var(--btn-secondary-border);
+      border-radius: var(--rounded);
+      background: var(--background);
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .param-checkbox:hover {
+      background: var(--surface-container);
+    }
+    .param-checkbox.is-checked {
+      background: var(--secondary-bg);
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+    .param-checkbox input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+
+    .status-banner {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border-right: 4px solid var(--secondary);
+      background: var(--secondary-bg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .status-banner.is-success {
+      border-right-color: var(--positive);
+      background: var(--positive-bg);
+    }
+    .status-banner.is-warning {
+      border-right-color: var(--error);
+      background: var(--error-bg);
+    }
+
+    .mark-yes {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      border-radius: var(--rounded);
+      background: var(--positive-bg);
+      color: var(--positive);
+      font-weight: 700;
+      font-size: 0.875rem;
+    }
+    .mark-no {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: 0.875rem;
+    }
+
+    /* Section 5: 6-Step Structure & Persistent Researcher Checklist */
+    .structure-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .step-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .step-card-head {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .checklist-form-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .input-group label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .text-input, .select-input {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: 1px solid var(--btn-secondary-border);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+    }
+    .select-input {
+      padding-left: var(--space-xl);
+    }
+    .checklist-items {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .checklist-row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .checklist-row:hover {
+      background: var(--surface-container);
+    }
+    .checklist-row.is-done {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+    }
+    .checklist-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--positive);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--secondary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Footer */
+    .dossier-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Container queries for adaptive split panels */
+    .panel-container {
+      container-type: inline-size;
+    }
+    @container (max-width: 520px) {
+      .checklist-form-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Scroll reveal animation */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.is-pending {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+
+    @media (max-width: 820px) {
+      .narrative-split,
+      .narrative-split.wide-right {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .interactive-panel {
+        padding: var(--space-md);
+      }
+      .checklist-form-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+    .notes-back { display: inline-block; margin-block-end: 1rem; color: var(--secondary); }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Masthead & Executive Dossier Summary -->
+    <header class="masthead">
+      <a class="notes-back" href="../index.html#notes">→ بازگشت به یادداشت‌ها</a>
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">پرونده روش پژوهش</span>
+          <span class="dossier-meta">دانشگاه آزاد اسلامی واحد ساوه • مبانی و روش نگارش مقاله و پایان‌نامه ارشد</span>
+        </div>
+        <span class="ltr-pill dossier-meta">SESSIONS 09 &amp; 11</span>
+      </div>
+
+      <h1 class="title">از جست‌وجو در گوگل اسکولار تا کشف شکاف پژوهشی و چاپ مقاله</h1>
+      <p class="standfirst">
+        نقشه راه عملی پژوهشگری برای دانشجویان تحصیلات تکمیلی: چگونه با تحلیل پژوهشگران برتر جهان، درک منطق شاخص
+        <bdi dir="ltr">h-index</bdi>، ارزیابی مجلات در برابر همایش‌ها و استخراج جدول پارامترها از متون معماری سازمانی،
+        مسئله‌ای نوآورانه و قابل دفاع تعریف کنیم.
+      </p>
+
+      <nav class="toc-strip" aria-label="فهرست بخش‌های راهنما">
+        <a class="toc-link" href="#sec-scholar"><span class="index-num">01</span> جست‌وجو در گوگل اسکولار</a>
+        <a class="toc-link" href="#sec-hindex"><span class="index-num">02</span> کالبدشکافی h-index</a>
+        <a class="toc-link" href="#sec-venues"><span class="index-num">03</span> مجله، همایش و اقتصاد نشر</a>
+        <a class="toc-link" href="#sec-gap"><span class="index-num">04</span> ماتریس پارامترها و شکاف پژوهشی</a>
+        <a class="toc-link" href="#sec-roadmap"><span class="index-num">05</span> ساختار ۶بخشی و چک‌لیست ترم</a>
+      </nav>
+    </header>
+
+    <!-- Key Lecture Figures Strip -->
+    <section aria-label="آمارهای کلیدی از تجربه مدرس">
+      <div class="card-grid">
+        <article class="figure-card">
+          <span class="fig-label">مقالات پایه برای شروع یک موضوع</span>
+          <span class="value mono-num">4–5</span>
+          <span class="fig-note">مطالعه هدفمند پیش از تعریف روش پیشنهادی (حداکثر ۱۰ مقاله)</span>
+        </article>
+        <article class="figure-card">
+          <span class="fig-label">پروفایل مرجع استاد در گوگل اسکولار</span>
+          <span class="value mono-num">1,364</span>
+          <span class="fig-note">مجموع ارجاع‌ها در بیش از ۱۰۰ مقاله (۷۵۶ ارجاع از ۲۰۲۱ به بعد)</span>
+        </article>
+        <article class="figure-card">
+          <span class="fig-label">شاخص h-index فعلی پروفایل</span>
+          <span class="value mono-num">15</span>
+          <span class="fig-note">۱۵ مقاله با حداقل ۱۵ ارجاع؛ تنها ۲ ارجاع دیگر تا رسیدن به ۱۶</span>
+        </article>
+        <article class="figure-card">
+          <span class="fig-label">تغییر زمان چاپ اولین تا آخرین مقاله ISI</span>
+          <span class="value">۲ سال ← ۳ ماه</span>
+          <span class="fig-note">کاهش ۸ برابری زمان پذیرش پس از تسلط بر مسیر پژوهش</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 01: Google Scholar Research Techniques -->
+    <section id="sec-scholar" class="section-block reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="index-num">01</span>
+          <h2 class="section-title">جست‌وجوی عمومی گوگل ابزار پژوهش نیست؛ با گوگل اسکولار پیشروهای دنیا را بیابید</h2>
+        </div>
+        <span class="tag tag-secondary">تکنیک‌های جست‌وجو</span>
+      </div>
+
+      <div class="narrative-split">
+        <div class="prose-col">
+          <p>
+            جست‌وجوی عادی در گوگل همه انواع صفحات وب—از وبلاگ‌های متفرقه تا اخبار—را در کنار هم نمایش می‌دهد. در
+            پژوهش دانشگاهی باید مستقیماً سراغ <strong>گوگل اسکولار</strong> (<bdi dir="ltr">scholar.google.com</bdi>)
+            رفت؛ جایی که هم مقالات فارسی و هم مقالات انگلیسی همایش‌ها و مجلات معتبر بین‌المللی مانند
+            <bdi dir="ltr">Elsevier</bdi> و نشریات تخصصی نظیر <bdi dir="ltr">Computers in Industry</bdi> نمایه‌سازی می‌شوند.
+          </p>
+          <p>
+            یکی از تکنیک‌های کلیدی جلسه نهم، <strong>کلیک روی برچسب موضوع</strong> (مانند
+            <bdi dir="ltr">Enterprise Architecture</bdi>، <bdi dir="ltr">Software Engineering</bdi> یا
+            <bdi dir="ltr">Interoperability</bdi>) است. با این کار، فهرست رتبه‌بندی‌شده پژوهشگران برتر دنیا در آن حوزه—برای
+            نمونه <strong>اریک یو</strong> (<bdi dir="ltr">Eric Yu</bdi>) به‌عنوان نفر اول معماری سازمانی با ده‌ها هزار
+            ارجاع و چند متخصص شاخص ایرانی—نمایش داده می‌شود. دنبال‌کردن مقالات نفر اول هر حوزه تضمین می‌کند که روی
+            موضوعات به‌روز و زنده کار می‌کنید، نه مسائل منسوخ‌شده.
+          </p>
+
+          <aside class="aside-box">
+            <div class="aside-title">توصیه اجرایی: رزومه زنده بسازید</div>
+            <p class="muted">
+              هر دانشجوی ارشد باید حساب کاربری گوگل اسکولار بسازد و خروجی‌های خود را در آن ثبت کند تا رزومه‌اش در سطح
+              بین‌المللی دیده شود (در کنار سامانه علم‌سنجی دانشگاه آزاد). همچنین توجه داشته باشید که امروزه مجلات برای
+              جلوگیری از سوءاستفاده از نام پژوهشگران مطرح، تأییدیه ایمیل تک‌تک نویسندگان را الزامی کرده‌اند.
+            </p>
+          </aside>
+        </div>
+
+        <div class="interactive-panel">
+          <div class="panel-header">
+            <h3 class="card-title">کاوشگر راهبرد جست‌وجو در گوگل اسکولار</h3>
+            <span class="tag">مقایسه عملی</span>
+          </div>
+
+          <div class="segment-group" role="tablist" aria-label="روش جست‌وجو">
+            <button type="button" class="segment-btn is-active" id="tab-scholar-1" onclick="selectScholarMode(0)">گوگل عادی در برابر اسکولار</button>
+            <button type="button" class="segment-btn" id="tab-scholar-2" onclick="selectScholarMode(1)">شکار پژوهشگر نفر اول دنیا</button>
+            <button type="button" class="segment-btn" id="tab-scholar-3" onclick="selectScholarMode(2)">جست‌وجوی فارسی و انگلیسی</button>
+          </div>
+
+          <div id="scholar-explorer-body" class="scholar-result-card" aria-live="polite">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 02: Citation Metrics & Interactive h-index Lab -->
+    <section id="sec-hindex" class="section-block reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="index-num">02</span>
+          <h2 class="section-title">تعداد مقاله به‌تنهایی معیار نیست؛ h-index را ارجاع‌های متوازن می‌سازد</h2>
+        </div>
+        <span class="tag tag-secondary">علم‌سنجی و شاخص <bdi dir="ltr">h-index</bdi></span>
+      </div>
+
+      <div class="narrative-split wide-right">
+        <div class="prose-col">
+          <p>
+            در پروفایل واقعی ارائه‌شده در کلاس، استاد با وجود داشتن حدود <strong>۱۰۰ مقاله</strong> داخلی و خارجی (در
+            حوزه‌هایی مانند معماری سازمانی، زنجیره تأمین، سیستم‌های لجستیک و <bdi dir="ltr">Interoperability</bdi>) دارای
+            شاخص <bdi dir="ltr">h-index = 15</bdi> است. این عدد به معنای داشتن <strong>۱۵ مقاله است که هر کدام حداقل ۱۵ بار
+            ارجاع (<bdi dir="ltr">Citation</bdi>) دریافت کرده‌اند</strong>.
+          </p>
+          <p>
+            به‌طور مثال، مقاله سال <bdi dir="ltr">۲۰۱۴</bdi> در نشریه <bdi dir="ltr">Computers in Industry</bdi> به تنهایی
+            <strong>۲۴۸ ارجاع</strong> گرفته است؛ اما تغییر شاخص <bdi dir="ltr">h-index</bdi> از ۱۵ به ۱۶ وابسته به آن مقاله
+            پرستناد نیست، بلکه به <strong>مقاله شانزدهم</strong> بستگی دارد که در آستانه مرز قرار گرفته و تنها با
+            <strong>۲ ارجاع جدید</strong> (رسیدن از ۱۴ به ۱۶ ارجاع) کل شاخص را از ۱۵ به ۱۶ ارتقا می‌دهد.
+          </p>
+
+          <aside class="aside-box">
+            <div class="aside-title">آیا نقد منفی در ارجاع‌ها به اعتبار آسیب می‌زند؟</div>
+            <p class="muted">
+              خیر؛ در پاسخ به پرسش دانشجویان، حتی اگر مقاله‌ای برای نقد یا رد دیدگاه شما به کارتان ارجاع دهد (به شرطی که
+              مطلب بی‌اساس نباشد)، به‌عنوان ارجاع مثبت در آمار علم‌سنجی ثبت می‌شود و موجب دیده‌شدن و شناخته‌شدن بیشتر
+              پژوهشگر در جامعه علمی می‌گردد.
+            </p>
+          </aside>
+        </div>
+
+        <div class="interactive-panel">
+          <div class="panel-header">
+            <h3 class="card-title">شبیه‌ساز زنده شاخص h-index (الگوبرداری از پروفایل کلاس)</h3>
+            <span class="tag tag-positive" id="hindex-badge">h-index فعلی: 15</span>
+          </div>
+
+          <div class="kpi-mini-grid">
+            <div class="kpi-mini">
+              <div class="kpi-mini-label">شاخص h-index</div>
+              <div class="kpi-mini-val mono-num" id="kpi-h">15</div>
+            </div>
+            <div class="kpi-mini">
+              <div class="kpi-mini-label">ارجاع‌های مقاله ۱۶ام</div>
+              <div class="kpi-mini-val mono-num" id="kpi-p16">14</div>
+            </div>
+            <div class="kpi-mini">
+              <div class="kpi-mini-label">کل ارجاع نمونه (۲۰ مقاله برتر)</div>
+              <div class="kpi-mini-val mono-num" id="kpi-total">784</div>
+            </div>
+            <div class="kpi-mini">
+              <div class="kpi-mini-label">تعداد مقالات صفر-ارجاع</div>
+              <div class="kpi-mini-val mono-num" id="kpi-zero">5</div>
+            </div>
+          </div>
+
+          <div class="range-field">
+            <label for="slider-p16">تغییر تعداد ارجاع‌های مقاله ۱۶ام و ۱۷ام (آستانه ارتقا از ۱۵ به ۱۶ را آزمایش کنید):</label>
+            <input type="range" id="slider-p16" min="8" max="22" value="14" oninput="updateHIndexFromSlider(this.value)">
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" onclick="addCitationsTo16(2)">افزودن ۲ ارجاع به مقاله ۱۶ام</button>
+            <button type="button" class="btn btn-secondary" onclick="addUncitedPapers(5)">افزودن ۵ مقاله بدون ارجاع</button>
+            <button type="button" class="btn btn-secondary" onclick="resetHIndexLab()">بازنشانی به آمار کلاس</button>
+          </div>
+
+          <p class="muted" id="hindex-explanation" aria-live="polite"></p>
+
+          <div class="chart-wrap">
+            <canvas id="hindex-chart" aria-label="نمودار میله‌ای توزیع ارجاع مقالات و خط آستانه h-index"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 03: Journals vs Conferences & Open Access Economics -->
+    <section id="sec-venues" class="section-block reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="index-num">03</span>
+          <h2 class="section-title">همایش برای کشف موضوع، مجله برای اعتبار علمی؛ اقتصاد پنهان نشر بین‌المللی</h2>
+        </div>
+        <span class="tag tag-secondary">ارزیابی پایگاه‌های انتشار</span>
+      </div>
+
+      <div class="prose-col">
+        <p>
+          در آغاز مسیر معماری سازمانی، بررسی <strong>کتابچه همایش‌ها</strong> (مانند «دهمین همایش معماری سازمانی») و
+          مرور <strong>محورهای همایش</strong> (همچون هوشمندسازی معماری سازمانی یا بهبود مدیریت زیرساخت) سریع‌ترین راه
+          برای کشف گرایش‌های روز و خواندن چکیده‌های فارسی و انگلیسی است. با این حال، از نظر اعتبار پژوهشی، کنفرانس‌ها وزن
+          کمتری نسبت به مجلات علمی دارند و امروزه تقریباً همه نشریات معتبر به‌صورت دیجیتال منتشر می‌شوند (قالب متعارف
+          بسیاری از مقالات، <strong>۸ صفحه دوستونه</strong> است).
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="editorial-table">
+          <thead>
+            <tr>
+              <th>سطح انتشار</th>
+              <th>اعتبار پژوهشی و رزومه</th>
+              <th>کاربرد اصلی برای دانشجوی ارشد</th>
+              <th>زبان و قالب رایج</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="is-highlighted">
+              <td><strong>۱. مجلات بین‌المللی <bdi dir="ltr">ISI</bdi> (<bdi dir="ltr">Elsevier / Springer</bdi>)</strong></td>
+              <td><span class="tag tag-positive">بالاترین اعتبار جهانی</span></td>
+              <td>پایان‌نامه ممتاز، اپلای دکترا، هیئت‌علمی و دعوت به داوری مجله</td>
+              <td>انگلیسی، دیجیتال، بدون محدودیت سخت صفحه (معمولاً ۸+ صفحه)</td>
+            </tr>
+            <tr>
+              <td><strong>۲. مجلات علمی وزارت علوم</strong></td>
+              <td><span class="tag tag-secondary">اعتبار رسمی داخلی</span></td>
+              <td>دفاع از پایان‌نامه ارشد و ارتقای نمره پژوهشی در داخل کشور</td>
+              <td>فارسی (با چکیده انگلیسی)، ساختار استاندارد علمی-پژوهشی</td>
+            </tr>
+            <tr>
+              <td><strong>۳. مجلات دانشگاه آزاد اسلامی</strong></td>
+              <td><span class="tag">معتبر در سطح دانشگاه</span></td>
+              <td>انتشار پژوهش‌های تخصصی داخلی و دریافت امتیاز پژوهشی واحد</td>
+              <td>فارسی / انگلیسی، انتشار دیجیتال فصلی</td>
+            </tr>
+            <tr>
+              <td><strong>۴. همایش‌ها و کنفرانس‌های داخلی</strong></td>
+              <td><span class="tag tag-error">اعتبار پایین‌تر نسبت به مجله</span></td>
+              <td>کشف سریع محورهای روز و ایده‌یابی از کتابچه چکیده مقالات</td>
+              <td>فارسی و انگلیسی، معمولاً ۸ صفحه دوستونه</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="interactive-panel">
+        <div class="panel-header">
+          <h3 class="card-title">دوراهی چاپ مقاله در ژورنال‌های بین‌المللی: اشتراکی یا دسترسی آزاد (<bdi dir="ltr">Open Access</bdi>)؟</h3>
+          <span class="tag">اقتصاد نشر علمی</span>
+        </div>
+        <p class="muted">
+          هنگام پذیرش مقاله در ناشرانی مانند <bdi dir="ltr">Springer</bdi>، سردبیر دو گزینه پیش روی نویسنده می‌گذارد. نکته
+          مهم آن است که <strong>داوران و سردبیران پولی از نویسنده نمی‌گیرند</strong>؛ هزینه یا از دانشگاه‌های خریدار اشتراک
+          تأمین می‌شود یا برای آزادسازی دسترسی همگانی به ناشر پرداخت می‌گردد.
+        </p>
+
+        <div class="economics-grid">
+          <div class="econ-card is-selected" id="econ-sub" role="button" tabindex="0" onclick="selectAccessModel('sub')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectAccessModel('sub');}">
+            <div class="dossier-left">
+              <span class="index-num">A</span>
+              <strong>مدل اشتراکی (<bdi dir="ltr">Subscription</bdi>)</strong>
+            </div>
+            <p class="muted">هزینه برای نویسنده: <strong>صفر دلار</strong>. خوانندگان بیرون از دانشگاه‌های مشترک فقط چکیده را می‌بینند و برای دانلود کل مقاله باید هزینه (مثلاً حدود <bdi dir="ltr">£10</bdi>) بپردازند.</p>
+            <div class="tag">دیده شدن محدود: مثلاً حدود ۲۰ ارجاع</div>
+          </div>
+
+          <div class="econ-card" id="econ-oa" role="button" tabindex="0" onclick="selectAccessModel('oa')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectAccessModel('oa');}">
+            <div class="dossier-left">
+              <span class="index-num">B</span>
+              <strong>مدل دسترسی آزاد (<bdi dir="ltr">Open Access</bdi>)</strong>
+            </div>
+            <p class="muted">هزینه برای نویسنده: حدود <bdi dir="ltr">$1,800–$2,000</bdi> به ناشر. دانلود مقاله برای همه پژوهشگران جهان رایگان می‌شود و دسترسی همگانی فراهم می‌گردد.</p>
+            <div class="tag tag-positive">دیده شدن گسترده: امکان رشد تا ۱,۰۰۰ ارجاع</div>
+          </div>
+        </div>
+
+        <div id="econ-verdict" class="status-banner" aria-live="polite">
+          <!-- Updated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 04: Parameter Extraction & Research Gap Matrix -->
+    <section id="sec-gap" class="section-block reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="index-num">04</span>
+          <h2 class="section-title">مهندسی شکاف پژوهشی: از تمثیل خودرو تا جدول پارامترهای معماری سازمانی</h2>
+        </div>
+        <span class="tag tag-secondary">نوآوری و تلفیق</span>
+      </div>
+
+      <div class="narrative-split">
+        <div class="prose-col">
+          <p>
+            یادگیری مقاله‌نویسی مانند یادگیری تعمیر خودرو است: پیش از آنکه خودتان تعمیرکاری را آغاز کنید، باید تعمیر
+            <strong>۴ تا ۵ خودرو</strong> (مطالعه ۴ تا ۵ مقاله پیشین) را ببینید و سازوکارشان را بفهمید. برای مطالعه سریع
+            مقالات نیز نیاز به خواندن خط‌به‌خط نیست؛ ابتدا <strong>چکیده</strong>، سپس <strong>نتیجه‌گیری</strong> را
+            بخوانید و در ادامه جزئیات میانی را ورق بزنید (در این مرحله حتی می‌توان از ابزارهای هوش مصنوعی برای استخراج
+            پارامترها کمک گرفت).
+          </p>
+          <p>
+            همان‌طور که هنگام خرید یا بررسی خودرو معیارهایی چون سرعت، سیستم ترمز، ایمنی، مصرف سوخت پایین و قیمت مطرح
+            می‌شود و شما به‌عنوان پژوهشگر ۲ یا ۳ پارامتر کلیدی را انتخاب می‌کنید، در <strong>ارزیابی معماری سازمانی</strong>
+            نیز پارامترهای مقایسه‌ای (مانند هزینه پایین، سرعت بالا و زمان کمتر) را از دل پژوهش‌های پیشین بیرون می‌کشید.
+          </p>
+          <p>
+            <strong>قانون طلایی نوآوری:</strong> به‌جای نقد مستقیم و تند یک مقاله (که ممکن است مثل ماجرای ایمیل زدن به نویسنده
+            کتاب خارجی با خطای خودتان برگردد)، روشی جدید طراحی کنید که ترکیب پوشاننده‌ای از پارامترها را به نام خودتان
+            (مثلاً «شجاع اسسمنت») ثبت کند. اگر دیدید مقاله قبلی همه پارامترهای شما را پوشش داده، کارتان تکراری است؛ یکی
+            را حذف و جایگزین کنید یا پارامتر چهارمی بیفزایید.
+          </p>
+        </div>
+
+        <div class="interactive-panel">
+          <div class="panel-header">
+            <h3 class="card-title">آزمایشگاه ماتریس شکاف پژوهشی (ارزیابی معماری سازمانی)</h3>
+            <span class="tag" id="gap-status-chip">در حال بررسی</span>
+          </div>
+
+          <p class="muted">پارامترهای هدف برای <strong>روش پیشنهادی خودتان</strong> را انتخاب کنید تا ماتریس بر اساس مقالات جلسه ۱۱ به‌روزرسانی شود:</p>
+
+          <div class="param-toggle-grid">
+            <label class="param-checkbox is-checked" id="wrap-cost">
+              <input type="checkbox" id="chk-cost" checked onchange="updateGapMatrix()">
+              <span>هزینه پایین</span>
+            </label>
+            <label class="param-checkbox is-checked" id="wrap-speed">
+              <input type="checkbox" id="chk-speed" checked onchange="updateGapMatrix()">
+              <span>سرعت بالا</span>
+            </label>
+            <label class="param-checkbox is-checked" id="wrap-time">
+              <input type="checkbox" id="chk-time" checked onchange="updateGapMatrix()">
+              <span>زمان کمتر</span>
+            </label>
+            <label class="param-checkbox" id="wrap-smart">
+              <input type="checkbox" id="chk-smart" onchange="updateGapMatrix()">
+              <span>هوشمندسازی (پارامتر چهارم جایگزین)</span>
+            </label>
+          </div>
+
+          <div class="table-wrap">
+            <table class="editorial-table" id="gap-matrix-table">
+              <thead>
+                <tr>
+                  <th>پژوهش / روش</th>
+                  <th>هزینه پایین</th>
+                  <th>سرعت بالا</th>
+                  <th>زمان کمتر</th>
+                  <th id="th-smart">هوشمندسازی</th>
+                </tr>
+              </thead>
+              <tbody id="gap-matrix-body">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary" onclick="applyGapPreset('duplicate')">آزمون حالت تکراری (فقط سرعت + زمان)</button>
+            <button type="button" class="btn btn-secondary" onclick="applyGapPreset('lecture')">حالت دقیق کلاس (سه پارامتر)</button>
+            <button type="button" class="btn btn-secondary" onclick="applyGapPreset('extended')">افزودن پارامتر چهارم</button>
+          </div>
+
+          <div id="gap-verdict-box" class="status-banner is-success" aria-live="polite">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 05: 6-Step Paper Structure & Persistent Term Checklist -->
+    <section id="sec-roadmap" class="section-block reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="index-num">05</span>
+          <h2 class="section-title">ساختار ۶بخشی مقاله و کارگاه پیگیری تکلیف ترم</h2>
+        </div>
+        <span class="tag tag-secondary">چارچوب نگارش و پیاده‌سازی</span>
+      </div>
+
+      <p>
+        اکثر دانشجویانی که در نگارش مقاله موفق نمی‌شوند نه به‌دلیل دشواری موضوع، بلکه به‌دلیل نابلدی مسیر است. پیوستگی
+        روزانه—هر روز خواندن، فکر کردن و رصد مقالات تازه—در کنار رعایت ساختار استاندارد شش‌بخشی، مسیر را از دو سال انتظار
+        به سه ماه کاهش می‌دهد. توجه داشته باشید که پیاده‌سازی نرم‌افزاری شرط ثابت همه مقاله‌ها نیست و کاملاً به موضوع
+        انتخابی بستگی دارد.
+      </p>
+
+      <div class="structure-steps">
+        <article class="step-card">
+          <div class="step-card-head">
+            <span class="index-num">01</span>
+            <h3 class="card-title">مقدمه و تعاریف</h3>
+          </div>
+          <p class="muted">معرفی دامنه کلی (مثلاً معماری سازمانی)، اهمیت زیربخش انتخابی (ارزیابی) و تعریف مفاهیم پایه.</p>
+        </article>
+        <article class="step-card">
+          <div class="step-card-head">
+            <span class="index-num">02</span>
+            <h3 class="card-title">مرور کارهای قبلی</h3>
+          </div>
+          <p class="muted">معرفی ۴ تا ۵ مقاله کلیدی (مانند رضایی، ایکس و احمدی) و استخراج پارامترهای ارزیابی در یک جدول.</p>
+        </article>
+        <article class="step-card">
+          <div class="step-card-head">
+            <span class="index-num">03</span>
+            <h3 class="card-title">بیان مسئله (شکاف)</h3>
+          </div>
+          <p class="muted">نشان‌دادن ترکیب پارامتری که هیچ‌یک از روش‌های پیشین هم‌زمان پوشش نداده‌اند.</p>
+        </article>
+        <article class="step-card">
+          <div class="step-card-head">
+            <span class="index-num">04</span>
+            <h3 class="card-title">روش پیشنهادی</h3>
+          </div>
+          <p class="muted">تلفیق هوشمندانه سازوکارهای برتر مقالات قبلی همراه با تغییرات اختصاصی برای پوشش همه پارامترها.</p>
+        </article>
+        <article class="step-card">
+          <div class="step-card-head">
+            <span class="index-num">05</span>
+            <h3 class="card-title">ارزیابی (و پیاده‌سازی)</h3>
+          </div>
+          <p class="muted">سنجش روش پیشنهادی؛ پیاده‌سازی کدی تنها در موضوعاتی که ماهیتشان ایجاب کند انجام می‌شود.</p>
+        </article>
+        <article class="step-card">
+          <div class="step-card-head">
+            <span class="index-num">06</span>
+            <h3 class="card-title">نتیجه‌گیری</h3>
+          </div>
+          <p class="muted">جمع‌بندی دستاوردها، مقایسه نهایی با کارهای گذشته و پیشنهاد مسیرهای آینده.</p>
+        </article>
+      </div>
+
+      <!-- Persistent Interactive Checklist -->
+      <div class="interactive-panel panel-container">
+        <div class="panel-header">
+          <div>
+            <h3 class="card-title">کارگاه پیشرفت تکلیف ترم (ذخیره خودکار وضعیت پژوهش)</h3>
+            <span class="muted">تکلیف درسی جلسه ۱۱: مطالعه حداقل ۳ مقاله پایه، استخراج پارامترها و تعریف روش پیشنهادی</span>
+          </div>
+          <span class="tag tag-secondary mono-num" id="progress-counter">0 / 6 تکمیل‌شده</span>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+
+        <div class="checklist-form-grid">
+          <div class="input-group">
+            <label for="research-topic-input">عنوان موضوع و روش پیشنهادی شما (مثلاً: ارزیابی معماری سازمانی)</label>
+            <input type="text" id="research-topic-input" class="text-input" placeholder="موضوع پژوهش خود را بنویسید…" oninput="handleTopicInput(this.value)">
+          </div>
+          <div class="input-group">
+            <label for="target-venue-select">هدف انتشار</label>
+            <select id="target-venue-select" class="select-input" onchange="handleVenueChange(this.value)">
+              <option value="isi">ژورنال بین‌المللی ISI</option>
+              <option value="ministry">مجله علمی وزارت علوم</option>
+              <option value="azad">مجله دانشگاه آزاد اسلامی</option>
+              <option value="conf">همایش تخصصی داخلی</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-danger-outline" id="btn-reset-progress" onclick="resetChecklistProgress(this)">بازنشانی وضعیت</button>
+        </div>
+
+        <div id="checklist-items" class="checklist-items">
+          <!-- Populated via JS -->
+        </div>
+
+        <p class="muted" id="persistence-status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <footer class="dossier-footer">
+      <span>منبع محتوا: فایل‌های صوتی جلسات ۹ و ۱۱ کلاس روش پژوهش و معماری سازمانی (دکتر شهبازی — دانشگاه آزاد اسلامی واحد ساوه)</span>
+      <span class="ltr-pill">EDITORIAL WARM PAPER • BRIEFING EDITION</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    /* ============================================================
+       Data & State
+       ============================================================ */
+    const scholarModes = [
+      {
+        badge: `مقایسه موتور جست‌وجو`,
+        title: `چرا گوگل عادی برای یافتن مقاله ناکارآمد است؟`,
+        summary: `جست‌وجوی معمولی گوگل صفحات خبری، وبلاگ‌ها و مطالب متفرقه را قاطی می‌کند؛ اما گوگل اسکولار تنها اسناد علمی، کتابچه‌های همایش و مجلات داوری‌شده را برمی‌گرداند و برای هر مقاله تعداد ارجاع‌ها و نشریه ناشر را نشان می‌دهد.`,
+        sampleVenue: `Elsevier — Computers in Industry (۲۰۱۴)`,
+        sampleCitation: `۲۴۸ ارجاع علمی ثبت‌شده`,
+        actionTip: `در جست‌وجوی دانشگاهی مستقیماً از بخش Scholar استفاده کنید و پس از یافتن مقاله، روی نام نویسندگان کلیک کنید تا کل کارنامه آن‌ها باز شود.`
+      },
+      {
+        badge: `رصد پژوهشگران برتر`,
+        title: `تکنیک کلیک روی برچسب موضوع برای یافتن نفر اول دنیا`,
+        summary: `با جست‌وجو یا کلیک روی برچسب موضوعی مانند Enterprise Architecture، گوگل اسکولار پژوهشگران آن رشته را بر اساس ارجاع مرتب می‌کند. در بررسی زنده کلاس، اریک یو (Eric Yu) نفر اول دنیا و در کنار آن ۲ تا ۳ پژوهشگر شاخص ایرانی دیده شدند.`,
+        sampleVenue: `پروفایل موضوعی: Enterprise Architecture / Interoperability`,
+        sampleCitation: `رتبه‌بندی جهانی بر پایه ارجاع`,
+        actionTip: `وقتی نفر اول دنیا در آن موضوع فعال است، یعنی آن زمینه زنده و معتبر است. خواندن آخرین مقالات او بهترین ایده را به شما می‌دهد و از انتخاب موضوع مرده جلوگیری می‌کند.`
+      },
+      {
+        badge: `دو زبانه و پروفایل شخصی`,
+        title: `جست‌وجوی فارسی و انگلیسی + ساخت رزومه بین‌المللی`,
+        summary: `در گوگل اسکولار هم می‌توانید عبارت فارسی «معماری سازمانی» را جست‌وجو کنید (که همایش‌ها و مجلات فارسی را می‌آورد) و هم عبارت انگلیسی Enterprise Architecture را بزنید. ساخت پروفایل شخصی برای دانشجویان ارشد بدون محدودیت و ضروری است.`,
+        sampleVenue: `همایش معماری سازمانی و سامانه علم‌سنجی دانشگاه آزاد`,
+        sampleCitation: `ثبت خودکار ارجاع‌ها در رزومه`,
+        actionTip: `حتماً از ابتدا حساب گوگل اسکولار بسازید. همچنین به یاد داشته باشید که امروزه همه نویسندگان مشترک یک مقاله باید تأییدیه ایمیل ارسال کنند.`
+      }
+    ];
+
+    const basePaperCitations = [248, 165, 118, 84, 52, 41, 34, 29, 25, 22, 20, 19, 18, 17, 16, 14, 11, 9, 6, 4];
+    let labState = {
+      p16Citations: 14,
+      uncitedCount: 5
+    };
+    let hindexChart = null;
+
+    let accessModel = 'sub';
+
+    const gapDefaultState = {
+      cost: true,
+      speed: true,
+      time: true,
+      smart: false
+    };
+    let gapState = {
+      cost: true,
+      speed: true,
+      time: true,
+      smart: false
+    };
+
+    const checklistTemplates = [
+      {
+        id: `step_topic`,
+        title: `۱. انتخاب زیرشاخه به‌روز و زنده (دوری از موضوعات منسوخ)`,
+        desc: `بررسی محورهای همایش‌ها (مانند هوشمندسازی معماری سازمانی) و رصد مقالات پژوهشگران برتر در گوگل اسکولار.`
+      },
+      {
+        id: `step_profile`,
+        title: `۲. ساخت حساب کاربری گوگل اسکولار و پیگیری سامانه علم‌سنجی`,
+        desc: `تنظیم پروفایل علمی شخصی به‌عنوان رزومه رسمی بین‌المللی و بررسی برچسب‌های موضوعی.`
+      },
+      {
+        id: `step_read3`,
+        title: `۳. مطالعه هدفمند ۳ تا ۵ مقاله پایه (تکلیف ترم)`,
+        desc: `اجرای روش مطالعه سریع: خواندن چکیده ← نتیجه‌گیری ← ورق‌زدن جزئیات برای استخراج ایده.`
+      },
+      {
+        id: `step_matrix`,
+        title: `۴. تشکیل جدول مقایسه پارامترها و کشف شکاف غیرتکراری`,
+        desc: `استخراج پارامترهای مقالات پیشین و اطمینان از اینکه هیچ مقاله قبلی همه پارامترهای هدف شما را پوشش نداده است.`
+      },
+      {
+        id: `step_synthesis`,
+        title: `۵. تدوین روش پیشنهادی بر پایه تلفیق (نه نقد صرف)`,
+        desc: `ترکیب نقاط قوت کارهای گذشته همراه با تغییر و نوآوری اختصاصی به نام خودتان.`
+      },
+      {
+        id: `step_write6`,
+        title: `۶. نگارش ساختار ۶بخشی مقاله (قالب استاندارد ۸ صفحه دوستونه)`,
+        desc: `تکمیل مقدمه، کارهای قبلی، بیان مسئله، روش پیشنهادی، ارزیابی (و پیاده‌سازی در صورت نیاز) و نتیجه‌گیری.`
+      }
+    ];
+
+    let userProgress = {
+      topicTitle: ``,
+      targetVenue: `isi`,
+      completedIds: []
+    };
+
+    /* ============================================================
+       Helper: Read CSS Custom Property safely
+       ============================================================ */
+    function getThemeToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    /* ============================================================
+       Section 01: Google Scholar Explorer
+       ============================================================ */
+    function selectScholarMode(idx) {
+      const mode = scholarModes[idx];
+      if (!mode) return;
+
+      for (let i = 0; i < 3; i++) {
+        const btn = document.getElementById('tab-scholar-' + (i + 1));
+        if (btn) {
+          if (i === idx) {
+            btn.classList.add('is-active');
+          } else {
+            btn.classList.remove('is-active');
+          }
+        }
+      }
+
+      const container = document.getElementById('scholar-explorer-body');
+      if (!container) return;
+
+      container.innerHTML =
+        '<div class="scholar-meta-row">' +
+          '<span class="tag tag-secondary">' + mode.badge + '</span>' +
+          '<span class="mono-num">' + mode.sampleCitation + '</span>' +
+        '</div>' +
+        '<h4 class="card-title">' + mode.title + '</h4>' +
+        '<p>' + mode.summary + '</p>' +
+        '<div class="aside-box">' +
+          '<div class="aside-title">نمونه مرجع در کلاس: ' + mode.sampleVenue + '</div>' +
+          '<p class="muted">' + mode.actionTip + '</p>' +
+        '</div>';
+    }
+
+    /* ============================================================
+       Section 02: Interactive h-index Lab + Chart.js
+       ============================================================ */
+    function computeCitationsArray() {
+      const arr = basePaperCitations.slice();
+      arr[15] = Number(labState.p16Citations);
+      arr[16] = Math.min(Number(labState.p16Citations) - 1, 14);
+      if (labState.p16Citations >= 17) {
+        arr[16] = 16;
+      }
+      arr.sort(function(a, b) { return b - a; });
+      return arr;
+    }
+
+    function computeHIndex(sortedArr) {
+      let h = 0;
+      for (let i = 0; i < sortedArr.length; i++) {
+        if (sortedArr[i] >= i + 1) {
+          h = i + 1;
+        } else {
+          break;
+        }
+      }
+      return h;
+    }
+
+    function updateHIndexFromSlider(val) {
+      labState.p16Citations = Number(val);
+      renderHIndexLab();
+    }
+
+    function addCitationsTo16(delta) {
+      const next = Math.min(22, labState.p16Citations + delta);
+      labState.p16Citations = next;
+      const slider = document.getElementById('slider-p16');
+      if (slider) slider.value = String(next);
+      renderHIndexLab();
+    }
+
+    function addUncitedPapers(count) {
+      labState.uncitedCount = Math.min(50, labState.uncitedCount + count);
+      renderHIndexLab();
+    }
+
+    function resetHIndexLab() {
+      labState.p16Citations = 14;
+      labState.uncitedCount = 5;
+      const slider = document.getElementById('slider-p16');
+      if (slider) slider.value = '14';
+      renderHIndexLab();
+    }
+
+    function renderHIndexLab() {
+      const arr = computeCitationsArray();
+      const h = computeHIndex(arr);
+      let totalTop = 0;
+      for (let i = 0; i < arr.length; i++) {
+        totalTop += arr[i];
+      }
+
+      const kpiH = document.getElementById('kpi-h');
+      const kpiP16 = document.getElementById('kpi-p16');
+      const kpiTotal = document.getElementById('kpi-total');
+      const kpiZero = document.getElementById('kpi-zero');
+      const badge = document.getElementById('hindex-badge');
+      const expl = document.getElementById('hindex-explanation');
+
+      if (kpiH) kpiH.textContent = String(h);
+      if (kpiP16) kpiP16.textContent = String(labState.p16Citations);
+      if (kpiTotal) kpiTotal.textContent = String(totalTop);
+      if (kpiZero) kpiZero.textContent = String(labState.uncitedCount);
+      if (badge) {
+        badge.textContent = `h-index فعلی: ` + h;
+        if (h >= 16) {
+          badge.className = 'tag tag-positive';
+        } else {
+          badge.className = 'tag';
+        }
+      }
+
+      if (expl) {
+        if (h === 15) {
+          const needed = Math.max(0, 16 - labState.p16Citations);
+          expl.textContent = `با اینکه ` + labState.uncitedCount + ` مقاله بدون ارجاع اضافه شده، شاخص h-index همچنان ۱۵ است. برای رسیدن به ۱۶، مقاله شانزدهم (اکنون با ` + labState.p16Citations + ` ارجاع) باید به حداقل ۱۶ ارجاع برسد (یا ۱۵ و ۱۶ هم‌زمان بالای ۱۶ بروند: اکنون ` + needed + ` ارجاع دیگر تا مرز ۱۶).`;
+        } else if (h >= 16) {
+          expl.textContent = `تبریک! چون حداقل ` + h + ` مقاله هرکدام دست‌کم ` + h + ` ارجاع گرفته‌اند، شاخص از ۱۵ به ` + h + ` ارتقا یافت. افزودن مقالات بدون ارجاع تأثیری بر این جهش نداشت.`;
+        } else {
+          expl.textContent = `کاهش ارجاع‌های مقالات مرزی شاخص را به ` + h + ` کاهش داد؛ زیرا شرط برابری تعداد مقالات و حداقل ارجاع آن‌ها برقرار نماند.`;
+        }
+      }
+
+      updateHIndexChart(arr, h);
+    }
+
+    function updateHIndexChart(arr, h) {
+      const canvas = document.getElementById('hindex-chart');
+      if (!canvas || typeof Chart === 'undefined') return;
+
+      const displaySlice = arr.slice(6, 20);
+      const labels = [];
+      const thresholdData = [];
+      const barColors = [];
+
+      const colorPrimary = getThemeToken('--data-1');
+      const colorGold = getThemeToken('--data-2');
+      const colorContext = getThemeToken('--data-context');
+      const colorInk = getThemeToken('--on-surface');
+      const colorGrid = getThemeToken('--outline-variant');
+
+      for (let i = 0; i < displaySlice.length; i++) {
+        const rank = i + 7;
+        labels.push(`#` + rank);
+        thresholdData.push(rank);
+        if (rank === 16) {
+          barColors.push(colorGold);
+        } else if (displaySlice[i] >= rank) {
+          barColors.push(colorPrimary);
+        } else {
+          barColors.push(colorContext);
+        }
+      }
+
+      if (hindexChart) {
+        hindexChart.data.labels = labels;
+        hindexChart.data.datasets[0].data = displaySlice;
+        hindexChart.data.datasets[0].backgroundColor = barColors;
+        hindexChart.data.datasets[1].data = thresholdData;
+        hindexChart.update();
+        return;
+      }
+
+      const ctx = canvas.getContext('2d');
+      hindexChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: `تعداد ارجاع مقاله (رتبه ۷ تا ۲۰؛ مقاله ۱۶ام طلایی)`,
+              data: displaySlice,
+              backgroundColor: barColors,
+              borderRadius: 3
+            },
+            {
+              label: `خط آستانه h = رتبه مقاله`,
+              data: thresholdData,
+              type: 'line',
+              borderColor: colorInk,
+              borderWidth: 2,
+              borderDash: [5, 4],
+              pointRadius: 3,
+              fill: false
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              labels: {
+                font: { family: 'Vazirmatn, sans-serif', size: 12 },
+                color: colorInk
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              suggestedMax: 45,
+              grid: { color: colorGrid },
+              ticks: { color: colorInk }
+            },
+            x: {
+              grid: { display: false },
+              ticks: { color: colorInk }
+            }
+          }
+        }
+      });
+    }
+
+    /* ============================================================
+       Section 03: Open Access Economics
+       ============================================================ */
+    function selectAccessModel(mode) {
+      accessModel = mode;
+      const subCard = document.getElementById('econ-sub');
+      const oaCard = document.getElementById('econ-oa');
+      const verdict = document.getElementById('econ-verdict');
+
+      if (subCard && oaCard) {
+        if (mode === 'sub') {
+          subCard.classList.add('is-selected');
+          oaCard.classList.remove('is-selected');
+        } else {
+          oaCard.classList.add('is-selected');
+          subCard.classList.remove('is-selected');
+        }
+      }
+
+      if (!verdict) return;
+      if (mode === 'sub') {
+        verdict.className = 'status-banner';
+        verdict.innerHTML =
+          '<strong>جمع‌بندی مدل اشتراکی: مناسب برای شروع بدون بودجه ارزی</strong>' +
+          '<p>مقاله شما به‌طور رایگان در ژورنال چاپ می‌شود، اما چون خوانندگان بدون اشتراک دانشگاهی مجبور به پرداخت هزینه دانلود (مثلاً حدود ۱۰ پوند) هستند، تعداد ارجاع‌های آن معمولاً محدودتر (مثلاً در حد ۲۰ ارجاع) باقی می‌ماند.</p>';
+      } else {
+        verdict.className = 'status-banner is-success';
+        verdict.innerHTML =
+          '<strong>جمع‌بندی دسترسی آزاد: سرمایه‌گذاری برای استناد بالا و داوری</strong>' +
+          '<p>در صورت پرداخت هزینه انتشار آزاد (حدود ۱,۸۰۰ تا ۲,۰۰۰ دلار)، تمام پژوهشگران جهان متن کامل را رایگان دانلود می‌کنند؛ در نتیجه مقاله‌ای که در حالت بسته ۲۰ ارجاع می‌گرفت می‌تواند به ۱,۰۰۰ ارجاع برسد و همین دیده شدن، راه را برای دعوت به داوری مجلات هموار می‌کند.</p>';
+      }
+    }
+
+    /* ============================================================
+       Section 04: Enterprise Architecture Gap Matrix
+       ============================================================ */
+    function applyGapPreset(preset) {
+      if (preset === 'duplicate') {
+        gapState = { cost: false, speed: true, time: true, smart: false };
+      } else if (preset === 'lecture') {
+        gapState = { cost: true, speed: true, time: true, smart: false };
+      } else if (preset === 'extended') {
+        gapState = { cost: true, speed: true, time: false, smart: true };
+      }
+
+      const chkCost = document.getElementById('chk-cost');
+      const chkSpeed = document.getElementById('chk-speed');
+      const chkTime = document.getElementById('chk-time');
+      const chkSmart = document.getElementById('chk-smart');
+
+      if (chkCost) chkCost.checked = gapState.cost;
+      if (chkSpeed) chkSpeed.checked = gapState.speed;
+      if (chkTime) chkTime.checked = gapState.time;
+      if (chkSmart) chkSmart.checked = gapState.smart;
+
+      renderGapMatrix();
+    }
+
+    function updateGapMatrix() {
+      const chkCost = document.getElementById('chk-cost');
+      const chkSpeed = document.getElementById('chk-speed');
+      const chkTime = document.getElementById('chk-time');
+      const chkSmart = document.getElementById('chk-smart');
+
+      gapState.cost = chkCost ? chkCost.checked : false;
+      gapState.speed = chkSpeed ? chkSpeed.checked : false;
+      gapState.time = chkTime ? chkTime.checked : false;
+      gapState.smart = chkSmart ? chkSmart.checked : false;
+
+      renderGapMatrix();
+    }
+
+    function markCell(val) {
+      return val
+        ? '<span class="mark-yes" aria-label="دارد">✓</span>'
+        : '<span class="mark-no" aria-label="ندارد">—</span>';
+    }
+
+    function renderGapMatrix() {
+      const wraps = [
+        { id: 'wrap-cost', active: gapState.cost },
+        { id: 'wrap-speed', active: gapState.speed },
+        { id: 'wrap-time', active: gapState.time },
+        { id: 'wrap-smart', active: gapState.smart }
+      ];
+      for (let i = 0; i < wraps.length; i++) {
+        const el = document.getElementById(wraps[i].id);
+        if (el) {
+          if (wraps[i].active) el.classList.add('is-checked');
+          else el.classList.remove('is-checked');
+        }
+      }
+
+      const priorPapers = [
+        { name: `رضایی و همکاران`, cost: true, speed: false, time: false, smart: false },
+        { name: `ایکس و همکاران`, cost: false, speed: true, time: false, smart: false },
+        { name: `احمدی و همکاران`, cost: false, speed: true, time: true, smart: false }
+      ];
+
+      const tbody = document.getElementById('gap-matrix-body');
+      if (tbody) {
+        let rowsHtml = '';
+        for (let i = 0; i < priorPapers.length; i++) {
+          const p = priorPapers[i];
+          rowsHtml +=
+            '<tr>' +
+              '<td><strong>' + p.name + '</strong></td>' +
+              '<td>' + markCell(p.cost) + '</td>' +
+              '<td>' + markCell(p.speed) + '</td>' +
+              '<td>' + markCell(p.time) + '</td>' +
+              '<td>' + markCell(p.smart) + '</td>' +
+            '</tr>';
+        }
+        rowsHtml +=
+          '<tr class="is-highlighted">' +
+            '<td><strong>روش پیشنهادی شما (تلفیق)</strong></td>' +
+            '<td>' + markCell(gapState.cost) + '</td>' +
+            '<td>' + markCell(gapState.speed) + '</td>' +
+            '<td>' + markCell(gapState.time) + '</td>' +
+            '<td>' + markCell(gapState.smart) + '</td>' +
+          '</tr>';
+        tbody.innerHTML = rowsHtml;
+      }
+
+      // Check novelty against prior papers
+      const selectedCount =
+        (gapState.cost ? 1 : 0) +
+        (gapState.speed ? 1 : 0) +
+        (gapState.time ? 1 : 0) +
+        (gapState.smart ? 1 : 0);
+
+      let coveredBy = null;
+      for (let i = 0; i < priorPapers.length; i++) {
+        const p = priorPapers[i];
+        const coversAll =
+          (!gapState.cost || p.cost) &&
+          (!gapState.speed || p.speed) &&
+          (!gapState.time || p.time) &&
+          (!gapState.smart || p.smart);
+        if (coversAll) {
+          coveredBy = p.name;
+          break;
+        }
+      }
+
+      const chip = document.getElementById('gap-status-chip');
+      const box = document.getElementById('gap-verdict-box');
+      if (!box || !chip) return;
+
+      if (selectedCount < 2) {
+        chip.className = 'tag tag-error';
+        chip.textContent = `ناقص`;
+        box.className = 'status-banner is-warning';
+        box.innerHTML =
+          '<strong>حداقل ۲ تا ۳ پارامتر انتخاب کنید</strong>' +
+          '<p>مانند مثال خودرو در کلاس، برای شکل‌گیری یک مسئله پژوهشی معنادار دست‌کم دو یا سه پارامتر هدف را برگزینید.</p>';
+        return;
+      }
+
+      if (coveredBy) {
+        chip.className = 'tag tag-error';
+        chip.textContent = `تکراری است`;
+        box.className = 'status-banner is-warning';
+        box.innerHTML =
+          '<strong>هشدار تکرار: این ترکیب پیش‌تر توسط «' + coveredBy + '» پوشش داده شده است!</strong>' +
+          '<p>در این حالت نمی‌توانید ادعای نوآوری کنید. طبق توصیه استاد: یکی از پارامترها را حذف و با معیار جدیدی جایگزین کنید، یا پارامتر چهارمی مانند «هوشمندسازی» را به جدول بیفزایید.</p>';
+        return;
+      }
+
+      // Valid gap discovered!
+      const chosenNames = [];
+      if (gapState.cost) chosenNames.push(`کاهش هزینه (با الهام از رضایی و همکاران)`);
+      if (gapState.speed) chosenNames.push(`افزایش سرعت (با اصلاح روش ایکس و همکاران)`);
+      if (gapState.time) chosenNames.push(`کاهش زمان (با بازطراحی روش احمدی و همکاران)`);
+      if (gapState.smart) chosenNames.push(`هوشمندسازی معماری سازمانی`);
+
+      chip.className = 'tag tag-positive';
+      chip.textContent = `شکاف معتبر`;
+      box.className = 'status-banner is-success';
+      box.innerHTML =
+        '<strong>شکاف پژوهشی معتبر کشف شد — عنوان پیشنهادی آماده است</strong>' +
+        '<p><strong>عنوان نمونه:</strong> «ارائه روشی برای ارزیابی معماری سازمانی با تمرکز هم‌زمان بر ' + chosenNames.join('، ') + '».</p>' +
+        '<p class="muted">نحوه ساخت روش: هیچ‌یک از ۳ مقاله قبلی همه این پارامترها را یکجا ندارند؛ پس با تلفیق سازوکارهای برتر آن‌ها و اعمال تغییر، روش جدیدی به نام خودتان ارائه می‌دهید.</p>';
+    }
+
+    /* ============================================================
+       Section 05: Persistent Checklist with notebookAppApi
+       ============================================================ */
+    function renderChecklist() {
+      const listEl = document.getElementById('checklist-items');
+      const counterEl = document.getElementById('progress-counter');
+      const fillEl = document.getElementById('progress-fill');
+      const topicEl = document.getElementById('research-topic-input');
+      const venueEl = document.getElementById('target-venue-select');
+
+      if (topicEl && topicEl.value !== userProgress.topicTitle) {
+        topicEl.value = userProgress.topicTitle;
+      }
+      if (venueEl && venueEl.value !== userProgress.targetVenue) {
+        venueEl.value = userProgress.targetVenue;
+      }
+
+      const doneCount = userProgress.completedIds.length;
+      const total = checklistTemplates.length;
+      if (counterEl) counterEl.textContent = doneCount + ` / ` + total + ` تکمیل‌شده`;
+      if (fillEl) fillEl.style.width = Math.round((doneCount / total) * 100) + `%`;
+
+      if (!listEl) return;
+      let html = '';
+      for (let i = 0; i < checklistTemplates.length; i++) {
+        const item = checklistTemplates[i];
+        const isDone = userProgress.completedIds.indexOf(item.id) !== -1;
+        html +=
+          '<label class="checklist-row ' + (isDone ? 'is-done' : '') + '">' +
+            '<input type="checkbox" ' + (isDone ? 'checked' : '') + ' onchange="toggleChecklistItem(\'' + item.id + '\')">' +
+            '<div>' +
+              '<strong>' + item.title + '</strong>' +
+              '<div class="muted">' + item.desc + '</div>' +
+            '</div>' +
+          '</label>';
+      }
+      listEl.innerHTML = html;
+    }
+
+    async function persistProgress(message) {
+      const statusEl = document.getElementById('persistence-status');
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState({
+            topicTitle: userProgress.topicTitle,
+            targetVenue: userProgress.targetVenue,
+            completedIds: userProgress.completedIds,
+            gapState: gapState,
+            labState: labState
+          });
+          if (statusEl) statusEl.textContent = message || `تغییرات با موفقیت ذخیره شد.`;
+        } catch (err) {
+          if (statusEl) statusEl.textContent = `خطا در ذخیره‌سازی وضعیت: ` + String(err);
+        }
+      } else {
+        if (statusEl) statusEl.textContent = message || `وضعیت در جلسه فعلی به‌روزرسانی شد.`;
+      }
+    }
+
+    function toggleChecklistItem(itemId) {
+      const idx = userProgress.completedIds.indexOf(itemId);
+      if (idx === -1) {
+        userProgress.completedIds.push(itemId);
+      } else {
+        userProgress.completedIds.splice(idx, 1);
+      }
+      renderChecklist();
+      persistProgress(`مرحله پژوهش به‌روزرسانی و ذخیره شد.`);
+    }
+
+    function handleTopicInput(val) {
+      userProgress.topicTitle = val;
+      persistProgress(`عنوان پژوهش ذخیره شد.`);
+    }
+
+    function handleVenueChange(val) {
+      userProgress.targetVenue = val;
+      persistProgress(`هدف انتشار ذخیره شد.`);
+    }
+
+    function resetChecklistProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `برای تأیید بازنشانی دوباره کلیک کنید`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `بازنشانی وضعیت`;
+      userProgress = {
+        topicTitle: ``,
+        targetVenue: `isi`,
+        completedIds: []
+      };
+      renderChecklist();
+      persistProgress(`فهرست پیشرفت پژوهش بازنشانی شد.`);
+    }
+
+    /* ============================================================
+       Scroll Reveal Observer
+       ============================================================ */
+    function initScrollReveal() {
+      const sections = document.querySelectorAll('.reveal-section');
+      if (!('IntersectionObserver' in window)) return;
+
+      for (let i = 0; i < sections.length; i++) {
+        sections[i].classList.add('is-pending');
+      }
+
+      const observer = new IntersectionObserver(function(entries) {
+        for (let i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            entries[i].target.classList.remove('is-pending');
+            observer.unobserve(entries[i].target);
+          }
+        }
+      }, { threshold: 0.1 });
+
+      for (let i = 0; i < sections.length; i++) {
+        observer.observe(sections[i]);
+      }
+    }
+
+    /* ============================================================
+       Boot & Load Saved State
+       ============================================================ */
+    async function initApp() {
+      selectScholarMode(0);
+      selectAccessModel('sub');
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (typeof saved.topicTitle === 'string') userProgress.topicTitle = saved.topicTitle;
+            if (typeof saved.targetVenue === 'string') userProgress.targetVenue = saved.targetVenue;
+            if (Array.isArray(saved.completedIds)) userProgress.completedIds = saved.completedIds;
+            if (saved.gapState && typeof saved.gapState === 'object') {
+              gapState = {
+                cost: Boolean(saved.gapState.cost),
+                speed: Boolean(saved.gapState.speed),
+                time: Boolean(saved.gapState.time),
+                smart: Boolean(saved.gapState.smart)
+              };
+            }
+            if (saved.labState && typeof saved.labState === 'object') {
+              if (typeof saved.labState.p16Citations === 'number') labState.p16Citations = saved.labState.p16Citations;
+              if (typeof saved.labState.uncitedCount === 'number') labState.uncitedCount = saved.labState.uncitedCount;
+            }
+          }
+        } catch (err) {
+          // Proceed with defaults if no prior state
+        }
+      }
+
+      // Sync gap checkboxes & h-index slider with restored state
+      const chkCost = document.getElementById('chk-cost');
+      const chkSpeed = document.getElementById('chk-speed');
+      const chkTime = document.getElementById('chk-time');
+      const chkSmart = document.getElementById('chk-smart');
+      if (chkCost) chkCost.checked = gapState.cost;
+      if (chkSpeed) chkSpeed.checked = gapState.speed;
+      if (chkTime) chkTime.checked = gapState.time;
+      if (chkSmart) chkSmart.checked = gapState.smart;
+
+      const slider = document.getElementById('slider-p16');
+      if (slider) slider.value = String(labState.p16Citations);
+
+      renderHIndexLab();
+      renderGapMatrix();
+      renderChecklist();
+      initScrollReveal();
+
+      const statusEl = document.getElementById('persistence-status');
+      if (statusEl && userProgress.completedIds.length === 0 && !userProgress.topicTitle) {
+        statusEl.textContent = `وضعیت اولیه: موضوع پژوهش خود را وارد کرده و مراحل تکمیل‌شده را تیک بزنید.`;
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

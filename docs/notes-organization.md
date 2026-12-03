@@ -1,12 +1,14 @@
 # How we organize notes
 
-The root `index.html` links directly to each class's session index. Classes live in `semesters/<two-digit semester>/<class name>/`. Each class has an `index.html` listing session dates and weekdays, with links to its notes.
+The root `index.html` links directly to each class's session index. Classes live in `semesters/<two-digit semester>/<class name>/`. Each class has an `index.html` listing session dates and weekdays, with links to its notes. Guides that belong outside the semester lists live in `notes/` and link back to the home page's «یادداشت‌ها» section.
 
 ## Session schedule and numbering
 
 All three Semester 01 classes meet on Thursdays, once per week. Number sessions separately for each class. November 19, 2026 is Session 1 for all three classes. Each Thursday after that advances the session number by one, so November 26 is Session 2 and December 3 is Session 3.
 
 Derive the session number from the session date by counting the weeks since Session 1 and adding one. This works even when notes for an earlier Thursday are missing.
+
+If a class did not meet, add a dated row labeled «جلسه برگزار نشد» to its index. Omit the link and exclude the row from the session count.
 
 ## Add a session
 

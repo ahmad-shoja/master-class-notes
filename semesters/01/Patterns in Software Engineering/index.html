@@ -24,7 +24,8 @@
     .count { color:var(--muted); font:500 .72rem var(--body); }
     .session { display:grid; grid-template-columns:minmax(125px, .65fr) 2fr auto; align-items:center; gap:1.25rem; padding:1.2rem 1.25rem; background:var(--surface); border:1px solid var(--line); border-inline-start:4px solid var(--gold); text-decoration:none; transition:transform 150ms ease,box-shadow 150ms ease; }
     .session + .session { margin-top:.75rem; }
-    .session:hover,.session:focus-visible { transform:translateY(-2px); box-shadow:0 8px 22px rgb(23 24 26 / 8%); outline:none; }
+    a.session:hover,a.session:focus-visible { transform:translateY(-2px); box-shadow:0 8px 22px rgb(23 24 26 / 8%); outline:none; }
+    .session-cancelled { background:var(--paper); border-inline-start-color:var(--line); }
     .date { font:600 .85rem var(--body); }
     .day { display:block; color:var(--muted); font:400 .73rem var(--body); }
     .session-title { font-weight:600; }
@@ -44,6 +45,10 @@
     </header>
     <section aria-labelledby="sessions-title">
       <div class="heading"><h2 id="sessions-title">جلسه‌ها</h2><span class="count">۲ جلسه</span></div>
+      <div class="session session-cancelled">
+        <time class="date" datetime="2026-12-03">۱۲ آذر ۱۴۰۵<span class="day">پنجشنبه · ۳ دسامبر ۲۰۲۶</span></time>
+        <span class="session-title">جلسه برگزار نشد</span>
+      </div>
       <a class="session" href="2026-11-26.html">
         <time class="date" datetime="2026-11-26">۵ آذر ۱۴۰۵<span class="day">پنجشنبه · ۲۶ نوامبر ۲۰۲۶</span></time>
         <span class="session-title">مشاهدهٔ یادداشت‌ها</span>

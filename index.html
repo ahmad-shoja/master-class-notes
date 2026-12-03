@@ -68,7 +68,7 @@
     .kpi-value { font-family: var(--font-mono); font-size: 1.7rem; font-weight: 600; }
     .kpi-label { font-size: .8rem; color: var(--on-surface-variant); }
     .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin: 2rem 0 1rem; padding-bottom: .75rem; border-bottom: var(--section-rule); }
-    #classes, #study-note { scroll-margin-block-start: 4rem; }
+    #classes, #study-note, #notes { scroll-margin-block-start: 4rem; }
     h2 { margin: 0; font-size: clamp(1.6rem, 4vw, 2.3rem); line-height: 1.2; }
     .section-index { font-family: var(--font-body); letter-spacing: normal; font-size: .72rem; color: var(--on-surface-variant); }
     .class-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; padding-bottom: 5rem; }
@@ -82,6 +82,11 @@
     .class-card h3 { margin: 2rem 0 .5rem; font-size: 1.4rem; line-height: 1.3; }
     .class-card p { margin: 0 0 1.5rem; color: var(--on-surface-variant); font-size: .93rem; }
     .card-footer { display: flex; gap: .45rem; flex-wrap: wrap; margin-top: auto; }
+    .note-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-bottom: 4rem; }
+    .note-grid .class-card { min-height: 0; }
+    .note-grid .card-top { gap: .75rem; align-items: baseline; }
+    .note-grid .class-card h3 { margin: 0; }
+    .note-grid .class-card p { margin: .55rem 0 0; }
     .payload-box { margin: 0 0 4rem; padding: 1.25rem 1.5rem; background: var(--surface-container); border-inline-start: 4px solid var(--primary-container); }
     .payload-box h3 { margin: 0 0 .35rem; font-size: 1rem; }
     .payload-box p { margin: 0; color: var(--on-surface-variant); font-size: .9rem; }
@@ -96,9 +101,10 @@
   </style>
 </head>
 <body>
-  <nav class="toc-strip" aria-label="ناوبری ترم اول">
+  <nav class="toc-strip" aria-label="ناوبری صفحهٔ اصلی">
     <a class="toc-link" href="#study-note">مرور درس‌ها</a>
     <a class="toc-link" href="#classes">درس‌ها</a>
+    <a class="toc-link" href="#notes">یادداشت‌ها</a>
   </nav>
   <main>
     <section id="classes" aria-labelledby="classes-title">
@@ -132,7 +138,28 @@
       <h3>ارتباط میان درس‌ها</h3>
       <p>ابتدا نیازهای سامانه را مشخص کنید، سپس الگوهای ساخت و اتصال سامانه‌ها را بررسی کنید و در پایان ببینید این سامانه‌ها چه نقشی در کل سازمان دارند.</p>
     </aside>
+    <section id="notes" aria-labelledby="notes-title">
+      <div class="section-heading">
+        <h2 id="notes-title">یادداشت‌ها</h2>
+      </div>
+      <div class="class-grid note-grid">
+        <a class="class-card" href="notes/Master_Degree_Roadmap.html">
+          <div class="card-top">
+            <h3>نقشهٔ راه کارشناسی ارشد</h3>
+            <span class="arrow" aria-hidden="true">↖</span>
+          </div>
+          <p>از انتخاب واحد و نمره‌ها تا تصویب پروپوزال و دفاع از پایان‌نامه.</p>
+        </a>
+        <a class="class-card" href="notes/How_to_research.html">
+          <div class="card-top">
+            <h3>راهنمای روش پژوهش</h3>
+            <span class="arrow" aria-hidden="true">↖</span>
+          </div>
+          <p>جست‌وجو در گوگل اسکولار، پیدا کردن شکاف پژوهشی و انتخاب مجله یا همایش.</p>
+        </a>
+      </div>
+    </section>
   </main>
-  <footer>یادداشت‌های کارشناسی ارشد · ترم اول</footer>
+  <footer>یادداشت‌های کارشناسی ارشد</footer>
 </body>
 </html>
