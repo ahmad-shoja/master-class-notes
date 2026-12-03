@@ -34,11 +34,16 @@
 }
 
 .note-toc .toc-link {
+  display: flex;
+  align-items: center;
   flex: none;
+  gap: .35em;
   min-height: 44px;
   padding: .35rem .55rem;
-  font-size: .9rem;
+  border-radius: .25em;
+  font: 600 .9rem/1.5 var(--font-body);
   color: #1f4e5f;
+  text-decoration: none;
   white-space: nowrap;
 }
 
