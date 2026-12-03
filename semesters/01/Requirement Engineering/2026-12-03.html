@@ -1,0 +1,2255 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>مهندسی نیازمندی‌ها و کشف حقیقت — جلسه ۳</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: Editorial Warm Paper (Briefing) */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --tag-surface: #f5e6c4;
+      --error: #b42318;
+      --on-error: #ffffff;
+      --secondary-soft: #e6eff2;
+      --error-soft: #fceceb;
+      --positive-soft: #e6f2ec;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Vazirmatn', 'Source Serif 4', serif;
+      --font-body: 'Vazirmatn', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Vazirmatn', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Shared semantic tokens */
+      --positive: #2b6e52;
+      --warning: #785008;
+      --focus: #1f4e5f;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2rem, 1.35rem + 2.4vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.35vw, 2.125rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.75;
+      font-feature-settings: "kern" 1;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero Masthead */
+    .hero-header {
+      padding-block-start: var(--space-md);
+    }
+
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .dossier-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .dossier-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .dossier-pill.latin-pill {
+      font-family: var(--font-label);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0;
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+      letter-spacing: 0;
+    }
+
+    .hero-standfirst {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--secondary);
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 68ch;
+      line-height: 1.65;
+    }
+
+    /* KPI Summary Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .kpi-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-top: 3px solid var(--secondary);
+    }
+
+    .kpi-card.highlight {
+      border-top-color: var(--primary-container);
+    }
+
+    .kpi-card.alert {
+      border-top-color: var(--data-4);
+    }
+
+    .kpi-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+
+    .kpi-value {
+      font-family: var(--font-label);
+      font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    .kpi-desc {
+      margin: 0;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      line-height: 1.6;
+    }
+
+    /* Section Architecture */
+    .brief-section {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+
+    .section-head {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .section-deck {
+      font-size: var(--body-size);
+      font-weight: 600;
+      color: var(--secondary);
+      margin: 0;
+      max-width: 68ch;
+    }
+
+    .prose-block {
+      max-width: 68ch;
+      margin: 0;
+    }
+
+    /* Tags & Bilingual Chips */
+    .tag-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tag-surface);
+      color: var(--tertiary);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    .tag-chip.mono {
+      font-family: var(--font-label);
+    }
+
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Grids & Container Queries */
+    .two-col-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .two-col-equal {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .card-wrapper {
+      container-type: inline-size;
+    }
+
+    .card-inner-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+
+    @container (min-width: 480px) {
+      .card-inner-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    /* Callout Payload Cards (Real-World Case Studies) */
+    .callout-card {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-right: 4px solid var(--primary-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .callout-card.teal {
+      border-right-color: var(--secondary);
+    }
+
+    .callout-card.amber {
+      border-right-color: var(--tertiary);
+    }
+
+    .callout-card.alert {
+      border-right-color: var(--error);
+    }
+
+    .callout-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .callout-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .callout-takeaway {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-weight: 600;
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0 0;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+      font-size: 0.95rem;
+    }
+
+    thead th {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-md);
+      border-bottom: var(--section-rule);
+      vertical-align: bottom;
+    }
+
+    tbody td {
+      padding: var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+      line-height: 1.65;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: var(--background);
+    }
+
+    .num-cell {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--secondary);
+      white-space: nowrap;
+    }
+
+    /* Interactive Controls & Inputs */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover {
+      background: var(--surface-container);
+    }
+
+    .btn.active, .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn.active:hover, .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .btn-gold {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary-container);
+      font-weight: 700;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-md);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-width: 150px;
+      flex: 1 1 180px;
+    }
+
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .field-input, .field-select {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+
+    .field-select {
+      padding-left: var(--space-xl);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+
+    /* Chart Container */
+    #chart-scale-controls[hidden] {
+      display: none;
+    }
+    .chart-box {
+      position: relative;
+      width: 100%;
+      min-height: 360px;
+      margin-top: var(--space-md);
+    }
+
+    /* SVG & Interactive Diagrams */
+    .diagram-frame {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      overflow-x: auto;
+    }
+
+    .diagram-scroll {
+      overflow-x: auto;
+    }
+    .diagram-scroll .diagram-svg {
+      min-width: var(--diagram-width);
+    }
+    .diagram-caption {
+      margin: var(--space-sm) 0 0;
+      font-size: var(--label-size);
+    }
+    .diagram-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .fish-bone-btn {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+
+    .fish-bone-btn:hover {
+      opacity: 0.85;
+    }
+
+    /* Ambiguity & Comic Stages */
+    .stage-panel {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* List Styling */
+    .clean-list {
+      margin: 0;
+      padding: 0 var(--space-lg) 0 0;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .clean-list li::marker {
+      color: var(--secondary);
+      font-weight: 700;
+    }
+
+    /* Pros & Cons Split */
+    .pros-box {
+      background: var(--positive-soft);
+      border: 1px solid var(--positive);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .cons-box {
+      background: var(--error-soft);
+      border: 1px solid var(--error);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .box-heading {
+      margin: 0 0 var(--space-sm) 0;
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    .pros-box .box-heading { color: var(--positive); }
+    .cons-box .box-heading { color: var(--error); }
+
+    /* Dos and Donts */
+    .badge-good {
+      background: var(--positive-soft);
+      color: var(--positive);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    .badge-bad {
+      background: var(--error-soft);
+      color: var(--error);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    /* Collapsible Detail */
+    details.inline-detail {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    details.inline-detail summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--secondary);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      list-style: none;
+    }
+
+    details.inline-detail summary::-webkit-details-marker {
+      display: none;
+    }
+
+    /* Footer */
+    .doc-footer {
+      border-top: var(--section-rule);
+      padding: var(--space-lg) 0 var(--space-2xl);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 860px) {
+      .two-col-asymmetric, .two-col-equal {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .figure-card, .callout-card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="../../session-note.css">
+</head>
+<body>
+
+  <div class="note-masthead">
+    <a href="index.html">فهرست جلسات</a>
+    <span>مهندسی نیازمندی‌ها</span>
+    <time datetime="2026-12-03">پنجشنبه، ۳ دسامبر ۲۰۲۶</time>
+  </div>
+  <nav class="note-toc" aria-label="فهرست مطالب">
+    <div class="note-toc-list">
+      <a href="#sec-foundations" class="toc-link">۱. تحلیل و طراحی</a>
+      <a href="#sec-types" class="toc-link">۲. انواع نیازمندی‌ها</a>
+      <a href="#sec-economics" class="toc-link">۳. هزینه خطا و ابهام</a>
+      <a href="#sec-ishikawa" class="toc-link">۴. نمودار ایشیکاوا</a>
+      <a href="#sec-factfinding" class="toc-link">۵. روش‌های کشف حقیقت</a>
+      <a href="#sec-jrp" class="toc-link">۶. نمونه‌سازی و <bdi dir="ltr">JRP</bdi></a>
+      <a href="#sec-srs" class="toc-link">۷. سند <bdi dir="ltr">SRS</bdi> و تغییر</a>
+    </div>
+  </nav>
+  <main class="page-grid">
+
+  <header class="hero-header">
+    <div class="dossier-bar">
+      <div class="dossier-group">
+        <span class="dossier-pill">پرونده تخصصی مهندسی نرم‌افزار</span>
+        <span class="dossier-pill">فصل اول · جلسه ۳</span>
+        <span class="tag-chip mono"><bdi dir="ltr">Requirements Engineering</bdi></span>
+      </div>
+      <span class="dossier-meta">دکتر رضا رضایی • دانشگاه آزاد اسلامی واحد ساوه</span>
+    </div>
+
+    <h1 class="hero-title">کشف نیازمندی‌ها و مهندسی حقیقت در سامانه‌های اطلاعاتی</h1>
+    <p class="hero-standfirst">
+      تلفیق جامع اسلایدهای فصل اول و درس‌گفتار کلاسی: از مرزبندی «تحلیل» و «طراحی» تا اقتصاد تصاعدی خطا، چارچوب غیروظیفه‌مندی <bdi dir="ltr">PERFECTS</bdi>، تحلیل ریشه‌ای ایشیکاوا، هفت روش کشف حقیقت، چیدمان جلسات <bdi dir="ltr">JRP</bdi> و قرارداد رسمی <bdi dir="ltr">SRS</bdi>.
+    </p>
+
+    <!-- KPI SUMMARY METRICS -->
+    <section class="kpi-grid" aria-label="شاخص‌های کلیدی مهندسی نیازمندی‌ها">
+      <article class="figure-card kpi-card alert">
+        <div class="kpi-label">
+          <span>ضریب هزینه اصلاح خطا در عملیات</span>
+          <span class="tag-chip mono"><bdi dir="ltr">Cost Ratio</bdi></span>
+        </div>
+        <div class="kpi-value"><bdi dir="ltr">40–1000×</bdi></div>
+        <p class="kpi-desc">نسبت به اصلاح همان خطا در فاز کشف نیازمندی‌ها (با ضریب پایه <bdi dir="ltr">1×</bdi>).</p>
+      </article>
+
+      <article class="figure-card kpi-card highlight">
+        <div class="kpi-label">
+          <span>تغییر نیازمندی‌ها پیش از اجرا</span>
+          <span class="tag-chip mono"><bdi dir="ltr">Volatility</bdi></span>
+        </div>
+        <div class="kpi-value"><bdi dir="ltr">&gt; 50%</bdi></div>
+        <p class="kpi-desc">بیش از نیمی از نیازمندی‌های اولیه در طول توسعه سیستم به دلیل بخشنامه‌ها یا درک جدید تغییر می‌کنند.</p>
+      </article>
+
+      <article class="figure-card kpi-card">
+        <div class="kpi-label">
+          <span>روش‌های رسمی کشف حقیقت</span>
+          <span class="tag-chip mono"><bdi dir="ltr">Fact-Finding</bdi></span>
+        </div>
+        <div class="kpi-value">۷ روش</div>
+        <p class="kpi-desc">نمونه‌گیری، بازدید سایت، مشاهده محل کار، پرسشنامه، مصاحبه، نمونه‌سازی اکتشافی و <bdi dir="ltr">JRP</bdi>.</p>
+      </article>
+
+      <article class="figure-card kpi-card">
+        <div class="kpi-label">
+          <span>ابعاد کیفیت غیروظیفه‌مندی</span>
+          <span class="tag-chip mono"><bdi dir="ltr">PERFECTS</bdi></span>
+        </div>
+        <div class="kpi-value">۶ بُعد</div>
+        <p class="kpi-desc">کارایی، اطلاعات، اقتصاد، کنترل و امنیت، بهره‌وری و سرویس به‌همراه ۷ معیار سلامت نیازمندی.</p>
+      </article>
+    </section>
+  </header>
+
+
+
+    <!-- SECTION 01: FOUNDATIONS & ANALYSIS VS DESIGN -->
+    <section id="sec-foundations" class="brief-section">
+      <div class="dossier-bar">
+        <div class="dossier-group">
+          <span class="dossier-pill">بخش ۰۱</span>
+          <span class="dossier-meta"><bdi dir="ltr">PROBLEM VS. SOLUTION SPACE</bdi></span>
+        </div>
+        <span class="tag-chip">بنیان‌های مهندسی نیازمندی</span>
+      </div>
+
+      <div class="section-head">
+        <h2 class="section-title">تحلیل، تعیین صورت مسئله است؛ طراحی، تجویز راه‌حل</h2>
+        <p class="section-deck">
+          تحلیل‌گر سیستم پیش از هرگونه معماری یا کدنویسی، موظف است مشکلات واقعی سازمان و نیازهای راه‌حل را از جامعه کاربران استخراج و شفاف‌سازی کند.
+        </p>
+      </div>
+
+      <div class="two-col-asymmetric">
+        <div class="figure-card">
+          <p class="prose-block">
+            <strong>کشف نیازمندی‌ها (<bdi dir="ltr">Requirements Discovery</bdi>)</strong> مجموعه‌ای از فرآیندها و روش‌هاست که تحلیل‌گر سیستم برای تعیین یا جداسازی مشکلات سیستم‌های موجود و استخراج نیازمندی‌های راه‌حل جدید از جامعه کاربران به کار می‌گیرد. نتیجه این گام، تعریف دقیق <strong>نیازمندی سیستم</strong> (یا نیازمندی حرفه) است: یعنی کاری که سیستم اطلاعاتی باید انجام دهد یا خصوصیتی که باید دارا باشد.
+          </p>
+          <p class="prose-block" style="margin-top: var(--space-md);">
+            در درس‌گفتار دکتر رضایی، خطای رایج تیم‌های نرم‌افزاری، پرش مستقیم به فاز طراحی بدون شفاف‌کردن صورت مسئله است. همان‌طور که در پروژه ساختمان‌سازی اگر کارفرما بگوید «یک ساختمان ۵ طبقه ۱۵۰ متری تک‌واحدی بساز»، تحلیل‌گر ابتدا باید ابعاد زمین، کاربری، نورگیری و محدودیت‌های سازه‌ای را بررسی کند تا ببیند صورت مسئله اساساً امکان‌پذیر است یا خیر، و سپس طراح نقشه اجرایی (راه‌حل) را ارائه دهد.
+          </p>
+        </div>
+
+        <!-- Real-world Case Study Callout -->
+        <aside class="callout-card alert" aria-label="مطالعه موردی تمثیل پزشکی">
+          <div class="callout-head">
+            <h3 class="callout-title">مطالعه موردی کلاسی: تشخیص اشتباه و «ماست و سنگ کلیه»</h3>
+            <span class="tag-chip mono"><bdi dir="ltr">Case Study 01</bdi></span>
+          </div>
+          <p style="margin: 0;">
+            در روایت کلاسی دکتر رضایی، مراجعه به درمانگاه با علائم سردرد و تهوع ابتدا به‌اشتباه «مسمومیت» تشخیص داده شد و درمان سرم و مصرف ماست درد را به اوج رساند؛ تا اینکه سونوگرافی وجود یک <strong>سنگ کلیه ۱۰ میلی‌متری</strong> را آشکار کرد که نیاز به سنگ‌شکن داشت.
+          </p>
+          <p class="callout-takeaway">
+            قاعده طلایی تحلیل: تا درد (صورت مسئله) را درست نشناسید، هر نسخه‌ای که بپیچید (طراحی و کدنویسی) نه‌تنها درمانگر نیست، بلکه هزینه و آسیب پروژه را دوچندان می‌کند.
+          </p>
+        </aside>
+      </div>
+
+      <!-- Comparison Table: Analysis vs Design -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>محور مقایسه</th>
+              <th>فاز تحلیل نیازمندی‌ها (<bdi dir="ltr">Analysis</bdi>)</th>
+              <th>فاز طراحی سیستم (<bdi dir="ltr">Design</bdi>)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>مأموریت اصلی</strong></td>
+              <td>مشخص‌کردن دقیق و شفاف «صورت مسئله» و کشف ایرادها و گلوگاه‌های سیستم فعلی.</td>
+              <td>ارائه «راه‌حل» فنی و معماری (<bdi dir="ltr">Solution</bdi>) برای برآورده‌کردن نیازهای تأییدشده.</td>
+            </tr>
+            <tr>
+              <td><strong>سؤال کلیدی</strong></td>
+              <td>چه کاری باید انجام شود؟ (<bdi dir="ltr">What</bdi>) چه دردی وجود دارد و محدودیت‌های حرفه چیست؟</td>
+              <td>چگونه باید پیاده‌سازی شود؟ (<bdi dir="ltr">How</bdi>) با چه ساختار، دیتابیس و واسطی؟</td>
+            </tr>
+            <tr>
+              <td><strong>ابزارها و خروجی</strong></td>
+              <td>نمودار ایشیکاوا، ۷ روش کشف حقیقت، موارد کاربری (<bdi dir="ltr">Use Case</bdi>)، جداول تصمیم‌گیری و سند <bdi dir="ltr">SRS</bdi>.</td>
+              <td>مدل‌سازی معماری، طراحی پایگاه‌داده، رابط کاربری و مشخصات فنی پیاده‌سازی.</td>
+            </tr>
+            <tr>
+              <td><strong>ریسک شکست</strong></td>
+              <td>اگر صورت مسئله مبهم یا نادرست باشد، تمام مراحل طراحی، کدنویسی و تست بر مبنای غلط بنا می‌شوند.</td>
+              <td>انتخاب فناوری یا الگوی ناکارآمد برای یک صورت مسئله درست؛ اصلاح آن ارزان‌تر از خطای تحلیل است.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 02: FUNCTIONAL VS NON-FUNCTIONAL (PERFECTS) -->
+    <section id="sec-types" class="brief-section">
+      <div class="dossier-bar">
+        <div class="dossier-group">
+          <span class="dossier-pill">بخش ۰۲</span>
+          <span class="dossier-meta"><bdi dir="ltr">FUNCTIONAL &amp; PERFECTS ATTRIBUTES</bdi></span>
+        </div>
+        <span class="tag-chip">طبقه‌بندی نیازمندی‌ها</span>
+      </div>
+
+      <div class="section-head">
+        <h2 class="section-title">تفکیک نیازهای وظیفه‌مندی و شش بُعد غیروظیفه‌مندی (<bdi dir="ltr">PERFECTS</bdi>)</h2>
+        <p class="section-deck">
+          نیازمندی‌های وظیفه‌مندی رفتار سیستم را تعریف می‌کنند، در حالی که نیازمندی‌های غیروظیفه‌مندی مرزها، کیفیت و اجبارهای حاکم بر راه‌حل را می‌بندند.
+        </p>
+      </div>
+
+      <!-- Functional vs Non-Functional Comparison Table -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ویژگی</th>
+              <th>نیازهای وظیفه‌مندی (<bdi dir="ltr">Functional Requirements</bdi>)</th>
+              <th>نیازهای غیروظیفه‌مندی (<bdi dir="ltr">Non-Functional Requirements</bdi>)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>تعریف رسمی</strong></td>
+              <td>وظیفه یا خصوصیتی که باید در سیستم اطلاعاتی وجود داشته باشد تا نیاز حرفه تأمین شود و سیستم مورد پذیرش کاربران قرار گیرد.</td>
+              <td>خصوصیات، صفات و اجبارهایی که می‌توانند محدوده راه‌حل‌های پیشنهادی را کاهش دهند.</td>
+            </tr>
+            <tr>
+              <td><strong>نقش در سیستم</strong></td>
+              <td>تعیین عملیات، سرویس‌ها، محاسبات و گردش‌کارهای کسب‌وکار.</td>
+              <td>تعیین سطح کیفی، سرعت، امنیت، بودجه، بهره‌وری و شرایط محیطی عملکرد سیستم.</td>
+            </tr>
+            <tr>
+              <td><strong>نمونه‌های کلاسی</strong></td>
+              <td>صدور مجوز رادیویی در سازمان تنظیم مقررات؛ ثبت اطلاعات دانش‌آموزان؛ فرآیند انتخاب واحد دانشجو.</td>
+              <td>پاسخ‌گویی زیر چند ثانیه در سامانه ثبت‌نام؛ استعلام کد ملی با محدودیت تغییر فقط رکورد همان فرد؛ اتصال انتخاب واحد به سامانه مالی و بانک.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 6 Non-Functional PERFECTS Cards -->
+      <div class="card-grid">
+        <article class="figure-card">
+          <div class="callout-head" style="margin-bottom: var(--space-sm);">
+            <span class="index-num">01</span>
+            <span class="tag-chip mono"><bdi dir="ltr">Performance</bdi></span>
+          </div>
+          <h3 class="callout-title" style="margin-bottom: var(--space-xs);">کارایی</h3>
+          <p class="prose-block" style="font-size: 0.94rem; color: var(--on-surface-variant);">
+            نشان‌دهنده کارایی مورد نیاز سیستم برای برآوردن نیازهای کاربران است.
+          </p>
+          <ul class="clean-list" style="margin-top: var(--space-sm); font-size: 0.93rem;">
+            <li>نرخ خروجی (<bdi dir="ltr">Throughput</bdi>) پذیرفتنی چقدر است؟</li>
+            <li>زمان پاسخ (<bdi dir="ltr">Response Time</bdi>) پذیرفتنی چقدر است؟</li>
+          </ul>
+        </article>
+
+        <article class="figure-card">
+          <div class="callout-head" style="margin-bottom: var(--space-sm);">
+            <span class="index-num">02</span>
+            <span class="tag-chip mono"><bdi dir="ltr">Information</bdi></span>
+          </div>
+          <h3 class="callout-title" style="margin-bottom: var(--space-xs);">اطلاعات</h3>
+          <p class="prose-block" style="font-size: 0.94rem; color: var(--on-surface-variant);">
+            اطلاعات مربوط به کاربران بر حسب حوزه، به‌موقع‌بودن، صحت و شکل را مشخص می‌کند.
+          </p>
+          <ul class="clean-list" style="margin-top: var(--space-sm); font-size: 0.93rem;">
+            <li>چه ورودی‌ها و خروجی‌هایی لازمند و چه زمان دریافت/ایجاد می‌شوند؟</li>
+            <li>چه داده‌هایی باید ذخیره شوند؟</li>
+            <li>رابط‌ها با سیستم‌های خارجی چگونه هستند؟</li>
+          </ul>
+        </article>
+
+        <article class="figure-card">
+          <div class="callout-head" style="margin-bottom: var(--space-sm);">
+            <span class="index-num">03</span>
+            <span class="tag-chip mono"><bdi dir="ltr">Economics</bdi></span>
+          </div>
+          <h3 class="callout-title" style="margin-bottom: var(--space-xs);">اقتصاد</h3>
+          <p class="prose-block" style="font-size: 0.94rem; color: var(--on-surface-variant);">
+            نیاز سیستم برای کاهش هزینه‌ها و افزایش سود سازمان را بیان می‌کند.
+          </p>
+          <ul class="clean-list" style="margin-top: var(--space-sm); font-size: 0.93rem;">
+            <li>در چه حیطه‌هایی باید هزینه کاهش یابد و چقدر؟</li>
+            <li>سود به چه میزان باید افزایش یابد؟</li>
+            <li>محدودیت‌های بودجه‌ای و جدول زمانی توسعه چگونه است؟</li>
+          </ul>
+        </article>
+
+        <article class="figure-card">
+          <div class="callout-head" style="margin-bottom: var(--space-sm);">
+            <span class="index-num">04</span>
+            <span class="tag-chip mono"><bdi dir="ltr">Control &amp; Security</bdi></span>
+          </div>
+          <h3 class="callout-title" style="margin-bottom: var(--space-xs);">کنترل و امنیت</h3>
+          <p class="prose-block" style="font-size: 0.94rem; color: var(--on-surface-variant);">
+            نیازمندی‌های محیطی و امنیتی محل استقرار سیستم را تعریف می‌کند.
+          </p>
+          <ul class="clean-list" style="margin-top: var(--space-sm); font-size: 0.93rem;">
+            <li>آیا دسترسی به سیستم و اطلاعات باید کنترل شود؟</li>
+            <li>نیازمندی‌های حریم شخصی چگونه باید باشند؟</li>
+            <li>آیا تخریب غیرمنتظره داده‌ها نیازمند عملیات خاص روی داده‌هاست؟</li>
+          </ul>
+        </article>
+
+        <article class="figure-card">
+          <div class="callout-head" style="margin-bottom: var(--space-sm);">
+            <span class="index-num">05</span>
+            <span class="tag-chip mono"><bdi dir="ltr">Efficiency</bdi></span>
+          </div>
+          <h3 class="callout-title" style="margin-bottom: var(--space-xs);">بهره‌وری</h3>
+          <p class="prose-block" style="font-size: 0.94rem; color: var(--on-surface-variant);">
+            توانایی سیستم برای تولید خروجی‌ها با کمترین اتلاف منابع و زمان است.
+          </p>
+          <ul class="clean-list" style="margin-top: var(--space-sm); font-size: 0.93rem;">
+            <li>آیا گام‌های تکراری در پروژه وجود دارند که باید حذف شوند؟</li>
+            <li>آیا راهی برای کاهش اتلاف در مصرف منابع سیستم وجود دارد؟</li>
+          </ul>
+        </article>
+
+        <article class="figure-card">
+          <div class="callout-head" style="margin-bottom: var(--space-sm);">
+            <span class="index-num">06</span>
+            <span class="tag-chip mono"><bdi dir="ltr">Service</bdi></span>
+          </div>
+          <h3 class="callout-title" style="margin-bottom: var(--space-xs);">سرویس (خدمت)</h3>
+          <p class="prose-block" style="font-size: 0.94rem; color: var(--on-surface-variant);">
+            نیازهای قابلیت اطمینان، انعطاف‌پذیری و گسترش‌پذیری سیستم را شامل می‌شود.
+          </p>
+          <ul class="clean-list" style="margin-top: var(--space-sm); font-size: 0.93rem;">
+            <li>کاربران، انواع کاربران، محل استقرار و فاکتورهای انسانی مناسب چیست؟</li>
+            <li>امکانات یادگیری (درون سیستم و مجزا مثل پایگاه‌های آموزشی) چیست؟</li>
+            <li>قابلیت اعتماد/دسترس‌پذیری، بسته‌بندی، توزیع و مستندات مورد نیاز کدامند؟</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 03: ECONOMICS OF ERROR, AMBIGUITY & QUALITY CRITERIA -->
+    <section id="sec-economics" class="brief-section">
+      <div class="dossier-bar">
+        <div class="dossier-group">
+          <span class="dossier-pill">بخش ۰۳</span>
+          <span class="dossier-meta"><bdi dir="ltr">ERROR ESCALATION &amp; AMBIGUITY</bdi></span>
+        </div>
+        <span class="tag-chip">اقتصاد نرم‌افزار و ابهام</span>
+      </div>
+
+      <div class="section-head">
+        <h2 class="section-title">تصاعد هزینه خطای نیازمندی: از ضریب ۱ تا ۱۰۰۰ برابر</h2>
+        <p class="section-deck">
+          اصلاح یک برداشت اشتباه در جلسه کشف نیازمندی تنها ۱ واحد هزینه دارد؛ اما اگر همان ابهام تا فاز عملیات باقی بماند، هزینه اصلاح تا ۴۰ الی ۱۰۰۰ برابر افزایش می‌یابد.
+        </p>
+      </div>
+
+      <div class="two-col-asymmetric">
+        <!-- Interactive Cost Chart + Simulator -->
+        <div class="figure-card">
+          <div class="callout-head">
+            <h3 class="callout-title">شبیه‌ساز هزینه نسبی اصلاح خطا در چرخه تولید</h3>
+            <div class="btn-row" id="chart-scale-controls" hidden>
+              <button type="button" class="btn active" id="btn-scale-log" onclick="setChartScale('logarithmic')">مقیاس لگاریتمی</button>
+              <button type="button" class="btn" id="btn-scale-lin" onclick="setChartScale('linear')">مقیاس خطی</button>
+            </div>
+          </div>
+
+          <div class="control-row" style="margin-top: var(--space-md);">
+            <div class="field-group">
+              <label class="field-label" for="slider-base-cost">هزینه پایه اصلاح خطا در فاز نیازمندی (میلیون تومان)</label>
+              <input type="range" id="slider-base-cost" min="1" max="20" step="1" value="2" oninput="syncCostFromSlider(this.value)">
+            </div>
+            <div class="field-group" style="max-width: 150px;">
+              <label class="field-label" for="input-base-cost">مقدار عددی</label>
+              <input type="number" id="input-base-cost" class="field-input" min="1" max="100" value="2" oninput="syncCostFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="kpi-grid" style="margin-top: var(--space-md);">
+            <div class="stage-panel" style="padding: var(--space-sm) var(--space-md);">
+              <span class="kpi-label">فاز نیازمندی (<bdi dir="ltr">1×</bdi>)</span>
+              <strong id="out-req-cost" class="num-cell" style="font-size: 1.25rem;">۲ میلیون تومان</strong>
+            </div>
+            <div class="stage-panel" style="padding: var(--space-sm) var(--space-md);">
+              <span class="kpi-label">فاز تست پذیرش (<bdi dir="ltr">30–70×</bdi>)</span>
+              <strong id="out-uat-cost" class="num-cell" style="font-size: 1.25rem;">۶۰ تا ۱۴۰ میلیون</strong>
+            </div>
+            <div class="stage-panel" style="padding: var(--space-sm) var(--space-md); border-right: 3px solid var(--data-4);">
+              <span class="kpi-label" style="color: var(--error);">فاز عملیات (<bdi dir="ltr">40–1000×</bdi>)</span>
+              <strong id="out-ops-cost" class="num-cell" style="font-size: 1.25rem; color: var(--error);">۸۰ تا ۲۰۰۰ میلیون</strong>
+            </div>
+          </div>
+
+          <div class="chart-box" hidden>
+            <canvas id="errorCostChart" aria-label="نمودار هزینه نسبی اصلاح خطا در مراحل مختلف پروژه"></canvas>
+          </div>
+        </div>
+
+        <!-- Consequences Table & List -->
+        <div style="display: grid; gap: var(--space-md);">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>مرحله کشف خطا</th>
+                  <th>نسبت هزینه</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>نیازمندی‌ها</td><td class="num-cell"><bdi dir="ltr">1</bdi></td></tr>
+                <tr><td>طراحی</td><td class="num-cell"><bdi dir="ltr">3–6</bdi></td></tr>
+                <tr><td>کدنویسی</td><td class="num-cell"><bdi dir="ltr">10</bdi></td></tr>
+                <tr><td>تست توسعه</td><td class="num-cell"><bdi dir="ltr">15–40</bdi></td></tr>
+                <tr><td>تست پذیرش</td><td class="num-cell"><bdi dir="ltr">30–70</bdi></td></tr>
+                <tr><td><strong>عملیات (بهره‌برداری)</strong></td><td class="num-cell" style="color: var(--error);"><bdi dir="ltr">40–1000</bdi></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout-card amber">
+            <h3 class="callout-title">۶ پیامد مستقیم نیازمندی‌های نادرست</h3>
+            <ul class="clean-list" style="font-size: 0.94rem;">
+              <li>تجاوز هزینه پروژه از بودجه برنامه‌ریزی‌شده.</li>
+              <li>تجاوز زمان پروژه از زمان مجاز.</li>
+              <li>برآورده‌نشدن انتظارات کاربران، نارضایتی و رهاشدن سیستم.</li>
+              <li>هزینه بسیار بالای نگهداری و ارتقاء پس از تولید.</li>
+              <li>تعدد خطاها و غیرقابل اعتماد شدن سیستم.</li>
+              <li>لکه‌دار شدن شهرت تیم فناوری اطلاعات به‌عنوان خطای تیمی (فارغ از اینکه مقصر واقعی چه کسی بوده است).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ambiguity Interactive Explorer + 4-panel Story -->
+      <div class="two-col-equal">
+        <div class="figure-card">
+          <div class="callout-head" style="margin-bottom: var(--space-sm);">
+            <h3 class="callout-title">چالش ابهام: «وسیله انتقال شخصی از خانه به محل کار»</h3>
+            <span class="tag-chip mono"><bdi dir="ltr">Ambiguity</bdi></span>
+          </div>
+          <p style="margin: 0 0 var(--space-md) 0; font-size: 0.94rem;">
+            یک جمله مبهم بدون شاخص‌های کمی می‌تواند سه تصویر کاملاً متضاد در ذهن ذینفعان بسازد. برای مقایسه تفسیرها انتخاب کنید:
+          </p>
+          <div class="btn-row" role="group" aria-label="انتخاب تفسیر ذینفع">
+            <button type="button" class="btn active" id="amb-btn-user" onclick="selectAmbiguity('user')">تفسیر کاربر</button>
+            <button type="button" class="btn" id="amb-btn-it" onclick="selectAmbiguity('it')">تفسیر فناوری اطلاعات</button>
+            <button type="button" class="btn" id="amb-btn-mgmt" onclick="selectAmbiguity('mgmt')">تفسیر مدیریت</button>
+          </div>
+          <div id="ambiguity-output" class="stage-panel" style="margin-top: var(--space-md);">
+            <strong style="color: var(--secondary);">برداشت کاربر نهایی (راحتی و کاربری روزمره):</strong>
+            <p style="margin: 0;">کاربر انتظار یک وسیله ساده، سبک و سریع مانند دوچرخه یا اسکوتر شخصی را دارد که بدون پیچیدگی استفاده شود و نیاز روزانه رفت‌وآمد او را رفع کند.</p>
+          </div>
+        </div>
+
+        <div class="figure-card">
+          <div class="callout-head" style="margin-bottom: var(--space-sm);">
+            <h3 class="callout-title">روایت ۴ پرده‌ای شکاف مشتری و توسعه‌دهنده (از کلاس)</h3>
+            <span class="tag-chip mono"><bdi dir="ltr">4-Act Gap</bdi></span>
+          </div>
+          <div style="display: grid; gap: var(--space-sm);">
+            <div style="display: flex; gap: var(--space-sm); align-items: baseline;">
+              <span class="index-num">01</span>
+              <span><strong>شرح شادمانه کاربر:</strong> مشتری با زبان غیرفنی و کلی نیاز خود را توضیح می‌دهد و تحلیل‌گر گمان می‌کند منظور را فهمیده است.</span>
+            </div>
+            <div style="display: flex; gap: var(--space-sm); align-items: baseline;">
+              <span class="index-num">02</span>
+              <span><strong>مطالعه گزارش تحلیل:</strong> گزارش (<bdi dir="ltr">Analysis Report</bdi>) آماده و برای بازبینی ارائه می‌شود، اما ابهامات پنهان باقی می‌مانند.</span>
+            </div>
+            <div style="display: flex; gap: var(--space-sm); align-items: baseline;">
+              <span class="index-num">03</span>
+              <span><strong>طراحی و پیاده‌سازی:</strong> تیم فنی بر مبنای برداشت خود طراحی و کدنویسی می‌کند (اغلب با قطع ارتباط دوره‌ای با کارشناس).</span>
+            </div>
+            <div style="display: flex; gap: var(--space-sm); align-items: baseline;">
+              <span class="index-num">04</span>
+              <span><strong>بحران تحویل نهایی:</strong> مشتری پس از دیدن خروجی می‌گوید: «این اصلاً چیزی نیست که من روز اول گفتم!» — خصوصاً در سامانه‌های مالی، تا رضایت و امضای کارفرما نباشد پرداختی صورت نمی‌گیرد؛ راهکار: <strong>ثبت صوتی، صورت‌جلسه و اخذ امضا</strong>.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7 Quality Criteria -->
+      <div class="figure-card">
+        <h3 class="callout-title" style="margin-bottom: var(--space-md);">هفت معیار استاندارد برای تعریف یک نیازمندی سالم</h3>
+        <div class="card-grid">
+          <div class="stage-panel" style="padding: var(--space-md);">
+            <span class="index-num" style="justify-self: start;">01 • سازگار (<bdi dir="ltr">Consistent</bdi>)</span>
+            <span>فاقد ابهام و بدون تداخل یا تناقض با سایر نیازمندی‌ها.</span>
+          </div>
+          <div class="stage-panel" style="padding: var(--space-md);">
+            <span class="index-num" style="justify-self: start;">02 • کامل (<bdi dir="ltr">Complete</bdi>)</span>
+            <span>تمام ورودی‌ها، حالت‌ها و پاسخ‌های سیستم به طور کامل تشریح شوند.</span>
+          </div>
+          <div class="stage-panel" style="padding: var(--space-md);">
+            <span class="index-num" style="justify-self: start;">03 • ممکن (<bdi dir="ltr">Feasible</bdi>)</span>
+            <span>قابل انجام با امکانات فنی، مالی و اجبارهای موجود سازمان.</span>
+          </div>
+          <div class="stage-panel" style="padding: var(--space-md);">
+            <span class="index-num" style="justify-self: start;">04 • مورد نیاز (<bdi dir="ltr">Required</bdi>)</span>
+            <span>کاملاً ضروری برای دستیابی به اهداف سیستم (پرهیز از زیاده‌روی).</span>
+          </div>
+          <div class="stage-panel" style="padding: var(--space-md);">
+            <span class="index-num" style="justify-self: start;">05 • صحیح (<bdi dir="ltr">Accurate</bdi>)</span>
+            <span>بیان دقیق، شفاف و منطبق با قواعد واقعی کسب‌وکار.</span>
+          </div>
+          <div class="stage-panel" style="padding: var(--space-md);">
+            <span class="index-num" style="justify-self: start;">06 • قابل ردگیری (<bdi dir="ltr">Traceable</bdi>)</span>
+            <span>نگاشت مستقیم هر نیازمندی به یک قابلیت، ماژول یا عملکرد مشخص.</span>
+          </div>
+          <div class="stage-panel" style="padding: var(--space-md);">
+            <span class="index-num" style="justify-self: start;">07 • قابل بررسی (<bdi dir="ltr">Verifiable</bdi>)</span>
+            <span>امکان سنجش و راستی‌آزمایی وجود آن از طریق تست و آزمایش.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: PROCESS, ISHIKAWA DIAGRAM & GOVERNANCE -->
+    <section id="sec-ishikawa" class="brief-section">
+      <div class="dossier-bar">
+        <div class="dossier-group">
+          <span class="dossier-pill">بخش ۰۴</span>
+          <span class="dossier-meta"><bdi dir="ltr">PROCESS &amp; ISHIKAWA ROOT-CAUSE</bdi></span>
+        </div>
+        <span class="tag-chip">فرآیند و ریشه‌یابی مشکلات</span>
+      </div>
+
+      <div class="section-head">
+        <h2 class="section-title">چهار مرحله فرآیند کشف نیازمندی‌ها و نمودار استخوان ماهی (<bdi dir="ltr">Ishikawa</bdi>)</h2>
+        <p class="section-deck">
+          بسیاری از پایان‌نامه‌ها و سامانه‌ها برای «مشکلی که وجود ندارد» ساخته می‌شوند؛ نقطه شروع مهندسی، کشف دقیق ریشه‌های مشکل با نمودار علت و اثر و پالایش تعارض‌های سازمانی است.
+        </p>
+      </div>
+
+      <!-- 4-Step Process Cards -->
+      <div class="card-grid">
+        <article class="figure-card">
+          <span class="index-num">مرحله 01</span>
+          <h3 class="callout-title" style="margin: var(--space-sm) 0 var(--space-xs);">کشف و تحلیل مشکل</h3>
+          <p style="margin: 0; font-size: 0.93rem;">کاربرد ابزار گرافیکی <strong>نمودار ایشیکاوا (علت و اثر / استخوان ماهی)</strong> برای تفکیک معلول ظاهری از علت‌های ریشه‌ای.</p>
+        </article>
+        <article class="figure-card">
+          <span class="index-num">مرحله 02</span>
+          <h3 class="callout-title" style="margin: var(--space-sm) 0 var(--space-xs);">کشف نیازمندی‌ها</h3>
+          <p style="margin: 0; font-size: 0.93rem;">اجرای رسمی <strong>کشف حقیقت</strong> (جمع‌آوری اطلاعات) با ۷ تکنیک جستجو، مصاحبه، پرسشنامه، نمونه‌گیری و غیره.</p>
+        </article>
+        <article class="figure-card">
+          <span class="index-num">مرحله 03</span>
+          <h3 class="callout-title" style="margin: var(--space-sm) 0 var(--space-xs);">مستندسازی و تحلیل</h3>
+          <p style="margin: 0; font-size: 0.93rem;">تهیه پیش‌نویس، <bdi dir="ltr">Use Case</bdi>، جداول تصمیم‌گیری و نیازمندی؛ رفع نیازهای بیان‌نشده، ناسازگار، غیرممکن، تکراری و مبهم؛ نرمال‌سازی و جلسه کمیته راهبری.</p>
+        </article>
+        <article class="figure-card">
+          <span class="index-num">مرحله 04</span>
+          <h3 class="callout-title" style="margin: var(--space-sm) 0 var(--space-xs);">مدیریت نیازمندی‌ها</h3>
+          <p style="margin: 0; font-size: 0.93rem;">رصد پیوسته تغییرات جدید (بیش از ۵۰٪ تغییر تا زمان اجرا) و کنترل نسخه و اثر تغییرات در طول پروژه.</p>
+        </article>
+      </div>
+
+      <!-- Interactive Ishikawa SVG Fishbone Breakdown -->
+      <div class="two-col-asymmetric">
+        <div class="diagram-frame">
+          <div class="callout-head" style="margin-bottom: var(--space-sm);">
+            <h3 class="callout-title">نمودار تعاملی علت و اثر (<bdi dir="ltr">Ishikawa / Fishbone</bdi>)</h3>
+            <span class="tag-chip">روی هر استخوان کلیک کنید</span>
+          </div>
+
+          <div class="diagram-scroll" style="--diagram-width: 760px" tabindex="0" role="region" aria-label="نمودار ایشیکاوا">
+            <svg class="diagram-svg" viewBox="0 0 760 360" role="img" aria-label="نمودار استخوان ماهی ایشیکاوا برای تحلیل ریشه‌ای مشکل">
+              <!-- Central Spine -->
+              <line x1="165" y1="180" x2="720" y2="180" stroke="var(--outline)" stroke-width="3"/>
+              <!-- Fish Head (Effect / Problem) -->
+              <path d="M 165 130 L 35 180 L 165 230 Z" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>
+              <text x="122" y="175" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700" font-family="Vazirmatn, sans-serif">مشکل اصلی</text>
+              <text x="122" y="195" text-anchor="middle" fill="var(--on-surface)" font-size="11" font-weight="600" font-family="Vazirmatn, sans-serif">خطا و نارضایتی سیستم</text>
+
+              <!-- Tail -->
+              <path d="M 720 180 L 748 150 L 748 210 Z" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.5"/>
+
+              <!-- Bone 1: Top Right (People & Stakeholders) -->
+              <g class="fish-bone-btn" id="bone-people" onclick="selectFishbone('people')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectFishbone('people');}" tabindex="0" role="button" aria-label="شاخه افراد و ذینفعان">
+                <line x1="560" y1="55" x2="620" y2="180" stroke="var(--secondary)" stroke-width="3"/>
+                <rect x="470" y="22" width="160" height="34" rx="4" fill="var(--secondary)" stroke="var(--outline)" stroke-width="1.5"/>
+                <text x="550" y="44" text-anchor="middle" fill="var(--on-primary)" font-size="13" font-weight="700" font-family="Vazirmatn, sans-serif">۱. افراد و ذینفعان</text>
+                <line x1="530" y1="95" x2="579" y2="95" stroke="var(--on-surface-variant)" stroke-width="1.5"/>
+                <text x="522" y="99" text-anchor="end" fill="var(--on-surface-variant)" font-size="11" font-family="Vazirmatn, sans-serif">نبود انگیزه / ترس کارشناس</text>
+                <line x1="552" y1="138" x2="600" y2="138" stroke="var(--on-surface-variant)" stroke-width="1.5"/>
+                <text x="544" y="142" text-anchor="end" fill="var(--on-surface-variant)" font-size="11" font-family="Vazirmatn, sans-serif">تعارض مدیران (معاون/رئیس)</text>
+              </g>
+
+              <!-- Bone 2: Top Left (Process & Rules) -->
+              <g class="fish-bone-btn" id="bone-process" onclick="selectFishbone('process')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectFishbone('process');}" tabindex="0" role="button" aria-label="شاخه فرآیند و مقررات">
+                <line x1="290" y1="55" x2="350" y2="180" stroke="var(--secondary)" stroke-width="3"/>
+                <rect x="200" y="22" width="160" height="34" rx="4" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2"/>
+                <text x="280" y="44" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700" font-family="Vazirmatn, sans-serif">۲. فرآیند و بخشنامه‌ها</text>
+                <line x1="260" y1="95" x2="309" y2="95" stroke="var(--on-surface-variant)" stroke-width="1.5"/>
+                <text x="252" y="99" text-anchor="end" fill="var(--on-surface-variant)" font-size="11" font-family="Vazirmatn, sans-serif">نبود مالک مشخص فرآیند</text>
+                <line x1="282" y1="138" x2="330" y2="138" stroke="var(--on-surface-variant)" stroke-width="1.5"/>
+                <text x="274" y="142" text-anchor="end" fill="var(--on-surface-variant)" font-size="11" font-family="Vazirmatn, sans-serif">تغییر مکرر آیین‌نامه‌ها</text>
+              </g>
+
+              <!-- Bone 3: Bottom Right (Data & Forms) -->
+              <g class="fish-bone-btn" id="bone-data" onclick="selectFishbone('data')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectFishbone('data');}" tabindex="0" role="button" aria-label="شاخه داده و فرم‌ها">
+                <line x1="560" y1="305" x2="620" y2="180" stroke="var(--secondary)" stroke-width="3"/>
+                <rect x="470" y="304" width="160" height="34" rx="4" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2"/>
+                <text x="550" y="326" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700" font-family="Vazirmatn, sans-serif">۳. داده و مستندات</text>
+                <line x1="530" y1="265" x2="579" y2="265" stroke="var(--on-surface-variant)" stroke-width="1.5"/>
+                <text x="522" y="269" text-anchor="end" fill="var(--on-surface-variant)" font-size="11" font-family="Vazirmatn, sans-serif">فرم‌های کاغذی موازی</text>
+                <line x1="552" y1="222" x2="600" y2="222" stroke="var(--on-surface-variant)" stroke-width="1.5"/>
+                <text x="544" y="226" text-anchor="end" fill="var(--on-surface-variant)" font-size="11" font-family="Vazirmatn, sans-serif">عدم اعتبارسنجی ورودی</text>
+              </g>
+
+              <!-- Bone 4: Bottom Left (Technology & Integration) -->
+              <g class="fish-bone-btn" id="bone-tech" onclick="selectFishbone('tech')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectFishbone('tech');}" tabindex="0" role="button" aria-label="شاخه فناوری و یکپارچگی">
+                <line x1="290" y1="305" x2="350" y2="180" stroke="var(--secondary)" stroke-width="3"/>
+                <rect x="200" y="304" width="160" height="34" rx="4" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2"/>
+                <text x="280" y="326" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700" font-family="Vazirmatn, sans-serif">۴. فناوری و رابط‌ها</text>
+                <line x1="260" y1="265" x2="309" y2="265" stroke="var(--on-surface-variant)" stroke-width="1.5"/>
+                <text x="252" y="269" text-anchor="end" fill="var(--on-surface-variant)" font-size="11" font-family="Vazirmatn, sans-serif">نبود استعلام آنلاین بیرونی</text>
+                <line x1="282" y1="222" x2="330" y2="222" stroke="var(--on-surface-variant)" stroke-width="1.5"/>
+                <text x="274" y="226" text-anchor="end" fill="var(--on-surface-variant)" font-size="11" font-family="Vazirmatn, sans-serif">ضعف کارایی و زمان پاسخ</text>
+              </g>
+            </svg>
+          </div>
+          <p class="diagram-caption">چهار شاخه، علت‌های احتمالی مشکل را در دسته‌های افراد، فرایندها، داده‌ها و فناوری نشان می‌دهند.</p>
+        </div>
+
+        <!-- Dynamic Fishbone Detail Panel -->
+        <aside id="fishbone-detail" class="figure-card" aria-live="polite">
+          <div class="callout-head" style="margin-bottom: var(--space-sm);">
+            <h3 class="callout-title" id="fb-title">۱. علت‌های ریشه‌ای: افراد و ذینفعان</h3>
+            <span class="tag-chip mono" id="fb-tag"><bdi dir="ltr">People</bdi></span>
+          </div>
+          <p id="fb-desc" style="margin: 0 0 var(--space-md) 0;">
+            در تحلیل نیازمندی‌ها، بسیاری از گره‌ها فنی نیستند؛ بلکه ناشی از تعارض منافع ذینفعان یا بیان‌نشدن نیازهای واقعی توسط کاربرانند.
+          </p>
+          <ul id="fb-bullets" class="clean-list" style="font-size: 0.94rem;">
+            <li><strong>نیازمندی‌های ناسازگار:</strong> معاون دانشگاه یک رفتار می‌خواهد و رئیس دانشگاه رفتار متضاد؛ وظیفه مهندس نرم‌افزار نزدیک‌کردن دیدگاه‌ها و حذف تضاد است.</li>
+            <li><strong>نیازمندی‌های بیان‌نشده:</strong> کاربر نیاز را دارد اما به دلیل ناآشنایی یا نداشتن انگیزه آن را بیان نمی‌کند.</li>
+            <li><strong>شکاف دیدگاه:</strong> تفاوت نگاه مهندس صنایع (مدل‌سازی صرف چارت) با مهندس نرم‌افزار (تبدیل‌پذیری فرآیند به سامانه).</li>
+          </ul>
+        </aside>
+      </div>
+
+      <!-- Real-World Case Studies from Lecture Audio -->
+      <div class="two-col-equal">
+        <article class="callout-card teal">
+          <div class="callout-head">
+            <h3 class="callout-title">مطالعه موردی: بحران مالکیت فرآیند در شرکت پست</h3>
+            <span class="tag-chip mono"><bdi dir="ltr">Governance</bdi></span>
+          </div>
+          <p style="margin: 0; font-size: 0.95rem;">
+            مدیرعامل شرکت پست از ۶ تا ۸ معاونت خواست گزارش ساعتی تعداد مرسولات و درآمد را روی موبایل او پیامک کنند. برای خودنمایی، هر ۶ معاونت گزارش فرستادند اما <strong>هیچ‌کدام از اعداد با هم یکسان نبود!</strong>
+          </p>
+          <p class="callout-takeaway">
+            راهکار کمیته راهبری: تعیین دقیق «صاحب فرآیند» (<bdi dir="ltr">Process Owner</bdi>). صاحب فرآیند الزاماً شروع‌کننده یا خاتمه‌دهنده (مثل واحد مالی) نیست، بلکه متولی پاسخ‌گویی و یکپارچگی داده‌های همان فرآیند است.
+          </p>
+        </article>
+
+        <article class="callout-card">
+          <div class="callout-head">
+            <h3 class="callout-title">مطالعه موردی: تنبیه یا تشویق در سازمان تنظیم مقررات</h3>
+            <span class="tag-chip mono"><bdi dir="ltr">Incentives</bdi></span>
+          </div>
+          <p style="margin: 0; font-size: 0.95rem;">
+            در یک پروژه ۱۲ ماهه معماری سازمانی، پس از ۶ ماه کارشناسان به دلیل زبان تخصصی یا بی‌میلی، نیازها را درست توضیح نمی‌دادند. تیم تحلیل به جای شکایت به مدیر ارشد، زبان <bdi dir="ltr">BPMN</bdi> را به کارمندان آموزش داد و یک <strong>کارت خرید ۵۰۰ هزار تومانی (سال ۱۳۹۳)</strong> به‌عنوان مشوق تعیین کرد.
+          </p>
+          <p class="callout-takeaway">
+            نتیجه میدانی: تمام نیازهای متوقف‌شده ظرف ۲ تا ۳ روز با دقت کامل توسط خود کارشناسان مدل‌سازی شد؛ تحلیل‌گر علاوه بر ابزارهای فنی، نیازمند دانش مدیریت رفتار سازمانی و مشاور تخصصی حوزه است.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 05: SEVEN FACT-FINDING TECHNIQUES & PROXEMICS -->
+    <section id="sec-factfinding" class="brief-section">
+      <div class="dossier-bar">
+        <div class="dossier-group">
+          <span class="dossier-pill">بخش ۰۵</span>
+          <span class="dossier-meta"><bdi dir="ltr">7 FACT-FINDING TECHNIQUES &amp; PROXEMICS</bdi></span>
+        </div>
+        <span class="tag-chip">هفت روش کشف حقیقت</span>
+      </div>
+
+      <div class="section-head">
+        <h2 class="section-title">جعبه ابزار کشف حقیقت: از نمونه‌گیری مستندات تا زبان بدن و <bdi dir="ltr">Proxemics</bdi></h2>
+        <p class="section-deck">
+          هیچ روشی به‌تنهایی کافی نیست؛ تحلیل‌گر حرفه‌ای هفت روش مکمل را با ترتیب راهبردی از مطالعه اسناد تا مصاحبه چهره‌به‌چهره و جلسات گروهی ترکیب می‌کند.
+        </p>
+      </div>
+
+      <!-- 1. Sampling & Sample Size Calculator -->
+      <div class="two-col-asymmetric">
+        <div class="figure-card">
+          <div class="callout-head" style="margin-bottom: var(--space-sm);">
+            <h3 class="callout-title">۰۱. نمونه‌گیری (<bdi dir="ltr">Sampling</bdi>) و تفاوت فرم خالی با تکمیل‌شده</h3>
+            <span class="tag-chip mono"><bdi dir="ltr">Random vs. Stratified</bdi></span>
+          </div>
+          <p style="margin: 0 0 var(--space-sm) 0; font-size: 0.95rem;">
+            جمع‌آوری نمونه از چارت سازمانی، یادداشت‌های مشکل، روال‌های استاندارد، راهنماها، گزارش‌ها، پایگاه داده و فلوچارت‌ها. از مستندات، علت مشکلات، افراد آگاه به مسائل، وظایف حرفه، نوع داده‌ها و سؤالات مصاحبه استخراج می‌شود.
+          </p>
+          <div class="card-wrapper">
+            <div class="card-inner-grid">
+              <div class="stage-panel" style="padding: var(--space-md);">
+                <strong style="color: var(--secondary);">فرم تکمیل‌شده در برابر فرم خالی:</strong>
+                <ul class="clean-list" style="font-size: 0.9rem;">
+                  <li>مشخص‌کردن <strong>نوع داده</strong> و <strong>اندازه واقعی</strong> (مثلاً حداکثر کاراکتر نام یا طول کد ملی).</li>
+                  <li>شناسایی فیلدهایی که هیچ‌گاه پر نمی‌شوند (قابل حذف در سیستم جدید).</li>
+                  <li>نمایش ارتباطات واقعی میان داده‌ها.</li>
+                </ul>
+              </div>
+              <div class="stage-panel" style="padding: var(--space-md);">
+                <strong style="color: var(--secondary);">دو روش نمونه‌گیری و تجربه بانکی:</strong>
+                <ul class="clean-list" style="font-size: 0.9rem;">
+                  <li><strong>تصادفی:</strong> در نبود الگو یا طرح از پیش تعریف‌شده.</li>
+                  <li><strong>طبقه‌بندی (<bdi dir="ltr">Stratified</bdi>):</strong> انتخاب با فرمول مشخص برای کاهش واریانس و پرهیز از تخمین‌های افراطی.</li>
+                  <li><strong>نکته کلاسی:</strong> در بسیاری از بانک‌ها با وجود سامانه، فرم کاغذی هم گرفته می‌شود که نشانگر بی‌اعتمادی به حذف کامل کاغذ (<bdi dir="ltr">Paperless</bdi>) است.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Sample Size Calculator -->
+        <aside class="figure-card" aria-label="ماشین‌حساب اندازه نمونه آماری">
+          <div class="callout-head" style="margin-bottom: var(--space-sm);">
+            <h3 class="callout-title">محاسبه‌گر اندازه نمونه (فرمول اسلاید)</h3>
+            <span class="tag-chip mono"><bdi dir="ltr">n = 0.25 × (Z / E)²</bdi></span>
+          </div>
+          <p style="margin: 0 0 var(--space-md) 0; font-size: 0.9rem; color: var(--on-surface-variant);">
+            مثال مبنای اسلاید: برای سطح اطمینان <bdi dir="ltr">90%</bdi> (<bdi dir="ltr">Z = 1.645</bdi>) و خطای مجاز <bdi dir="ltr">0.10</bdi>، اندازه نمونه برابر <strong>۶۸</strong> است.
+          </p>
+
+          <div class="control-row">
+            <div class="field-group">
+              <label class="field-label" for="select-confidence">ضریب اطمینان (<bdi dir="ltr">Confidence</bdi>)</label>
+              <select id="select-confidence" class="field-select" onchange="calcSampleSize()">
+                <option value="1.645" selected>۹۰٪ (Z = 1.645)</option>
+                <option value="1.960">۹۵٪ (Z = 1.960)</option>
+                <option value="2.576">۹۹٪ (Z = 2.576)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="select-error">خطای مجاز (<bdi dir="ltr">E</bdi>)</label>
+              <select id="select-error" class="field-select" onchange="calcSampleSize()">
+                <option value="0.05">±۵٪ (0.05)</option>
+                <option value="0.10" selected>±۱۰٪ (0.10)</option>
+                <option value="0.15">±۱۵٪ (0.15)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="stage-panel" style="margin-top: var(--space-md); text-align: center;">
+            <span class="kpi-label" style="justify-content: center;">حداقل اندازه نمونه پیشنهادی</span>
+            <div id="sample-size-result" class="kpi-value" style="color: var(--secondary);"><bdi dir="ltr">68</bdi></div>
+            <span id="sample-size-formula" class="dossier-meta"><bdi dir="ltr">0.25 × (1.645 / 0.10)² = 67.65 ≈ 68</bdi></span>
+          </div>
+        </aside>
+      </div>
+
+      <!-- 2 & 3. Site Visits (Localization) & Observation -->
+      <div class="two-col-equal">
+        <article class="figure-card">
+          <div class="callout-head" style="margin-bottom: var(--space-sm);">
+            <h3 class="callout-title">۰۲ و ۰۳. بازدید سایت و مشاهده محل کار (<bdi dir="ltr">Observation</bdi>)</h3>
+            <span class="tag-chip mono"><bdi dir="ltr">Work Sampling</bdi></span>
+          </div>
+          <p style="margin: 0 0 var(--space-sm) 0; font-size: 0.94rem;">
+            در بازدید از سازمان‌های مشابه (مثال کلاسی: بررسی بنادر خارجی برای معماری سازمانی <strong>بندر شهید رجایی</strong>)، الگوهای موفق بسیار کمک‌کننده‌اند اما باید حتماً <strong>بومی‌سازی (<bdi dir="ltr">Customization</bdi>)</strong> شوند؛ زیرا نهادهایی مانند کمیته امداد ماهیت منحصربه‌فرد دارند. در <strong>نمونه‌گیری کار</strong> نیز مشاهدات در فواصل زمانی تصادفی (مثلاً روزهای شلوغ چهارشنبه و کم‌مراجعه‌تر) انجام می‌شود.
+          </p>
+          <div class="card-wrapper">
+            <div class="card-inner-grid">
+              <div class="pros-box">
+                <h4 class="box-heading">مزایای مشاهده</h4>
+                <ul class="clean-list" style="font-size: 0.88rem;">
+                  <li>داده‌های جمع‌آوری‌شده کاملاً قابل اعتمادند.</li>
+                  <li>درک نحوه انجام کارهای پیچیده در عمل.</li>
+                  <li>هزینه کمتر نسبت به روش‌های دیگر و ایجاد مقیاسی از حجم کار.</li>
+                </ul>
+              </div>
+              <div class="cons-box">
+                <h4 class="box-heading">معایب و چالش‌های میدانی</h4>
+                <ul class="clean-list" style="font-size: 0.88rem;">
+                  <li>تغییر رفتار یا پنهان‌کاری افراد هنگام مشاهده (بزرگ‌نمایی حجم کار).</li>
+                  <li>نشان ندادن فعالیت نرمال و زمان‌بندی نامناسب با توقف‌ها.</li>
+                  <li>انجام کار به روش‌های چندگانه یا مشاهده روش نادرست انجام کار.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Observation Guidelines & Questionnaires -->
+        <article class="figure-card">
+          <div class="callout-head" style="margin-bottom: var(--space-sm);">
+            <h3 class="callout-title">۹ رهنمود مشاهده و طراحی پرسش‌نامه (<bdi dir="ltr">Questionnaires</bdi>)</h3>
+            <span class="tag-chip mono"><bdi dir="ltr">04. Survey</bdi></span>
+          </div>
+          <p style="margin: 0 0 var(--space-sm) 0; font-size: 0.94rem;">
+            <strong>رهنمودهای مشاهده:</strong> تعیین دقیق <bdi dir="ltr">5W1H</bdi> (چه کسی، چه چیز، کجا، چه وقت، چرا، چطور)، اخذ مجوز از مدیران، آگاه‌سازی افراد از هدف (سر زده ظاهر نشوید)، یادداشت‌برداری و بازبینی با افراد، قطع‌نکردن کار حین مشاهده، پرهیز از تمرکز بر جزئیات پیش‌پاافتاده و نداشتن پیش‌فرض.
+          </p>
+          <p style="margin: 0 0 var(--space-sm) 0; font-size: 0.94rem;">
+            <strong>سه گونه سؤال بسته در پرسش‌نامه (از اسلایدها):</strong>
+          </p>
+          <ul class="clean-list" style="font-size: 0.91rem;">
+            <li><strong>چندانتخابی (<bdi dir="ltr">Multiple Choice</bdi>):</strong> مانند «آیا گزارش فعلی حساب‌های دریافتنی مفید است؟ (بله / خیر)».</li>
+            <li><strong>سؤالات نسبی (<bdi dir="ltr">Relative / Percentage</bdi>):</strong> رتبه‌بندی درصد زمان صرف‌شده برای سفارش‌های جدید، لغو، اصلاح و پرداخت‌ها.</li>
+            <li><strong>درجه‌بندی (<bdi dir="ltr">Rating / Likert</bdi>):</strong> از «کاملاً موافقم» تا «کاملاً مخالفم» درباره اثر تخفیف‌های کیفی بر افزایش سفارش‌ها.</li>
+          </ul>
+          <p style="margin: var(--space-sm) 0 0 0; font-size: 0.88rem; color: var(--on-surface-variant);">
+            <strong>مزایای پرسش‌نامه:</strong> کم‌هزینه برای حجم بالا، امکان ناشناس‌ماندن و دسته‌بندی آسان. <strong>معایب:</strong> زمان بازگشت طولانی، بی‌ضمانت‌بودن پاسخ به همه سؤالات، نبود زبان بدن و دشواری طراحی. پیش از تکثیر، حتماً روی نمونه کوچکی آزمایش شود.
+          </p>
+        </article>
+      </div>
+
+      <!-- 5. Interviews, Sample Guide & Proxemics -->
+      <div class="figure-card">
+        <div class="callout-head" style="margin-bottom: var(--space-sm);">
+          <h3 class="callout-title">۰۵. مصاحبه (<bdi dir="ltr">Interviews</bdi>) — مهم‌ترین و پراستفاده‌ترین روش کشف حقیقت</h3>
+          <span class="tag-chip mono"><bdi dir="ltr">Structured vs. Unstructured</bdi></span>
+        </div>
+
+        <div class="two-col-equal" style="margin-bottom: var(--space-lg);">
+          <div>
+            <p style="margin: 0 0 var(--space-sm) 0; font-size: 0.95rem;">
+              در مصاحبه ساختاریافته، فهرستی از سؤالات مشخص پرسیده می‌شود و در نوع بدون‌ساختار فقط موضوع عمومی در ذهن مصاحبه‌کننده است. تفاوت کلیدی از دیدگاه <bdi dir="ltr">Gildersleeve (1978)</bdi>:
+              <em>«شنیدن یعنی تشخیص اینکه کسی صحبت می‌کند، ولی گوش‌دادن یعنی درک چیزی که صحبت‌کننده قصد انتقال آن را دارد.»</em>
+            </p>
+            <div style="display: grid; gap: var(--space-xs); font-size: 0.92rem;">
+              <div><span class="badge-good">بایدها</span> لباس مناسب، سروقت‌بودن، شروع با تشکر و بیان هدف، کنترل زمان، پرسش استثناها، صبوری، حفظ آرامش مصاحبه‌شونده، کنکاش تا فهم کامل و زبان شفاف.</div>
+              <div style="margin-top: var(--space-xs);"><span class="badge-bad">نبایدها</span> سؤالات کنایه‌دار، جهت‌دار، مغرضانه، پیچیده یا تهدیدآمیز؛ استفاده از «شما» هنگام اشاره به یک گروه؛ اظهار عقاید شخصی؛ پرگویی به جای گوش‌دادن؛ و تکیه بر ضبط نوار به‌عنوان نشانه ضعف گوش‌دادن.</div>
+            </div>
+          </div>
+
+          <!-- Jeff Bentley Interview Guide Case -->
+          <div class="stage-panel">
+            <div class="callout-head">
+              <strong style="color: var(--secondary);">نمونه واقعی راهنمای مصاحبه (<bdi dir="ltr">Jeff Bentley</bdi>)</strong>
+              <span class="tag-chip mono"><bdi dir="ltr">30 Min Total</bdi></span>
+            </div>
+            <p style="margin: 0; font-size: 0.88rem; color: var(--on-surface-variant);">
+              مصاحبه‌شونده: مدیر <bdi dir="ltr">Accounts Receivable</bdi> • اتاق ۲۲۳ ساختمان <bdi dir="ltr">Admin</bdi> • موضوع: سیاست فعلی بررسی اعتبار مشتری.
+            </p>
+            <div style="display: grid; gap: var(--space-xs); font-size: 0.88rem;">
+              <div><strong>شروع (<bdi dir="ltr">1–2 min</bdi>):</strong> معرفی، تشکر از وقت و بیان هدف مصاحبه.</div>
+              <div><strong>۶ سؤال اصلی (<bdi dir="ltr">16–18 min</bdi>):</strong> شرایط پذیرش اعتبار، اقدامات پس از ارزیابی، نحوه اطلاع عدم تأیید به مشتری، بازبینی مجدد هنگام افزایش مبلغ سفارش، افراد مسئول و اجازه مصاحبه با مجریان.</div>
+              <div><strong>نتیجه‌گیری (<bdi dir="ltr">1 min</bdi>):</strong> تشکر و وعده ارسال رونوشت مطالب مصاحبه.</div>
+              <div style="border-top: var(--card-border); padding-top: var(--space-xs);"><strong>تقسیم زمان:</strong> <bdi dir="ltr">21 min</bdi> اهداف و سؤالات + <bdi dir="ltr">9 min</bdi> پیگیری‌ها و تغییر جهت‌ها = <bdi dir="ltr">30 min</bdi>.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Proxemics Spatial Zones -->
+        <div class="two-col-asymmetric" style="border-top: var(--card-border); padding-top: var(--space-lg);">
+          <div class="diagram-frame" style="background: var(--background);">
+            <div class="callout-head" style="margin-bottom: var(--space-sm);">
+              <strong style="color: var(--secondary);">کاوشگر مناطق فضایی و زبان بدن (<bdi dir="ltr">Proxemics</bdi>)</strong>
+              <span class="tag-chip">روی هر منطقه کلیک کنید</span>
+            </div>
+            <div class="diagram-scroll" style="--diagram-width: 460px" tabindex="0" role="region" aria-label="دایره‌های فاصله در مصاحبه">
+              <svg class="diagram-svg" viewBox="0 0 460 270" role="img" aria-label="نمودار دوایر هم‌مرکز مناطق فضایی پروکسیمیکس">
+                <!-- Public > 350cm -->
+                <circle cx="230" cy="135" r="125" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="2" class="fish-bone-btn" onclick="selectProxemic('public')"/>
+                <!-- Social 120-350cm -->
+                <circle cx="230" cy="135" r="95" fill="var(--secondary-soft)" stroke="var(--secondary)" stroke-width="2.5" class="fish-bone-btn" onclick="selectProxemic('social')"/>
+                <!-- Personal 45-120cm -->
+                <circle cx="230" cy="135" r="62" fill="var(--tag-surface)" stroke="var(--tertiary)" stroke-width="2" class="fish-bone-btn" onclick="selectProxemic('personal')"/>
+                <!-- Intimate < 45cm -->
+                <circle cx="230" cy="135" r="32" fill="var(--error-soft)" stroke="var(--error)" stroke-width="2" class="fish-bone-btn" onclick="selectProxemic('intimate')"/>
+
+                <text x="230" y="139" text-anchor="middle" fill="var(--error)" font-size="11" font-weight="700" font-family="Vazirmatn, sans-serif" pointer-events="none">&lt; 45 cm</text>
+                <text x="230" y="88" text-anchor="middle" fill="var(--tertiary)" font-size="11" font-weight="700" font-family="Vazirmatn, sans-serif" pointer-events="none">شخصی (45–120)</text>
+                <text x="230" y="54" text-anchor="middle" fill="var(--secondary)" font-size="12" font-weight="700" font-family="Vazirmatn, sans-serif" pointer-events="none">اجتماعی (120–350 cm)</text>
+                <text x="230" y="23" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11" font-weight="600" font-family="Vazirmatn, sans-serif" pointer-events="none">عمومی (&gt; 350 cm)</text>
+              </svg>
+            </div>
+            <p class="diagram-caption">دایره‌ها از مرکز به بیرون فاصله‌های صمیمی، شخصی، اجتماعی و عمومی را نشان می‌دهند.</p>
+          </div>
+
+          <div id="proxemic-panel" class="stage-panel" aria-live="polite">
+            <div class="callout-head">
+              <h4 id="prox-title" class="callout-title">فضای اجتماعی (<bdi dir="ltr">120–350 cm</bdi>) — محدوده استاندارد مصاحبه</h4>
+              <span id="prox-badge" class="tag-chip mono"><bdi dir="ltr">Optimal</bdi></span>
+            </div>
+            <p id="prox-desc" style="margin: 0;">
+              <bdi dir="ltr">Proxemics</bdi> دانش بررسی رابطه میان افراد و فضای فیزیکی اطراف آن‌هاست که تحلیل‌گر می‌تواند آگاهانه آن را کنترل کند. فاصله <strong>۱۲۰ تا ۳۵۰ سانتی‌متر</strong> تعادل ایده‌آلی میان رسمیت حرفه‌ای، مشاهده واضح زبان بدن (ارتباطات غیرکلامی) و حفظ حریم آسایش مصاحبه‌شونده برقرار می‌کند.
+            </p>
+            <div class="btn-row" style="margin-top: var(--space-sm);">
+              <button type="button" class="btn" onclick="selectProxemic('intimate')">صمیمی (&lt; 45)</button>
+              <button type="button" class="btn" onclick="selectProxemic('personal')">شخصی (45–120)</button>
+              <button type="button" class="btn active" onclick="selectProxemic('social')">اجتماعی (120–350)</button>
+              <button type="button" class="btn" onclick="selectProxemic('public')">عمومی (&gt; 350)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 06: PROTOTYPING, JRP / JAD & BRAINSTORMING -->
+    <section id="sec-jrp" class="brief-section">
+      <div class="dossier-bar">
+        <div class="dossier-group">
+          <span class="dossier-pill">بخش ۰۶</span>
+          <span class="dossier-meta"><bdi dir="ltr">PROTOTYPING, JRP / JAD &amp; BRAINSTORMING</bdi></span>
+        </div>
+        <span class="tag-chip">نمونه‌سازی و برنامه‌ریزی مشترک</span>
+      </div>
+
+      <div class="section-head">
+        <h2 class="section-title">نمونه‌سازی اکتشافی، اتاق کارگاه <bdi dir="ltr">JRP</bdi> و طوفان فکری</h2>
+        <p class="section-deck">
+          وقتی کاربر نمی‌تواند نیاز خود را روی کاغذ مجسم کند، نمونه‌سازی فرم‌ها بدون کدنویسی کامل یا برگزاری کارگاه ساختاریافته <bdi dir="ltr">JRP</bdi> مالکیت و اجماع سریع ایجاد می‌کند.
+        </p>
+      </div>
+
+      <!-- Comparison Table: Prototyping vs JRP -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>بُعد مقایسه</th>
+              <th>۰۶. نمونه‌سازی اکتشافی (<bdi dir="ltr">Exploratory Prototyping</bdi>)</th>
+              <th>۰۷. برنامه‌ریزی مشترک نیازمندی‌ها (<bdi dir="ltr">JRP / JAD</bdi>)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>تعریف و ماهیت</strong></td>
+              <td>ساخت مدل کاری یا نمایشی کوچک از نیازها (مانند طراحی صرف فرم‌ها و دکمه‌ها بدون کدنویسی پشت‌صحنه در شرکت‌های نرم‌افزاری) برای کشف و راستی‌آزمایی.</td>
+              <td>زیرمجموعه‌ای از <bdi dir="ltr">JAD</bdi> (توسعه مشترک کاربرد) شامل جلسات گروهی کاملاً ساختاریافته برای تحلیل مشکلات و تعریف نیازمندی‌ها.</td>
+            </tr>
+            <tr>
+              <td><strong>مزایای کلیدی</strong></td>
+              <td>افزایش درک عملکرد سیستم، سنجش امکان‌پذیری پیش از توسعه، ابزار آموزش، کمک به ساخت سناریوهای تست و کاهش زمان کشف حقیقت.</td>
+              <td>درگیرسازی جدی کاربران و مدیران و ایجاد حس <strong>«مالکیت پروژه»</strong>، کاهش زمان توسعه سیستم و هم‌افزایی هنگام ترکیب با نمونه‌سازی.</td>
+            </tr>
+            <tr>
+              <td><strong>معایب و ملاحظات</strong></td>
+              <td>نیاز به آموزش توسعه‌دهندگان، ایجاد انتظارات غیرواقعی در کاربران (تصور آماده بودن سیستم) و احتمال افزایش زمان توسعه.</td>
+              <td>نیازمند مکان دور از محیط کار، هماهنگی حضور ۵ نقش مختلف، مدیریت تعارض و جلوگیری از تسلط یک فرد بر جلسه.</td>
+            </tr>
+            <tr>
+              <td><strong>الزامات اجرا</strong></td>
+              <td>ابزارهای سریع نمونه‌سازی رابط کاربری و دریافت بازخورد فوری از کاربر بر سر عملکرد هر دکمه و فرم.</td>
+              <td>تعیین مکان با چند اتاق و تجهیزات، انتخاب حامیان، رهبر، کاربران/مدیران، نویسندگان (<bdi dir="ltr">Scribes</bdi>) و تیم <bdi dir="ltr">IT</bdi>، و توزیع پیشینی دستور جلسه.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Interactive JRP Room Schematic + Brainstorming -->
+      <div class="two-col-asymmetric">
+        <div class="diagram-frame">
+          <div class="callout-head" style="margin-bottom: var(--space-sm);">
+            <h3 class="callout-title">طرح استاندارد اتاق جلسه <bdi dir="ltr">JRP (41' - 0")</bdi></h3>
+            <span class="tag-chip">روی هر جایگاه کلیک کنید</span>
+          </div>
+          <div class="diagram-scroll" style="--diagram-width: 680px" tabindex="0" role="region" aria-label="چیدمان اتاق کارگاه">
+            <svg class="diagram-svg" viewBox="0 0 680 390" role="img" aria-label="نقشه چیدمان اتاق جلسه JRP بر اساس اسلاید">
+              <!-- Room Perimeter -->
+              <rect x="20" y="20" width="640" height="350" rx="6" fill="var(--background)" stroke="var(--outline)" stroke-width="2.5"/>
+              <text x="340" y="42" text-anchor="middle" fill="var(--on-surface-variant)" font-size="12" font-weight="600" font-family="Geist Mono, monospace">41' - 0" JRP / JAD WORKSHOP ROOM</text>
+
+              <!-- Front Wall Equipment (Left side in RTL flow) -->
+              <g class="fish-bone-btn" onclick="selectJRP('boards')">
+                <rect x="38" y="65" width="90" height="75" rx="4" fill="var(--surface-container)" stroke="var(--secondary)" stroke-width="1.5"/>
+                <text x="83" y="98" text-anchor="middle" fill="var(--on-surface)" font-size="11" font-weight="700" font-family="Vazirmatn, sans-serif">تخته‌سیاه و</text>
+                <text x="83" y="115" text-anchor="middle" fill="var(--on-surface)" font-size="11" font-weight="700" font-family="Vazirmatn, sans-serif">برد اطلاعاتی</text>
+              </g>
+
+              <g class="fish-bone-btn" onclick="selectJRP('leader')">
+                <rect x="42" y="162" width="84" height="66" rx="4" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>
+                <text x="84" y="191" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="700" font-family="Vazirmatn, sans-serif">رهبر JAD</text>
+                <text x="84" y="209" text-anchor="middle" fill="var(--on-surface)" font-size="10" font-family="Vazirmatn, sans-serif">تسهیلگر جلسه</text>
+              </g>
+
+              <g class="fish-bone-btn" onclick="selectJRP('projector')">
+                <rect x="38" y="250" width="90" height="80" rx="4" fill="var(--surface-container)" stroke="var(--secondary)" stroke-width="1.5"/>
+                <text x="83" y="284" text-anchor="middle" fill="var(--on-surface)" font-size="11" font-weight="700" font-family="Vazirmatn, sans-serif">ویدئو پروژکتور</text>
+                <text x="83" y="302" text-anchor="middle" fill="var(--on-surface-variant)" font-size="10" font-family="Vazirmatn, sans-serif">و کامپیوتر نمایش</text>
+              </g>
+
+              <!-- U-Shaped Tables -->
+              <!-- Top Wing: Users & Managers -->
+              <g class="fish-bone-btn" onclick="selectJRP('users')">
+                <rect x="180" y="75" width="320" height="58" rx="4" fill="var(--secondary-soft)" stroke="var(--secondary)" stroke-width="2"/>
+                <text x="340" y="109" text-anchor="middle" fill="var(--secondary)" font-size="13" font-weight="700" font-family="Vazirmatn, sans-serif">کاربران و مدیران (صاحبان نیاز و تصمیم‌گیران)</text>
+              </g>
+
+              <!-- Bottom Wing: IT & Scribes -->
+              <g class="fish-bone-btn" onclick="selectJRP('it')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectJRP('it');}" tabindex="0" role="button" aria-label="متخصصان فناوری اطلاعات و نویسندگان">
+                <rect x="180" y="258" width="320" height="58" rx="4" fill="var(--tag-surface)" stroke="var(--tertiary)" stroke-width="2"/>
+                <text x="340" y="292" text-anchor="middle" fill="var(--tertiary)" font-size="13" font-weight="700" font-family="Vazirmatn, sans-serif">متخصصان فناوری اطلاعات، نویسندگان (<tspan>Scribes</tspan>) و حاضران</text>
+              </g>
+
+              <!-- Center Technical Stations (CASE & Prototyping + Printer) -->
+              <g class="fish-bone-btn" onclick="selectJRP('tools')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectJRP('tools');}" tabindex="0" role="button" aria-label="کامپیوتر نمونه‌سازی و ابزار CASE">
+                <rect x="215" y="160" width="120" height="68" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+                <text x="275" y="189" text-anchor="middle" fill="var(--on-surface)" font-size="11" font-weight="700" font-family="Vazirmatn, sans-serif">کامپیوتر نمونه‌سازی</text>
+                <text x="275" y="207" text-anchor="middle" fill="var(--on-surface-variant)" font-size="10" font-family="Vazirmatn, sans-serif">و ابزار <tspan>CASE</tspan> + چاپگر</text>
+              </g>
+
+              <g class="fish-bone-btn" onclick="selectJRP('scribes')">
+                <rect x="355" y="160" width="120" height="68" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+                <text x="415" y="189" text-anchor="middle" fill="var(--on-surface)" font-size="11" font-weight="700" font-family="Vazirmatn, sans-serif">میز مستندسازی</text>
+                <text x="415" y="207" text-anchor="middle" fill="var(--on-surface-variant)" font-size="10" font-family="Vazirmatn, sans-serif">ثبت زنده مصوبات</text>
+              </g>
+
+              <!-- Right Wall: Refreshments -->
+              <g class="fish-bone-btn" onclick="selectJRP('refreshments')">
+                <rect x="545" y="110" width="90" height="170" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+                <text x="590" y="186" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="700" font-family="Vazirmatn, sans-serif">غذا و</text>
+                <text x="590" y="205" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="700" font-family="Vazirmatn, sans-serif">آشامیدنی‌ها</text>
+              </g>
+            </svg>
+          </div>
+          <p class="diagram-caption">در این چیدمان، افراد دور میزهای مرکزی می‌نشینند و جایگاه‌های جداگانه‌ای برای مستندسازی و نمایش مطالب دارند.</p>
+        </div>
+
+        <!-- JRP Station Info + Brainstorming Guidelines -->
+        <div style="display: grid; gap: var(--space-md);">
+          <aside id="jrp-panel" class="figure-card" aria-live="polite">
+            <div class="callout-head" style="margin-bottom: var(--space-xs);">
+              <h3 id="jrp-title" class="callout-title">نقش رهبر <bdi dir="ltr">JAD</bdi> و رهنمودهای هدایت جلسه</h3>
+              <span id="jrp-tag" class="tag-chip mono"><bdi dir="ltr">Facilitator</bdi></span>
+            </div>
+            <p id="jrp-desc" style="margin: 0; font-size: 0.94rem;">
+              رهبر <bdi dir="ltr">JAD</bdi> باید جلسه را دقیقاً طبق دستور جلسه توزیع‌شده و زمان‌بندی پیش ببرد، از زبان نامفهوم فنی پرهیز کند، مهارت حل اختلاف به کار برد، زمان استراحت کافی بدهد، مشارکت همه را تشویق کند بدون آنکه به فردی اجازه تسلط بر جلسه را بدهد و از ثبت کامل یادداشت‌ها توسط نویسندگان مطمئن شود.
+            </p>
+          </aside>
+
+          <article class="callout-card">
+            <div class="callout-head">
+              <h3 class="callout-title">دو فاز طوفان فکری (<bdi dir="ltr">Brainstorming</bdi>) در جلسات <bdi dir="ltr">JRP</bdi></h3>
+              <span class="tag-chip mono"><bdi dir="ltr">2 Phases</bdi></span>
+            </div>
+            <div style="display: grid; gap: var(--space-sm); font-size: 0.93rem;">
+              <div class="stage-panel" style="padding: var(--space-sm) var(--space-md); background: var(--surface-container-low);">
+                <strong style="color: var(--secondary);">گام اول — تولید بی‌قیدوشرط ایده:</strong>
+                در محیطی به دور از آشفتگی و مزاحمت، پس از تفهیم هدف و قوانین و تعیین یک ثبت‌کننده، اعضا در زمان مشخص تمام ایده‌های ذهنی خود را سریع و <strong>بدون هیچ‌گونه تحلیل یا نقد</strong> بیان می‌کنند.
+              </div>
+              <div class="stage-panel" style="padding: var(--space-sm) var(--space-md); background: var(--surface-container-low);">
+                <strong style="color: var(--tertiary);">گام دوم — ارزیابی و ترکیب:</strong>
+                تنها پس از ثبت کامل تمام ایده‌ها، گروه به تحلیل، ارزیابی، اصلاح، ترکیب و بهبود ایده‌های تولیدشده می‌پردازد.
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- 6-Step Fact-Finding Strategy -->
+      <div class="figure-card">
+        <h3 class="callout-title" style="margin-bottom: var(--space-md);">راهبرد شش‌گانه کشف حقایق (توالی توصیه‌شده در پروژه واقعی)</h3>
+        <div class="card-grid">
+          <div class="stage-panel" style="padding: var(--space-md);"><span class="index-num" style="justify-self: start;">گام 01</span>فراگیری از مستندات، فرم‌ها، گزارش‌ها و فایل‌های موجود.</div>
+          <div class="stage-panel" style="padding: var(--space-md);"><span class="index-num" style="justify-self: start;">گام 02</span>مشاهده سیستم در حال کار در محیط واقعی (در صورت امکان).</div>
+          <div class="stage-panel" style="padding: var(--space-md);"><span class="index-num" style="justify-self: start;">گام 03</span>طراحی و توزیع پرسش‌نامه‌ها برای رفع ابهامات باقی‌مانده.</div>
+          <div class="stage-panel" style="padding: var(--space-md);"><span class="index-num" style="justify-self: start;">گام 04</span>اجرای مصاحبه‌های تخصصی یا جلسات کاری (<bdi dir="ltr">JRP</bdi>).</div>
+          <div class="stage-panel" style="padding: var(--space-md);"><span class="index-num" style="justify-self: start;">گام 05 (اختیاری)</span>ساخت نمونه‌های اکتشافی برای نیازهای وظیفه‌مندی مبهم.</div>
+          <div class="stage-panel" style="padding: var(--space-md);"><span class="index-num" style="justify-self: start;">گام 06</span>پیگیری مستمر تا کشف و تأیید کامل تمام حقایق.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 07: SRS CONTRACT, CHANGE MANAGEMENT & ETHICS -->
+    <section id="sec-srs" class="brief-section">
+      <div class="dossier-bar">
+        <div class="dossier-group">
+          <span class="dossier-pill">بخش ۰۷</span>
+          <span class="dossier-meta"><bdi dir="ltr">SRS CONTRACT, VOLATILITY &amp; ETHICS</bdi></span>
+        </div>
+        <span class="tag-chip">سند قرارداد، تغییرات و اخلاق</span>
+      </div>
+
+      <div class="section-head">
+        <h2 class="section-title">سند تعریف نیازمندی‌ها (<bdi dir="ltr">SRS</bdi>)، مدیریت تغییرات و اخلاق حرفه‌ای</h2>
+        <p class="section-deck">
+          سند نیازمندی‌ها پل رسمی ارتباط با ذینفعان کلیدی و قرارداد اصلی پروژه است؛ اما تحلیل‌گر باید خود را برای تغییر نیمی از این سند و حفظ امانت داده‌های حساس آماده کند.
+        </p>
+      </div>
+
+      <div class="two-col-asymmetric">
+        <!-- SRS Blueprint -->
+        <div class="figure-card">
+          <div class="callout-head" style="margin-bottom: var(--space-sm);">
+            <h3 class="callout-title">ساختار نمونه سند تعریف نیازمندی‌ها (قرارداد پروژه)</h3>
+            <span class="tag-chip mono"><bdi dir="ltr">RFP / SRS</bdi></span>
+          </div>
+          <p style="margin: 0 0 var(--space-md) 0; font-size: 0.93rem; color: var(--on-surface-variant);">
+            معادل‌های این سند در متون و سازمان‌ها: <strong>گزارش تعریف پروژه</strong>، <strong>بیان نیازمندی‌ها</strong>، <strong>خصوصیات نیازمندی‌ها</strong> و <strong>خصوصیات کارکردی</strong>. باید چهار رکن وظایف/خدمات، نیازهای غیروظیفه‌مندی، اجبارها/شرایط عملکرد و رابط با سایر سیستم‌ها را پوشش دهد.
+          </p>
+
+          <div class="card-grid">
+            <div class="stage-panel" style="padding: var(--space-md);">
+              <strong style="color: var(--secondary);">۱- مقدمه</strong>
+              <ul class="clean-list" style="font-size: 0.9rem;">
+                <li>۱-۱- هدف</li>
+                <li>۲-۱- پیشینه</li>
+                <li>۳-۱- حیطه</li>
+                <li>۴-۱- تعاریف، اصطلاحات و کلمات اختصاری</li>
+                <li>۵-۱- منابع</li>
+              </ul>
+            </div>
+            <div class="stage-panel" style="padding: var(--space-md);">
+              <strong style="color: var(--secondary);">۲- شرح کلی پروژه</strong>
+              <ul class="clean-list" style="font-size: 0.9rem;">
+                <li>۱-۲- اهداف سیستم</li>
+                <li>۲-۲- نیازمندی‌ها و اجبارها</li>
+                <li>۳-۲- نیازهای وظیفه‌مندی</li>
+                <li>۴-۲- نیازهای غیروظیفه‌مندی</li>
+              </ul>
+            </div>
+            <div class="stage-panel" style="padding: var(--space-md);">
+              <strong style="color: var(--secondary);">۴- نتایج و ضمائم</strong>
+              <ul class="clean-list" style="font-size: 0.9rem;">
+                <li>۱-۴- ویژگی‌های برجسته</li>
+                <li>ضمائم (اختیاری)</li>
+                <li>فرآیند مدیریت تغییرات نیازمندی‌ها</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Change Management & Ethics -->
+        <div style="display: grid; gap: var(--space-md);">
+          <article class="callout-card">
+            <div class="callout-head">
+              <h3 class="callout-title">مدیریت تغییر: تغییر بخشنامه بیمه از ۱۰٪ به ۱۲٪</h3>
+              <span class="tag-chip mono"><bdi dir="ltr">&gt; 50% Change</bdi></span>
+            </div>
+            <p style="margin: 0; font-size: 0.94rem;">
+              بیش از ۵۰ درصد نیازمندی‌های اولیه قبل از عملیاتی‌شدن سیستم تغییر می‌کنند. در مثال کلاسی، تیم توسعه نرخ بیمه قراردادها را بر مبنای بخشنامه اولیه روی <strong>۱۰ درصد</strong> پیاده‌سازی کرد، اما پس از ۳ ماه و پیش از تحویل، بخشنامه جدید آن را به <strong>۱۲ درصد</strong> تغییر داد. اگر سیستم انعطاف‌پذیر طراحی نشده باشد، تمام خروجی رد می‌شود.
+            </p>
+          </article>
+
+          <article class="callout-card alert">
+            <div class="callout-head">
+              <h3 class="callout-title">اخلاق کشف حقیقت و امانت‌داری «دایره‌المعارف سازمان»</h3>
+              <span class="tag-chip mono"><bdi dir="ltr">Ethics</bdi></span>
+            </div>
+            <p style="margin: 0; font-size: 0.94rem;">
+              تحلیل‌گر سیستم در جریان کشف حقیقت به حساسترین داده‌ها دست می‌یابد: <strong>طرح‌های راهبردی شرکت</strong>، <strong>حقوق و تاریخچه پزشکی پرسنل</strong> و <strong>اطلاعات کارت‌های اعتباری و امنیتی مشتریان</strong>.
+            </p>
+            <p class="callout-takeaway">
+              دو تعهد اخلاقی مطلق: ۱) تحلیل‌گر هرگز نباید از این اطلاعات (مانند سوءاستفاده از ضعف فرآیندهای <bdi dir="ltr">LC</bdi> بانکی و صادرات/واردات) سوءاستفاده شخصی کند. ۲) تحلیل‌گر موظف است این اطلاعات را از دسترس افرادی که ممکن است سوءاستفاده کنند دور نگه دارد.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <!-- Optional Self-Check Interactive Synthesis Quiz -->
+      <details class="inline-detail">
+        <summary>
+          <span class="index-num">خودارزیابی</span>
+          مرور سریع مفاهیم کلیدی فصل اول و جلسه ۳ (۳ پرسش تحلیلی)
+        </summary>
+        <div style="margin-top: var(--space-md); display: grid; gap: var(--space-md);">
+          <div class="stage-panel" style="background: var(--surface-container-low);">
+            <strong>۱. اگر در فاز طراحی مشخص شود که نرخ بیمه قراردادها باید قابل تنظیم باشد، این تغییر جزو کدام دسته و به چه قیمتی در عملیات است؟</strong>
+            <div class="btn-row" style="margin-top: var(--space-xs);">
+              <button type="button" class="btn" onclick="answerQuiz(1, false, this)">وظیفه‌مندی محض؛ ضریب هزینه ۱۰ برابر</button>
+              <button type="button" class="btn" onclick="answerQuiz(1, true, this)">نیاز غیروظیفه‌مندی (سرویس/انعطاف‌پذیری)؛ خطای آن در عملیات ۴۰ تا ۱۰۰۰ برابر هزینه دارد</button>
+            </div>
+            <p id="quiz-fb-1" aria-live="polite" style="margin: 0; font-size: 0.88rem; color: var(--secondary);"></p>
+          </div>
+
+          <div class="stage-panel" style="background: var(--surface-container-low);">
+            <strong>۲. در فرمول استاندارد نمونه‌گیری فصل اول با سطح اطمینان ۹۵٪ و خطای مجاز ۱۰٪، اندازه نمونه چگونه تغییر می‌کند؟</strong>
+            <div class="btn-row" style="margin-top: var(--space-xs);">
+              <button type="button" class="btn" onclick="answerQuiz(2, true, this)">بزرگ‌تر از ۶۸ می‌شود (حدود ۹۷ نمونه)، چون ضریب Z از 1.645 به 1.96 افزایش می‌یابد</button>
+              <button type="button" class="btn" onclick="answerQuiz(2, false, this)">کوچک‌تر از ۶۸ می‌شود</button>
+            </div>
+            <p id="quiz-fb-2" aria-live="polite" style="margin: 0; font-size: 0.88rem; color: var(--secondary);"></p>
+          </div>
+
+          <div class="stage-panel" style="background: var(--surface-container-low);">
+            <strong>۳. در جلسه طوفان فکری (Brainstorming)، چه زمانی باید ایده‌ها را نقد و ارزیابی کرد؟</strong>
+            <div class="btn-row" style="margin-top: var(--space-xs);">
+              <button type="button" class="btn" onclick="answerQuiz(3, false, this)">بلافاصله پس از بیان هر ایده برای جلوگیری از اتلاف وقت</button>
+              <button type="button" class="btn" onclick="answerQuiz(3, true, this)">تنها پس از آنکه همه ایده‌ها بدون تحلیل بیان و ثبت شدند</button>
+            </div>
+            <p id="quiz-fb-3" aria-live="polite" style="margin: 0; font-size: 0.88rem; color: var(--secondary);"></p>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <footer class="doc-footer">
+      <div><strong>منابع تلفیق‌شده:</strong> اسلایدهای فصل اول کتاب مهندسی نیازمندی‌ها («کشف نیازمندی‌ها»، تألیف/ارائه دکتر رضا رضایی) و متن کامل درس‌گفتار جلسه ۳ دانشگاه آزاد اسلامی واحد ساوه.</div>
+      <div>تدوین و ساختاردهی آموزشی با رعایت اصول دسترسی‌پذیری و تایپوگرافی استاندارد فارسی (<bdi dir="ltr">RTL</bdi>).</div>
+    </footer>
+  </main>
+
+  <script>
+    // Read CSS tokens dynamically so zero hex codes appear outside :root
+    function getCssToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    // 1. Error Cost Chart & Dual-Synced Calculator
+    var errorChartInstance = null;
+    var currentScale = 'logarithmic';
+
+    var costMultipliers = [
+      { label: `نیازمندی‌ها`, min: 1, max: 1 },
+      { label: `طراحی`, min: 3, max: 6 },
+      { label: `کدنویسی`, min: 10, max: 10 },
+      { label: `تست توسعه`, min: 15, max: 40 },
+      { label: `تست پذیرش`, min: 30, max: 70 },
+      { label: `عملیات`, min: 40, max: 1000 }
+    ];
+
+    function formatFaNumber(num) {
+      return Number(num).toLocaleString('fa-IR');
+    }
+
+    function updateCostCalculations() {
+      var inputEl = document.getElementById('input-base-cost');
+      if (!inputEl) return;
+      var base = parseFloat(inputEl.value);
+      if (isNaN(base) || base < 1) base = 1;
+
+      var reqEl = document.getElementById('out-req-cost');
+      var uatEl = document.getElementById('out-uat-cost');
+      var opsEl = document.getElementById('out-ops-cost');
+
+      if (reqEl) reqEl.textContent = formatFaNumber(base) + ` میلیون تومان`;
+      if (uatEl) uatEl.textContent = formatFaNumber(base * 30) + ` تا ` + formatFaNumber(base * 70) + ` میلیون`;
+      if (opsEl) opsEl.textContent = formatFaNumber(base * 40) + ` تا ` + formatFaNumber(base * 1000) + ` میلیون`;
+
+      if (errorChartInstance) {
+        errorChartInstance.data.datasets[0].data = costMultipliers.map(function(m) { return m.min * base; });
+        errorChartInstance.data.datasets[1].data = costMultipliers.map(function(m) { return m.max * base; });
+        errorChartInstance.update();
+      }
+    }
+
+    function syncCostFromSlider(val) {
+      var numEl = document.getElementById('input-base-cost');
+      if (numEl) numEl.value = val;
+      updateCostCalculations();
+    }
+
+    function syncCostFromNumber(val) {
+      var sliderEl = document.getElementById('slider-base-cost');
+      var parsed = parseFloat(val);
+      if (sliderEl && !isNaN(parsed)) {
+        sliderEl.value = Math.min(20, Math.max(1, parsed));
+      }
+      updateCostCalculations();
+    }
+
+    function setChartScale(scaleType) {
+      currentScale = scaleType;
+      var btnLog = document.getElementById('btn-scale-log');
+      var btnLin = document.getElementById('btn-scale-lin');
+      if (btnLog) btnLog.classList.toggle('active', scaleType === 'logarithmic');
+      if (btnLin) btnLin.classList.toggle('active', scaleType === 'linear');
+
+      if (errorChartInstance) {
+        errorChartInstance.options.scales.y.type = scaleType;
+        errorChartInstance.update();
+      }
+    }
+
+    function initErrorCostChart() {
+      var canvas = document.getElementById('errorCostChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+      canvas.parentElement.hidden = false;
+      document.getElementById('chart-scale-controls').hidden = false;
+      var ctx = canvas.getContext('2d');
+
+      var cData1 = getCssToken('--data-1');
+      var cData4 = getCssToken('--data-4');
+      var cGrid = getCssToken('--outline-variant');
+      var cInk = getCssToken('--on-surface');
+
+      var base = 2;
+      errorChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: costMultipliers.map(function(m) { return m.label; }),
+          datasets: [
+            {
+              label: `حداقل هزینه (میلیون تومان)`,
+              data: costMultipliers.map(function(m) { return m.min * base; }),
+              backgroundColor: cData1,
+              borderRadius: 4
+            },
+            {
+              label: `حداکثر هزینه (میلیون تومان)`,
+              data: costMultipliers.map(function(m) { return m.max * base; }),
+              backgroundColor: cData4,
+              borderRadius: 4
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'top',
+              labels: {
+                color: cInk,
+                font: { family: 'Vazirmatn, sans-serif', size: 12 }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: cInk, font: { family: 'Vazirmatn, sans-serif', size: 12 } }
+            },
+            y: {
+              type: currentScale,
+              grid: { color: cGrid },
+              ticks: { color: cInk, font: { family: 'Geist Mono, monospace', size: 11 } }
+            }
+          }
+        }
+      });
+    }
+
+    // 2. Ambiguity Switcher
+    var ambiguityData = {
+      user: {
+        title: `برداشت کاربر نهایی (راحتی و کاربری روزمره):`,
+        desc: `کاربر انتظار یک وسیله ساده، سبک و سریع مانند دوچرخه یا اسکوتر شخصی را دارد که بدون پیچیدگی استفاده شود و نیاز روزانه رفت‌وآمد او را رفع کند.`
+      },
+      it: {
+        title: `برداشت تیم فناوری اطلاعات (پیچیدگی مهندسی و فناوری):`,
+        desc: `تیم فنی به سراغ پیاده‌سازی راه‌حل‌های پیشرفته و پیچیده (مانند موتور جت یا سامانه بسیار پرهزینه و فوق‌تخصصی) می‌رود که با نیاز واقعی کاربر هم‌راستا نیست.`
+      },
+      mgmt: {
+        title: `برداشت مدیریت (کنترل بودجه یا پرستیژ سازمانی):`,
+        desc: `مدیریت بسته به نگاه اقتصادی یا قدرت، یا یک اسکیت ساده و ارزان یا یک خودرو/وسیله تشریفاتی سنگین را در نظر می‌گیرد و استانداردهای متعارضی طلب می‌کند.`
+      }
+    };
+
+    function selectAmbiguity(key) {
+      var out = document.getElementById('ambiguity-output');
+      var data = ambiguityData[key];
+      if (!out || !data) return;
+
+      ['user', 'it', 'mgmt'].forEach(function(k) {
+        var btn = document.getElementById('amb-btn-' + k);
+        if (btn) btn.classList.toggle('active', k === key);
+      });
+
+      out.innerHTML = '';
+      var strong = document.createElement('strong');
+      strong.style.color = 'var(--secondary)';
+      strong.textContent = data.title;
+      var p = document.createElement('p');
+      p.style.margin = '0';
+      p.textContent = data.desc;
+      out.appendChild(strong);
+      out.appendChild(p);
+    }
+
+    // 3. Ishikawa Fishbone Explorer
+    var fishboneData = {
+      people: {
+        title: `۱. علت‌های ریشه‌ای: افراد و ذینفعان`,
+        tag: `People`,
+        desc: `در تحلیل نیازمندی‌ها، بسیاری از گره‌ها فنی نیستند؛ بلکه ناشی از تعارض منافع ذینفعان یا بیان‌نشدن نیازهای واقعی توسط کاربرانند.`,
+        bullets: [
+          `نیازمندی‌های ناسازگار: معاون دانشگاه یک رفتار می‌خواهد و رئیس دانشگاه رفتار متضاد؛ وظیفه مهندس نرم‌افزار نزدیک‌کردن دیدگاه‌ها و حذف تضاد است.`,
+          `نیازمندی‌های بیان‌نشده: کاربر نیاز را دارد اما به دلیل ناآشنایی یا نداشتن انگیزه آن را بیان نمی‌کند.`,
+          `شکاف دیدگاه: تفاوت نگاه مهندس صنایع (مدل‌سازی صرف چارت) با مهندس نرم‌افزار (تبدیل‌پذیری فرآیند به سامانه).`
+        ]
+      },
+      process: {
+        title: `۲. علت‌های ریشه‌ای: فرآیند و بخشنامه‌ها`,
+        tag: `Process`,
+        desc: `نبود شفافیت در مالکیت فرآیندها و تغییر مکرر مقررات، ریشه اصلی دوباره‌کاری‌ها در پروژه‌های سازمانی است.`,
+        bullets: [
+          `نبود صاحب فرآیند (Process Owner): ارسال گزارش‌های متناقض از ۶ معاونت به مدیرعامل مانند تجربه شرکت پست.`,
+          `تغییر بخشنامه‌ها حین توسعه: تغییر نرخ یا قانون (مانند نرخ بیمه از ۱۰٪ به ۱۲٪) که بیش از ۵۰٪ نیازها را دگرگون می‌کند.`,
+          `تعریف فرآیندهای بیش‌ازحد کلان: ترکیب ۲۰ فرآیند مجزا در یک نمودار که قابلیت تبدیل به سامانه را از بین می‌برد.`
+        ]
+      },
+      data: {
+        title: `۳. علت‌های ریشه‌ای: داده و مستندات`,
+        tag: `Data`,
+        desc: `بررسی دقیق فرم‌های پرشده در برابر فرم‌های خام، خطاهای ساختاری و داده‌های زاید سازمان را آشکار می‌کند.`,
+        bullets: [
+          `موازی‌کاری کاغذی: گرفتن فرم کاغذی در کنار سامانه (مانند برخی بانک‌ها) به دلیل بی‌اعتمادی به اعتبار داده‌های دیجیتال.`,
+          `فیلدهای مرده و بدون مقدار: فیلدهایی که در فرم‌های تکمیل‌شده هرگز پر نمی‌شوند اما فضای دیتابیس را اشغال کرده‌اند.`,
+          `نامشخص‌بودن محدوده داده: ابهام در طول واقعی کد ملی، نام و روابط داده‌ای پیش از طراحی پایگاه‌داده.`
+        ]
+      },
+      tech: {
+        title: `۴. علت‌های ریشه‌ای: فناوری و رابط‌ها`,
+        tag: `Technology`,
+        desc: `ناهماهنگی میان سامانه‌های جزیره‌ای و بی‌توجهی به معیارهای غیروظیفه‌مندی PERFECTS کارایی کل سیستم را مختل می‌کند.`,
+        bullets: [
+          `گسست رابط‌های بیرونی: ناهماهنگی در اتصال سامانه انتخاب واحد به سیستم مالی و بانک یا استعلام کد ملی.`,
+          `ضعف زمان پاسخ و نرخ خروجی: پاسخ‌گویی کند در زمان اوج مراجعات ثبت‌نام.`,
+          `نیازهای غیرممکن: درخواست‌هایی که با امکانات و محدودیت‌های فنی یا بودجه‌ای سازمان قابل پیاده‌سازی نیستند.`
+        ]
+      }
+    };
+
+    function selectFishbone(key) {
+      var info = fishboneData[key];
+      if (!info) return;
+      var t = document.getElementById('fb-title');
+      var tg = document.getElementById('fb-tag');
+      var d = document.getElementById('fb-desc');
+      var b = document.getElementById('fb-bullets');
+
+      if (t) t.textContent = info.title;
+      if (tg) tg.textContent = info.tag;
+      if (d) d.textContent = info.desc;
+      if (b) {
+        b.innerHTML = '';
+        info.bullets.forEach(function(item) {
+          var li = document.createElement('li');
+          li.textContent = item;
+          b.appendChild(li);
+        });
+      }
+
+      ['people', 'process', 'data', 'tech'].forEach(function(k) {
+        var g = document.getElementById('bone-' + k);
+        if (!g) return;
+        var rect = g.querySelector('rect');
+        var txt = g.querySelector('text');
+        if (rect && txt) {
+          if (k === key) {
+            rect.setAttribute('fill', 'var(--secondary)');
+            txt.setAttribute('fill', 'var(--on-primary)');
+          } else {
+            rect.setAttribute('fill', 'var(--surface-container-low)');
+            txt.setAttribute('fill', 'var(--on-surface)');
+          }
+        }
+      });
+    }
+
+    // 4. Sample Size Calculator
+    function calcSampleSize() {
+      var zEl = document.getElementById('select-confidence');
+      var eEl = document.getElementById('select-error');
+      var resEl = document.getElementById('sample-size-result');
+      var formEl = document.getElementById('sample-size-formula');
+      if (!zEl || !eEl || !resEl || !formEl) return;
+
+      var z = parseFloat(zEl.value);
+      var e = parseFloat(eEl.value);
+      var raw = 0.25 * Math.pow(z / e, 2);
+      var rounded = Math.ceil(raw);
+
+      resEl.innerHTML = `<bdi dir="ltr">` + rounded + `</bdi>`;
+      formEl.innerHTML = `<bdi dir="ltr">0.25 × (` + z + ` / ` + e.toFixed(2) + `)² = ` + raw.toFixed(2) + ` ≈ ` + rounded + `</bdi>`;
+    }
+
+    // 5. Proxemics Spatial Zones
+    var proxemicsData = {
+      intimate: {
+        title: `فضای صمیمی (نزدیک‌تر از 45 سانتی‌متر)`,
+        badge: `Avoid in Interviews`,
+        desc: `این فاصله ویژه روابط خانوادگی و بسیار نزدیک است. ورود تحلیل‌گر به این حریم در مصاحبه حرفه‌ای باعث تنش، حس تهدید و اختلال در بیان صادقانه اطلاعات می‌شود.`
+      },
+      personal: {
+        title: `فضای شخصی (45 تا 120 سانتی‌متر)`,
+        badge: `Caution`,
+        desc: `فاصله مناسب گفت‌وگوهای دوستانه یا همکاران صمیمی. برای برخی کارمندان در جلسه رسمی کشف حقیقت، نشستن در کمتر از ۱۲۰ سانتی‌متر ممکن است حس معذب‌بودن ایجاد کند.`
+      },
+      social: {
+        title: `فضای اجتماعی (120 تا 350 سانتی‌متر) — محدوده استاندارد مصاحبه`,
+        badge: `Optimal`,
+        desc: `Proxemics دانش بررسی رابطه میان افراد و فضای فیزیکی اطراف آن‌هاست که تحلیل‌گر می‌تواند آگاهانه آن را کنترل کند. فاصله ۱۲۰ تا ۳۵۰ سانتی‌متر تعادل ایده‌آلی میان رسمیت حرفه‌ای، مشاهده واضح زبان بدن و حفظ آسایش مصاحبه‌شونده برقرار می‌کند.`
+      },
+      public: {
+        title: `فضای عمومی (بیشتر از 350 سانتی‌متر)`,
+        badge: `Workshops / Lectures`,
+        desc: `مناسب سخنرانی‌ها، کلاس‌های درسی و بخش‌های عمومی جلسات بزرگ؛ اما در مصاحبه فردی باعث گسست ارتباط چشمی و نادیده‌گرفتن نشانه‌های غیرکلامی ظریف می‌شود.`
+      }
+    };
+
+    function selectProxemic(zone) {
+      var data = proxemicsData[zone];
+      var t = document.getElementById('prox-title');
+      var b = document.getElementById('prox-badge');
+      var d = document.getElementById('prox-desc');
+      if (!data || !t || !b || !d) return;
+
+      t.textContent = data.title;
+      b.textContent = data.badge;
+      d.textContent = data.desc;
+
+      var buttons = document.querySelectorAll('#proxemic-panel .btn');
+      var order = ['intimate', 'personal', 'social', 'public'];
+      buttons.forEach(function(btn, idx) {
+        btn.classList.toggle('active', order[idx] === zone);
+      });
+    }
+
+    // 6. JRP Room Floorplan Explorer
+    var jrpStations = {
+      leader: {
+        title: `نقش رهبر JAD (تسهیلگر جلسه)`,
+        tag: `Facilitator`,
+        desc: `رهبر JAD باید جلسه را دقیقاً طبق دستور جلسه و زمان‌بندی پیش ببرد، از زبان نامفهوم پرهیز کند، مهارت حل اختلاف به کار برد، زمان استراحت کافی بدهد و بدون اجازه تسلط به یک فرد، همه را به توافق گروهی هدایت کند.`
+      },
+      users: {
+        title: `کاربران و مدیران (تصمیم‌گیران کسب‌وکار)`,
+        tag: `Users & Managers`,
+        desc: `حضور فعال کاربران نهایی و مدیران در میز اصلی، حس «مالکیت پروژه» ایجاد می‌کند، ابهامات فرآیندی را در لحظه حل می‌سازد و از بروز غافلگیری هنگام تحویل سیستم جلوگیری می‌کند.`
+      },
+      it: {
+        title: `متخصصان فناوری اطلاعات و حامیان`,
+        tag: `IT & Sponsors`,
+        desc: `متخصصان فناوری اطلاعات امکان‌پذیری فنی را در جلسه بررسی می‌کنند و حامیان (Sponsors) اختیار لازم برای تصویب منابع و حل تعارض‌های سازمانی را فراهم می‌آورند.`
+      },
+      scribes: {
+        title: `نویسندگان (Scribes) و مستندسازی زنده`,
+        tag: `Scribes`,
+        desc: `نویسندگان مسئول ثبت دقیق تمام تصمیمات، تعاریف و ایده‌ها در طول جلسه هستند. رهبر جلسه باید مطمئن شود سرعت بحث به‌گونه‌ای است که نویسندگان از یادداشت‌برداری جا نمانند.`
+      },
+      tools: {
+        title: `کامپیوتر نمونه‌سازی، ابزار CASE و چاپگر`,
+        tag: `CASE & Prototyping`,
+        desc: `هنگامی که JRP برای تأیید نیازمندی‌ها و طراحی مصوبات به صورت زنده با ابزارهای نمونه‌سازی و CASE ترکیب شود، نسخه اولیه فرم‌ها بلافاصله نمایش داده شده یا با چاپگر توزیع می‌شود.`
+      },
+      boards: {
+        title: `تخته‌سیاه و برد اطلاعاتی`,
+        tag: `Visual Boards`,
+        desc: `برای ترسیم سریع جریان داده‌ها، فهرست‌کردن قوانین جلسه و ثبت ایده‌های مرحله اول طوفان فکری در معرض دید تمام حاضران استفاده می‌شود.`
+      },
+      projector: {
+        title: `ویدئو پروژکتور و کامپیوتر نمایش`,
+        tag: `Projection`,
+        desc: `نمایش هم‌زمان دستور جلسه، مستند خلاصه، مدل‌های فرآیندی و نمونه‌های اولیه نرم‌افزار برای حفظ تمرکز جمعی روی یک موضوع واحد.`
+      },
+      refreshments: {
+        title: `بخش غذا و آشامیدنی‌ها`,
+        tag: `Refreshments`,
+        desc: `چون جلسات JRP فشرده و دور از محل کار روزمره برگزار می‌شوند، درنظرگرفتن استراحت‌های منظم و پذیرایی در اتاق، انرژی و تمرکز گروه را پایدار نگه می‌دارد.`
+      }
+    };
+
+    function selectJRP(station) {
+      var data = jrpStations[station];
+      var t = document.getElementById('jrp-title');
+      var tg = document.getElementById('jrp-tag');
+      var d = document.getElementById('jrp-desc');
+      if (!data || !t || !tg || !d) return;
+      t.textContent = data.title;
+      tg.textContent = data.tag;
+      d.textContent = data.desc;
+    }
+
+    // 7. Self-Check Quiz
+    function answerQuiz(qId, isCorrect, btnEl) {
+      var fb = document.getElementById('quiz-fb-' + qId);
+      if (!fb || !btnEl) return;
+      var siblings = btnEl.parentElement ? btnEl.parentElement.querySelectorAll('.btn') : [];
+      siblings.forEach(function(b) { b.classList.remove('active'); });
+      btnEl.classList.add('active');
+
+      if (isCorrect) {
+        fb.style.color = 'var(--positive)';
+        fb.textContent = `صحیح است — منطبق با چارچوب درس‌گفتار و اسلایدهای فصل اول.`;
+      } else {
+        fb.style.color = 'var(--error)';
+        fb.textContent = `نادرست — گزینه دیگر را با دقت در مفاهیم بخش مربوطه بررسی کنید.`;
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      initErrorCostChart();
+      updateCostCalculations();
+      calcSampleSize();
+    });
+  </script>
+</body>
+</html>
