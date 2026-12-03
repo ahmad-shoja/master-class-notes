@@ -34,17 +34,21 @@
 }
 
 .note-toc .toc-link {
+  display: flex;
+  align-items: center;
   flex: none;
+  gap: .35em;
   min-height: 44px;
   padding: .35rem .55rem;
-  font-size: .9rem;
+  border-radius: .25em;
+  font: 600 .9rem/1.5 var(--font-body);
   color: #1f4e5f;
+  text-decoration: none;
   white-space: nowrap;
 }
 
 .note-toc .toc-link:hover,
-.note-toc .toc-link.active,
-.note-toc .toc-link.is-active {
+.note-toc .toc-link[aria-current="location"] {
   background: #f2b705;
   color: #17181a;
 }

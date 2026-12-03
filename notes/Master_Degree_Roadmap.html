@@ -1,0 +1,2135 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>راهنمای جامع آموزشی و پژوهشی کارشناسی ارشد مهندسی کامپیوتر — واحد ساوه</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;600;700&family=Vazirmatn:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: Editorial Warm Paper (Briefing) */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --border-muted: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --on-secondary: #faf9f5;
+      --secondary-soft: #e9f0f2;
+      --tertiary: #785008;
+      --tag-bg: #f5e6c4;
+      --error: #b42318;
+      --on-error: #ffffff;
+      --error-soft: #fdf1f0;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --positive-soft: #edf6f1;
+      --warning: #b85d00;
+      --warning-soft: #fef5e7;
+      --focus: #1f4e5f;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts (RTL Persian + monospace indices) */
+      --font-headline: 'Noto Naskh Arabic', 'Vazirmatn', serif;
+      --font-body: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+      --font-label: 'Vazirmatn', 'Geist Mono', monospace;
+      --font-mono: 'Geist Mono', monospace;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.1rem, 1.4rem + 2.4vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.35vw, 2.15rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --badge-radius: 2px;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --heading-tracking: 0;
+      --label-tracking: 0;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.7;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1140px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Dossier Header & Masthead */
+    .masthead {
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--section-rule);
+    }
+
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .dossier-bar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .dossier-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    .mono-num {
+      font-family: var(--font-mono);
+      font-variant-numeric: lining-nums tabular-nums;
+      letter-spacing: 0.04em;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.65;
+      color: var(--secondary);
+      max-width: 65ch;
+      margin: 0 0 var(--space-lg) 0;
+    }
+
+    /* Quick Jump Nav */
+    .dossier-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .nav-jump {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: var(--label-size);
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-jump:hover {
+      background-color: var(--surface-container);
+      color: var(--secondary);
+    }
+
+    /* Figure Cards Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    .figure-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+
+    .figure-card.highlight {
+      border-top: 3px solid var(--primary-container);
+    }
+
+    .figure-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.65rem, 1.35rem + 0.9vw, 2.25rem);
+      line-height: 1.2;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    .figure-note {
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    /* Section Architecture */
+    .dossier-section {
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .section-head-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .section-deck {
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      line-height: 1.55;
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    .prose {
+      max-width: 65ch;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .index-num {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background-color: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+
+    /* Editorial Asides & Callouts */
+    .aside-box {
+      background-color: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .aside-title {
+      font-weight: 700;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin: 0;
+    }
+
+    .warning-callout {
+      background-color: var(--error-soft);
+      border: 1px solid var(--error);
+      border-inline-start: 4px solid var(--error);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .warning-callout-title {
+      color: var(--error);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin: 0;
+    }
+
+    .gold-callout {
+      background-color: var(--tag-bg);
+      border-inline-start: 4px solid var(--primary-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .gold-callout-title {
+      color: var(--tertiary);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin: 0;
+    }
+
+    /* Interactive Panels */
+    .interactive-panel {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+
+    .panel-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .field-hint {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .select-input, .number-input {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--border-muted);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 500;
+      width: 100%;
+    }
+
+    .select-input {
+      padding-inline-end: var(--space-xl);
+    }
+
+    .range-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      min-height: 44px;
+    }
+
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--secondary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    .number-compact {
+      width: 5.5rem;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-weight: 600;
+    }
+
+    /* Buttons & Chips */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .btn-primary {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .btn-secondary {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--border-muted);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--surface-container);
+    }
+
+    .btn-secondary.active, .btn-primary.active {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--outline);
+    }
+
+    .tag-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background-color: var(--tag-bg);
+      color: var(--tertiary);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    .tag-teal {
+      background-color: var(--secondary-soft);
+      color: var(--secondary);
+    }
+
+    .tag-positive {
+      background-color: var(--positive-soft);
+      color: var(--positive);
+    }
+
+    .tag-error {
+      background-color: var(--error-soft);
+      color: var(--error);
+    }
+
+    /* Stacked Credit Bar */
+    .credit-bar-shell {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .credit-bar-track {
+      display: flex;
+      width: 100%;
+      height: 28px;
+      border-radius: var(--rounded);
+      overflow: hidden;
+      background-color: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+    }
+
+    .bar-seg {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-body);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-primary);
+      transition: width var(--dur-short) var(--ease-out);
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .seg-core { background-color: var(--data-1); }
+    .seg-research { background-color: var(--data-3); }
+    .seg-remedial { background-color: var(--data-2); color: var(--on-primary-container); }
+
+    .bar-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .legend-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+
+    /* 4-Semester Grid */
+    .semester-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .term-card {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .term-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-xs);
+    }
+
+    .term-name {
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .term-credits {
+      font-family: var(--font-body);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    .term-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      font-size: var(--label-size);
+    }
+
+    .term-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-xs);
+      line-height: 1.5;
+    }
+
+    /* Stepper (Pajouheshyar 7 steps) */
+    .stepper-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .step-btn {
+      width: 100%;
+      min-height: 44px;
+      text-align: right;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .step-btn:hover {
+      background-color: var(--surface-container);
+    }
+
+    .step-btn.active {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--outline);
+      font-weight: 700;
+    }
+
+    .step-detail-box {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .step-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* 6-Month Timeline Simulator */
+    .timeline-box {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .months-strip {
+      display: grid;
+      grid-template-columns: repeat(9, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+
+    .month-cell {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-xs);
+      text-align: center;
+      font-size: var(--label-size);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .month-cell.approved {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--outline);
+      font-weight: 700;
+    }
+
+    .month-cell.counting {
+      background-color: var(--secondary-soft);
+      color: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .month-cell.defense-ok {
+      background-color: var(--positive-soft);
+      color: var(--positive);
+      border-color: var(--positive);
+      font-weight: 700;
+    }
+
+    .month-cell.defense-trap {
+      background-color: var(--error-soft);
+      color: var(--error);
+      border-color: var(--error);
+      font-weight: 700;
+    }
+
+    /* GPA Gauge & Evaluator */
+    .card-wrapper {
+      container-type: inline-size;
+    }
+
+    .gpa-split {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    @container (min-width: 640px) {
+      .gpa-split {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+    }
+
+    @container (max-width: 639px) {
+      .gpa-split {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .gpa-scale-bar {
+      position: relative;
+      height: 20px;
+      border-radius: var(--rounded);
+      display: flex;
+      overflow: hidden;
+      border: 1px solid var(--outline-variant);
+      margin-top: var(--space-sm);
+    }
+
+    .zone-fail { width: 20%; background-color: var(--error); }
+    .zone-probation { width: 20%; background-color: var(--data-2); }
+    .zone-pass { width: 60%; background-color: var(--positive); }
+
+    .gpa-marker-track {
+      position: relative;
+      height: 24px;
+      margin-top: var(--space-xs);
+    }
+
+    .gpa-marker {
+      position: absolute;
+      top: 0;
+      transform: translateX(50%);
+      background-color: var(--on-surface);
+      color: var(--on-primary);
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: 0 var(--space-sm);
+      border-radius: var(--badge-radius);
+      transition: right var(--dur-short) var(--ease-out);
+    }
+
+    .verdict-box {
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      border: 1px solid var(--outline-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .verdict-box.ok {
+      background-color: var(--positive-soft);
+      border-color: var(--positive);
+    }
+
+    .verdict-box.warn {
+      background-color: var(--warning-soft);
+      border-color: var(--warning);
+    }
+
+    .verdict-box.danger {
+      background-color: var(--error-soft);
+      border-color: var(--error);
+    }
+
+    /* Portals Grid & Checklist */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(275px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .portal-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .portal-card.is-hidden {
+      display: none;
+    }
+
+    .portal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .portal-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .checklist-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: var(--space-xs);
+      accent-color: var(--secondary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .check-item.done {
+      background-color: var(--positive-soft);
+      border-color: var(--positive);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+    }
+
+    th {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      background-color: var(--surface-container);
+      border-bottom: var(--section-rule);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      font-size: var(--label-size);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .faq-item {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .faq-item summary {
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--on-surface);
+      list-style: none;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-body {
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+      margin-top: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+    }
+
+    /* Footer */
+    .dossier-footer {
+      border-top: var(--section-rule);
+      padding: var(--space-lg) 0 var(--space-2xl);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Scroll reveal */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    /* Responsive Breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .stepper-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .months-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .interactive-panel {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+    .notes-back { display: inline-block; margin-block-end: 1rem; color: var(--secondary); }
+  </style>
+</head>
+<body>
+
+<main class="page-grid">
+
+  <!-- MASTHEAD -->
+  <header class="masthead">
+    <a class="notes-back" href="../index.html#notes">→ بازگشت به یادداشت‌ها</a>
+    <div class="dossier-bar">
+      <div class="dossier-bar-group">
+        <span class="dossier-pill">پرونده جامع آموزشی و پژوهشی</span>
+        <span class="dossier-meta">گروه مهندسی کامپیوتر · دانشگاه آزاد اسلامی واحد ساوه</span>
+      </div>
+      <span class="dossier-meta">سخنران: استاد دکتر رضایی (مدیر گروه) · اتاق <bdi dir="ltr" class="mono-num">230</bdi></span>
+    </div>
+
+    <h1 class="title">نقشه راه مقطع کارشناسی ارشد کامپیوتر: از انتخاب واحد تا دفاع در چهار ترم</h1>
+    <p class="standfirst">
+      پاس کردن واحدهای درسی ساده‌ترین بخش کارشناسی ارشد است؛ چالش اصلی که نیمی از دانشجویان را سال‌ها معطل نگه می‌دارد، ناآگاهی از چارت جدید، قانون ۶ ماهه پروپوزال در سامانه پژوهشیار و شرط معدل کل بالای ۱۴ است.
+    </p>
+
+    <nav class="dossier-nav" aria-label="فهرست بخش‌های پرونده">
+      <a class="nav-jump" href="#sec-curriculum">۰۱. چارت درسی و دروس جبرانی</a>
+      <a class="nav-jump" href="#sec-thesis">۰۲. نقشه راه پژوهشیار و قانون ۶ ماه</a>
+      <a class="nav-jump" href="#sec-gpa">۰۳. قوانین نمره، مشروطی و معدل</a>
+      <a class="nav-jump" href="#sec-portals">۰۴. سامانه‌های دیجیتال و چک‌لیست</a>
+      <a class="nav-jump" href="#sec-directory">۰۵. مراجع اداری و پرسش‌های جلسه</a>
+    </nav>
+
+    <div class="kpi-grid">
+      <article class="figure-card highlight">
+        <span class="figure-label">ساختار استاندارد واحدها</span>
+        <div class="figure-value"><bdi dir="ltr">24 + 10</bdi> واحد</div>
+        <span class="figure-note">۸ درس ۳ واحدی + ۲ روش تحقیق + ۲ سمینار + ۶ پایان‌نامه</span>
+      </article>
+      <article class="figure-card">
+        <span class="figure-label">دروس جبرانی غیرمرتبط</span>
+        <div class="figure-value">حداکثر <bdi dir="ltr">12</bdi> واحد</div>
+        <span class="figure-note">بر اساس ریزنمرات کارشناسی و سرفصل وزارت علوم</span>
+      </article>
+      <article class="figure-card highlight">
+        <span class="figure-label">فاصله اجباری تصویب تا دفاع</span>
+        <div class="figure-value"><bdi dir="ltr">6</bdi> ماه</div>
+        <span class="figure-note">شمارش از تاریخ تصویب نهایی پروپوزال در پژوهشیار</span>
+      </article>
+      <article class="figure-card">
+        <span class="figure-label">حداقل معدل کل برای دفاع</span>
+        <div class="figure-value"><bdi dir="ltr">14 / 20</bdi></div>
+        <span class="figure-note">نمره قبولی هر درس ۱۲ است، اما معدل زیر ۱۴ مجوز دفاع ندارد</span>
+      </article>
+    </div>
+  </header>
+
+  <!-- SECTION 01: CURRICULUM & CREDIT STRUCTURE -->
+  <section id="sec-curriculum" class="dossier-section reveal-section">
+    <div class="dossier-bar">
+      <div class="dossier-bar-group">
+        <span class="index-num"><bdi dir="ltr">01</bdi></span>
+        <span class="dossier-meta">بخش آموزشی · چارت جدید دو جدولی و برنامه‌ریزی ۴ ترمه</span>
+      </div>
+      <span class="dossier-meta">سقف انتخاب واحد هر ترم: <bdi dir="ltr" class="mono-num">14</bdi> واحد</span>
+    </div>
+
+    <div class="section-head-block">
+      <h2 class="section-title">چارت جدید از سه جدول به دو جدول کاهش یافته؛ فارغ‌التحصیلی سه‌ترمه ممکن نیست</h2>
+      <p class="section-deck">
+        رعایت حداقل واحد هر جدول در انتخاب واحد الزامی است و دانشگاه به هیچ وجه اجازه فارغ‌التحصیلی در ۳ ترم را نمی‌دهد. زمان استاندارد ۴ تا نهایتاً ۵ ترم است.
+      </p>
+    </div>
+
+    <p class="prose">
+      بر اساس ابلاغیه جدید وزارت علوم، ساختار دروس مقطع کارشناسی ارشد از امسال تغییر کرده و تعداد جداول درسی از ۳ جدول به ۲ جدول کاهش یافته است. دانشجو در هر ترم در صورت نداشتن تداخل کلاسی و امتحانی می‌تواند تا <strong>۱۴ واحد درسی</strong> اخذ کند (در ترم اول ۹ واحد شامل سه درس ۳ واحدی ارائه شده است). نکته بسیار مهم برای فارغ‌التحصیلان <strong>دانشگاه‌های دولتی</strong> این است که گذراندن دو درس عمومی <strong>وصایا و قرآن</strong> در دانشگاه آزاد الزامی است و حتماً باید تا ترم سوم به کارشناس آموزش رشته یادآوری شود تا ارائه و پاس شوند.
+    </p>
+
+    <!-- Interactive Module 1: Curriculum & Semester Planner -->
+    <div class="interactive-panel">
+      <div class="panel-header">
+        <h3 class="panel-title">برنامه‌ریز تعاملی چارت و واحدهای مقطع کارشناسی ارشد</h3>
+        <span class="tag-chip">تخصیص هوشمند ترم ۱ تا ۴</span>
+      </div>
+
+      <div class="controls-grid">
+        <div class="field-group">
+          <label class="field-label" for="bg-degree">رشته مقطع کارشناسی شما</label>
+          <select id="bg-degree" class="select-input" onchange="updateCurriculum()">
+            <option value="cs_eng">مهندسی کامپیوتر (بدون جبرانی)</option>
+            <option value="cs_sci">علوم کامپیوتر (حدود ۱ درس جبرانی)</option>
+            <option value="eng_sci">برق، فیزیک یا مهندسی صنایع (چند درس جبرانی)</option>
+            <option value="other">سایر رشته‌ها و علوم انسانی مثل کتابداری (سقف ۱۲ واحد جبرانی)</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="bg-uni">دانشگاه مقطع کارشناسی</label>
+          <select id="bg-uni" class="select-input" onchange="updateCurriculum()">
+            <option value="azad">دانشگاه آزاد اسلامی (وصایا و قرآن پاس شده)</option>
+            <option value="state">دانشگاه دولتی / غیرآزاد (الزام اخذ وصایا و قرآن)</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="remedial-slider">تعداد واحد جبرانی تخصصی (<bdi dir="ltr">0</bdi> تا <bdi dir="ltr">12</bdi> واحد)</label>
+          <div class="range-wrap">
+            <input type="range" id="remedial-slider" min="0" max="12" step="1" value="0" oninput="syncRemedialFromSlider(this.value)">
+            <input type="number" id="remedial-number" class="number-input number-compact" min="0" max="12" step="1" value="0" aria-label="تعداد واحد جبرانی" oninput="syncRemedialFromNumber(this.value)">
+          </div>
+        </div>
+      </div>
+
+      <div class="credit-bar-shell">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap: var(--space-sm); align-items:center;">
+          <div>
+            <strong>جمع کل واحدهای دوره شما: </strong>
+            <span id="total-credits-output" class="mono-num" style="font-size: var(--subhead-size); color: var(--secondary); font-weight:700;">34</span>
+            <strong> واحد</strong>
+            <span id="remedial-credits-output" class="field-hint"> (شامل ۰ واحد جبرانی تخصصی)</span>
+          </div>
+          <span id="vasaya-status-output" class="tag-chip tag-positive">معاف از وصایا و قرآن</span>
+        </div>
+
+        <div class="credit-bar-track" aria-label="نمودار توزیع واحدها">
+          <div id="credit-bar-core" class="bar-seg seg-core" style="width: 70%;">۲۴ اصلی</div>
+          <div id="credit-bar-research" class="bar-seg seg-research" style="width: 30%;">۱۰ پژوهش</div>
+          <div id="credit-bar-remedial" class="bar-seg seg-remedial" style="width: 0%;"></div>
+        </div>
+
+        <div class="bar-legend">
+          <span class="legend-item"><span class="legend-dot" style="background:var(--data-1);"></span> ۸ درس تخصصی (۲۴ واحد)</span>
+          <span class="legend-item"><span class="legend-dot" style="background:var(--data-3);"></span> روش تحقیق (۲) + سمینار (۲) + پایان‌نامه (۶)</span>
+          <span class="legend-item"><span class="legend-dot" style="background:var(--data-2);"></span> دروس جبرانی غیرکامپیوتر (حداکثر ۱۲ واحد)</span>
+        </div>
+      </div>
+
+      <div id="semester-plan-grid" class="semester-grid"></div>
+
+      <div id="curriculum-advice-box" class="aside-box"></div>
+    </div>
+
+    <div class="aside-box">
+      <h3 class="aside-title">
+        <i data-lucide="book-open" width="18" height="18" aria-hidden="true"></i>
+        تفاوت کلیدی «روش تحقیق»، «سمینار» و «دروس جبرانی»
+      </h3>
+      <p class="prose">
+        <strong>۱. دروس جبرانی به تشخیص مدیر گروه نیست:</strong> سرفصل وزارت علوم ۷ تا ۸ درس پایه کارشناسی (مانند طراحی الگوریتم، ساختمان داده‌ها، معماری کامپیوتر و مهندسی نرم‌افزار) را فهرست کرده است؛ اگر در ریزنمرات کارشناسی نگذرانده باشید، حداکثر تا ۱۲ واحد به شما تخصیص داده می‌شود.
+      </p>
+      <p class="prose">
+        <strong>۲. روش تحقیق (روش پژوهش) ۲ واحدی:</strong> حتی اگر در کارشناسی روش تحقیق داشته‌اید، درس روش پژوهش ارشد جداست و باید بگذرانید. نمره آن به دلیل ماهیت جبرانی <strong>در معدل کل اثر ندارد</strong>، اما گذراندن آن الزامی است و در آن نگارش مقاله فارسی/انگلیسی (ISI، علمی‌پژوهشی و کنفرانسی)، یافتن منابع و تدوین یک پروپوزال آزمایشی آموزش داده می‌شود.
+      </p>
+      <p class="prose">
+        <strong>۳. سمینار ۲ واحدی (درس اصلی با اثر در معدل):</strong> سمینار کلاس حضوری ثابت ندارد؛ دانشجو موضوعی مطالعاتی (بدون پیاده‌سازی و شبیه‌سازی) را با یک استاد کار می‌کند. توصیه اکید مدیر گروه این است که سمینار را در <strong>ترم سوم</strong> با همان استاد راهنما و در همان موضوع پایان‌نامه خود بردارید تا کار مطالعاتی سمینار مستقیماً به نگارش پروپوزال شما تبدیل شود.
+      </p>
+    </div>
+  </section>
+
+  <!-- SECTION 02: PAJOUHESHYAR & 6-MONTH THESIS ROADMAP -->
+  <section id="sec-thesis" class="dossier-section reveal-section">
+    <div class="dossier-bar">
+      <div class="dossier-bar-group">
+        <span class="index-num"><bdi dir="ltr">02</bdi></span>
+        <span class="dossier-meta">بخش پژوهشی · سامانه پژوهشیار و قانون ۶ ماهه</span>
+      </div>
+      <span class="dossier-meta">هشدار: رهاشدگی ۵۰ درصدی دانشجویان در این بخش</span>
+    </div>
+
+    <div class="section-head-block">
+      <h2 class="section-title">دیرکرد در تصویب پروپوزال یعنی اجبار به ثبت‌نام و پرداخت شهریه ترم پنجم</h2>
+      <p class="section-deck">
+        بسیاری از دانشجویان پس از پاس کردن درس‌ها، واحد پایان‌نامه را در ترم چهارم برمی‌دارند و تازه به فکر پروپوزال می‌افتند؛ غافل از اینکه پس از تصویب پروپوزال حداقل ۶ ماه انتظار تا دفاع الزامی است.
+      </p>
+    </div>
+
+    <p class="prose">
+      برخلاف پروژه دوره کاردانی و کارشناسی، ظرفیت اساتید راهنما در مقطع ارشد نامحدود نیست و از سوی سازمان در سامانه پژوهشیار تعیین می‌شود (بسته به استاد ۴، ۶ یا ۱۰ نفر). تا زمانی که دانشجویی دفاع نکند، ظرفیت استاد آزاد نمی‌شود. علاوه بر این، پروپوزال کاغذی نیست و پس از تأیید استاد راهنما باید در <strong>شورای گروه</strong> توسط حدود ۶ استاد بررسی شود که این چرخه خود حدود یک ماه (و در صورت نیاز به اصلاحیه، دو ماه) زمان می‌برد.
+    </p>
+
+    <!-- Interactive Module 2A: 7-Step Pajouheshyar Stepper -->
+    <div class="interactive-panel">
+      <div class="panel-header">
+        <h3 class="panel-title">مراحل هفت‌گانه تصویب پروپوزال تا جلسه دفاع در سامانه پژوهشیار</h3>
+        <span class="tag-chip tag-teal">روی هر گام کلیک کنید</span>
+      </div>
+
+      <div class="stepper-layout">
+        <div class="step-list" role="tablist" aria-label="مراحل پژوهشیار">
+          <button type="button" class="step-btn active" data-step="1" onclick="selectThesisStep(1)">
+            <span>۰۱. گفت‌وگو با اساتید و ظرفیت پژوهشیار</span>
+            <span class="mono-num">ترم ۲–۳</span>
+          </button>
+          <button type="button" class="step-btn" data-step="2" onclick="selectThesisStep(2)">
+            <span>۰۲. تدوین فرم ۷ تا ۸ صفحه‌ای پروپوزال</span>
+            <span class="mono-num">ترم ۳</span>
+          </button>
+          <button type="button" class="step-btn" data-step="3" onclick="selectThesisStep(3)">
+            <span>۰۳. ثبت‌نام و تأیید استاد توسط مدیر گروه</span>
+            <span class="mono-num">پژوهشیار</span>
+          </button>
+          <button type="button" class="step-btn" data-step="4" onclick="selectThesisStep(4)">
+            <span>۰۴. آپلود پروپوزال و تأیید استاد راهنما</span>
+            <span class="mono-num">پژوهشیار</span>
+          </button>
+          <button type="button" class="step-btn" data-step="5" onclick="selectThesisStep(5)">
+            <span>۰۵. بررسی شورای گروه (حدود ۶ استاد)</span>
+            <span class="mono-num">۱ تا ۲ ماه</span>
+          </button>
+          <button type="button" class="step-btn" data-step="6" onclick="selectThesisStep(6)">
+            <span>۰۶. تصویب نهایی و شمارش معکوس ۶ ماهه</span>
+            <span class="mono-num">حداقل ۶ ماه</span>
+          </button>
+          <button type="button" class="step-btn" data-step="7" onclick="selectThesisStep(7)">
+            <span>۰۷. تعیین داور و جلسه دفاع ۲۰ دقیقه‌ای</span>
+            <span class="mono-num">پایان ترم ۴</span>
+          </button>
+        </div>
+
+        <div id="thesis-step-detail" class="step-detail-box" aria-live="polite"></div>
+      </div>
+
+      <!-- Interactive Module 2B: 6-Month Rule Trap Simulator -->
+      <div class="timeline-box">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+          <strong>شبیه‌ساز قانون ۶ ماهه: چه زمانی پروپوزال شما تصویب نهایی می‌شود؟</strong>
+          <div class="btn-row">
+            <button type="button" id="win-esfand" class="btn-secondary active" onclick="selectApprovalWindow('esfand')">بهمن / اسفند (قبل از ترم ۴)</button>
+            <button type="button" id="win-farvardin" class="btn-secondary" onclick="selectApprovalWindow('farvardin')">فروردین (حین ترم ۴)</button>
+            <button type="button" id="win-khordad" class="btn-secondary" onclick="selectApprovalWindow('khordad')">خرداد / تابستان (دیرهنگام)</button>
+          </div>
+        </div>
+
+        <div id="trap-timeline-visual" class="months-strip"></div>
+        <div id="trap-verdict-box"></div>
+      </div>
+    </div>
+
+    <div class="warning-callout">
+      <h3 class="warning-callout-title">
+        <i data-lucide="alert-triangle" width="18" height="18" aria-hidden="true"></i>
+        هشدار جدی: خرید پایان‌نامه و حکم «تجدید دفاع» در جلسه دفاع
+      </h3>
+      <p class="prose">
+        برخی دانشجویان گمان می‌کنند می‌توانند با پرداخت هزینه‌های ۸ تا ۲۰ میلیون تومانی، نگارش پایان‌نامه و پاورپوینت را به افراد بیرونی بسپارند. در جلسه دفاع، استاد داور و استاد راهنما تسلط شما را می‌سنجند؛ در مواردی که دانشجو کار را خودش انجام نداده باشد، هیئت داوران <strong>کفایت پژوهش را اعلام نمی‌کند</strong> و حکم <strong>تجدید دفاع</strong> صادر می‌شود (بازگشت برای مطالعه مجدد و تعویق ۶ ماهه). همچنین فاصله گرفتن از دانشگاه پس از اتمام درس‌ها باعث می‌شود سال‌ها درگیر بدهی مالی و پرونده باز بمانید.
+      </p>
+    </div>
+  </section>
+
+  <!-- SECTION 03: GPA, PROBATION & DEFENSE ELIGIBILITY -->
+  <section id="sec-gpa" class="dossier-section reveal-section">
+    <div class="dossier-bar">
+      <div class="dossier-bar-group">
+        <span class="index-num"><bdi dir="ltr">03</bdi></span>
+        <span class="dossier-meta">قوانین نمره و معدل · مرز ۱۲ و ۱۴</span>
+      </div>
+      <span class="dossier-meta">معدل زیر ۱۴ = مشروطی و ممنوعیت اخذ پایان‌نامه</span>
+    </div>
+
+    <div class="section-head-block">
+      <h2 class="section-title">پاس کردن همه درس‌ها با نمره ۱۲ کافی نیست؛ معدل کل زیر ۱۴ اجازه دفاع نمی‌دهد</h2>
+      <p class="section-deck">
+        در مقطع کارشناسی ارشد نمره قبولی هر درس ۱۲ است، اما حد نصاب مشروطی ۱۴ است. اگر با معدل کل زیر ۱۴ درس‌ها را تمام کنید، باید درس‌های بین ۱۲ تا ۱۴ را دوباره اخذ کنید.
+      </p>
+    </div>
+
+    <!-- Interactive Module 3: GPA & Probation Checker -->
+    <div class="interactive-panel card-wrapper">
+      <div class="panel-header">
+        <h3 class="panel-title">ارزیاب وضعیت معدل کل، مشروطی و مجوز اخذ پایان‌نامه</h3>
+        <div class="btn-row">
+          <button type="button" class="btn-secondary" onclick="applyGpaPreset(15.60)">وضعیت عادی (<bdi dir="ltr">15.60</bdi>)</button>
+          <button type="button" class="btn-secondary" onclick="applyGpaPreset(14.00)">مرز قبولی (<bdi dir="ltr">14.00</bdi>)</button>
+          <button type="button" class="btn-secondary" onclick="applyGpaPreset(13.40)">تله زیر ۱۴ (<bdi dir="ltr">13.40</bdi>)</button>
+          <button type="button" class="btn-secondary" onclick="applyGpaPreset(11.50)">زیر نمره ۱۲ (<bdi dir="ltr">11.50</bdi>)</button>
+        </div>
+      </div>
+
+      <div class="gpa-split">
+        <div style="display:flex; flex-direction:column; gap: var(--space-md);">
+          <div class="field-group">
+            <label class="field-label" for="gpa-slider">معدل کل فعلی یا پیش‌بینی‌شده شما (از ۲۰)</label>
+            <div class="range-wrap">
+              <input type="range" id="gpa-slider" min="10" max="20" step="0.1" value="14.5" oninput="syncGpaFromSlider(this.value)">
+              <input type="number" id="gpa-number" class="number-input number-compact" min="10" max="20" step="0.05" value="14.50" aria-label="معدل کل" oninput="syncGpaFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div>
+            <div style="display:flex; justify-content:space-between; font-size:var(--label-size); color:var(--on-surface-variant);">
+              <span>۱۰ (کف)</span>
+              <span>۱۲ (قبولی درس)</span>
+              <span>۱۴ (مرز دفاع)</span>
+              <span>۲۰</span>
+            </div>
+            <div class="gpa-scale-bar" aria-hidden="true">
+              <div class="zone-fail"></div>
+              <div class="zone-probation"></div>
+              <div class="zone-pass"></div>
+            </div>
+            <div class="gpa-marker-track">
+              <div id="gpa-gauge-marker" class="gpa-marker" style="right: 45%;">14.50</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="gpa-verdict-card" class="verdict-box ok" aria-live="polite"></div>
+      </div>
+
+      <div id="gpa-recovery-panel" class="aside-box" style="display:none;">
+        <h4 class="aside-title">شبیه‌ساز تقریبی جبران معدل روی ۲۴ واحد اصلی</h4>
+        <p class="field-hint" style="margin:0;">
+          اگر معدل شما زیر ۱۴ مانده است، می‌توانید با اخذ مجدد چند درس ۳ واحدی که نمره ۱۲ تا ۱۳.۵ گرفته‌اید و کسب نمره بالاتر، معدل کل را به بالای ۱۴ برسانید:
+        </p>
+        <div class="controls-grid">
+          <div class="field-group">
+            <label class="field-label" for="retake-count">تعداد درس ۳ واحدی برای اخذ مجدد</label>
+            <select id="retake-count" class="select-input" onchange="updateGpaStatus()">
+              <option value="1">۱ درس (۳ واحد)</option>
+              <option value="2" selected>۲ درس (۶ واحد)</option>
+              <option value="3">۳ درس (۹ واحد)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="retake-target">نمره هدف جدید (به جای نمره <bdi dir="ltr">12.5</bdi>)</label>
+            <select id="retake-target" class="select-input" onchange="updateGpaStatus()">
+              <option value="16">نمره ۱۶</option>
+              <option value="17" selected>نمره ۱۷</option>
+              <option value="18">نمره ۱۸</option>
+            </select>
+          </div>
+        </div>
+        <div id="gpa-recovery-result" style="font-weight:600; color:var(--secondary);"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 04: DIGITAL PORTALS & CHECKLIST -->
+  <section id="sec-portals" class="dossier-section reveal-section">
+    <div class="dossier-bar">
+      <div class="dossier-bar-group">
+        <span class="index-num"><bdi dir="ltr">04</bdi></span>
+        <span class="dossier-meta">زیست‌بوم دیجیتال دانشگاه · سامانه‌ها و کانال رسمی</span>
+      </div>
+      <span class="dossier-meta">ایمیل سازمانی الزامی برای ارسال مقاله</span>
+    </div>
+
+    <div class="section-head-block">
+      <h2 class="section-title">چهار سامانه دیجیتال و یک کانال ایتا، مسیر آموزشی و اداری شما را پوشش می‌دهند</h2>
+      <p class="section-deck">
+        سامانه آموزشیار جای خود را به «معیار» داده است و برای کارنامه، گواهی اشتغال و ثبت مقاله پژوهشی به «سامانه حامی» و ایمیل دانشگاهی نیاز دارید.
+      </p>
+    </div>
+
+    <div class="btn-row" role="group" aria-label="فیلتر سامانه‌های دانشگاهی">
+      <button type="button" class="btn-secondary active" data-filter="all" onclick="filterPortals('all')">همه درگاه‌ها (۵)</button>
+      <button type="button" class="btn-secondary" data-filter="academic" onclick="filterPortals('academic')">آموزش و کلاس</button>
+      <button type="button" class="btn-secondary" data-filter="research" onclick="filterPortals('research')">پژوهش و اداری</button>
+      <button type="button" class="btn-secondary" data-filter="comms" onclick="filterPortals('comms')">اطلاع‌رسانی گروه</button>
+    </div>
+
+    <div class="card-grid" id="portal-grid">
+      <article class="portal-card" data-category="academic">
+        <div>
+          <div class="portal-head">
+            <h3 class="portal-name">سامانه معیار</h3>
+            <span class="tag-chip tag-teal">جایگزین آموزشیار</span>
+          </div>
+          <p class="prose" style="margin-top: var(--space-sm);">
+            مرجع اصلی امور آموزشی؛ مشاهده برنامه درسی، انجام انتخاب واحد و بررسی تاریخ دقیق امتحانات پایان ترم از طریق این سامانه انجام می‌شود.
+          </p>
+        </div>
+        <span class="field-hint">کاربرد: انتخاب واحد، برنامه کلاسی و برنامه امتحانات</span>
+      </article>
+
+      <article class="portal-card" data-category="academic">
+        <div>
+          <div class="portal-head">
+            <h3 class="portal-name">سامانه وادانا</h3>
+            <span class="tag-chip tag-teal">آموزش مجازی</span>
+          </div>
+          <p class="prose" style="margin-top: var(--space-sm);">
+            سامانه آموزش و آزمون مجازی دانشگاه آزاد اسلامی؛ محل برگزاری کلاس‌های مجازی، کلاس‌های جبرانی و امتحانات در صورت برگزاری به شکل غیرحضوری.
+          </p>
+        </div>
+        <span class="field-hint">کاربرد: کلاس‌های آنلاین، جبرانی و آزمون‌های مجازی</span>
+      </article>
+
+      <article class="portal-card" data-category="research">
+        <div>
+          <div class="portal-head">
+            <h3 class="portal-name">سامانه حامی و ایمیل دانشگاهی</h3>
+            <span class="tag-chip">الزام پژوهشی</span>
+          </div>
+          <p class="prose" style="margin-top: var(--space-sm);">
+            درخواست گواهی اشتغال به تحصیل، دریافت کارنامه و مکاتبات از طریق حامی و ایمیل دانشگاهی انجام می‌شود. در مجلات علمی معتبر، ایمیل‌های عمومی (جیمیل و یاهو) پذیرفته نمی‌شود و ایمیل سازمانی الزامی است.
+          </p>
+        </div>
+        <div class="aside-box" style="padding: var(--space-sm) var(--space-md);">
+          <span class="field-hint"><strong>نحوه فعال‌سازی:</strong> با گزینه بازیابی رمز (کد ملی + شماره همراه) وارد شوید و رمز تعریف کنید؛ نام کاربری پیش‌فرض کد ملی است و امکان انتخاب نام کاربری لاتین غیرتکراری نیز وجود دارد. مسئول پشتیبانی: خانم دکتر عطی (طبقه دوم، قسمت سایت‌ها).</span>
+        </div>
+      </article>
+
+      <article class="portal-card" data-category="research">
+        <div>
+          <div class="portal-head">
+            <h3 class="portal-name">سامانه پژوهشیار</h3>
+            <span class="tag-chip">پروپوزال و دفاع</span>
+          </div>
+          <p class="prose" style="margin-top: var(--space-sm);">
+            تنها مسیر رسمی ثبت استاد راهنما، تأیید ظرفیت توسط مدیر گروه، بارگذاری فایل پروپوزال، داوری شورای گروه و ثبت مراحل دفاع از پایان‌نامه.
+          </p>
+        </div>
+        <span class="field-hint">کاربرد: فرآیند کامل پایان‌نامه از انتخاب استاد تا دفاع</span>
+      </article>
+
+      <article class="portal-card" data-category="comms" style="border-top: 3px solid var(--primary-container);">
+        <div>
+          <div class="portal-head">
+            <h3 class="portal-name">کانال ایتا گروه کامپیوتر</h3>
+            <span class="dossier-pill">کانال اطلاع‌رسانی</span>
+          </div>
+          <p class="prose" style="margin-top: var(--space-sm);">
+            تمامی اطلاعیه‌های فوری گروه کامپیوتر واحد ساوه از جمله زمان شروع کلاس‌ها، چکیده چارت جدید وزارت علوم و نکات آموزشی در این کانال منتشر می‌شود.
+          </p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-sm);">
+          <span class="mono-num" style="font-weight:700; color:var(--secondary);"><bdi dir="ltr">@ceisa_h</bdi></span>
+          <button type="button" class="btn-secondary" onclick="copyEitaaHandle(this)">کپی شناسه کانال</button>
+        </div>
+      </article>
+    </div>
+
+    <!-- Interactive Persistent Checklist -->
+    <div class="interactive-panel">
+      <div class="panel-header">
+        <div>
+          <h3 class="panel-title">چک‌لیست اقدام فوری دانشجوی کارشناسی ارشد</h3>
+          <span id="checklist-progress-text" class="field-hint">۰ از ۵ اقدام تکمیل شده</span>
+        </div>
+        <button type="button" id="reset-checklist-btn" class="btn-secondary" onclick="resetChecklist(this)">بازنشانی چک‌لیست</button>
+      </div>
+
+      <div class="credit-bar-track" style="height: 12px;" aria-hidden="true">
+        <div id="checklist-progress-bar" class="bar-seg seg-research" style="width: 0%;"></div>
+      </div>
+
+      <div id="setup-checklist" class="checklist-list">
+        <label class="check-item" data-check-id="c1">
+          <input type="checkbox" onchange="toggleChecklistItem('c1', this.checked)">
+          <span>عضویت در کانال رسمی گروه کامپیوتر در پیام‌رسان ایتا به نشانی <bdi dir="ltr" class="mono-num">@ceisa_h</bdi></span>
+        </label>
+        <label class="check-item" data-check-id="c2">
+          <input type="checkbox" onchange="toggleChecklistItem('c2', this.checked)">
+          <span>بازیابی رمز ایمیل دانشگاهی و ورود به سامانه حامی (با کد ملی و شماره موبایل)</span>
+        </label>
+        <label class="check-item" data-check-id="c3">
+          <input type="checkbox" onchange="toggleChecklistItem('c3', this.checked)">
+          <span>بررسی برنامه کلاسی و تاریخ امتحانات در سامانه معیار و آشنایی با وادانا</span>
+        </label>
+        <label class="check-item" data-check-id="c4">
+          <input type="checkbox" onchange="toggleChecklistItem('c4', this.checked)">
+          <span>(ویژه ورودی‌های دانشگاه دولتی) هماهنگی با آقای حسن‌زاده برای اخذ وصایا و قرآن تا ترم سوم</span>
+        </label>
+        <label class="check-item" data-check-id="c5">
+          <input type="checkbox" onchange="toggleChecklistItem('c5', this.checked)">
+          <span>مشورت با اساتید راهنما (دکتر رضایی، دکتر رستگار فاطمی، دکتر وکیلی) جهت هماهنگی ظرفیت پژوهشیار و سمینار</span>
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 05: DIRECTORY & Q&A -->
+  <section id="sec-directory" class="dossier-section reveal-section">
+    <div class="dossier-bar">
+      <div class="dossier-bar-group">
+        <span class="index-num"><bdi dir="ltr">05</bdi></span>
+        <span class="dossier-meta">مراجع حضوری ساختمان و پرسش‌های پایان جلسه</span>
+      </div>
+      <span class="dossier-meta">طبقه دوم · واحد ساوه</span>
+    </div>
+
+    <div class="section-head-block">
+      <h2 class="section-title">راهنمای اتاق‌ها، مسئولان پاسخگو و جمع‌بندی پرسش‌های دانشجویان</h2>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>نام و سمت</th>
+            <th>موقعیت مکانی</th>
+            <th>حوزه پاسخگویی و مراجعه</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>استاد دکتر رضایی</strong><br><span class="field-hint">مدیر گروه مهندسی کامپیوتر و استاد راهنما</span></td>
+            <td>طبقه دوم، اتاق <bdi dir="ltr" class="mono-num">230</bdi></td>
+            <td>تأیید ظرفیت استاد راهنما در پژوهشیار، تعیین دروس جبرانی بر اساس سرفصل، تدریس روش تحقیق، مشورت آموزشی و تعیین استاد داور.</td>
+          </tr>
+          <tr>
+            <td><strong>آقای حسن‌زاده</strong><br><span class="field-hint">کارشناس آموزش رشته</span></td>
+            <td>طبقه دوم، قسمت آموزش‌ها</td>
+            <td>پیگیری انتخاب واحد، یادآوری ارائه دروس وصایا و قرآن برای ورودی‌های دانشگاه دولتی و امور آموزش.</td>
+          </tr>
+          <tr>
+            <td><strong>خانم دکتر عطی</strong><br><span class="field-hint">مدیر سامانه حامی دانشگاه</span></td>
+            <td>طبقه دوم، قسمت سایت‌ها</td>
+            <td>رفع مشکلات ورود به سامانه حامی و فعال‌سازی ایمیل سازمانی دانشگاهی.</td>
+          </tr>
+          <tr>
+            <td><strong>اساتید راهنمای معرفی‌شده</strong></td>
+            <td>گروه کامپیوتر</td>
+            <td>دکتر رضایی، دکتر رستگار فاطمی، دکتر وکیلی (بررسی ظرفیت خالی هر استاد در سامانه پژوهشیار پیش از ثبت).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>
+          <span>آیا امکان پذیرش در ترم بهمن یا انتقال از طریق استعدادهای درخشان در اختیار گروه است؟</span>
+          <i data-lucide="chevron-down" width="18" height="18" aria-hidden="true"></i>
+        </summary>
+        <div class="faq-body">
+          خیر؛ تعیین ورودی بهمن و پذیرش استعدادهای درخشان تماماً در اختیار سازمان سنجش و سازمان مرکزی دانشگاه آزاد اسلامی است و مدیر گروه نقشی در آن ندارد (تاکنون در این رشته ورودی بهمن وجود نداشته است).
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>
+          <span>اگر در دوره کارشناسی درس «روش تحقیق» پاس کرده باشیم، باز هم باید «روش پژوهش» ارشد را بگذرانیم؟</span>
+          <i data-lucide="chevron-down" width="18" height="18" aria-hidden="true"></i>
+        </summary>
+        <div class="faq-body">
+          بله؛ درس روش پژوهش کارشناسی ارشد جدا از روش تحقیق کارشناسی است و گذراندن آن برای همه دانشجویان الزامی است (هرچند نمره‌اش در معدل کل تأثیری ندارد).
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>
+          <span>استاد داور پایان‌نامه چه زمانی و توسط چه کسی انتخاب می‌شود؟</span>
+          <i data-lucide="chevron-down" width="18" height="18" aria-hidden="true"></i>
+        </summary>
+        <div class="faq-body">
+          استاد داور (که اکنون برخلاف گذشته به جای دو نفر، <strong>یک نفر</strong> است) از ابتدا انتخاب نمی‌شود و دانشجو در انتخاب او نقشی ندارد. حدود یک تا دو هفته مانده به تاریخ جلسه دفاع، مدیر گروه متناسب با تخصص موضوع پایان‌نامه، استاد داور را تعیین می‌کند. نمره نهایی جلسه دفاع میانگین نمره استاد راهنما و استاد داور خواهد بود.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>
+          <span>آیا موضوع درس سمینار حتماً باید با موضوع پایان‌نامه یکی باشد؟</span>
+          <i data-lucide="chevron-down" width="18" height="18" aria-hidden="true"></i>
+        </summary>
+        <div class="faq-body">
+          الزام قانونی برای یکی بودن موضوع یا استاد نیست، اما توصیه اکید مدیر گروه این است که سمینار را در ترم سوم با همان استاد راهنمای پایان‌نامه و در همان موضوع بگیرید؛ چون سمینار فاز مطالعاتی کار را پوشش می‌دهد و شما را مستقیماً برای نگارش پروپوزال آماده می‌کند (برخی اساتید حتی نمره سمینار را منوط به تصویب پروپوزال می‌کنند).
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="dossier-footer">
+    <span>منبع محتوا: جلسه توجیهی گروه مهندسی کامپیوتر دانشگاه آزاد اسلامی واحد ساوه (استاد دکتر رضایی)</span>
+    <span>پرونده راهنمای کارشناسی ارشد · طراحی جهت مطالعه و برنامه‌ریزی ۴ ترمه</span>
+  </footer>
+
+</main>
+
+<api-shim></api-shim>
+<script>
+  const TOTAL_CHECKLIST_ITEMS = 5;
+
+  let appState = {
+    degree: `cs_eng`,
+    uni: `azad`,
+    remedial: 0,
+    thesisStep: 1,
+    approvalWindow: `esfand`,
+    gpa: 14.5,
+    retakeCount: 2,
+    retakeTarget: 17,
+    portalFilter: `all`,
+    checklist: { c1: false, c2: false, c3: false, c4: false, c5: false }
+  };
+
+  const THESIS_STEPS = {
+    1: {
+      badge: `گام ۰۱ از ۰۷`,
+      title: `گفت‌وگو با اساتید و بررسی ظرفیت پژوهشیار`,
+      actor: `دانشجو + استاد راهنما`,
+      timing: `ترم ۲ یا اوایل ترم ۳`,
+      desc: `ظرفیت اساتید راهنما نامحدود نیست و از طرف سازمان در سامانه پژوهشیار قفل می‌شود (معمولاً ۴، ۶ یا ۱۰ نفر). با اساتیدی مانند دکتر رضایی، دکتر رستگار فاطمی یا دکتر وکیلی صحبت کنید، موضوع را توافق کنید و مطمئن شوید ظرفیت استاد پر نباشد.`
+    },
+    2: {
+      badge: `گام ۰۲ از ۰۷`,
+      title: `نگارش فرم ۷ تا ۸ صفحه‌ای پروپوزال`,
+      actor: `دانشجو (با آموزش درس روش تحقیق)`,
+      timing: `حین ترم ۳`,
+      desc: `پروپوزال دارای فرم استاندارد ۷ تا ۸ صفحه‌ای شامل کلمات کلیدی، بیان مسئله، ادبیات موضوع، فرضیه‌ها، سؤالات تحقیق، منابع و زمان‌بندی کار است. اصول نگارش آن در درس روش تحقیق (ترم ۲) با نوشتن یک پروپوزال آزمایشی تمرین می‌شود.`
+    },
+    3: {
+      badge: `گام ۰۳ از ۰۷`,
+      title: `ثبت‌نام در پژوهشیار و تأیید استاد توسط مدیر گروه`,
+      actor: `دانشجو + مدیر گروه (دکتر رضایی)`,
+      timing: `ترم ۳`,
+      desc: `ثبت‌نام در سامانه پژوهشیار انجام می‌شود و استاد راهنمای مورد نظر را انتخاب می‌کنید. مدیر گروه باید صلاحیت و ظرفیت اخذ پایان‌نامه با آن استاد را در سیستم تأیید کند.`
+    },
+    4: {
+      badge: `گام ۰۴ از ۰۷`,
+      title: `بارگذاری فایل پروپوزال و تأیید اولیه استاد راهنما`,
+      actor: `دانشجو + استاد راهنما`,
+      timing: `اواسط تا اواخر ترم ۳`,
+      desc: `فایل پروپوزال در سامانه پژوهشیار آپلود می‌شود و ابتدا باید به تأیید استاد راهنما برسد تا به جریان بررسی گروه ارسال شود.`
+    },
+    5: {
+      badge: `گام ۰۵ از ۰۷`,
+      title: `بررسی در شورای گروه (داوری حدود ۶ استاد)`,
+      actor: `شورای گروه کامپیوتر`,
+      timing: `حدود ۱ ماه (با اصلاحیه تا ۲ ماه)`,
+      desc: `مدیر گروه به تنهایی پروپوزال را تأیید نمی‌کند؛ پرونده به حدود ۶ استاد شورای گروه ارسال می‌شود و همه اساتید باید نظر دهند. این مرحله حدود یک ماه طول می‌کشد و در صورت برگشت برای اصلاح، یک چرخه یک‌ماهه دیگر تکرار می‌شود.`
+    },
+    6: {
+      badge: `گام ۰۶ از ۰۷`,
+      title: `تصویب نهایی و آغاز شمارش معکوس اجباری ۶ ماهه`,
+      actor: `سیستم پژوهشیار + دانشجو`,
+      timing: `ایده‌آل: بهمن یا اسفند قبل از ترم ۴`,
+      desc: `از تاریخ تصویب نهایی پروپوزال حداقل ۶ ماه باید بگذرد تا مجوز جلسه دفاع صادر شود. در این ۶ ماه کار پژوهشی، شبیه‌سازی، ارائه گزارش‌ها و تدوین فصل‌های پایان‌نامه انجام می‌شود.`
+    },
+    7: {
+      badge: `گام ۰۷ از ۰۷`,
+      title: `تعیین یک استاد داور و برگزاری جلسه دفاع`,
+      actor: `مدیر گروه + راهنما + ۱ داور`,
+      timing: `۱ تا ۲ هفته مانده به دفاع`,
+      desc: `مدیر گروه یک استاد داور متخصص تعیین می‌کند و پایان‌نامه پیش از جلسه به ایشان تحویل داده می‌شود. در جلسه دفاع ۲۰ دقیقه فرصت ارائه دارید، داور پرسش‌ها را مطرح می‌کند و نمره نهایی میانگین نمره استاد راهنما و استاد داور خواهد بود.`
+    }
+  };
+
+  function persistState() {
+    if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+      window.notebookAppApi.setAppState(appState).catch(function() {});
+    }
+  }
+
+  function syncRemedialFromSlider(val) {
+    const num = Math.max(0, Math.min(12, parseInt(val, 10) || 0));
+    const numEl = document.getElementById(`remedial-number`);
+    if (numEl) numEl.value = num;
+    appState.remedial = num;
+    renderCurriculum();
+    persistState();
+  }
+
+  function syncRemedialFromNumber(val) {
+    const num = Math.max(0, Math.min(12, parseInt(val, 10) || 0));
+    const sliderEl = document.getElementById(`remedial-slider`);
+    if (sliderEl) sliderEl.value = num;
+    appState.remedial = num;
+    renderCurriculum();
+    persistState();
+  }
+
+  function updateCurriculum() {
+    const degEl = document.getElementById(`bg-degree`);
+    const uniEl = document.getElementById(`bg-uni`);
+    if (!degEl || !uniEl) return;
+
+    const prevDegree = appState.degree;
+    appState.degree = degEl.value;
+    appState.uni = uniEl.value;
+
+    if (prevDegree !== appState.degree) {
+      let suggested = 0;
+      if (appState.degree === `cs_sci`) suggested = 3;
+      else if (appState.degree === `eng_sci`) suggested = 9;
+      else if (appState.degree === `other`) suggested = 12;
+      appState.remedial = suggested;
+      const sliderEl = document.getElementById(`remedial-slider`);
+      const numEl = document.getElementById(`remedial-number`);
+      if (sliderEl) sliderEl.value = suggested;
+      if (numEl) numEl.value = suggested;
+    }
+
+    renderCurriculum();
+    persistState();
+  }
+
+  function renderCurriculum() {
+    const rem = appState.remedial;
+    const total = 34 + rem;
+    const isStateUni = appState.uni === `state`;
+
+    const totalOut = document.getElementById(`total-credits-output`);
+    const remOut = document.getElementById(`remedial-credits-output`);
+    const vasayaOut = document.getElementById(`vasaya-status-output`);
+    const barCore = document.getElementById(`credit-bar-core`);
+    const barRes = document.getElementById(`credit-bar-research`);
+    const barRem = document.getElementById(`credit-bar-remedial`);
+    const grid = document.getElementById(`semester-plan-grid`);
+    const advice = document.getElementById(`curriculum-advice-box`);
+
+    if (totalOut) totalOut.textContent = String(total);
+    if (remOut) remOut.textContent = ` (شامل ${rem} واحد جبرانی تخصصی)`;
+
+    if (vasayaOut) {
+      if (isStateUni) {
+        vasayaOut.textContent = `الزام اخذ وصایا و قرآن (تا ترم ۳)`;
+        vasayaOut.className = `tag-chip tag-error`;
+      } else {
+        vasayaOut.textContent = `معاف از وصایا و قرآن (دانشگاه آزاد)`;
+        vasayaOut.className = `tag-chip tag-positive`;
+      }
+    }
+
+    if (barCore && barRes && barRem) {
+      const pCore = Math.round((24 / total) * 100);
+      const pRes = Math.round((10 / total) * 100);
+      const pRem = Math.max(0, 100 - pCore - pRes);
+      barCore.style.width = `${pCore}%`;
+      barRes.style.width = `${pRes}%`;
+      barRem.style.width = `${pRem}%`;
+      barRem.textContent = rem > 0 ? `${rem} جبرانی` : ``;
+    }
+
+    const remTerm1 = Math.min(rem, 3);
+    const remTerm2 = Math.min(Math.max(0, rem - 3), 6);
+    const remTerm3 = Math.max(0, rem - 9);
+
+    const t1Credits = 9 + remTerm1;
+    const t2Credits = 9 + 2 + remTerm2;
+    const t3Credits = 6 + 2 + remTerm3;
+    const t4Credits = 6;
+
+    if (grid) {
+      grid.innerHTML = `
+        <article class="term-card">
+          <div class="term-head">
+            <span class="term-name">ترم اول</span>
+            <span class="term-credits">${t1Credits} واحد</span>
+          </div>
+          <ul class="term-list">
+            <li>• ۳ درس ۳ واحدی تخصصی (۹ واحد ارائه شده)</li>
+            ${remTerm1 > 0 ? `<li>• ${remTerm1} واحد جبرانی پایه</li>` : ``}
+            <li>• بررسی چارت ۲ جدولی جدید</li>
+          </ul>
+        </article>
+        <article class="term-card">
+          <div class="term-head">
+            <span class="term-name">ترم دوم</span>
+            <span class="term-credits">${t2Credits} واحد</span>
+          </div>
+          <ul class="term-list">
+            <li>• ۳ درس ۳ واحدی (۹ واحد)</li>
+            <li>• <strong>روش تحقیق (۲ واحد)</strong> با دکتر رضایی (بدون اثر در معدل)</li>
+            ${remTerm2 > 0 ? `<li>• ${remTerm2} واحد جبرانی (سقف کل ترم ≤ ۱۴)</li>` : ``}
+            ${isStateUni ? `<li>• پیشنهاد: اخذ وصایا یا قرآن</li>` : ``}
+          </ul>
+        </article>
+        <article class="term-card" style="border-top: 3px solid var(--primary-container);">
+          <div class="term-head">
+            <span class="term-name">ترم سوم (حیاتی)</span>
+            <span class="term-credits">${t3Credits} واحد</span>
+          </div>
+          <ul class="term-list">
+            <li>• ۲ درس ۳ واحدی باقیمانده (۶ واحد)</li>
+            <li>• <strong>سمینار (۲ واحد)</strong> هم‌موضوع با پایان‌نامه (مؤثر در معدل)</li>
+            <li>• <strong>انتخاب استاد و تصویب پروپوزال در پژوهشیار</strong></li>
+            ${remTerm3 > 0 ? `<li>• تکمیل ${remTerm3} واحد جبرانی</li>` : ``}
+            ${isStateUni ? `<li>• آخرین مهلت یادآوری وصایا و قرآن به آقای حسن‌زاده</li>` : ``}
+          </ul>
+        </article>
+        <article class="term-card">
+          <div class="term-head">
+            <span class="term-name">ترم چهارم</span>
+            <span class="term-credits">${t4Credits} واحد</span>
+          </div>
+          <ul class="term-list">
+            <li>• <strong>پایان‌نامه (۶ واحد)</strong></li>
+            <li>• سپری شدن ۶ ماه از تصویب پروپوزال</li>
+            <li>• تعیین استاد داور و دفاع در تابستان بدون شهریه ترم ۵</li>
+          </ul>
+        </article>
+      `;
+    }
+
+    if (advice) {
+      let msg = `با این ترکیب، تمام دروس نظری و جبرانی تا پایان ترم سوم بسته می‌شود و اگر پروپوزال در بهمن یا اسفند ترم سوم تصویب شود، دفاع در تابستان ترم چهارم بدون هزینه اضافه انجام می‌گردد.`;
+      if (t2Credits > 14 || t3Credits > 14) {
+        msg = `تذکر سقف واحد: چون سقف هر ترم ۱۴ واحد است، در صورت تداخل یا بالا بودن جبرانی‌ها از ۱۴ واحد، بخشی از جبرانی‌ها باید با مشورت مدیر گروه بین ترم‌های ۱ تا ۳ توزیع شود.`;
+      }
+      advice.innerHTML = `<p class="prose"><strong>جمع‌بندی برنامه‌ریزی شما:</strong> ${msg}</p>`;
+    }
+  }
+
+  function selectThesisStep(stepNum) {
+    appState.thesisStep = stepNum;
+    const buttons = document.querySelectorAll(`.step-btn`);
+    buttons.forEach(function(btn) {
+      const s = parseInt(btn.getAttribute(`data-step`), 10);
+      if (s === stepNum) btn.classList.add(`active`);
+      else btn.classList.remove(`active`);
+    });
+
+    const data = THESIS_STEPS[stepNum];
+    const detailEl = document.getElementById(`thesis-step-detail`);
+    if (detailEl && data) {
+      detailEl.innerHTML = `
+        <div class="step-meta-row">
+          <span class="dossier-pill">${data.badge}</span>
+          <span class="tag-chip tag-teal">مسئول: ${data.actor}</span>
+          <span class="tag-chip">بازه زمانی: ${data.timing}</span>
+        </div>
+        <h4 class="panel-title">${data.title}</h4>
+        <p class="prose">${data.desc}</p>
+      `;
+    }
+    persistState();
+  }
+
+  function selectApprovalWindow(winKey) {
+    appState.approvalWindow = winKey;
+    const keys = [`esfand`, `farvardin`, `khordad`];
+    keys.forEach(function(k) {
+      const btn = document.getElementById(`win-${k}`);
+      if (btn) {
+        if (k === winKey) btn.classList.add(`active`);
+        else btn.classList.remove(`active`);
+      }
+    });
+
+    const months = [`بهمن`, `اسفند`, `فروردین`, `اردیبهشت`, `خرداد`, `تیر`, `مرداد`, `شهریور`, `مهر (ترم ۵)`];
+    let appIdx = 1;
+    if (winKey === `farvardin`) appIdx = 2;
+    else if (winKey === `khordad`) appIdx = 4;
+
+    const defenseIdx = appIdx + 6;
+    const visualEl = document.getElementById(`trap-timeline-visual`);
+    const verdictEl = document.getElementById(`trap-verdict-box`);
+
+    if (visualEl) {
+      visualEl.innerHTML = months.map(function(m, idx) {
+        let cls = `month-cell`;
+        let tag = `—`;
+        if (idx === appIdx) {
+          cls += ` approved`;
+          tag = `تصویب`;
+        } else if (idx > appIdx && idx < defenseIdx) {
+          cls += ` counting`;
+          tag = `ماه ${idx - appIdx}`;
+        } else if (idx === defenseIdx || (defenseIdx >= months.length && idx === months.length - 1)) {
+          if (winKey === `esfand`) {
+            cls += ` defense-ok`;
+            tag = `دفاع مجاز`;
+          } else {
+            cls += ` defense-trap`;
+            tag = `تاخیر ترم ۵`;
+          }
+        }
+        return `<div class="${cls}"><span>${m}</span><span class="mono-num">${tag}</span></div>`;
+      }).join(``);
+    }
+
+    if (verdictEl) {
+      if (winKey === `esfand`) {
+        verdictEl.innerHTML = `<div class="verdict-box ok"><strong>سناریوی طلایی (ترم ۴ بدون هزینه اضافه):</strong> تصویب پروپوزال در اسفند باعث می‌شود شمارش ۶ ماهه در شهریور تمام شود و در پایان تابستان ترم چهارم با خیال راحت دفاع کنید.</div>`;
+      } else if (winKey === `farvardin`) {
+        verdictEl.innerHTML = `<div class="verdict-box danger"><strong>تله ترم پنجم (مثال دقیق دکتر رضایی):</strong> اگر تازه در بهمن پایان‌نامه بگیرید و پروپوزال در فروردین تصویب شود، ۶ ماه بعد می‌شود مهرماه؛ یعنی مجبور به ثبت‌نام و پرداخت شهریه ثابت ترم پنجم خواهید شد!</div>`;
+      } else {
+        verdictEl.innerHTML = `<div class="verdict-box danger"><strong>اطاله سنگین پژوهش:</strong> تصویب در خرداد دفاع را به آذر/دی سال بعد (اواخر ترم ۵) می‌اندازد و خطر رهاشدگی پروژه را چند برابر می‌کند.</div>`;
+      }
+    }
+    persistState();
+  }
+
+  function applyGpaPreset(val) {
+    appState.gpa = val;
+    const slider = document.getElementById(`gpa-slider`);
+    const num = document.getElementById(`gpa-number`);
+    if (slider) slider.value = val;
+    if (num) num.value = val.toFixed(2);
+    updateGpaStatus();
+    persistState();
+  }
+
+  function syncGpaFromSlider(val) {
+    const parsed = Math.max(10, Math.min(20, parseFloat(val) || 14));
+    appState.gpa = parsed;
+    const num = document.getElementById(`gpa-number`);
+    if (num) num.value = parsed.toFixed(2);
+    updateGpaStatus();
+    persistState();
+  }
+
+  function syncGpaFromNumber(val) {
+    const parsed = Math.max(10, Math.min(20, parseFloat(val) || 14));
+    appState.gpa = parsed;
+    const slider = document.getElementById(`gpa-slider`);
+    if (slider) slider.value = parsed;
+    updateGpaStatus();
+    persistState();
+  }
+
+  function updateGpaStatus() {
+    const gpa = appState.gpa;
+    const marker = document.getElementById(`gpa-gauge-marker`);
+    const verdict = document.getElementById(`gpa-verdict-card`);
+    const recPanel = document.getElementById(`gpa-recovery-panel`);
+    const recResult = document.getElementById(`gpa-recovery-result`);
+    const countEl = document.getElementById(`retake-count`);
+    const targetEl = document.getElementById(`retake-target`);
+
+    if (marker) {
+      const pct = Math.max(2, Math.min(98, ((gpa - 10) / 10) * 100));
+      marker.style.right = `${pct}%`;
+      marker.textContent = gpa.toFixed(2);
+    }
+
+    if (verdict) {
+      if (gpa >= 14.0) {
+        verdict.className = `verdict-box ok`;
+        verdict.innerHTML = `
+          <span class="tag-chip tag-positive">مجاز به اخذ و دفاع از پایان‌نامه</span>
+          <p class="prose">معدل <bdi dir="ltr" class="mono-num">${gpa.toFixed(2)}</bdi> بالای حد نصاب ۱۴ است. از نظر معدل هیچ مانعی برای اخذ واحد پایان‌نامه و دفاع ندارید.</p>
+        `;
+      } else if (gpa >= 12.0) {
+        verdict.className = `verdict-box warn`;
+        verdict.innerHTML = `
+          <span class="tag-chip">وضعیت مشروطی — ممنوعیت اخذ پایان‌نامه</span>
+          <p class="prose">با وجود اینکه همه دروس بالای ۱۲ پاس شده‌اند، معدل کل <bdi dir="ltr" class="mono-num">${gpa.toFixed(2)}</bdi> زیر ۱۴ است. دانشگاه اجازه اخذ یا دفاع پایان‌نامه نمی‌دهد و باید چند درس با نمره بین ۱۲ تا ۱۴ را دوباره بگذرانید.</p>
+        `;
+      } else {
+        verdict.className = `verdict-box danger`;
+        verdict.innerHTML = `
+          <span class="tag-chip tag-error">زیر کف قبولی ۱۲ — بحران مشروطی</span>
+          <p class="prose">حداقل نمره قبولی هر درس در ارشد ۱۲ است. نمره زیر ۱۲ مردود محسوب می‌شود و معدل <bdi dir="ltr" class="mono-num">${gpa.toFixed(2)}</bdi> نیازمند جبران فوری در دروس تخصصی است.</p>
+        `;
+      }
+    }
+
+    if (recPanel && recResult && countEl && targetEl) {
+      if (gpa < 14.0) {
+        recPanel.style.display = `flex`;
+        const cnt = parseInt(countEl.value, 10) || 2;
+        const trg = parseFloat(targetEl.value) || 17;
+        appState.retakeCount = cnt;
+        appState.retakeTarget = trg;
+        const newGpa = ((gpa * 24) - (cnt * 3 * 12.5) + (cnt * 3 * trg)) / 24;
+        const capped = Math.min(20, newGpa);
+        const passed = capped >= 14.0;
+        recResult.textContent = `معدل تخمینی پس از جبران ${cnt} درس با نمره ${trg}: ${capped.toFixed(2)} — ${passed ? `عبور موفق از مرز ۱۴` : `هنوز زیر ۱۴ است؛ تعداد یا نمره هدف را افزایش دهید.`}`;
+      } else {
+        recPanel.style.display = `none`;
+      }
+    }
+  }
+
+  function filterPortals(cat) {
+    appState.portalFilter = cat;
+    const btns = document.querySelectorAll(`[data-filter]`);
+    btns.forEach(function(b) {
+      if (b.getAttribute(`data-filter`) === cat) b.classList.add(`active`);
+      else b.classList.remove(`active`);
+    });
+
+    const cards = document.querySelectorAll(`#portal-grid .portal-card`);
+    cards.forEach(function(c) {
+      const cCat = c.getAttribute(`data-category`);
+      if (cat === `all` || cCat === cat) c.classList.remove(`is-hidden`);
+      else c.classList.add(`is-hidden`);
+    });
+    persistState();
+  }
+
+  function copyEitaaHandle(btn) {
+    const handle = `@ceisa_h`;
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
+      navigator.clipboard.writeText(handle).catch(function() {});
+    }
+    btn.textContent = `شناسه @ceisa_h کپی شد`;
+    btn.classList.add(`active`);
+    setTimeout(function() {
+      btn.textContent = `کپی شناسه کانال`;
+      btn.classList.remove(`active`);
+    }, 2200);
+  }
+
+  function toggleChecklistItem(id, checked) {
+    appState.checklist[id] = Boolean(checked);
+    renderChecklist();
+    persistState();
+  }
+
+  function renderChecklist() {
+    let doneCount = 0;
+    Object.keys(appState.checklist).forEach(function(id) {
+      const isDone = Boolean(appState.checklist[id]);
+      if (isDone) doneCount += 1;
+      const labelEl = document.querySelector(`.check-item[data-check-id="${id}"]`);
+      if (labelEl) {
+        const cb = labelEl.querySelector(`input[type="checkbox"]`);
+        if (cb) cb.checked = isDone;
+        if (isDone) labelEl.classList.add(`done`);
+        else labelEl.classList.remove(`done`);
+      }
+    });
+
+    const txt = document.getElementById(`checklist-progress-text`);
+    const bar = document.getElementById(`checklist-progress-bar`);
+    if (txt) txt.textContent = `${doneCount} از ${TOTAL_CHECKLIST_ITEMS} اقدام تکمیل شده`;
+    if (bar) bar.style.width = `${Math.round((doneCount / TOTAL_CHECKLIST_ITEMS) * 100)}%`;
+  }
+
+  function resetChecklist(btn) {
+    if (btn.dataset.armed !== `true`) {
+      btn.dataset.armed = `true`;
+      btn.textContent = `برای تایید بازنشانی دوباره کلیک کنید`;
+      return;
+    }
+    btn.dataset.armed = `false`;
+    btn.textContent = `بازنشانی چک‌لیست`;
+    appState.checklist = { c1: false, c2: false, c3: false, c4: false, c5: false };
+    renderChecklist();
+    persistState();
+  }
+
+  function restoreFromState(saved) {
+    if (!saved || typeof saved !== `object`) return;
+    if (saved.degree) appState.degree = saved.degree;
+    if (saved.uni) appState.uni = saved.uni;
+    if (typeof saved.remedial === `number`) appState.remedial = saved.remedial;
+    if (typeof saved.thesisStep === `number`) appState.thesisStep = saved.thesisStep;
+    if (saved.approvalWindow) appState.approvalWindow = saved.approvalWindow;
+    if (typeof saved.gpa === `number`) appState.gpa = saved.gpa;
+    if (typeof saved.retakeCount === `number`) appState.retakeCount = saved.retakeCount;
+    if (typeof saved.retakeTarget === `number`) appState.retakeTarget = saved.retakeTarget;
+    if (saved.portalFilter) appState.portalFilter = saved.portalFilter;
+    if (saved.checklist && typeof saved.checklist === `object`) {
+      appState.checklist = Object.assign({}, appState.checklist, saved.checklist);
+    }
+
+    const degEl = document.getElementById(`bg-degree`);
+    const uniEl = document.getElementById(`bg-uni`);
+    const remSlider = document.getElementById(`remedial-slider`);
+    const remNum = document.getElementById(`remedial-number`);
+    const gpaSlider = document.getElementById(`gpa-slider`);
+    const gpaNum = document.getElementById(`gpa-number`);
+    const rCount = document.getElementById(`retake-count`);
+    const rTarget = document.getElementById(`retake-target`);
+
+    if (degEl) degEl.value = appState.degree;
+    if (uniEl) uniEl.value = appState.uni;
+    if (remSlider) remSlider.value = appState.remedial;
+    if (remNum) remNum.value = appState.remedial;
+    if (gpaSlider) gpaSlider.value = appState.gpa;
+    if (gpaNum) gpaNum.value = appState.gpa.toFixed(2);
+    if (rCount) rCount.value = String(appState.retakeCount);
+    if (rTarget) rTarget.value = String(appState.retakeTarget);
+  }
+
+  async function initArtifact() {
+    if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+      try {
+        const saved = await window.notebookAppApi.getAppState();
+        if (saved) restoreFromState(saved);
+      } catch (e) {}
+    }
+
+    renderCurriculum();
+    selectThesisStep(appState.thesisStep);
+    selectApprovalWindow(appState.approvalWindow);
+    updateGpaStatus();
+    filterPortals(appState.portalFilter);
+    renderChecklist();
+
+    if (window.lucide && typeof window.lucide.createIcons === `function`) {
+      window.lucide.createIcons();
+    }
+
+    if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+      window.notebookAppApi.notifyAppReady();
+    }
+  }
+
+  document.addEventListener(`DOMContentLoaded`, initArtifact);
+</script>
+</body>
+</html>
