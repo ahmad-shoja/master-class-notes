@@ -43,8 +43,7 @@
 }
 
 .note-toc .toc-link:hover,
-.note-toc .toc-link.active,
-.note-toc .toc-link.is-active {
+.note-toc .toc-link[aria-current="location"] {
   background: #f2b705;
   color: #17181a;
 }

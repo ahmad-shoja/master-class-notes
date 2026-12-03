@@ -244,10 +244,6 @@ button, input, select, textarea { font-family: inherit; }
   background: var(--surface-container);
   color: var(--on-surface);
 }
-.toc-link.active {
-  background: var(--primary);
-  color: var(--on-primary);
-}
 .toc-link .index-num {
   font-family: var(--font-mono);
   font-size: 0.75rem;
@@ -651,6 +647,7 @@ button, input, select, textarea { font-family: inherit; }
 }
 </style>
   <link rel="stylesheet" href="../../session-note.css">
+  <script src="../../session-note.js" defer></script>
 </head>
 <body>
   <div class="note-masthead">
@@ -660,7 +657,7 @@ button, input, select, textarea { font-family: inherit; }
   </div>
   <nav class="note-toc" aria-label="فهرست مطالب">
     <div class="note-toc-list">
-      <a href="#foundations" class="toc-link active">۱. مهندسی نیاز و تحلیل</a>
+      <a href="#foundations" class="toc-link">۱. مهندسی نیاز و تحلیل</a>
       <a href="#feasibility" class="toc-link">۲. امکان‌سنجی و سیاست</a>
       <a href="#nfr" class="toc-link">۳. نیازمندی‌های غیرعملکردی</a>
       <a href="#economics" class="toc-link">۴. اقتصاد و قفل‌شدگی</a>
@@ -1537,26 +1534,6 @@ function renderEco() {
   }
 }
 
-// 7. Sticky TOC active highlight on scroll
-function initScrollSpy() {
-  var links = document.querySelectorAll('.toc-link');
-  var sections = document.querySelectorAll('.lecture-section');
-  if (!links.length || !sections.length || !('IntersectionObserver' in window)) return;
-
-  var observer = new IntersectionObserver(function(entries) {
-    entries.forEach(function(entry) {
-      if (entry.isIntersecting) {
-        var id = entry.target.getAttribute('id');
-        links.forEach(function(link) {
-          link.classList.toggle('active', link.getAttribute('href') === '#' + id);
-        });
-      }
-    });
-  }, { rootMargin: '-25% 0px -65% 0px' });
-
-  sections.forEach(function(sec) { observer.observe(sec); });
-}
-
 // Boot
 document.addEventListener('DOMContentLoaded', function() {
   initMciChart();
@@ -1564,7 +1541,6 @@ document.addEventListener('DOMContentLoaded', function() {
   calculateROI();
   updatePerfLab();
   renderEco();
-  initScrollSpy();
 });
 </script>
 </body>

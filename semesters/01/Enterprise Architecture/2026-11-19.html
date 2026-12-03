@@ -263,10 +263,6 @@
       color: var(--on-surface);
     }
 
-    .toc-link.is-active {
-      background-color: var(--primary);
-      color: var(--on-primary);
-    }
 
     .toc-num {
       font-family: var(--font-mono-ltr);
@@ -897,6 +893,7 @@
     }
   </style>
   <link rel="stylesheet" href="../../session-note.css">
+  <script src="../../session-note.js" defer></script>
 </head>
 <body>
   <div class="note-masthead">
@@ -906,7 +903,7 @@
   </div>
   <nav class="note-toc" aria-label="فهرست مطالب">
     <div class="note-toc-list">
-      <a href="#alignment" class="toc-link is-active">۱. چارچوب درس</a>
+      <a href="#alignment" class="toc-link">۱. چارچوب درس</a>
       <a href="#definitions" class="toc-link">۲. تعاریف بنیادین</a>
       <a href="#vmodel" class="toc-link">۳. مدل V و تصمیم‌گیری</a>
       <a href="#perspectives" class="toc-link">۴. نگرش کلان و ۵ عینک</a>
@@ -917,7 +914,7 @@
   </nav>
 
 
-  <div class="editorial-shell">
+  <main class="editorial-shell">
     <header class="dossier-header">
       <div class="dossier-bar">
         <div class="dossier-bar-start">
@@ -939,11 +936,7 @@
         <span class="tag-chip tag-chip--teal">طرح اجرایی | <bdi dir="ltr">Implementation Plan</bdi></span>
       </div>
     </header>
-  </div>
 
-  
-
-  <main class="editorial-shell">
     <div class="page-grid">
 
       <!-- KPI & Metric Summary Grid -->
@@ -1736,32 +1729,6 @@
       `;
     }
 
-    function initTocObserver() {
-      const links = document.querySelectorAll('.toc-link');
-      const sections = document.querySelectorAll('.narrative-section');
-      if (!links.length || !sections.length || !('IntersectionObserver' in window)) return;
-
-      const observer = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            const id = entry.target.getAttribute('id');
-            links.forEach(function (link) {
-              const href = link.getAttribute('href');
-              if (href === '#' + id) {
-                link.classList.add('is-active');
-              } else {
-                link.classList.remove('is-active');
-              }
-            });
-          }
-        });
-      }, { rootMargin: '-25% 0px -60% 0px', threshold: 0.05 });
-
-      sections.forEach(function (sec) {
-        observer.observe(sec);
-      });
-    }
-
     document.addEventListener('DOMContentLoaded', function () {
       const firstScenarioBtn = document.querySelector('#vmodel-simulator .btn-tab');
       selectScenario(0, firstScenarioBtn);
@@ -1773,7 +1740,6 @@
       selectLens(0, firstLensBtn);
 
       evaluateCriteria();
-      initTocObserver();
     });
   </script>
 </body>

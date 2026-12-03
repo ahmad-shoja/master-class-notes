@@ -145,10 +145,6 @@
       background-color: var(--surface-container);
       color: var(--secondary);
     }
-    .toc-link.active {
-      background-color: var(--primary-container);
-      color: var(--on-primary-container);
-    }
     /* Dossier Section Bar & Pills */
     .dossier-bar {
       display: flex;
@@ -856,16 +852,13 @@
     .quiz-feedback.ok { background: var(--positive-bg); color: var(--positive); }
     .quiz-feedback.err { background: var(--error-bg); color: var(--error); }
 
-    .quiz-summary-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-md);
-      background: var(--surface-container);
-      border-top: var(--section-rule);
-      padding: var(--space-md) var(--space-lg);
-      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    .quiz-review summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    .quiz-review #quiz-container {
+      margin-block-start: var(--space-sm);
     }
 
     /* Footer */
@@ -921,6 +914,7 @@
     }
   </style>
   <link rel="stylesheet" href="../../session-note.css">
+  <script src="../../session-note.js" defer></script>
 </head>
 <body>
   <div class="note-masthead">
@@ -930,7 +924,7 @@
   </div>
   <nav class="note-toc" aria-label="فهرست مطالب">
     <div class="note-toc-list">
-      <a href="#overview" class="toc-link active">۱. نمای کلی</a>
+      <a href="#overview" class="toc-link">۱. نمای کلی</a>
       <a href="#foundations" class="toc-link">۲. الگو و سبک</a>
       <a href="#islands" class="toc-link">۳. جزایر اپلیکیشن</a>
       <a href="#styles" class="toc-link">۴. ۴ سبک یکپارچه‌سازی</a>
@@ -1451,17 +1445,10 @@
       </div>
 
       <h2 class="section-heading">ارزیابی تسلط بر مباحث یکپارچه‌سازی</h2>
-      <p class="section-lede">پاسخ‌های شما به صورت خودکار ذخیره می‌شوند تا در مراجعه‌های بعدی نیز وضعیت آمادگی خود را مشاهده کنید.</p>
-
-      <div id="quiz-container"></div>
-
-      <div class="quiz-summary-bar">
-        <div>
-          <strong>امتیاز فعلی شما:</strong>
-          <span id="quiz-score-text" style="color: var(--secondary); font-weight: 700;">۰ از ۵ پرسش</span>
-        </div>
-        <span class="dossier-meta" id="quiz-status-msg">برای ثبت پاسخ، روی یکی از گزینه‌های هر پرسش کلیک کنید.</span>
-      </div>
+      <details class="quiz-review">
+        <summary>شروع خودآزمایی</summary>
+        <div id="quiz-container"></div>
+      </details>
 
       <div class="section-footer">
         <span class="dossier-meta">پایان جزوه جلسه ۱ — آماده برای ادامه الگوهای کانال در جلسه بعد</span>
@@ -1479,7 +1466,6 @@
   <script>
     // --- Persistent Application State ---
     var appState = {
-      quizAnswers: {},
       selectedCase: `azad`,
       selectedStyle: `file`,
       esbScenario: `sabt`,
@@ -1815,6 +1801,7 @@
       ]
     };
 
+    var quizAnswers = {};
     var quizData = [
       {
         id: `q1`,
@@ -1892,7 +1879,6 @@
         if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
           var saved = await window.notebookAppApi.getAppState();
           if (saved && typeof saved === `object`) {
-            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
             if (typeof saved.selectedCase === `string` && caseStudies[saved.selectedCase]) appState.selectedCase = saved.selectedCase;
             if (typeof saved.selectedStyle === `string` && integrationStyles[saved.selectedStyle]) appState.selectedStyle = saved.selectedStyle;
             if (typeof saved.esbScenario === `string` && esbScenarios[saved.esbScenario]) appState.esbScenario = saved.esbScenario;
@@ -2118,25 +2104,17 @@
 
     // --- Quiz Renderer & Handler ---
     function selectQuizOption(qId, optIdx) {
-      appState.quizAnswers[qId] = optIdx;
+      quizAnswers[qId] = optIdx;
       renderQuiz();
-      saveAppState();
     }
 
     function renderQuiz() {
       var container = document.getElementById(`quiz-container`);
       if (!container) return;
 
-      var correctCount = 0;
-      var answeredCount = 0;
-
       var html = quizData.map(function (q) {
-        var chosen = appState.quizAnswers[q.id];
+        var chosen = quizAnswers[q.id];
         var hasAnswered = typeof chosen === `number`;
-        if (hasAnswered) {
-          answeredCount += 1;
-          if (chosen === q.correctIdx) correctCount += 1;
-        }
 
         var optionsHtml = q.options.map(function (optText, idx) {
           var cls = `quiz-opt`;
@@ -2168,42 +2146,6 @@
       }).join(``);
 
       container.innerHTML = html;
-
-      var scoreEl = document.getElementById(`quiz-score-text`);
-      var statusEl = document.getElementById(`quiz-status-msg`);
-      if (scoreEl) {
-        scoreEl.textContent = toPersianDigits(correctCount) + ` از ` + toPersianDigits(quizData.length) + ` پرسش`;
-      }
-      if (statusEl) {
-        if (answeredCount === 0) {
-          statusEl.textContent = `برای ثبت پاسخ، روی یکی از گزینه‌های هر پرسش کلیک کنید.`;
-        } else if (answeredCount < quizData.length) {
-          statusEl.textContent = toPersianDigits(answeredCount) + ` پرسش پاسخ داده شده است.`;
-        } else {
-          statusEl.textContent = `تمام پرسش‌ها پاسخ داده شدند!`;
-        }
-      }
-    }
-
-    // --- Scroll Spy for TOC ---
-    function initScrollSpy() {
-      var sections = document.querySelectorAll(`header[id], section[id]`);
-      var links = document.querySelectorAll(`.toc-link`);
-      if (!(`IntersectionObserver` in window)) return;
-
-      var observer = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            var id = entry.target.getAttribute(`id`);
-            links.forEach(function (link) {
-              var href = link.getAttribute(`href`);
-              link.classList.toggle(`active`, href === `#` + id);
-            });
-          }
-        });
-      }, { rootMargin: `-25% 0px -65% 0px` });
-
-      sections.forEach(function (sec) { observer.observe(sec); });
     }
 
     function toPersianDigits(n) {
@@ -2238,9 +2180,6 @@
 
       // Render Quiz
       renderQuiz();
-
-      // Scroll Spy
-      initScrollSpy();
 
       // Render Lucide Icons
       if (window.lucide && typeof window.lucide.createIcons === `function`) {
