@@ -1,0 +1,2249 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>جلسه ۴ — پرونده مهندسی نیازمندی‌ها: پرسشنامه، مصاحبه و زبان بدن</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;600;700&family=Vazirmatn:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing / Editorial Warm Paper Palette */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --border-subtle: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --on-secondary: #ffffff;
+      --secondary-soft: #e6eff2;
+      --tertiary: #785008;
+      --tag-bg: #f5e6c4;
+      --error: #b42318;
+      --error-bg: #fbeae8;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts (Persian first, Latin & Mono paired) */
+      --font-headline: 'Noto Naskh Arabic', 'Source Serif 4', serif;
+      --font-body: 'Vazirmatn', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Vazirmatn', 'Geist Mono', monospace;
+      --font-mono-ltr: 'Geist Mono', 'Vazirmatn', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+      --badge-radius: 2px;
+
+      /* Effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --heading-tracking: 0;
+      --label-tracking: 0;
+      --ltr-label-tracking: 0.06em;
+
+      /* 3. Shared semantic & scale tokens */
+      --positive: #2b6e52;
+      --positive-bg: #e7f3ed;
+      --warning: #8f5400;
+      --warning-bg: #fdf2d6;
+      --focus: #1f4e5f;
+
+      /* Type Scale (Narrative) */
+      --display-size: clamp(2rem, 1.4rem + 2.4vw, 3.15rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.05rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing Scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.72;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      margin: 0;
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      letter-spacing: var(--heading-tracking);
+    }
+    p { margin: 0 0 var(--space-md) 0; max-width: 72ch; }
+    p:last-child { margin-bottom: 0; }
+    ul, ol { margin: 0; padding-inline-start: var(--space-lg); }
+    li + li { margin-top: var(--space-xs); }
+
+    .ltr-inline {
+      font-family: var(--font-mono-ltr);
+      font-size: 0.9em;
+      direction: ltr;
+      unicode-bidi: isolate;
+      letter-spacing: 0;
+    }
+
+    /* Dossier Section Bars & Pills */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      line-height: 1.4;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .dossier-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .dossier-tag {
+      display: inline-flex;
+      align-items: center;
+      background: var(--tag-bg);
+      color: var(--tertiary);
+      font-family: var(--font-mono-ltr);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      direction: ltr;
+      unicode-bidi: isolate;
+      line-height: 1.3;
+    }
+
+    /* Masthead */
+    .masthead {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-md);
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.24;
+      color: var(--on-surface);
+      margin-bottom: var(--space-sm);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.6;
+      color: var(--secondary);
+      max-width: 68ch;
+      margin-bottom: var(--space-lg);
+    }
+
+    /* KPI Summary Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .kpi-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-top: 3px solid var(--secondary);
+    }
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .index-num {
+      font-family: var(--font-mono-ltr);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      direction: ltr;
+      display: inline-block;
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.5rem, 1.25rem + 0.9vw, 2rem);
+      line-height: 1.2;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-label {
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+
+    /* Section Headings */
+    .section-block {
+      scroll-margin-top: 5.5rem;
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: var(--space-xs);
+    }
+    .section-deck {
+      font-weight: 600;
+      color: var(--secondary);
+      font-size: var(--subhead-size);
+      line-height: 1.55;
+      margin-bottom: var(--space-lg);
+      max-width: 68ch;
+    }
+    .subsection-title {
+      font-family: var(--font-headline);
+      font-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.45rem);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Adaptive Layouts & Container Queries */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .two-col-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .two-col-equal {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .card-wrapper { container-type: inline-size; }
+    @container (min-width: 440px) {
+      .card-inner-split {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+    }
+    @container (max-width: 439px) {
+      .card-inner-split {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+    }
+
+    /* Callout Payload Cards & Sidebars */
+    .callout-card {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-inline-start: 4px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .callout-card.gold-accent {
+      border-inline-start-color: var(--primary-container);
+    }
+    .callout-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .callout-badge {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+    .callout-badge.gold {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .callout-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--on-surface);
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+
+    /* Stepper / 7 Methods Progression */
+    .methods-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .method-step {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .method-step.is-focus {
+      border-color: var(--secondary);
+      border-width: 1.5px;
+      background: var(--secondary-soft);
+    }
+    .method-step.is-next {
+      border-style: dashed;
+      background: var(--surface-container);
+    }
+    .method-step-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--on-surface);
+    }
+    .method-step-desc {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+    }
+
+    /* Pros & Cons Panels */
+    .pros-card {
+      border-top: 3px solid var(--positive);
+    }
+    .cons-card {
+      border-top: 3px solid var(--error);
+    }
+    .bullet-list {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .bullet-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm);
+      background: var(--background);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+    }
+    .bullet-icon {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+    }
+    .bullet-icon.pos { color: var(--positive); }
+    .bullet-icon.neg { color: var(--error); }
+    .bullet-icon.teal { color: var(--secondary); }
+
+    /* Interactive Tabs & Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--surface-container);
+    }
+    .btn:active {
+      transform: translateY(1px);
+    }
+    .btn.primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn.primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn.tab-active {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+    }
+    .btn.gold-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--outline);
+    }
+    .btn.danger-armed {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table.dossier-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+      min-width: 620px;
+    }
+    .dossier-table thead th {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: var(--space-md);
+      border-bottom: var(--section-rule);
+    }
+    .dossier-table tbody td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      font-size: 0.9375rem;
+      line-height: 1.65;
+    }
+    .dossier-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .dossier-table tbody tr:hover {
+      background: var(--background);
+    }
+    .row-criterion {
+      font-weight: 700;
+      color: var(--secondary);
+      white-space: nowrap;
+    }
+    .badge-inline {
+      display: inline-block;
+      padding: 2px var(--space-sm);
+      border-radius: var(--badge-radius);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .badge-pos { background: var(--positive-bg); color: var(--positive); }
+    .badge-warn { background: var(--warning-bg); color: var(--warning); }
+    .badge-neg { background: var(--error-bg); color: var(--error); }
+
+    /* Interview Guide Mock Form Card */
+    .guide-sheet {
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+    .guide-sheet-head {
+      background: var(--surface-container);
+      padding: var(--space-md) var(--space-lg);
+      border-bottom: var(--section-rule);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .guide-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+      padding: var(--space-md) var(--space-lg);
+      border-bottom: 1px solid var(--outline-variant);
+      background: var(--background);
+      font-size: 0.875rem;
+    }
+    .guide-meta-item strong {
+      color: var(--secondary);
+      margin-inline-end: var(--space-xs);
+    }
+    .guide-questions {
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .guide-q-row {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+      padding-bottom: var(--space-md);
+      border-bottom: 1px dashed var(--outline-variant);
+    }
+    .guide-q-row:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+    .time-chip {
+      background: var(--tag-bg);
+      color: var(--tertiary);
+      font-family: var(--font-mono-ltr);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      direction: ltr;
+      white-space: nowrap;
+    }
+
+    /* Scenario Clinic */
+    .clinic-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .scenario-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .scenario-btn {
+      width: 100%;
+      text-align: right;
+      justify-content: flex-start;
+      padding: var(--space-md);
+      border-radius: var(--rounded-lg);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .scenario-btn.active {
+      background: var(--secondary-soft);
+      border-color: var(--secondary);
+      box-shadow: inset -4px 0 0 var(--secondary);
+    }
+    .diagnosis-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--primary-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .diagnosis-block {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      margin-top: var(--space-md);
+    }
+    .diagnosis-block.fault {
+      background: var(--error-bg);
+      border-inline-start: 3px solid var(--error);
+    }
+    .diagnosis-block.fix {
+      background: var(--positive-bg);
+      border-inline-start: 3px solid var(--positive);
+    }
+
+    /* Method Advisor Controls */
+    .advisor-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+    .field-select {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .advisor-result {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    /* Proxemics / Spatial Zones Diagram */
+    .proxemics-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .svg-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      min-height: 320px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .zone-diagram-scroll { direction: ltr; overflow-x: auto; }
+    .zone-svg {
+      min-width: 520px;
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .zone-ring {
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out), stroke-width var(--dur-short) var(--ease-out);
+    }
+    .zone-ring:hover {
+      opacity: 0.92;
+    }
+
+    /* Quiz & Checklist */
+    .quiz-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .quiz-option {
+      width: 100%;
+      text-align: right;
+      justify-content: flex-start;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .quiz-option:hover {
+      background: var(--surface-container);
+    }
+    .quiz-option.selected-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 700;
+    }
+    .quiz-option.selected-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+      font-weight: 700;
+    }
+    .quiz-feedback {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      display: none;
+    }
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.ok { background: var(--positive-bg); color: var(--positive); }
+    .quiz-feedback.err { background: var(--error-bg); color: var(--error); }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .checklist-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .checklist-item.done {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+    }
+    .checklist-item.done .check-text {
+      text-decoration: line-through;
+      color: var(--on-surface-variant);
+    }
+
+    /* Status & Empty/Reset Bar */
+    .status-banner {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      border: 1px solid var(--outline-variant);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Footer */
+    .dossier-footer {
+      max-width: 1180px;
+      margin: 0 auto var(--space-xl);
+      padding: var(--space-lg);
+      border-top: var(--section-rule);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    @media (max-width: 860px) {
+      .two-col-asymmetric,
+      .two-col-equal,
+      .clinic-grid,
+      .proxemics-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .masthead,
+      .page-grid,
+      .dossier-footer {
+        padding-inline: var(--space-md);
+      }
+      .page-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-lg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="../../session-note.css">
+  <script src="../../session-note.js" defer></script>
+</head>
+<body>
+
+  <div class="note-masthead">
+    <a href="index.html">فهرست جلسات</a>
+    <span>مهندسی نیازمندی‌ها</span>
+    <time datetime="2026-12-10">پنجشنبه، ۱۹ آذر ۱۴۰۵ (۱۰ دسامبر ۲۰۲۶)</time>
+  </div>
+  <nav class="note-toc" aria-label="فهرست مطالب">
+    <div class="note-toc-list">
+      <a href="#sec-framework" class="toc-link">۱. روش‌های کشف</a>
+      <a href="#sec-questionnaire" class="toc-link">۲. پرسشنامه</a>
+      <a href="#sec-interview" class="toc-link">۳. مصاحبه</a>
+      <a href="#sec-comparison" class="toc-link">۴. مقایسه روش‌ها</a>
+      <a href="#sec-communication" class="toc-link">۵. گوش‌دادن و زبان بدن</a>
+      <a href="#sec-practice" class="toc-link">۶. آزمونک و چک‌لیست</a>
+    </div>
+  </nav>
+
+
+  <!-- MASTHEAD (static header per design foundation) -->
+  <main>
+  <header class="masthead">
+    <div class="dossier-bar">
+      <div class="dossier-bar-group">
+        <span class="dossier-pill">پرونده آموزشی · مهندسی نیازمندی‌ها</span>
+        <span class="dossier-meta">جلسه ۴ — ادامه از اسلاید ۳۴</span>
+      </div>
+      <div class="dossier-tags">
+        <span class="dossier-tag">Fact-Finding</span>
+        <span class="dossier-tag">Questionnaire</span>
+        <span class="dossier-tag">Interviewing</span>
+        <span class="dossier-tag">Body Language</span>
+      </div>
+    </div>
+
+    <h1 class="title">روش‌های کشف نیازمندی‌ها: از طراحی پرسشنامه تا هنر مصاحبه و زبان بدن</h1>
+    <p class="standfirst">
+      چکیده جامع و تعاملی جلسه ۴ درس مهندسی نیازمندی‌ها؛ شامل چارچوب هفت روش کشف حقیقت، اصول طراحی پرسشنامه و پرسشنامه‌های استاندارد معماری نرم‌افزار، مهندسی مصاحبه، خطاهای میدانی و مناطق فضایی ارتباطات غیرکلامی.
+    </p>
+
+    <!-- KPI Summary Metric Cards -->
+    <div class="kpi-grid">
+      <article class="figure-card kpi-card">
+        <div class="kpi-top">
+          <span class="index-num">01</span>
+        </div>
+        <div class="kpi-value">۷ روش کشف حقیقت</div>
+        <div class="kpi-label">از نمونه‌برداری مستندات و بررسی وب‌سایت تا پرسشنامه، مصاحبه و نمونه‌سازی اکتشافی</div>
+      </article>
+
+      <article class="figure-card kpi-card">
+        <div class="kpi-top">
+          <span class="index-num">02</span>
+        </div>
+        <div class="kpi-value">۴ زیرنوع سؤالات بسته</div>
+        <div class="kpi-label">چندانتخابی، نسبی/رتبه‌بندی، درجه‌بندی (<bdi dir="ltr">1–5</bdi> / طیف لیکرت) و بله/خیر</div>
+      </article>
+
+      <article class="figure-card kpi-card">
+        <div class="kpi-top">
+          <span class="index-num">03</span>
+        </div>
+        <div class="kpi-value">۲۸ + ۳ پرسش استاندارد</div>
+        <div class="kpi-label">مبتنی بر تاکتیک‌های کیفیت معماری نرم‌افزار برای قابلیت دسترسی و همکاری</div>
+      </article>
+
+      <article class="figure-card kpi-card">
+        <div class="kpi-top">
+          <span class="index-num">04</span>
+        </div>
+        <div class="kpi-value">۴ منطقه فضایی</div>
+        <div class="kpi-label">مدیریت فاصله فیزیکی در مصاحبه از زیر <bdi dir="ltr">45 cm</bdi> تا بیش از <bdi dir="ltr">350 cm</bdi></div>
+      </article>
+    </div>
+  </header>
+
+  <div class="page-grid">
+
+    <!-- SECTION 00: FRAMEWORK & CLASS CONTEXT -->
+    <section id="sec-framework" class="section-block">
+      <div class="dossier-bar">
+        <div class="dossier-bar-group">
+          <span class="dossier-pill">بخش ۰۰ · چارچوب کلی</span>
+          <span class="dossier-meta">هفت روش کشف نیازمندی و آماده‌سازی پیش از جلسه نخست</span>
+        </div>
+        <div class="dossier-tags">
+          <span class="dossier-tag">Stakeholders</span>
+          <span class="dossier-tag">Site Observation</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">پیش از نشستن روبه‌روی کارفرما، سازمان را از روی مستندات و وب‌سایت بشناسید</h2>
+      <p class="section-deck">
+        کشف حقیقت (<bdi dir="ltr">Fact-Finding</bdi>) به معنای استخراج دقیق نیازهای مشتری، سفارش‌دهنده و ذی‌نفعان سامانه است. پیش از آغاز مبحث پرسشنامه از اسلاید ۳۴، سه گام نخست زمینه آشنایی تحلیل‌گر با ادبیات سازمان را فراهم می‌کنند.
+      </p>
+
+      <div class="methods-strip">
+        <article class="method-step">
+          <span class="index-num">۰۱</span>
+          <div class="method-step-title">بررسی مستندات، فرم‌ها و پایگاه‌داده‌ها</div>
+          <div class="method-step-desc">تحلیل مدارک کاغذی، فرم‌های جاری و ساختار دیتابیس‌های موجود سازمان (در صورت دسترسی اولیه).</div>
+        </article>
+        <article class="method-step">
+          <span class="index-num">۰۲</span>
+          <div class="method-step-title">تحقیق و بررسی وب‌سایت سازمان</div>
+          <div class="method-step-desc">پیش از جلسه اول و در نبود مستندات: استخراج چارت سازمانی، سخنگو، مدیر <bdi dir="ltr">IT</bdi> و شرح وظایف واحدها برای غریبه‌نبودن با مفاهیم.</div>
+        </article>
+        <article class="method-step">
+          <span class="index-num">۰۳</span>
+          <div class="method-step-title">مشاهده محل کار</div>
+          <div class="method-step-desc">حضور فیزیکی در محیط سازمان، رصد بخش‌های مختلف، افراد، شرح وظایف واقعی و خدمت ارائه‌شده توسط هر کارشناس.</div>
+        </article>
+        <article class="method-step is-focus">
+          <span class="index-num">۰۴ · محور جلسه</span>
+          <div class="method-step-title">پرسشنامه</div>
+          <div class="method-step-desc">مستند ساختاریافته برای دریافت سریع نظرات و اطلاعات از تعداد بالای ذی‌نفعان با کمترین هزینه جلسه.</div>
+        </article>
+        <article class="method-step is-focus">
+          <span class="index-num">۰۵ · محور جلسه</span>
+          <div class="method-step-title">مصاحبه</div>
+          <div class="method-step-desc">مهم‌ترین و پراستفاده‌ترین روش کشف حقیقت از طریق تعامل رو در رو، کنکاش عمیق و بهره‌گیری از زبان بدن.</div>
+        </article>
+        <article class="method-step is-next">
+          <span class="index-num">گام آتی</span>
+          <div class="method-step-title">نمونه‌سازی اکتشافی</div>
+          <div class="method-step-desc"><bdi dir="ltr">Exploratory Prototyping</bdi> — سرفصل بعدی درس پس از پایان مبحث زبان بدن و مناطق فضایی.</div>
+        </article>
+      </div>
+
+      <aside class="callout-card gold-accent">
+        <div class="callout-header">
+          <span class="callout-badge gold">حاشیه اجرایی کلاس</span>
+          <h3 class="callout-title">هماهنگی‌های سامانه وادانا، درس معماری سازمانی و تمرین پژوهشی</h3>
+        </div>
+        <p>
+          در ابتدای جلسه نکات اجرایی دوره مرور شد: فایل <bdi dir="ltr">PDF</bdi> اسلایدها پیش‌تر در گروه بارگذاری شده است، اما فایل صوتی و تصویری ضبط‌شده جلسات به صورت خودکار و معمولاً با <strong>یک روز تأخیر</strong> توسط سامانه وادانا در دسترس قرار می‌گیرد. همچنین کلاس جبرانی معماری سازمانی (به‌دلیل مشکل قطعی برق و تجمیع دانشجویان ترم‌های قبل) برای ساعت ۱۲:۳۰ هماهنگ شد و درباره تمرین پژوهشی (تحلیل مقالات مجلات معتبر وزارتین و دانشگاه آزاد) تأکید گردید دانشجویان ویس‌های راهنما را در گروه پژوهشی به‌دقت دنبال کنند.
+        </p>
+      </aside>
+    </section>
+
+    <!-- SECTION 01: QUESTIONNAIRES -->
+    <section id="sec-questionnaire" class="section-block">
+      <div class="dossier-bar">
+        <div class="dossier-bar-group">
+          <span class="dossier-pill">بخش ۰۱ · پرسشنامه</span>
+          <span class="dossier-meta">از اسلاید ۳۴ — ابزار سرعت و مقیاس در مهندسی نیازمندی‌ها</span>
+        </div>
+        <div class="dossier-tags">
+          <span class="dossier-tag">Open-ended</span>
+          <span class="dossier-tag">Closed-ended</span>
+          <span class="dossier-tag">Alpha / Beta Test</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">پرسشنامه سرعت جمع‌آوری اطلاعات را افزایش می‌دهد، اما بدون جلسه توجیهی و پیگیری ناقص می‌ماند</h2>
+      <p class="section-deck">
+        پرسشنامه‌ها مستنداتی با هدف مشخص هستند که به تحلیل‌گر اجازه می‌دهند اطلاعات و نظرات را از میان پاسخ‌های ذی‌نفعان جمع‌آوری کند. وقتی باید ۱۰ سؤال را از ۲۰ نفر پرسید، برگزاری ۲۰ جلسه زمان‌بر است؛ جایگزین حرفه‌ای، برگزاری یک <strong>جلسه توجیهی کوتاه</strong>، توضیح نحوه پر کردن هر سؤال و تعیین مهلت مشخص (یک‌روزه، دوروزه یا یک‌هفته‌ای) است.
+      </p>
+
+      <!-- Open vs Closed Interactive Explorer -->
+      <div class="figure-card card-wrapper">
+        <div class="dossier-bar">
+          <div class="dossier-bar-group">
+            <span class="index-num">۱-۱</span>
+            <h3 class="subsection-title" style="margin-bottom:0;">ساختار سؤالات: باز در برابر بسته</h3>
+          </div>
+          <div class="btn-row" role="tablist" aria-label="انتخاب نوع پرسشنامه">
+            <button type="button" class="btn tab-active" id="btn-q-open" onclick="switchQType('open')">سؤالات باز (آزاد)</button>
+            <button type="button" class="btn" id="btn-q-closed" onclick="switchQType('closed')">سؤالات بسته (چهار گونه)</button>
+          </div>
+        </div>
+
+        <div id="panel-q-open">
+          <div class="card-inner-split">
+            <div>
+              <h4 style="font-size:1.05rem; margin-bottom:var(--space-xs); color:var(--secondary);">آزادی عمل کامل برای پاسخ‌دهنده</h4>
+              <p>
+                در پرسشنامه با سؤالات باز، فضای خالی زیر سؤال قرار می‌گیرد تا کارشناس یا مدیر بر اساس دانش و تجربه خود به هر شکلی که لازم می‌داند پاسخ را بنویسد. این روش زمانی کارآمد است که سازمان ترجیح می‌دهد نظرات تشریحی خود را بدون محدودیت گزینه‌ها بیان کند.
+              </p>
+            </div>
+            <div class="aside-box" style="margin-top:0; border-radius:var(--rounded);">
+              <strong style="display:block; margin-bottom:var(--space-xs); color:var(--on-surface);">نمونه‌های مطرح‌شده در کلاس:</strong>
+              <ul>
+                <li>«تعداد و نام سامانه‌هایی که در واحد خود دارید را فهرست کنید.»</li>
+                <li>«توضیحی درباره ساختار پایگاه داده (<bdi dir="ltr">Database</bdi>) و نحوه نگهداری اطلاعات آن ارائه دهید.»</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div id="panel-q-closed" style="display:none;">
+          <p style="margin-bottom:var(--space-md);">
+            در پرسشنامه با سؤالات بسته، پاسخ‌دهنده موظف است یک یا تعدادی گزینه را از میان پاسخ‌های از پیش تعیین‌شده انتخاب کند. این ساختار برای کدگذاری و دسته‌بندی سریع بسیار مناسب است و چهار زیرگونه اصلی دارد:
+          </p>
+          <div class="kpi-grid">
+            <div class="figure-card" style="background:var(--background);">
+              <span class="index-num">01</span>
+              <h4 style="margin:var(--space-xs) 0;">چندانتخابی (<bdi dir="ltr">Multiple Choice</bdi>)</h4>
+              <p style="font-size:0.9rem; color:var(--on-surface-variant);">انتخاب یک یا چند گزینه مشخص از میان پاسخ‌های تستی تعریف‌شده.</p>
+            </div>
+            <div class="figure-card" style="background:var(--background);">
+              <span class="index-num">02</span>
+              <h4 style="margin:var(--space-xs) 0;">نسبی / رتبه‌بندی (<bdi dir="ltr">Ranking</bdi>)</h4>
+              <p style="font-size:0.9rem; color:var(--on-surface-variant);">رتبه دادن به اقلام؛ مثلاً رتبه‌بندی تراکنش‌ها بر اساس میزان زمانی که برای انجام هرکدام صرف می‌شود.</p>
+            </div>
+            <div class="figure-card" style="background:var(--background);">
+              <span class="index-num">03</span>
+              <h4 style="margin:var(--space-xs) 0;">درجه‌بندی (<bdi dir="ltr">Rating</bdi>)</h4>
+              <p style="font-size:0.9rem; color:var(--on-surface-variant);">امتیازدهی عددی <bdi dir="ltr">1–5</bdi> یا طیف نظر از «شدیداً مخالفم» و «مخالفم» تا «شدیداً موافقم».</p>
+            </div>
+            <div class="figure-card" style="background:var(--background);">
+              <span class="index-num">04</span>
+              <h4 style="margin:var(--space-xs) 0;">بله / خیر (<bdi dir="ltr">Yes / No</bdi>)</h4>
+              <p style="font-size:0.9rem; color:var(--on-surface-variant);">پاسخ قاطع دودویی برای احراز وجود یا نبود یک قابلیت یا قاعده در سامانه.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pros & Cons -->
+      <div class="two-col-equal" style="margin-top:var(--space-lg);">
+        <article class="figure-card pros-card">
+          <div class="dossier-bar">
+            <div class="dossier-bar-group">
+              <span class="index-num">مزایا</span>
+              <h3 class="subsection-title" style="margin-bottom:0;">نقاط قوت پرسشنامه</h3>
+            </div>
+          </div>
+          <ul class="bullet-list">
+            <li class="bullet-item">
+              <i data-lucide="check-circle-2" class="bullet-icon pos" aria-hidden="true"></i>
+              <div><strong>سرعت پاسخ‌گویی و تمرکز فکری:</strong> برخلاف جلسات مصاحبه که گاهی بحث به حاشیه می‌رود، افراد در پرسشنامه فرصت فکر کردن و انتخاب پاسخ دقیق را دارند.</div>
+            </li>
+            <li class="bullet-item">
+              <i data-lucide="check-circle-2" class="bullet-icon pos" aria-hidden="true"></i>
+              <div><strong>کم‌هزینه در حجم بالا:</strong> حذف هزینه‌های سنگین حضور در جلسات متعدد، ضبط صوت، گوش دادن مجدد و پیاده‌سازی مستندات.</div>
+            </li>
+            <li class="bullet-item">
+              <i data-lucide="check-circle-2" class="bullet-icon pos" aria-hidden="true"></i>
+              <div><strong>امکان ناشناس ماندن:</strong> برای بیان آزادانه معایب یک سامانه (بدون ترس از بازخورد منفی) عالی است؛ هرچند در پروژه‌های نرم‌افزاری معمولاً نام، سمت و شرح وظیفه فرد باید ثبت شود.</div>
+            </li>
+            <li class="bullet-item">
+              <i data-lucide="check-circle-2" class="bullet-icon pos" aria-hidden="true"></i>
+              <div><strong>دسته‌بندی آسان پاسخ‌ها:</strong> تفکیک سریع سؤالات و پاسخ‌ها در حوزه‌های فرآیند، داده (<bdi dir="ltr">Data</bdi>)، اپلیکیشن، زیرساخت و امنیت.</div>
+            </li>
+          </ul>
+        </article>
+
+        <article class="figure-card cons-card">
+          <div class="dossier-bar">
+            <div class="dossier-bar-group">
+              <span class="index-num">معایب</span>
+              <h3 class="subsection-title" style="margin-bottom:0;">چالش‌ها و محدودیت‌ها</h3>
+            </div>
+          </div>
+          <ul class="bullet-list">
+            <li class="bullet-item">
+              <i data-lucide="alert-circle" class="bullet-icon neg" aria-hidden="true"></i>
+              <div><strong>طولانی شدن زمان بازگشت:</strong> نیاز به پیگیری مداوم و سر زدن به افراد برای تکمیل در مهلت مقرر؛ هیچ تضمینی نیست که فرد تمام ۵۰ سؤال را پر کند (ممکن است پس از ۳ سؤال رها کند).</div>
+            </li>
+            <li class="bullet-item">
+              <i data-lucide="alert-circle" class="bullet-icon neg" aria-hidden="true"></i>
+              <div><strong>فقدان دانش یا نبود امکان تشریح:</strong> اگر پرسنل منظور سؤال را نفهمند یا دانشش را نداشته باشند، پاسخ ناقص می‌ماند و به رفت‌وبرگشت تحلیل‌گر نیاز دارد.</div>
+            </li>
+            <li class="bullet-item">
+              <i data-lucide="alert-circle" class="bullet-icon neg" aria-hidden="true"></i>
+              <div><strong>فقدان زبان بدن و تعامل:</strong> امکان تشویق، تذکر، توضیح فوری یا خواندن واکنش غیرکلامی پاسخ‌دهنده وجود ندارد؛ ضمن اینکه پرسشنامه عریض و طویل مخاطب را خسته می‌کند.</div>
+            </li>
+            <li class="bullet-item">
+              <i data-lucide="alert-circle" class="bullet-icon neg" aria-hidden="true"></i>
+              <div><strong>دشواری تهیه در تیم‌های فنی:</strong> کارشناسان و مهندسان <bdi dir="ltr">IT</bdi> معمولاً با مستندنویسی میانه خوبی ندارند و کدنویسی را به تکمیل یا طراحی پرسشنامه ترجیح می‌دهند.</div>
+            </li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- Case Study Callout -->
+      <aside class="callout-card">
+        <div class="callout-header">
+          <span class="callout-badge">تجربه واقعی میدان</span>
+          <h3 class="callout-title">سازمانی در سطح ملی که محیط برنامه‌نویسی سامانه‌اش را نمی‌دانست!</h3>
+        </div>
+        <p>
+          در یکی از پروژه‌های معماری سازمانی در یک مجموعه بزرگ ملی، در پرسشنامه این سؤال مطرح شد که <strong>«هر سامانه تحت چه محیط برنامه‌نویسی (مثلاً <bdi dir="ltr">Oracle</bdi> یا <bdi dir="ltr">.NET</bdi>) توسعه یافته است؟»</strong> با وجود گستردگی ملی سرویس‌ها، کارشناسان سازمان پاسخ را نمی‌دانستند! علت آن بود که توسعه را به پیمانکار برون‌سپاری کرده بودند، هیچ مستنداتی تحویل نگرفته بودند و نیروهای قبلی بدون انتقال دانش سازمان را ترک کرده بودند. تنها پس از دریافت همین پرسشنامه بود که مسئولان سازمان به تکاپو افتادند تا با پیمانکاران تماس بگیرند و فناوری سامانه‌های خود را استعلام کنند.
+        </p>
+      </aside>
+
+      <!-- 5 Steps + Standard NFR Questionnaires -->
+      <div class="two-col-asymmetric" style="margin-top:var(--space-lg);">
+        <article class="figure-card">
+          <div class="dossier-bar">
+            <div class="dossier-bar-group">
+              <span class="index-num">۱-۲</span>
+              <h3 class="subsection-title" style="margin-bottom:0;">۵ گام علمی تهیه پرسشنامه</h3>
+            </div>
+          </div>
+          <ol style="display:flex; flex-direction:column; gap:var(--space-sm);">
+            <li><strong>تعیین مطالب و مخاطبان دقیق:</strong> تفکیک کنید کدام نظر را از بخش شبکه حوزه <bdi dir="ltr">IT</bdi> و کدام را از اداره نرم‌افزار می‌خواهید.</li>
+            <li><strong>انتخاب قالب آزاد یا تستی:</strong> بر پایه نوع اطلاعات و ترجیح سازمان (سؤال بسته برای سهولت انتخاب یا باز برای شرح نظرات) تصمیم بگیرید.</li>
+            <li><strong>نگارش دقیق و حذف زوائد:</strong> سؤالات اضافی را حذف کنید تا خستگی ایجاد نشود.</li>
+            <li><strong>آزمایش پایلوت (<bdi dir="ltr">Case Study</bdi> / آلفا و بتا تست):</strong> پیش از توزیع حداکثری، پرسشنامه را روی نمونه کوچکی آزمایش کنید، ایرادات را برطرف کرده و نسخه استاندارد نهایی بسازید.</li>
+            <li><strong>تکثیر و توزیع در سطح سازمان:</strong> انتشار هدفمند پس از تأیید پایلوت.</li>
+          </ol>
+        </article>
+
+        <article class="figure-card">
+          <div class="dossier-bar">
+            <div class="dossier-bar-group">
+              <span class="index-num">۱-۳</span>
+              <h3 class="subsection-title" style="margin-bottom:0;">پرسشنامه‌های استاندارد معماری (<bdi dir="ltr">NFRs</bdi>)</h3>
+            </div>
+          </div>
+          <p style="font-size:0.9375rem; color:var(--on-surface-variant);">
+            برای نیازمندی‌های غیرعملکردی و حوزه‌های پخته علمی (برخلاف سامانه‌های اختصاصی)، پرسشنامه‌های آماده مبتنی بر تاکتیک در کتاب <em>«طراحی معماری‌های نرم‌افزار: یک رویکرد عملی»</em> وجود دارد:
+          </p>
+          <div class="btn-row" style="margin-bottom:var(--space-md);">
+            <button type="button" class="btn tab-active" id="nfr-btn-avail" onclick="selectNfr('avail')">قابلیت دسترسی (۲۸ سؤال)</button>
+            <button type="button" class="btn" id="nfr-btn-interop" onclick="selectNfr('interop')">قابلیت همکاری (۳ سؤال)</button>
+            <button type="button" class="btn" id="nfr-btn-modif" onclick="selectNfr('modif')">قابلیت تغییر</button>
+          </div>
+          <div id="nfr-detail-box" class="aside-box" style="border-radius:var(--rounded); margin-top:0;">
+            <strong style="display:block; color:var(--secondary); margin-bottom:var(--space-xs);">قابلیت دسترسی (<bdi dir="ltr">Availability</bdi>) — ۲۸ پرسش تاکتیکی</strong>
+            <p style="font-size:0.92rem;">نمونه پرسش‌های تشخیص خطا: «آیا سیستم از روش <bdi dir="ltr">Ping</bdi> برای تشخیص خرابی یک مؤلفه، اتصال یا ازدحام شبکه استفاده می‌کند؟» و «آیا سیستم از یک مؤلفه برای نظارت بر وضعیت سلامت بخش‌های دیگر سیستم بهره می‌برد؟»</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 02: INTERVIEWING -->
+    <section id="sec-interview" class="section-block">
+      <div class="dossier-bar">
+        <div class="dossier-bar-group">
+          <span class="dossier-pill">بخش ۰۲ · مصاحبه</span>
+          <span class="dossier-meta">مهم‌ترین و پراستفاده‌ترین روش کشف حقیقت</span>
+        </div>
+        <div class="dossier-tags">
+          <span class="dossier-tag">Structured vs Unstructured</span>
+          <span class="dossier-tag">End User</span>
+          <span class="dossier-tag">Exceptions</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">مصاحبه رو در رو عمیق‌ترین روش کشف حقیقت است؛ به‌شرط کنترل زمان، زبان و سلسله‌مراتب</h2>
+      <p class="section-deck">
+        در مصاحبه، تحلیل‌گر اطلاعات را از طریق تعامل مستقیم جمع‌آوری می‌کند و می‌تواند هرجا پاسخ‌دهنده به بیراهه رفت گفتگو را هدایت کند، سؤال را با بیان دیگری بپرسد و از نشانه‌های غیرکلامی بهره بگیرد.
+      </p>
+
+      <!-- Types + Hierarchy -->
+      <div class="card-grid">
+        <article class="figure-card">
+          <span class="index-num">ساختار ۰۱</span>
+          <h3 class="subsection-title" style="margin-top:var(--space-xs);">مصاحبه بدون ساختار (<bdi dir="ltr">Unstructured</bdi>)</h3>
+          <p style="font-size:0.9375rem;">
+            تنها با یک هدف یا موضوع عمومی در ذهن مصاحبه‌کننده هدایت می‌شود؛ مثلاً از رئیس یک معاونت می‌خواهیم درباره شرح وظایف و فعالیت‌های واحد خود توضیح دهد. قالب بسته ندارد و فضا را برای دریافت تصویر کلان باز می‌گذارد.
+          </p>
+        </article>
+        <article class="figure-card">
+          <span class="index-num">ساختار ۰۲</span>
+          <h3 class="subsection-title" style="margin-top:var(--space-xs);">مصاحبه ساختاریافته (<bdi dir="ltr">Structured</bdi>)</h3>
+          <p style="font-size:0.9375rem;">
+            مصاحبه‌کننده فهرستی از سؤالات خاص و از پیش آماده دارد، به ترتیب می‌پرسد و پاسخ‌ها را ثبت می‌کند. سؤالات آن می‌تواند باز باشد (وقتی مصاحبه‌شونده دانش عمیق‌تری از سامانه دارد) یا بسته (محدود به پاسخ‌های کوتاه و مستقیم).
+          </p>
+        </article>
+        <article class="figure-card">
+          <span class="index-num">قاعده سازمانی</span>
+          <h3 class="subsection-title" style="margin-top:var(--space-xs);">مصاحبه تکی در برابر گروهی</h3>
+          <p style="font-size:0.9375rem;">
+            <strong>هر چه سمت فرد بالاتر باشد، جلسه باید خصوصی‌تر (تکی) برگزار شود.</strong> نمی‌توان معاون سازمان را هم‌زمان با کارشناس در یک جلسه مصاحبه کرد؛ معاونان به صورت تکی و کارشناسان هم‌سطح یک حوزه را می‌توان به صورت گروهی مصاحبه نمود.
+          </p>
+        </article>
+      </div>
+
+      <!-- 7-Step Process + Sample Interview Guide -->
+      <div class="two-col-asymmetric" style="margin-top:var(--space-lg);">
+        <article class="figure-card">
+          <div class="dossier-bar">
+            <div class="dossier-bar-group">
+              <span class="index-num">۲-۱</span>
+              <h3 class="subsection-title" style="margin-bottom:0;">روند ۷ مرحله‌ای اجرای مصاحبه</h3>
+            </div>
+          </div>
+          <ol style="display:flex; flex-direction:column; gap:var(--space-sm); font-size:0.94rem;">
+            <li><strong>انتخاب مصاحبه‌شوندگان:</strong> تعیین دقیق نقش‌ها از جمله کاربر نهایی (<bdi dir="ltr">End User</bdi>) و کارشناسان کلیدی.</li>
+            <li><strong>تحقیق درباره شخصیت فرد:</strong> پیش از جلسه از تیم <bdi dir="ltr">IT</bdi> درباره روحیه فرد بپرسید (آیا تند، مغرور، مدعی علامه‌دهر بودن یا دارای روحیه بسته است؟) تا استراتژی گفتگو را متناسب تنظیم کنید.</li>
+            <li><strong>آماده‌سازی راهنمای مصاحبه:</strong> تدوین فهرست سؤالات به ترتیب منطقی همراه با زمان تخمینی هر بخش.</li>
+            <li><strong>مدیریت جلسه با لباس رسمی و حضور به‌موقع:</strong> تاخیر نیم‌ساعته اعتبار جلسه را از بین می‌برد؛ آغاز با تشکر و بیان هدف، مدت و کاربرد اطلاعات.</li>
+            <li><strong>هدایت، کنکاش و پرسش از استثنائات:</strong> نپریدن از سؤال ۱ به ۱۰ و برگشت به ۲؛ کنکاش تا درک کامل؛ و پرسش حتمی درباره وضعیت‌های استثنایی (<bdi dir="ltr">Exceptions</bdi>).</li>
+            <li><strong>تشویق مشارکت و پرهیز از فرسایش:</strong> توضیح اینکه پاسخ دقیق به ساخت سامانه‌ای بی‌دردسر منجر می‌شود؛ خلاصه‌سازی و جلوگیری از جلسات فرسایشی ۴ ساعته.</li>
+            <li><strong>پیگیری پس از مصاحبه:</strong> بازبینی یادداشت‌ها، جمع‌بندی و رفع ابهامات باقی‌مانده.</li>
+          </ol>
+        </article>
+
+        <!-- Sample Guide Card -->
+        <article class="guide-sheet">
+          <div class="guide-sheet-head">
+            <div class="dossier-bar-group">
+              <span class="dossier-pill">نمونه راهنمای مصاحبه</span>
+              <strong style="font-size:0.95rem;">سناریوی خرید آنلاین (مشابه دیجی‌کالا)</strong>
+            </div>
+            <span class="dossier-meta">مدیریت بودجه زمانی</span>
+          </div>
+          <div class="guide-meta-grid">
+            <div class="guide-meta-item"><strong>مصاحبه‌شونده:</strong> مسئول فروش / اعتبار</div>
+            <div class="guide-meta-item"><strong>تاریخ و ساعت:</strong> ثبت‌شده در فرم</div>
+            <div class="guide-meta-item"><strong>مکان:</strong> واحد بازرگانی</div>
+            <div class="guide-meta-item"><strong>موضوع:</strong> بررسی اعتبار سفارش</div>
+          </div>
+          <div class="guide-questions">
+            <div class="guide-q-row">
+              <span class="time-chip">1–2 / 5 min</span>
+              <div>
+                <strong>سؤال ۰۱:</strong> چه شرایطی تعیین می‌نماید که سفارش مشتری از نظر اعتباری پذیرفته شده است؟
+              </div>
+            </div>
+            <div class="guide-q-row">
+              <span class="time-chip">5 min</span>
+              <div>
+                <strong>سؤال ۰۲:</strong> گام‌های دقیق بررسی اعتبار و تأیید مالی تا ثبت نهایی سفارش کدام‌اند؟ (همراه با شرایط استثنایی).
+              </div>
+            </div>
+            <div class="guide-q-row">
+              <span class="time-chip">3 min</span>
+              <div>
+                <strong>سؤال ۰۳:</strong> به چه صورتی به مشتری اطلاع می‌دهید که اعتبار یا موجودی برای سفارش تأیید نشده است؟ (مثلاً پس از پرداخت وجه، فروشگاه سفارش را رد می‌کند).
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Interactive Scenario Clinic -->
+      <div class="figure-card" style="margin-top:var(--space-lg);">
+        <div class="dossier-bar">
+          <div class="dossier-bar-group">
+            <span class="index-num">۲-۲</span>
+            <h3 class="subsection-title" style="margin-bottom:0;">کلینیک تعاملی خطاهای واقعی مصاحبه</h3>
+          </div>
+          <span class="dossier-meta">هر سناریو را انتخاب کنید تا خطا و راهکار اصلاحی استاد نمایش داده شود</span>
+        </div>
+
+        <div class="clinic-grid">
+          <div class="scenario-list" id="clinic-list">
+            <button type="button" class="btn scenario-btn active" id="sc-btn-0" onclick="selectScenario(0)">
+              <span class="index-num">01</span>
+              <span>صحبت از <bdi dir="ltr">ESB</bdi>، وب‌سرویس و <bdi dir="ltr">API</bdi> در جلسه با معاون مالی</span>
+            </button>
+            <button type="button" class="btn scenario-btn" id="sc-btn-1" onclick="selectScenario(1)">
+              <span class="index-num">02</span>
+              <span>برخورد تحلیل‌گر مغرور با نگاه «بالا به پایین» در جلسه</span>
+            </button>
+            <button type="button" class="btn scenario-btn" id="sc-btn-2" onclick="selectScenario(2)">
+              <span class="index-num">03</span>
+              <span>سؤال جهت‌دار و پیشنهاد راه‌حل شخصی تحلیل‌گر یا لحن تهدیدآمیز</span>
+            </button>
+            <button type="button" class="btn scenario-btn" id="sc-btn-3" onclick="selectScenario(3)">
+              <span class="index-num">04</span>
+              <span>تبدیل مصاحبه نیم‌ساعته به جلسه ۴ ساعته و بی‌حوصلگی طرفین</span>
+            </button>
+            <button type="button" class="btn scenario-btn" id="sc-btn-4" onclick="selectScenario(4)">
+              <span class="index-num">05</span>
+              <span>گذاشتن دستگاه ضبط‌صوت بدون گوش‌دادن فعال و پرهیز از یادداشت</span>
+            </button>
+          </div>
+
+          <div class="diagnosis-panel" id="clinic-panel">
+            <div class="dossier-bar-group">
+              <span class="callout-badge gold" id="clinic-tag">تله زبان نامشخص</span>
+              <h4 class="callout-title" id="clinic-title">وقتی تحلیل‌گر با معاون مالی به زبان فنی صحبت می‌کند</h4>
+            </div>
+            <p id="clinic-story" style="margin-top:var(--space-sm);">
+              تحلیل‌گر در جلسه با معاون مالی درباره «ماژول، پکیج، <bdi dir="ltr">Enterprise Service Bus</bdi>، داشبورد مدیریتی، وب‌سرویس و <bdi dir="ltr">API</bdi>» سخن می‌گوید. معاون مالی در مقابل فقط می‌گوید: «من کد ملی را وارد می‌کنم و باید اطلاعات هویتی را به من بدهد!»
+            </p>
+            <div class="diagnosis-block fault">
+              <strong style="display:block; margin-bottom:var(--space-xs);">خطای رخ‌داده:</strong>
+              <span id="clinic-fault">استفاده از زبان نامشخص و اصطلاحات اختصاصی فنی برای مخاطب غیرفنی؛ وقتی مصاحبه‌شونده واژگان شما را درک نکند، پاسخ او نیز ناقص یا بی‌ربط خواهد بود.</span>
+            </div>
+            <div class="diagnosis-block fix">
+              <strong style="display:block; margin-bottom:var(--space-xs);">راهکار اصلاحی:</strong>
+              <span id="clinic-fix">استفاده از زبان شفاف و کسب‌وکاری متناسب با دانش مصاحبه‌شونده؛ ترجمه مفاهیم فنی به ورودی، خروجی و فرآیند کاری قابل درک برای معاون مالی.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dos and Don'ts Summary Table -->
+      <div class="table-wrap" style="margin-top:var(--space-lg);">
+        <table class="dossier-table">
+          <thead>
+            <tr>
+              <th style="width:22%;">حوزه رفتاری و فنی</th>
+              <th style="width:39%;">بایدها (الزامات مصاحبه حرفه‌ای)</th>
+              <th style="width:39%;">نبایدها و سؤالات ممنوعه</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="row-criterion">شیوه طرح پرسش</td>
+              <td>زبان شفاف، سؤالات مرتب (۱ تا <bdi dir="ltr">N</bdi> بدون پرش)، کنکاش تا رفع ابهام و پرسش از <strong>وضعیت‌های استثنایی</strong>.</td>
+              <td>سؤالات کنایه‌دار، جهت‌دار، مغرضانه، تهدیدآمیز، پیچیده و طولانی، یا ارائه ایده و راه‌حل خودتان در قالب سؤال.</td>
+            </tr>
+            <tr>
+              <td class="row-criterion">مدیریت محتوا و دانش</td>
+              <td>تحقیق قبلی درباره فرد و شرح وظایف؛ تغییر روش به پرسشنامه اگر فرد دانش دارد اما قدرت بیان ندارد.</td>
+              <td>ادامه غیرضروری مصاحبه با فرد فاقد دانش؛ فرض اینکه پاسخ تمام شده یا به جایی نمی‌رسد؛ به‌کاربردن «شما» هنگام نقد جمعی.</td>
+            </tr>
+            <tr>
+              <td class="row-criterion">نگرش و تعامل</td>
+              <td>لباس رسمی، حضور به‌موقع، ادب، صبوری، حفظ آرامش طرف مقابل و بیشتر <strong>گوش دادن</strong> تا حرف زدن.</td>
+              <td>آشکارسازی عقاید شخصی، قطع مداوم حرف مصاحبه‌شونده، نگاه بالا به پایین و پیش‌فرض منفی («آدم بدذاتی است و جواب نمی‌دهد»).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 03: COMPARISON & ADVISOR -->
+    <section id="sec-comparison" class="section-block">
+      <div class="dossier-bar">
+        <div class="dossier-bar-group">
+          <span class="dossier-pill">بخش ۰۳ · مقایسه و انتخابگر</span>
+          <span class="dossier-meta">پرسشنامه یا مصاحبه؟ تصمیم‌گیری بر پایه ویژگی‌های پروژه</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">مقایسه تطبیقی پرسشنامه و مصاحبه و انتخاب روش بهینه برای سناریوی شما</h2>
+      <p class="section-deck">
+        هیچ روش مطلقی وجود ندارد؛ انتخاب میان پرسشنامه و مصاحبه (تکی یا گروهی) تابعی از تعداد مخاطبان، جایگاه سازمانی، پراکندگی جغرافیایی و عمق ابهام است.
+      </p>
+
+      <!-- Filterable Comparison Table -->
+      <div class="btn-row" style="margin-bottom:var(--space-md);" role="group" aria-label="فیلتر معیارهای جدول مقایسه">
+        <button type="button" class="btn gold-active" id="flt-all" onclick="filterComp('all')">همه معیارها (۸)</button>
+        <button type="button" class="btn" id="flt-ops" onclick="filterComp('ops')">اجرا، هزینه و زمان</button>
+        <button type="button" class="btn" id="flt-comm" onclick="filterComp('comm')">ارتباط، زبان بدن و امنیت</button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="dossier-table" id="comp-table">
+          <thead>
+            <tr>
+              <th>معیار مقایسه</th>
+              <th>پرسشنامه (<bdi dir="ltr">Questionnaire</bdi>)</th>
+              <th>مصاحبه (<bdi dir="ltr">Interview</bdi>)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-cat="ops">
+              <td class="row-criterion">سرعت در مقیاس بالا</td>
+              <td><span class="badge-inline badge-pos">سریع‌تر</span> مناسب برای جمع‌آوری پاسخ از افراد متعدد (مثلاً ۲۰ نفر) پس از یک جلسه توجیهی.</td>
+              <td><span class="badge-inline badge-neg">وقت‌گیر</span> نیازمند ساعات طولانی گفتگو با تک‌تک افراد یا گروه‌ها.</td>
+            </tr>
+            <tr data-cat="ops">
+              <td class="row-criterion">هزینه اجرایی</td>
+              <td><span class="badge-inline badge-pos">نسبتاً کم‌هزینه</span> بدون نیاز به ضبط، بازشنوی و پیاده‌سازی فایل‌های صوتی طولانی.</td>
+              <td><span class="badge-inline badge-warn">پرهزینه</span> تحمیل هزینه بالای زمان تحلیل‌گر و مستندسازی جلسات.</td>
+            </tr>
+            <tr data-cat="ops">
+              <td class="row-criterion">تکمیل و پیگیری</td>
+              <td><span class="badge-inline badge-neg">زمان بازگشت طولانی</span> احتمال پاسخ‌دهی ناقص (مثلاً رها کردن بعد از چند سؤال) و نیاز به پیگیری مداوم.</td>
+              <td><span class="badge-inline badge-pos">کنترل لحظه‌ای</span> تحلیل‌گر همان لحظه پاسخ همه سؤالات را دریافت و ثبت می‌کند.</td>
+            </tr>
+            <tr data-cat="comm">
+              <td class="row-criterion">رفع ابهام و کنکاش</td>
+              <td><span class="badge-inline badge-neg">محدود</span> فرصت تشریح سؤالاتی که فرد متوجه نشده وجود ندارد و رفت‌وبرگشت می‌طلبد.</td>
+              <td><span class="badge-inline badge-pos">عمیق و پویا</span> امکان بازفرمول‌بندی سؤال، دریافت بازخورد بیشتر و کشف استثنائات در لحظه.</td>
+            </tr>
+            <tr data-cat="comm">
+              <td class="row-criterion">زبان بدن و انگیزش</td>
+              <td><span class="badge-inline badge-neg">ناممکن</span> استفاده از زبان بدن برای توضیح، تشویق یا تذکر در اختیار تحلیل‌گر نیست.</td>
+              <td><span class="badge-inline badge-pos">کامل</span> امکان بهره‌گیری از ارتباطات غیرکلامی، لحن و تنظیم فاصله فضایی.</td>
+            </tr>
+            <tr data-cat="comm">
+              <td class="row-criterion">ناشناس ماندن</td>
+              <td><span class="badge-inline badge-pos">امکان‌پذیر</span> مناسب وقتی کارکنان باید آزادانه و بدون نام درباره معایب سامانه نظر دهند.</td>
+              <td><span class="badge-inline badge-neg">ناممکن</span> تعامل رو در رو است و هویت مصاحبه‌شونده کاملاً مشخص است.</td>
+            </tr>
+            <tr data-cat="ops">
+              <td class="row-criterion">وابستگی به مکان</td>
+              <td><span class="badge-inline badge-pos">مستقل از مکان</span> به‌راحتی در شهرهای مختلف قابل توزیع و تکمیل است.</td>
+              <td><span class="badge-inline badge-warn">محدودیت جغرافیایی</span> اگر فرد در شهرستان دیگری باشد اجرای مصاحبه حضوری دشوار است.</td>
+            </tr>
+            <tr data-cat="comm">
+              <td class="row-criterion">مهارت و گرایش فردی</td>
+              <td>مهندسان و تیم‌های <bdi dir="ltr">IT</bdi> معمولاً حوصله مستندنویسی ندارند و طراحی پرسشنامه دقیق دشوار است.</td>
+              <td>موفقیت مصاحبه شدیداً به <strong>مهارت ارتباط فردی</strong> و کنترل رفتار تحلیل‌گر وابسته است.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Interactive Method Advisor -->
+      <article class="figure-card" style="margin-top:var(--space-lg);">
+        <div class="dossier-bar">
+          <div class="dossier-bar-group">
+            <span class="index-num">شبیه‌ساز تصمیم</span>
+            <h3 class="subsection-title" style="margin-bottom:0;">انتخابگر روش کشف نیازمندی بر اساس شرایط سازمان</h3>
+          </div>
+        </div>
+
+        <div class="advisor-controls">
+          <div class="field-group">
+            <label class="field-label" for="adv-count">تعداد ذی‌نفعان هدف</label>
+            <select class="field-select" id="adv-count" onchange="updateAdvisor()">
+              <option value="few">محدود (۱ تا ۵ نفر کلیدی)</option>
+              <option value="many" selected>گسترده (بیش از ۱۵ تا ۲۰ نفر)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="adv-role">جایگاه سازمانی مخاطبان</label>
+            <select class="field-select" id="adv-role" onchange="updateAdvisor()">
+              <option value="exec">معاونت یا مدیریت ارشد</option>
+              <option value="expert" selected>کارشناسان هم‌سطح یک حوزه</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="adv-location">پراکندگی مکانی</label>
+            <select class="field-select" id="adv-location" onchange="updateAdvisor()">
+              <option value="local" selected>مستقر در یک محل (تهران / دفتر مرکزی)</option>
+              <option value="remote">پراکنده در شهرها و استان‌های دیگر</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="adv-anon">نیاز به محرمانگی و انتقاد آزاد</label>
+            <select class="field-select" id="adv-anon" onchange="updateAdvisor()">
+              <option value="no" selected>خیر — شناخت فرآیند و ثبت سمت فرد ضروری است</option>
+              <option value="yes">بله — دریافت معایب سامانه بدون درج نام لازم است</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="advisor-result" id="advisor-output" aria-live="polite"></div>
+      </article>
+    </section>
+
+    <!-- SECTION 04: COMMUNICATION, LISTENING & BODY LANGUAGE -->
+    <section id="sec-communication" class="section-block">
+      <div class="dossier-bar">
+        <div class="dossier-bar-group">
+          <span class="dossier-pill">بخش ۰۴ · ارتباطات و زبان بدن</span>
+          <span class="dossier-meta">مهارت گوش دادن فعال و مدیریت مناطق فضایی</span>
+        </div>
+        <div class="dossier-tags">
+          <span class="dossier-tag">Hearing vs Listening</span>
+          <span class="dossier-tag">Proxemic Zones</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">شنیدن تشخیص صداست، اما گوش دادن درک پیام؛ زبان بدن و فاصله فضایی مسیر گفتگو را می‌سازند</h2>
+      <p class="section-deck">
+        تحلیل‌گر باید نشان دهد که واقعاً به سخنان مصاحبه‌شونده اهمیت می‌دهد. برقراری ارتباط چشمی، دوری از حواس‌پرتی (مثل بازی با موبایل) و تنظیم فاصله فیزیکی متناسب با سمت فرد، کیفیت داده‌های استخراجی را دگرگون می‌کند.
+      </p>
+
+      <!-- Hearing vs Listening + 5 Guidelines -->
+      <div class="two-col-asymmetric">
+        <article class="figure-card">
+          <div class="dossier-bar">
+            <div class="dossier-bar-group">
+              <span class="index-num">۴-۱</span>
+              <h3 class="subsection-title" style="margin-bottom:0;">۵ رهنمود ارتباطی با کاربر و دوراهی ضبط صدا</h3>
+            </div>
+          </div>
+          <ul class="bullet-list">
+            <li class="bullet-item">
+              <i data-lucide="smile" class="bullet-icon teal" aria-hidden="true"></i>
+              <div><strong>نگرش مثبت و آرامش‌بخشی:</strong> با برخورد محترمانه فضای جلسه را ایمن کنید و در فرد آرامش خاطر ایجاد نمایید.</div>
+            </li>
+            <li class="bullet-item">
+              <i data-lucide="eye" class="bullet-icon teal" aria-hidden="true"></i>
+              <div><strong>نمایش گوش دادن فعال:</strong> ارتباط چشمی برقرار کنید و با سر تکان دادن یا واکنش‌های بجا نشان دهید که می‌شنوید و درک می‌کنید (بازی با موبایل یا نگاه به اطراف اعتماد را نابود می‌کند).</div>
+            </li>
+            <li class="bullet-item">
+              <i data-lucide="shield-alert" class="bullet-icon teal" aria-hidden="true"></i>
+              <div><strong>پرهیز از پیش‌فرض:</strong> هیچ فرض منفی یا از پیش ساخته‌ای درباره اخلاق یا میزان همکاری مصاحبه‌شونده به جلسه نبرید.</div>
+            </li>
+            <li class="bullet-item">
+              <i data-lucide="pen-tool" class="bullet-icon teal" aria-hidden="true"></i>
+              <div><strong>یادداشت‌برداری هم‌زمان:</strong> یادداشت نکات کلیدی به طرف مقابل حس اهمیت‌دادن می‌دهد و مانع فراموشی تحلیل‌گر می‌شود.</div>
+            </li>
+          </ul>
+          <div class="aside-box" style="margin-top:var(--space-md); border-radius:var(--rounded);">
+            <strong>نکته ظریف درباره ضبط صدا روی نوار:</strong> ضبط گفتگو یک شمشیر دولبه است؛ نقطه قوتش آن است که طرف مقابل پاسخ‌های خود را با احتیاط و دقت بیشتری بیان می‌کند، اما نقطه ضعفش این است که تحلیل‌گر ممکن است در جلسه تنبلی کند و گوش دادن را به بعد موکول نماید یا فرد بگوید اگر فقط گوش می‌دهید خودم ضبط کرده و برایتان ارسال می‌کنم!
+          </div>
+        </article>
+
+        <article class="figure-card" style="background:var(--surface-container);">
+          <span class="index-num">تفکیک مفهومی</span>
+          <h3 class="subsection-title" style="margin-top:var(--space-xs);">شنیدن در برابر گوش دادن</h3>
+          <div style="display:flex; flex-direction:column; gap:var(--space-md); margin-top:var(--space-md);">
+            <div class="figure-card" style="margin:0;">
+              <strong style="color:var(--on-surface-variant); display:block; margin-bottom:var(--space-xs);">شنیدن (<bdi dir="ltr">Hearing</bdi>)</strong>
+              <p style="font-size:0.9375rem;">صرفاً تشخیص اینکه شخصی در حال صحبت کردن است؛ بدون تمرکز بر محتوا و بدون درک دقیق اطلاعاتی که منتقل می‌شود.</p>
+            </div>
+            <div class="figure-card" style="margin:0; border-inline-start:4px solid var(--primary-container);">
+              <strong style="color:var(--secondary); display:block; margin-bottom:var(--space-xs);">گوش دادن (<bdi dir="ltr">Listening</bdi>)</strong>
+              <p style="font-size:0.9375rem;"><strong>درک عمیق چیزی که گوینده قصد انتقال آن را دارد</strong>؛ همراه با کنکاش مؤدبانه در جاهایی که ابهام وجود دارد («این بخش را متوجه نشدم، بیشتر توضیح می‌دهید؟»).</p>
+            </div>
+          </div>
+          <div style="margin-top:var(--space-md); font-size:0.9rem; color:var(--on-surface-variant);">
+            مؤلفه‌های زبان بدن در کلاس: لحن صحبت، نگاه کردن به چشمان مخاطب، حالت نشستن (عقب‌کشیدن)، و حرکت دست‌ها که همواره پیام غیرکلامی منتقل می‌کنند.
+          </div>
+        </article>
+      </div>
+
+      <!-- Proxemic Zones Interactive Explorer -->
+      <article class="figure-card" style="margin-top:var(--space-lg);">
+        <div class="dossier-bar">
+          <div class="dossier-bar-group">
+            <span class="index-num">۴-۲</span>
+            <h3 class="subsection-title" style="margin-bottom:0;">کاوشگر تعاملی ۴ منطقه فضایی در مصاحبه (<bdi dir="ltr">Proxemics</bdi>)</h3>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn" id="zone-btn-0" onclick="selectZone(0)">صمیمی (<bdi dir="ltr">&lt; 45 cm</bdi>)</button>
+            <button type="button" class="btn tab-active" id="zone-btn-1" onclick="selectZone(1)">شخصی (<bdi dir="ltr">45–120 cm</bdi>)</button>
+            <button type="button" class="btn" id="zone-btn-2" onclick="selectZone(2)">اجتماعی (<bdi dir="ltr">120–350 cm</bdi>)</button>
+            <button type="button" class="btn" id="zone-btn-3" onclick="selectZone(3)">عمومی (<bdi dir="ltr">&gt; 350 cm</bdi>)</button>
+          </div>
+        </div>
+
+        <div class="proxemics-layout">
+          <div class="svg-box">
+            <div class="zone-diagram-scroll" tabindex="0" role="region" aria-label="نمودار فاصله در مصاحبه">
+              <svg class="zone-svg" viewBox="0 0 640 240" role="img" aria-label="نمودار چهار منطقه فضایی ارتباطی از ۴۵ سانتی‌متر تا بیش از ۳۵۰ سانتی‌متر">
+                <!-- Zone 3: Public > 350cm -->
+                <rect id="svg-z3" class="zone-ring" x="480" y="34" width="144" height="148" rx="6"
+                  fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5"
+                  onclick="selectZone(3)" />
+                <!-- Zone 2: Social 120-350cm -->
+                <rect id="svg-z2" class="zone-ring" x="328" y="34" width="144" height="148" rx="6"
+                  fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5"
+                  onclick="selectZone(2)" />
+                <!-- Zone 1: Personal 45-120cm -->
+                <rect id="svg-z1" class="zone-ring" x="176" y="34" width="144" height="148" rx="6"
+                  fill="var(--secondary-soft)" stroke="var(--secondary)" stroke-width="2.5"
+                  onclick="selectZone(1)" />
+                <!-- Zone 0: Intimate < 45cm -->
+                <rect id="svg-z0" class="zone-ring" x="24" y="34" width="144" height="148" rx="6"
+                  fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5"
+                  onclick="selectZone(0)" />
+
+                <!-- Anchor Person Marker -->
+                <circle cx="24" cy="108" r="14" fill="var(--primary)" stroke="var(--surface-container-low)" stroke-width="2" />
+                <text x="24" y="112" text-anchor="middle" fill="var(--on-primary)" font-size="11" font-weight="700">شما</text>
+
+                <!-- Zone Labels -->
+                <text x="96" y="88" text-anchor="middle" fill="var(--on-surface)" font-size="14" font-weight="700">فضای صمیمی</text>
+                <text x="96" y="114" text-anchor="middle" fill="var(--secondary)" font-size="12" font-weight="600">&lt; 45 cm</text>
+
+                <text x="248" y="88" text-anchor="middle" fill="var(--on-surface)" font-size="14" font-weight="700">فضای شخصی</text>
+                <text x="248" y="114" text-anchor="middle" fill="var(--secondary)" font-size="12" font-weight="600">45 – 120 cm</text>
+
+                <text x="400" y="88" text-anchor="middle" fill="var(--on-surface)" font-size="14" font-weight="700">فضای اجتماعی</text>
+                <text x="400" y="114" text-anchor="middle" fill="var(--secondary)" font-size="12" font-weight="600">120 – 350 cm</text>
+
+                <text x="552" y="88" text-anchor="middle" fill="var(--on-surface)" font-size="14" font-weight="700">فضای عمومی</text>
+                <text x="552" y="114" text-anchor="middle" fill="var(--secondary)" font-size="12" font-weight="600">&gt; 350 cm</text>
+
+                <!-- Bottom Distance Scale Axis -->
+                <line x1="24" y1="204" x2="624" y2="204" stroke="var(--outline)" stroke-width="1.5" />
+                <text x="24" y="224" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11">0</text>
+                <text x="172" y="224" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11">45 cm</text>
+                <text x="324" y="224" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11">120 cm</text>
+                <text x="476" y="224" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11">350 cm</text>
+                <text x="612" y="224" text-anchor="end" fill="var(--on-surface-variant)" font-size="11">فاصله بیشتر</text>
+              </svg>
+            </div>
+            <div style="font-size:0.85rem; color:var(--on-surface-variant);">
+              روی هر منطقه در نمودار یا دکمه‌های بالا کلیک کنید تا کاربرد سازمانی آن نمایش داده شود.
+            </div>
+          </div>
+
+          <div class="diagnosis-panel" id="zone-detail-panel" style="border-top-color:var(--secondary);">
+            <div class="dossier-bar-group">
+              <span class="dossier-pill" id="zone-range-pill">۴۵ تا ۱۲۰ سانتی‌متر</span>
+              <h4 class="callout-title" id="zone-title">فضای شخصی (<bdi dir="ltr">Personal Zone</bdi>)</h4>
+            </div>
+            <p id="zone-desc" style="margin-top:var(--space-md);">
+              محدوده‌ای میان ۴۵ تا ۱۲۰ سانتی‌متر؛ مناسب برای گفتگوهای کاری نزدیک‌تر با همکاران و کارشناسان فنی که شناخت و تعامل روزمره وجود دارد.
+            </p>
+            <div class="aside-box" style="margin-top:var(--space-md); border-radius:var(--rounded);">
+              <strong style="display:block; margin-bottom:var(--space-xs); color:var(--secondary);">قاعده میدانی استاد:</strong>
+              <span id="zone-rule">هنگام مصاحبه با کارشناس می‌توانید در فاصله نزدیک‌تر (شخصی) قرار بگیرید، اما با معاون سازمان باید حریم اجتماعی رسمی‌تر را حفظ کنید. نشستن دو نفر در دو سر یک اتاق بسیار بزرگ (فضای عمومی بالای ۳۵۰ سانتی‌متر) نیز ارتباط مؤثر مصاحبه را از بین می‌برد.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- SECTION 05: INTERACTIVE QUIZ, CHECKLIST & NEXT TOPIC -->
+    <section id="sec-practice" class="section-block">
+      <div class="dossier-bar">
+        <div class="dossier-bar-group">
+          <span class="dossier-pill">بخش ۰۵ · تثبیت یادگیری</span>
+          <span class="dossier-meta">خودآزمایی مفاهیم جلسه و چک‌لیست میدانی تحلیل‌گر</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">خودآزمایی درک مفاهیم و چک‌لیست اجرایی تحلیل‌گر پیش از پروژه</h2>
+      <p class="section-deck">
+        برای مرور درس، به پرسش‌های آزمونک پاسخ دهید و از چک‌لیست برای آمادگی کار میدانی استفاده کنید.
+      </p>
+
+      <div class="two-col-equal">
+        <!-- 5-Question Quiz -->
+        <article class="quiz-card">
+          <div class="dossier-bar">
+            <div class="dossier-bar-group">
+              <span class="index-num">آزمونک</span>
+              <h3 class="subsection-title" style="margin-bottom:0;">۵ پرسش کلیدی جلسه</h3>
+            </div>
+            <span class="dossier-meta" id="quiz-score-label">امتیاز: ۰ از ۵</span>
+          </div>
+
+          <div id="quiz-container" style="display:flex; flex-direction:column; gap:var(--space-lg);"></div>
+
+          <div class="status-banner">
+            <span id="quiz-status-text">برای بررسی درک خود، یک گزینه از هر سؤال را انتخاب کنید.</span>
+            <button type="button" class="btn" id="btn-reset-quiz" onclick="resetQuizHandler(this)">پاک کردن پاسخ‌ها</button>
+          </div>
+        </article>
+
+        <!-- Field checklist -->
+        <article class="quiz-card">
+          <div class="dossier-bar">
+            <div class="dossier-bar-group">
+              <span class="index-num">چک‌لیست</span>
+              <h3 class="subsection-title" style="margin-bottom:0;">آمادگی میدانی تحلیل‌گر نیازمندی‌ها</h3>
+            </div>
+          </div>
+
+          <div id="checklist-container" style="display:flex; flex-direction:column; gap:var(--space-sm);"></div>
+
+          <div class="btn-row" style="margin-top:var(--space-xs);">
+            <button type="button" class="btn primary" onclick="exportSummary()">
+              <span>خروجی متنی چک‌لیست</span>
+            </button>
+            <button type="button" class="btn" id="btn-reset-checklist" onclick="resetChecklistHandler(this)">بازنشانی چک‌لیست</button>
+          </div>
+
+          <!-- Next Topic Bridge -->
+          <div class="callout-card gold-accent" style="margin-top:var(--space-sm);">
+            <div class="callout-header">
+              <span class="callout-badge gold">ادامه درس در جلسه آینده</span>
+              <h4 class="callout-title">نمونه‌سازی اکتشافی (<bdi dir="ltr">Exploratory Prototyping</bdi>)</h4>
+            </div>
+            <p style="font-size:0.9rem;">
+              تدریس این جلسه دقیقاً در ابتدای اسلاید «نمونه‌سازی اکتشافی» به پایان رسید. در جلسه بعد این روش به عنوان یکی دیگر از روش‌های هفت‌گانه کشف حقیقت و نیازمندی‌ها بررسی خواهد شد.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  </div>
+  </main>
+
+  <footer class="dossier-footer">
+    <div>
+      <strong>منبع محتوا:</strong> جلسه درسی مهندسی نیازمندی‌ها — فایل صوتی <span class="ltr-inline">2026-12-10 Requirement Engineering.mp3</span> (جلسه ۴، از اسلاید ۳۴ تا ابتدای نمونه‌سازی اکتشافی) و اشاره استاد به کتاب «طراحی معماری‌های نرم‌افزار: یک رویکرد عملی».
+    </div>
+    <div>طراحی‌شده با ساختار پرونده تحلیلی (<bdi dir="ltr">Briefing Warm Paper</bdi>)</div>
+  </footer>
+
+  <script>
+    let appState = {
+      quizAnswers: {},
+      checklistDone: {}
+    };
+
+    const NFR_DATA = {
+      avail: {
+        title: `قابلیت دسترسی (<bdi dir="ltr">Availability</bdi>) — ۲۸ پرسش تاکتیکی`,
+        body: `نمونه پرسش‌های تشخیص خطا در پرسشنامه استاندارد کتاب: «آیا سیستم از روش <bdi dir="ltr">Ping</bdi> برای تشخیص خرابی یک مؤلفه، اتصال یا ازدحام شبکه استفاده می‌کند؟» و «آیا سیستم از یک مؤلفه برای نظارت بر وضعیت سلامت بخش‌های دیگر سیستم بهره می‌برد؟»`
+      },
+      interop: {
+        title: `قابلیت همکاری (<bdi dir="ltr">Interoperability</bdi>) — ۳ پرسش تاکتیکی`,
+        body: `نمونه پرسش‌های مکانیابی و هماهنگی: «آیا سیستم دارای سازوکاری برای کشف سرویس‌ها (معمولاً از طریق <bdi dir="ltr">Service Directory</bdi>) است؟» و «آیا سیستم دارای سازوکاری برای هماهنگ نمودن فعالیت سرویس‌ها می‌باشد یا خیر؟»`
+      },
+      modif: {
+        title: `قابلیت تغییر (<bdi dir="ltr">Modifiability</bdi>) — ارزیابی ساختار ماژول‌ها`,
+        body: `نمونه پرسش‌ها: «آیا به‌راحتی می‌توانیم ماژول‌ها را تغییر دهیم یا آن‌قدر پیچیده و بزرگ هستند که امکان تغییر وجود ندارد؟ آیا می‌توانیم ماژول‌ها را کوچک‌تر و ساده‌تر کنیم، انسجام (<bdi dir="ltr">Cohesion</bdi>) را افزایش دهیم و وابستگی (<bdi dir="ltr">Coupling</bdi>) را کاهش دهیم؟» (در سامانه‌های اختصاصی باید خودتان این پرسشنامه را بسازید و با آلفا/بتا تست بیازمایید).`
+      }
+    };
+
+    const CLINIC_SCENARIOS = [
+      {
+        tag: `تله زبان نامشخص`,
+        title: `وقتی تحلیل‌گر با معاون مالی به زبان فنی صحبت می‌کند`,
+        story: `تحلیل‌گر در جلسه با معاون مالی درباره «ماژول، پکیج، <bdi dir="ltr">Enterprise Service Bus</bdi>، داشبورد مدیریتی، وب‌سرویس و <bdi dir="ltr">API</bdi>» سخن می‌گوید. معاون مالی در مقابل فقط می‌گوید: «من کد ملی را وارد می‌کنم و باید اطلاعات هویتی را به من بدهد!»`,
+        fault: `استفاده از زبان نامشخص و اصطلاحات اختصاصی فنی برای مخاطب غیرفنی؛ وقتی مصاحبه‌شونده واژگان شما را درک نکند، پاسخ او نیز ناقص یا بی‌ربط خواهد بود.`,
+        fix: `استفاده از زبان شفاف و کسب‌وکاری متناسب با دانش مصاحبه‌شونده؛ ترجمه مفاهیم فنی به ورودی، خروجی و فرآیند کاری قابل درک برای معاون مالی.`
+      },
+      {
+        tag: `خطای تعامل و منش فردی`,
+        title: `برخورد تحلیل‌گر مغرور با نگاه «بالا به پایین» در جلسه`,
+        story: `یکی از اعضای تیم تحلیل با لحن پرمدعا وارد جلسه می‌شود و به مصاحبه‌شونده حس تحقیر منتقل می‌کند. پس از جلسه، فرد مصاحبه‌شونده اعلام می‌کند دیگر حاضر به پاسخ‌گویی به سؤالات این فرد نیست.`,
+        fault: `ضعف در مهارت ارتباطی و رفتار متکبرانه تحلیل‌گر؛ موفقیت مصاحبه مستقیماً به نحوه برخورد و تعامل تحلیل‌گر بستگی دارد.`,
+        fix: `حفظ ادب، تواضع حرفه‌ای، پوشش رسمی و تحقیق قبلی از تیم <bdi dir="ltr">IT</bdi> درباره روحیات مصاحبه‌شونده (مثلاً در برخورد با معاونان مدعی، باید با صبوری و فضای باز گفتگو کرد).`
+      },
+      {
+        tag: `سؤالات ممنوعه`,
+        title: `سؤال جهت‌دار و تحمیل راه‌حل شخصی تحلیل‌گر`,
+        story: `تحلیل‌گر در میانه جلسه می‌گوید: «آیا به نظرتان بهتر نیست از این راه‌حلی که من طراحی کرده‌ام استفاده کنیم؟ چون روش فعلی شما کُند است!»`,
+        fault: `طرح ایده شخصی در قالب سؤال و استفاده از لحن مغرضانه یا کنایه‌دار که مصاحبه‌شونده را در موضع دفاعی قرار می‌دهد و کشف حقیقت را مختل می‌کند.`,
+        fix: `پرهیز کامل از سؤالات کنایه‌دار، جهت‌دار، تهدیدآمیز و تحمیل راه‌حل؛ پرسیدن سؤالات شفاف درباره روند فعلی و وضعیت‌های استثنایی.`
+      },
+      {
+        tag: `مدیریت زمان مصاحبه`,
+        title: `تبدیل مصاحبه نیم‌ساعته به جلسه ۴ ساعته`,
+        story: `به‌دلیل نداشتن راهنمای زمان‌بندی‌شده، مصاحبه به درازا می‌کشد و پس از گذشت چند ساعت، مصاحبه‌شونده از خستگی پاسخ‌های سطحی و نادرست می‌دهد.`,
+        fault: `از دست رفتن کنترل زمان و خلاصه‌نکردن مصاحبه؛ هر چه جلسه فرسایشی‌تر شود، کیفیت و صحت داده‌های استخراجی افت می‌کند.`,
+        fix: `تعیین زمان تخمینی کل و بودجه دقیق برای هر سؤال (مثلاً ۱–۲، ۵ و ۳ دقیقه) در راهنمای مصاحبه و پایبندی به ترتیب سؤالات.`
+      },
+      {
+        tag: `دوراهی ضبط صوت`,
+        title: `گذاشتن دستگاه ضبط‌صوت و بی‌توجهی به گوش‌دادن فعال`,
+        story: `تحلیل‌گر دستگاه ضبط صدا را روی میز می‌گذارد و به جای تمرکز بر حرف‌های مخاطب، با خود فکر می‌کند «بعداً در دفتر به ویس گوش می‌دهم» یا هم‌زمان با موبایل کار می‌کند.`,
+        fault: `تبدیل شنیدن منفعل به جای گوش دادن فعال و القای بی‌توجهی به مخاطب؛ ضبط صدا می‌تواند بهانه‌ای برای تنبلی در جلسه شود یا حس ناامنی ایجاد کند.`,
+        fix: `نشان دادن توجه واقعی با ارتباط چشمی، یادداشت‌برداری، دوری از موبایل و درک فعال پیام (در صورت ضبط نیز باید حضور ذهنی کامل حفظ شود).`
+      }
+    ];
+
+    const ZONE_DATA = [
+      {
+        range: `نزدیک‌تر از ۴۵ سانتی‌متر`,
+        title: `فضای صمیمی (<bdi dir="ltr">Intimate Zone</bdi>)`,
+        desc: `فاصله‌ای نزدیک‌تر از <bdi dir="ltr">45 cm</bdi> که مختص روابط بسیار نزدیک و خانوادگی است.`,
+        rule: `ورود به این حریم در جلسات کاری و مصاحبه‌های نیازمندی‌ها با همکاران یا مدیران نامتعارف است و باعث معذب شدن و اخلال در آرامش مصاحبه‌شونده می‌شود.`
+      },
+      {
+        range: `۴۵ تا ۱۲۰ سانتی‌متر`,
+        title: `فضای شخصی (<bdi dir="ltr">Personal Zone</bdi>)`,
+        desc: `محدوده‌ای میان <bdi dir="ltr">45 cm</bdi> تا <bdi dir="ltr">120 cm</bdi>؛ مناسب برای گفتگوهای کاری نزدیک‌تر با همکاران و کارشناسان فنی که شناخت و تعامل روزمره وجود دارد.`,
+        rule: `هنگام مصاحبه با کارشناس می‌توانید در فاصله نزدیک‌تر (شخصی) قرار بگیرید، اما با معاون سازمان باید حریم اجتماعی رسمی‌تر را حفظ کنید. نشستن دو نفر در دو سر یک اتاق بزرگ نیز ارتباط مؤثر را از بین می‌برد.`
+      },
+      {
+        range: `۱۲۰ تا ۳۵۰ سانتی‌متر`,
+        title: `فضای اجتماعی (<bdi dir="ltr">Social Zone</bdi>)`,
+        desc: `محدوده <bdi dir="ltr">120 cm</bdi> تا <bdi dir="ltr">350 cm</bdi>؛ فضای استاندارد جلسات رسمی، گفتگو با معاونان و مدیران ارشد و جلسات کاری تیمی.`,
+        rule: `در گفتگو با مدیران و معاونانی که سلسله‌مراتب رسمی‌تر دارند، رعایت این فاصله احترام حرفه‌ای را حفظ کرده و بدون ایجاد حس تهاجم فضایی، ارتباط مؤثر چشمی و کلامی را ممکن می‌سازد.`
+      },
+      {
+        range: `بیشتر از ۳۵۰ سانتی‌متر`,
+        title: `فضای عمومی (<bdi dir="ltr">Public Zone</bdi>)`,
+        desc: `فاصله بیش از <bdi dir="ltr">350 cm</bdi>؛ مناسب برای سخنرانی‌ها و کلاس‌ها، نه مصاحبه دوتایی کشف نیازمندی.`,
+        rule: `به گفته استاد، اگر شما یک سوی اتاق نشسته باشید و مصاحبه‌شونده در آن سوی دیگر اتاق، این فضا به هیچ وجه برای مصاحبه درست نیست و تعامل و زبان بدن مؤثر شکل نمی‌گیرد.`
+      }
+    ];
+
+    const QUIZ_DATA = [
+      {
+        id: `q1`,
+        question: `در پرسشنامه‌هایی که برای کشف نیازمندی در پروژه‌های نرم‌افزاری توزیع می‌شوند، وضعیت «ناشناس ماندن» چگونه است؟`,
+        options: [
+          `همیشه باید کاملاً ناشناس باشد تا پاسخ‌دهنده‌ها نترسند`,
+          `پرسشنامه ذاتاً امکان ناشناس ماندن را می‌دهد، اما در پروژه‌های نرم‌افزاری معمولاً فرد باید نام، سمت و شرح وظیفه خود را ثبت کند`,
+          `فقط در سؤالات بسته می‌توان نام افراد را پرسید`
+        ],
+        correct: 1,
+        explanation: `دقیق است! ناشناس ماندن یکی از مزایای کلی پرسشنامه است (مثلاً برای انتقاد آزاد از معایب سامانه)، اما در پروژه‌های نرم‌افزاری برای شناخت دقیق نقش و شرح وظیفه ذی‌نفع، معمولاً نام و سمت ثبت می‌شود.`
+      },
+      {
+        id: `q2`,
+        question: `اگر در جلسه اول با سازمانی روبه‌رو هستید که هنوز هیچ مستندات یا دسترسی به پایگاه داده‌اش ندارید، بهترین اقدام پیشینی چیست؟`,
+        options: [
+          `بررسی دقیق وب‌سایت سازمان، چارت سازمانی، سخنگو، مدیر IT و شرح وظایف واحدها`,
+          `طراحی ۵۰ سؤال بسته فنی درباره نوع دیتابیس و ارسال فوری آن`,
+          `شروع مستقیم با نمونه‌سازی اکتشافی بدون آشنایی با ساختار سازمان`
+        ],
+        correct: 0,
+        explanation: `کاملاً درست است! بررسی وب‌سایت سازمان (گزینه دوم از روش‌های هفت‌گانه) کمک می‌کند در روز اول با ساختار و مفاهیم سازمان غریبه نباشید.`
+      },
+      {
+        id: `q3`,
+        question: `طبق قاعده مطرح‌شده در کلاس، تفاوت انتخاب شیوه مصاحبه برای «معاونان» در برابر «کارشناسان یک حوزه» چیست؟`,
+        options: [
+          `برای ایجاد هماهنگی، معاون و کارشناسان یک واحد را در یک جلسه گروهی مشترک مصاحبه می‌کنیم`,
+          `معاونان را به صورت تکی و خصوصی مصاحبه می‌کنیم، اما کارشناسان هم‌سطح یک حوزه را می‌توان گروهی مصاحبه کرد`,
+          `با معاونان فقط از طریق پرسشنامه بله/خیر ارتباط می‌گیریم`
+        ],
+        correct: 1,
+        explanation: `آفرین! هر چه سمت فرد بالاتر باشد جلسه باید خصوصی‌تر (تکی) برگزار شود و نباید معاون را هم‌زمان با کارشناس مصاحبه کرد.`
+      },
+      {
+        id: `q4`,
+        question: `چرا صحبت کردن درباره «ESB، وب‌سرویس و API» در جلسه با یک معاون مالی در کلاس به عنوان خطای مصاحبه معرفی شد؟`,
+        options: [
+          `چون از نظر امنیتی نباید نام معماری نرم‌افزار را گفت`,
+          `چون مصداق «استفاده از زبان نامشخص» است و مخاطب غیرفنی با شنیدن اصطلاحات تخصصی منظور را درک نمی‌کند`,
+          `چون در مصاحبه بدون ساختار نباید هیچ اصطلاحی پرسید`
+        ],
+        correct: 1,
+        explanation: `صحیح است! معاون مالی فقط به نتیجه کسب‌وکاری («کد ملی را وارد کنم و اطلاعات هویتی بگیرم») فکر می‌کند؛ استفاده از اصطلاحات فنی نامفهوم پاسخ دقیق را از شما می‌گیرد.`
+      },
+      {
+        id: `q5`,
+        question: `تفاوت کلیدی «شنیدن (Hearing)» با «گوش دادن (Listening)» و اثر نشستن دو نفر در دو سر یک اتاق بزرگ چیست؟`,
+        options: [
+          `شنیدن یعنی درک پیام و گوش دادن یعنی ضبط صدا؛ فاصله زیاد بالای ۳۵۰ سانتی‌متر تمرکز را بیشتر می‌کند`,
+          `شنیدن صرفاً تشخیص صحبت کردن است اما گوش دادن یعنی درک منظور گوینده؛ فاصله بیش از ۳۵۰ سانتی‌متر فضای مصاحبه مؤثر نیست`,
+          `هر دو یک معنا دارند و فاصله فضایی فقط در مشاهده محل کار مهم است`
+        ],
+        correct: 1,
+        explanation: `دقیقاً درست است! گوش دادن به معنای درک پیام است و نشستن در فاصله عمومی (بیش از ۳۵۰ سانتی‌متر) ارتباط و زبان بدن مصاحبه را مختل می‌کند.`
+      }
+    ];
+
+    const CHECKLIST_ITEMS = [
+      { id: `chk1`, text: `بررسی وب‌سایت، چارت سازمانی، مدیر IT و شرح وظایف پیش از جلسه اول` },
+      { id: `chk2`, text: `بررسی امکان استفاده از پرسشنامه استاندارد (مانند دسترسی یا همکاری) در برابر نیاز به طراحی اختصاصی` },
+      { id: `chk3`, text: `اجرای پایلوت (آلفا/بتا تست) روی نمونه کوچک پیش از توزیع گسترده پرسشنامه و برگزاری جلسه توجیهی` },
+      { id: `chk4`, text: `استعلام روحیه مصاحبه‌شوندگان از تیم IT و تفکیک جلسات تکی معاونان از جلسات گروهی کارشناسان` },
+      { id: `chk5`, text: `تهیه راهنمای زمان‌بندی‌شده مصاحبه به همراه سؤالات شفاف و پرسش درباره وضعیت‌های استثنایی` },
+      { id: `chk6`, text: `رعایت زبان کسب‌وکاری متناسب با مخاطب، پوشش رسمی، گوش دادن فعال، یادداشت‌برداری و فاصله فضایی مناسب` }
+    ];
+
+    function switchQType(type) {
+      const openPanel = document.getElementById('panel-q-open');
+      const closedPanel = document.getElementById('panel-q-closed');
+      const btnOpen = document.getElementById('btn-q-open');
+      const btnClosed = document.getElementById('btn-q-closed');
+      if (!openPanel || !closedPanel || !btnOpen || !btnClosed) return;
+
+      if (type === 'open') {
+        openPanel.style.display = 'block';
+        closedPanel.style.display = 'none';
+        btnOpen.classList.add('tab-active');
+        btnClosed.classList.remove('tab-active');
+      } else {
+        openPanel.style.display = 'none';
+        closedPanel.style.display = 'block';
+        btnOpen.classList.remove('tab-active');
+        btnClosed.classList.add('tab-active');
+      }
+    }
+
+    function selectNfr(key) {
+      const box = document.getElementById('nfr-detail-box');
+      const keys = ['avail', 'interop', 'modif'];
+      keys.forEach((k) => {
+        const b = document.getElementById(`nfr-btn-${k}`);
+        if (b) {
+          if (k === key) b.classList.add('tab-active');
+          else b.classList.remove('tab-active');
+        }
+      });
+      const item = NFR_DATA[key];
+      if (box && item) {
+        box.innerHTML = `<strong style="display:block; color:var(--secondary); margin-bottom:var(--space-xs);">${item.title}</strong><p style="font-size:0.92rem;">${item.body}</p>`;
+      }
+    }
+
+    function selectScenario(idx) {
+      const sc = CLINIC_SCENARIOS[idx];
+      if (!sc) return;
+
+      for (let i = 0; i < CLINIC_SCENARIOS.length; i += 1) {
+        const btn = document.getElementById(`sc-btn-${i}`);
+        if (btn) {
+          if (i === idx) btn.classList.add('active');
+          else btn.classList.remove('active');
+        }
+      }
+
+      const tagEl = document.getElementById('clinic-tag');
+      const titleEl = document.getElementById('clinic-title');
+      const storyEl = document.getElementById('clinic-story');
+      const faultEl = document.getElementById('clinic-fault');
+      const fixEl = document.getElementById('clinic-fix');
+
+      if (tagEl) tagEl.textContent = sc.tag;
+      if (titleEl) titleEl.textContent = sc.title;
+      if (storyEl) storyEl.innerHTML = sc.story;
+      if (faultEl) faultEl.innerHTML = sc.fault;
+      if (fixEl) fixEl.innerHTML = sc.fix;
+    }
+
+    function filterComp(category) {
+      const table = document.getElementById('comp-table');
+      if (!table) return;
+      const rows = table.querySelectorAll('tbody tr');
+      rows.forEach((row) => {
+        if (category === 'all' || row.dataset.cat === category) {
+          row.style.display = '';
+        } else {
+          row.style.display = 'none';
+        }
+      });
+
+      const filters = ['all', 'ops', 'comm'];
+      filters.forEach((f) => {
+        const btn = document.getElementById(`flt-${f}`);
+        if (btn) {
+          if (f === category) btn.classList.add('gold-active');
+          else btn.classList.remove('gold-active');
+        }
+      });
+    }
+
+    function updateAdvisor() {
+      const countEl = document.getElementById('adv-count');
+      const roleEl = document.getElementById('adv-role');
+      const locEl = document.getElementById('adv-location');
+      const anonEl = document.getElementById('adv-anon');
+      const outEl = document.getElementById('advisor-output');
+      if (!countEl || !roleEl || !locEl || !anonEl || !outEl) return;
+
+      const count = countEl.value;
+      const role = roleEl.value;
+      const loc = locEl.value;
+      const anon = anonEl.value;
+
+      let title = ``;
+      let rationale = ``;
+      let checklist = [];
+
+      if (anon === 'yes') {
+        title = `روش پیشنهادی: پرسشنامه (با امکان ناشناس ماندن و جلسه توجیهی اولیه)`;
+        rationale = `چون دریافت انتقادات و معایب واقعی سامانه‌ها بدون ترس پاسخ‌دهندگان هدف اصلی است، مصاحبه رو در رو کارایی ندارد و پرسشنامه بهترین بستر برای حفظ محرمانگی است.`;
+        checklist = [
+          `توضیح صریح در جلسه توجیهی مبنی بر اختیاری بودن درج نام`,
+          `آزمایش سؤالات روی نمونه کوچک پیش از توزیع عمومی`,
+          `تعیین مهلت مشخص (مثلاً ۲ روزه یا یک‌هفته‌ای) و پیگیری منظم`
+        ];
+      } else if (loc === 'remote' && count === 'many') {
+        title = `روش پیشنهادی: پرسشنامه ساختاریافته + جلسه توجیهی برخط و پایلوت اولیه`;
+        rationale = `به دلیل تعدد ذی‌نفعان و پراکندگی جغرافیایی در شهرستان‌ها، مصاحبه حضوری با همه افراد پرهزینه و گاهی غیرعملی است. پرسشنامه با سؤالات دسته‌بندی‌شده سرعت و پوشش جغرافیایی لازم را می‌دهد.`;
+        checklist = [
+          `بررسی وب‌سایت و چارت سازمانی پیش از تدوین سؤالات`,
+          `تلفیق سؤالات بسته و باز برای جلوگیری از خستگی مخاطب`,
+          `پیش‌بینی رفت‌وبرگشت جهت رفع ابهامات احتمالی سؤالات`
+        ];
+      } else if (role === 'exec') {
+        title = `روش پیشنهادی: مصاحبه تکی و خصوصی (ترجیحاً نیمه‌ساختاریافته با سؤالات باز)`;
+        rationale = `بر اساس قاعده سلسله‌مراتب درس، هر چه سمت فرد بالاتر باشد جلسه باید خصوصی‌تر برگزار شود. مصاحبه تکی با معاونت اجازه می‌دهد از دانش کلان او با زبان کسب‌وکاری شفاف و حفظ فاصله اجتماعی (<bdi dir="ltr">120–350 cm</bdi>) بهره ببرید.`;
+        checklist = [
+          `استعلام روحیات معاون از پرسنل آی‌تی پیش از جلسه`,
+          `پرهیز کامل از اصطلاحات فنی پیچیده مانند <bdi dir="ltr">ESB</bdi> و وب‌سرویس`,
+          `مدیریت دقیق زمان جلسه و پرسش درباره وضعیت‌های استثنایی`
+        ];
+      } else if (count === 'many' && role === 'expert') {
+        title = `روش پیشنهادی: ترکیب پرسشنامه (برای غربالگری اولیه) + مصاحبه گروهی با کارشناسان`;
+        rationale = `برای جمعیت بالای کارشناسان هم‌سطح، ابتدا با پرسشنامه داده‌های پایه و فهرست سامانه‌ها را سریع جمع‌آوری کنید و سپس برای رفع ابهامات و کشف جزئیات فنی، جلسات مصاحبه گروهی هدفمند برگزار نمایید.`;
+        checklist = [
+          `دسته‌بندی سؤالات پرسشنامه در بخش‌های فرآیند، داده، نرم‌افزار و زیرساخت`,
+          `تشکیل جلسه گروهی فقط با کارشناسان هم‌سطح (بدون حضور مدیران ارشد)`,
+          `مشاهده محل کار و رصد خدمت واقعی ارائه‌شده توسط کارشناسان`
+        ];
+      } else {
+        title = `روش پیشنهادی: مصاحبه تکی یا گروهی متمرکز + مشاهده محل کار`;
+        rationale = `با تعداد محدود ذی‌نفعان مستقر در یک مکان، مصاحبه رو در رو بیشترین عمق، کنکاش لحظه‌ای و امکان استفاده از زبان بدن را فراهم می‌کند و ریسک بی‌حوصلگی کارشناسان در پر کردن پرسشنامه را حذف می‌نماید.`;
+        checklist = [
+          `تهیه راهنمای مصاحبه با زمان‌بندی دقیق هر سؤال`,
+          `یادداشت‌برداری فعال و گوش دادن عمیق به جای تکیه صرف بر ضبط صدا`,
+          `بررسی مستندات و فرم‌های واقعی در محیط کار کارشناسان`
+        ];
+      }
+
+      const listHtml = checklist.map((c) => `<li>${c}</li>`).join('');
+      outEl.innerHTML = `
+        <div class="dossier-bar-group" style="margin-bottom:var(--space-sm);">
+          <span class="dossier-pill">پیشنهاد تحلیلی</span>
+          <h4 class="callout-title">${title}</h4>
+        </div>
+        <p style="margin-bottom:var(--space-sm);">${rationale}</p>
+        <strong style="display:block; margin-bottom:var(--space-xs); color:var(--secondary);">اقدامات کلیدی متناظر در درس:</strong>
+        <ul>${listHtml}</ul>
+      `;
+    }
+
+    function selectZone(idx) {
+      const z = ZONE_DATA[idx];
+      if (!z) return;
+
+      for (let i = 0; i < 4; i += 1) {
+        const btn = document.getElementById(`zone-btn-${i}`);
+        if (btn) {
+          if (i === idx) btn.classList.add('tab-active');
+          else btn.classList.remove('tab-active');
+        }
+        const rect = document.getElementById(`svg-z${i}`);
+        if (rect) {
+          if (i === idx) {
+            rect.setAttribute('fill', 'var(--secondary-soft)');
+            rect.setAttribute('stroke', 'var(--secondary)');
+            rect.setAttribute('stroke-width', '2.5');
+          } else {
+            rect.setAttribute('fill', 'var(--surface-container)');
+            rect.setAttribute('stroke', 'var(--outline-variant)');
+            rect.setAttribute('stroke-width', '1.5');
+          }
+        }
+      }
+
+      const rangeEl = document.getElementById('zone-range-pill');
+      const titleEl = document.getElementById('zone-title');
+      const descEl = document.getElementById('zone-desc');
+      const ruleEl = document.getElementById('zone-rule');
+
+      if (rangeEl) rangeEl.textContent = z.range;
+      if (titleEl) titleEl.innerHTML = z.title;
+      if (descEl) descEl.innerHTML = z.desc;
+      if (ruleEl) ruleEl.innerHTML = z.rule;
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      if (!container) return;
+
+      let score = 0;
+      let answeredCount = 0;
+
+      const html = QUIZ_DATA.map((q, qIdx) => {
+        const chosen = appState.quizAnswers[q.id];
+        const isAnswered = typeof chosen === 'number';
+        if (isAnswered) {
+          answeredCount += 1;
+          if (chosen === q.correct) score += 1;
+        }
+
+        const optionsHtml = q.options.map((opt, oIdx) => {
+          let cls = 'quiz-option';
+          if (isAnswered) {
+            if (oIdx === q.correct) cls += ' selected-correct';
+            else if (oIdx === chosen) cls += ' selected-wrong';
+          }
+          return `<button type="button" class="${cls}" onclick="answerQuiz('${q.id}', ${oIdx})">${opt}</button>`;
+        }).join('');
+
+        let fbClass = 'quiz-feedback';
+        let fbText = '';
+        if (isAnswered) {
+          if (chosen === q.correct) {
+            fbClass += ' show ok';
+            fbText = q.explanation;
+          } else {
+            fbClass += ' show err';
+            fbText = `پاسخ دقیق‌تر گزینه دیگر است: ${q.explanation}`;
+          }
+        }
+
+        return `
+          <div style="border-bottom:1px solid var(--outline-variant); padding-bottom:var(--space-md);">
+            <div style="font-weight:700; margin-bottom:var(--space-sm);">
+              <span class="index-num" style="margin-inline-end:var(--space-xs);">0${qIdx + 1}</span>
+              ${q.question}
+            </div>
+            <div class="quiz-options">${optionsHtml}</div>
+            <div class="${fbClass}">${fbText}</div>
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = html;
+
+      const scoreEl = document.getElementById('quiz-score-label');
+      const statusEl = document.getElementById('quiz-status-text');
+      if (scoreEl) scoreEl.textContent = `امتیاز: ${score} از ${QUIZ_DATA.length}`;
+      if (statusEl) {
+        if (answeredCount === 0) {
+          statusEl.textContent = `برای بررسی درک خود، یک گزینه از هر سؤال را انتخاب کنید.`;
+        } else if (answeredCount < QUIZ_DATA.length) {
+          statusEl.textContent = `${answeredCount} از ${QUIZ_DATA.length} پرسش پاسخ داده شده است.`;
+        } else {
+          statusEl.textContent = `آزمونک کامل شد — امتیاز نهایی: ${score} از ${QUIZ_DATA.length}.`;
+        }
+      }
+    }
+
+    function answerQuiz(qId, optionIdx) {
+      appState.quizAnswers[qId] = optionIdx;
+      renderQuiz();
+    }
+
+    function resetQuizHandler(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.classList.add('danger-armed');
+        btn.textContent = `تأیید پاک کردن پاسخ‌ها`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.classList.remove('danger-armed');
+      btn.textContent = `پاک کردن پاسخ‌ها`;
+      appState.quizAnswers = {};
+      renderQuiz();
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById('checklist-container');
+      if (!container) return;
+
+      const html = CHECKLIST_ITEMS.map((item) => {
+        const checked = Boolean(appState.checklistDone[item.id]);
+        return `
+          <label class="checklist-item ${checked ? 'done' : ''}">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleChecklist('${item.id}', this.checked)">
+            <span class="check-text">${item.text}</span>
+          </label>
+        `;
+      }).join('');
+
+      container.innerHTML = html;
+    }
+
+    function toggleChecklist(itemId, isChecked) {
+      appState.checklistDone[itemId] = isChecked;
+      renderChecklist();
+    }
+
+    function resetChecklistHandler(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.classList.add('danger-armed');
+        btn.textContent = `تأیید بازنشانی`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.classList.remove('danger-armed');
+      btn.textContent = `بازنشانی چک‌لیست`;
+      appState.checklistDone = {};
+      renderChecklist();
+    }
+
+    function exportSummary() {
+      const lines = [
+        `چک‌لیست مهندسی نیازمندی‌ها — جلسه ۴`,
+        `====================================================================`,
+        ``
+      ];
+      CHECKLIST_ITEMS.forEach((item, idx) => {
+        const mark = appState.checklistDone[item.id] ? `[انجام‌شده]` : `[در انتظار]`;
+        lines.push(`${idx + 1}. ${mark} ${item.text}`);
+      });
+      const file = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(file);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'requirement-engineering-checklist.txt';
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function initApp() {
+      updateAdvisor();
+      selectScenario(0);
+      selectZone(1);
+      renderQuiz();
+      renderChecklist();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>

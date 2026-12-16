@@ -1,0 +1,2277 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>جلسه ۴ — جزوه جامع و تعاملی الگوهای مهندسی نرم‌افزار — مسیریابی و تبدیل پیام</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Naskh+Arabic:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing Style Palette: Warm Stone Paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules & Borders */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --border-muted: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --on-secondary: #ffffff;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Semantic & Soft Tint Tokens */
+      --positive: #2b6e52;
+      --warning: #d99000;
+      --focus: #1f4e5f;
+      --badge-amber-bg: #f5e6c4;
+      --badge-teal-bg: #e3eef1;
+      --badge-green-bg: #e3f0ea;
+      --badge-red-bg: #fbeae8;
+      --badge-gold-soft: #fdf3d1;
+      --shadow-subtle: rgba(23, 24, 26, 0.05);
+
+      /* Data & Diagram Series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts (Persian-first stack + Editorial/Mono fallbacks) */
+      --font-headline: 'Noto Naskh Arabic', 'Vazirmatn', 'Source Serif 4', serif;
+      --font-body: 'Vazirmatn', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Vazirmatn', 'Geist Mono', monospace;
+      --font-mono-en: 'Geist Mono', monospace;
+
+      /* Radii & Effects */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-pill: 999px;
+      --badge-radius: 2px;
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --card-border-strong: 1px solid var(--border-muted);
+      --heading-tracking: 0;
+      --label-tracking-en: 0.06em;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(1.9rem, 1.35rem + 2.1vw, 2.85rem);
+      --headline-size: clamp(1.45rem, 1.15rem + 1.1vw, 2rem);
+      --subhead-size: clamp(1.1rem, 1.02rem + 0.4vw, 1.3rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.09rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing Scale */
+      --space-2xs: 0.1875rem;
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.7;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus Accessibility */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Main Container */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-2xl);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Dossier Header & Section Bars */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      display: inline-flex;
+      align-items: center;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-2xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+    .dossier-meta {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .en-code {
+      font-family: var(--font-mono-en);
+      font-size: 0.85em;
+      letter-spacing: var(--label-tracking-en);
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    /* Masthead */
+    .masthead {
+      padding-top: var(--space-sm);
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .standfirst {
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--secondary);
+      line-height: 1.55;
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 70ch;
+    }
+
+    /* Section Headings */
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .section-lead {
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 68ch;
+    }
+
+    /* Summary Metrics & Progress Strip */
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: 0 1px 2px var(--shadow-subtle);
+    }
+    .figure-card-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      margin-bottom: var(--space-xs);
+    }
+    .figure-card-value {
+      font-family: var(--font-headline);
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+    }
+    .figure-card-sub {
+      font-size: 0.85rem;
+      color: var(--secondary);
+      font-weight: 500;
+      margin-top: var(--space-xs);
+    }
+
+    /* Inline Pill Badges */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-2xs) var(--space-sm);
+      border-radius: var(--rounded-pill);
+      font-size: 0.78rem;
+      font-weight: 600;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+    .pill-gold {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .pill-amber {
+      background: var(--badge-amber-bg);
+      color: var(--tertiary);
+    }
+    .pill-teal {
+      background: var(--badge-teal-bg);
+      color: var(--secondary);
+    }
+    .pill-green {
+      background: var(--badge-green-bg);
+      color: var(--positive);
+    }
+    .pill-red {
+      background: var(--badge-red-bg);
+      color: var(--error);
+    }
+    .pill-stone {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      border: var(--card-border);
+    }
+
+    /* Callout Boxes */
+    .callout {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-right: 4px solid var(--secondary);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      margin: var(--space-md) 0;
+    }
+    .callout-gold {
+      border-right-color: var(--primary-container);
+      background: var(--badge-gold-soft);
+    }
+    .callout-warn {
+      border-right-color: var(--data-4);
+      background: var(--badge-red-bg);
+    }
+    .callout-title {
+      font-weight: 700;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .callout p {
+      margin: 0;
+      font-size: 0.96rem;
+      color: var(--on-surface);
+    }
+
+    /* 6-Category Architecture Map */
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .category-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .category-card.is-focus-routing {
+      border-top: 4px solid var(--primary-container);
+    }
+    .category-card.is-focus-transform {
+      border-top: 4px solid var(--secondary);
+    }
+    .category-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .index-num {
+      font-family: var(--font-mono-en);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: var(--space-2xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+
+    /* Recap List Grid */
+    .recap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .recap-list {
+      list-style: none;
+      padding: 0;
+      margin: var(--space-sm) 0 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .recap-item {
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .recap-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .recap-item strong {
+      color: var(--on-surface);
+    }
+    .recap-item span {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-2xs);
+    }
+
+    /* Interactive Routing Simulator & Payload Lab */
+    .interactive-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border-strong);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin: var(--space-md) 0 var(--space-xl);
+      box-shadow: 0 2px 6px var(--shadow-subtle);
+    }
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-bottom: var(--card-border);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .panel-title {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: 1px solid var(--border-muted);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--surface-container);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn.is-active {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+    }
+    .btn-sm {
+      min-height: 36px;
+      padding: var(--space-2xs) var(--space-sm);
+      font-size: 0.82rem;
+    }
+
+    /* Simulator Stage */
+    .sim-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .sim-canvas {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 290px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .sim-canvas { direction: ltr; overflow-x: auto; }
+    .sim-canvas svg {
+      min-width: 420px;
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .sim-info {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .sim-step-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border-right: 3px solid var(--primary-container);
+    }
+    .sim-step-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Pattern Cards Grid */
+    .pattern-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .pattern-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      transition: box-shadow var(--dur-short) var(--ease-out);
+    }
+    .pattern-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+    .pattern-title-wrap h3 {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 0 0 var(--space-2xs) 0;
+      color: var(--on-surface);
+    }
+    .pattern-en-name {
+      font-family: var(--font-mono-en);
+      font-size: 0.82rem;
+      color: var(--secondary);
+      font-weight: 600;
+      direction: ltr;
+      display: inline-block;
+    }
+    .pattern-diagram {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+    }
+    .pattern-diagram { direction: ltr; overflow-x: auto; }
+    .pattern-diagram svg {
+      min-width: 340px;
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .pattern-body p {
+      margin: 0 0 var(--space-sm) 0;
+      font-size: 0.96rem;
+    }
+    .pattern-example {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9rem;
+    }
+    .pattern-example-head {
+      font-weight: 700;
+      color: var(--secondary);
+      margin-bottom: var(--space-2xs);
+      font-size: 0.85rem;
+    }
+    .pattern-card-footer {
+      margin-top: auto;
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    /* Payload Transformation Workbench */
+    .payload-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      align-items: stretch;
+    }
+    .payload-box {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .payload-box.is-mechanism {
+      background: var(--surface-container);
+      border-top: 3px solid var(--primary-container);
+    }
+    .payload-box-title {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-xs);
+    }
+    .payload-fields {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      font-size: 0.85rem;
+    }
+    .field-chip.is-added {
+      border-color: var(--positive);
+      background: var(--badge-green-bg);
+    }
+    .field-chip.is-dropped {
+      border-color: var(--error);
+      background: var(--badge-red-bg);
+      text-decoration: line-through;
+      opacity: 0.78;
+    }
+    .field-chip.is-merged {
+      border-color: var(--secondary);
+      background: var(--badge-teal-bg);
+    }
+
+    /* Comparison Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      margin-top: var(--space-lg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+      font-size: 0.92rem;
+    }
+    thead th {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      white-space: nowrap;
+    }
+    tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+    tbody tr:hover {
+      background: var(--background);
+    }
+
+    /* Self-Check Diagnostic Quiz */
+    .quiz-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+    .quiz-question {
+      font-weight: 700;
+      font-size: 1.03rem;
+      margin-bottom: var(--space-md);
+      display: flex;
+      gap: var(--space-sm);
+      align-items: flex-start;
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-opt {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      text-align: right;
+      background: var(--background);
+      border: var(--card-border-strong);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-weight: 500;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover {
+      background: var(--surface-container);
+    }
+    .quiz-opt.is-correct {
+      background: var(--badge-green-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 700;
+    }
+    .quiz-opt.is-wrong {
+      background: var(--badge-red-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .quiz-feedback {
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      display: none;
+    }
+    .quiz-feedback.is-visible {
+      display: block;
+      background: var(--surface-container);
+      border-right: 3px solid var(--secondary);
+    }
+
+    /* Assignment & Next Session Footer */
+    .assignment-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .checklist-steps {
+      list-style: none;
+      padding: 0;
+      margin: var(--space-sm) 0 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .checklist-steps li {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+
+    /* Animated Packet Pulse in Simulator */
+    @keyframes packetFade {
+      0% { opacity: 0.25; transform: translateX(0); }
+      50% { opacity: 1; }
+      100% { opacity: 0.95; }
+    }
+    .sim-animate {
+      animation: packetFade var(--dur-long) var(--ease-out);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 820px) {
+      .sim-layout {
+        grid-template-columns: 1fr;
+      }
+      .payload-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-xl);
+        gap: var(--space-lg);
+      }
+      .figure-card, .pattern-card, .interactive-panel, .quiz-item {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="../../session-note.css">
+  <script src="../../session-note.js" defer></script>
+</head>
+<body>
+
+  <div class="note-masthead">
+    <a href="index.html">فهرست جلسات</a>
+    <span>الگوهای مهندسی نرم‌افزار</span>
+    <time datetime="2026-12-09">چهارشنبه، ۱۸ آذر ۱۴۰۵ (۹ دسامبر ۲۰۲۶)</time>
+  </div>
+  <nav class="note-toc" aria-label="فهرست مطالب">
+    <div class="note-toc-list">
+      <a href="#section-overview" class="toc-link">۱. نقشه الگوها</a>
+      <a href="#section-routing" class="toc-link">۲. مسیریابی پیام</a>
+      <a href="#section-transformation" class="toc-link">۳. تبدیل پیام</a>
+      <a href="#section-quiz" class="toc-link">۴. آزمون سناریوها</a>
+      <a href="#section-assignment" class="toc-link">۵. تکلیف مقاله</a>
+    </div>
+  </nav>
+
+  <main class="page-grid">
+
+    <!-- MASTHEAD -->
+    <header class="masthead">
+      <div class="dossier-bar">
+        <div class="dossier-bar-group">
+          <span class="dossier-pill">جزوه تحلیلی و تعاملی</span>
+          <span class="dossier-meta">مهندسی نرم‌افزار • الگوهای یکپارچه‌سازی سازمانی (<bdi dir="ltr" class="en-code">EIP</bdi>)</span>
+        </div>
+        <span class="dossier-meta">جلسه ۴</span>
+      </div>
+
+      <h1 class="title">الگوهای مسیریابی و تبدیل پیام در معماری نرم‌افزار</h1>
+      <p class="standfirst">
+        راهنمای کامل مطالعه، تحلیل دیاگرام‌ها و مثال‌های کاربردی جلسه ۴ الگوهای مهندسی نرم‌افزار؛ از مرور الگوهای پایه کانال و ساخت پیام تا تسلط بر ۸ الگوی مسیریابی، ۴ الگوی تبدیل داده، نکات کلاسی و تکلیف مقاله مروری.
+      </p>
+
+      <!-- Summary Metrics -->
+      <div class="metrics-strip">
+        <div class="figure-card">
+          <div class="figure-card-label">نقشه کل کتاب الگوها</div>
+          <div class="figure-card-value">۶۵ الگو</div>
+          <div class="figure-card-sub">در ۶ دسته‌بندی معماری پیام</div>
+        </div>
+        <div class="figure-card">
+          <div class="figure-card-label">محور اول جلسه</div>
+          <div class="figure-card-value">۸ الگو</div>
+          <div class="figure-card-sub">مسیریابی پیام (<bdi dir="ltr" class="en-code">Message Routing</bdi>)</div>
+        </div>
+        <div class="figure-card">
+          <div class="figure-card-label">محور دوم جلسه</div>
+          <div class="figure-card-value">۴ الگو</div>
+          <div class="figure-card-sub">تبدیل پیام (<bdi dir="ltr" class="en-code">Message Transformation</bdi>)</div>
+        </div>
+        <div class="figure-card">
+          <div class="figure-card-label">آزمون خودارزیابی</div>
+          <div class="figure-card-value" id="quiz-score-display">۰ / ۸</div>
+          <div class="figure-card-sub">تشخیص الگو بر اساس سناریو</div>
+        </div>
+      </div>
+
+    </header>
+
+    <!-- SECTION 01: OVERVIEW & RECAP -->
+    <section id="section-overview">
+      <div class="dossier-bar">
+        <div class="dossier-bar-group">
+          <span class="dossier-pill">بخش ۰۱</span>
+          <span class="dossier-meta">معماری کلان و مرور پیش‌نیازها</span>
+        </div>
+        <span class="dossier-meta"><bdi dir="ltr" class="en-code">65 PATTERNS / 6 GROUPS</bdi></span>
+      </div>
+
+      <h2 class="section-title">نقشه ۶۵ الگوی یکپارچه‌سازی در ۶ گروه و مرور مباحث جلسات پیشین</h2>
+      <p class="section-lead">
+        استاد پیش از ورود به مبحث اصلی جلسه، تصویر کلان ۶۵ الگو را در ۶ دسته یادآوری کرد تا جایگاه «مسیریابی پیام» و «تبدیل پیام» در زنجیره ارتباط میان مصرف‌کنندگان (<bdi dir="ltr" class="en-code">Consumers</bdi>) و فراهم‌کنندگان سرویس (<bdi dir="ltr" class="en-code">Providers</bdi>) کاملاً شفاف شود.
+      </p>
+
+      <!-- 6 Categories Map -->
+      <div class="category-grid">
+        <div class="category-card">
+          <div class="category-card-head">
+            <span class="index-num">01</span>
+            <span class="pill pill-stone">مرور در این جلسه</span>
+          </div>
+          <strong>کانال‌های پیام (<bdi dir="ltr" class="en-code">Message Channels</bdi>)</strong>
+          <span style="font-size:0.9rem; color:var(--on-surface-variant);">بسترهای انتقال پیام میان برنامه‌ها و مدیریت پیام‌های خطا.</span>
+        </div>
+
+        <div class="category-card">
+          <div class="category-card-head">
+            <span class="index-num">02</span>
+            <span class="pill pill-stone">مرور در این جلسه</span>
+          </div>
+          <strong>ساخت پیام (<bdi dir="ltr" class="en-code">Message Construction</bdi>)</strong>
+          <span style="font-size:0.9rem; color:var(--on-surface-variant);">نحوه قالب‌بندی درخواست، پاسخ، آدرس بازگشت و همبستگی پاسخ‌ها.</span>
+        </div>
+
+        <div class="category-card is-focus-routing">
+          <div class="category-card-head">
+            <span class="index-num">03</span>
+            <span class="pill pill-gold">محور اول این جلسه</span>
+          </div>
+          <strong>مسیریابی پیام (<bdi dir="ltr" class="en-code">Message Routing</bdi>)</strong>
+          <span style="font-size:0.9rem; color:var(--on-surface-variant);">تصمیم‌گیری درباره مسیر حرکت پیام، فیلتر، شکستن و تجمیع پیام‌ها.</span>
+        </div>
+
+        <div class="category-card is-focus-transform">
+          <div class="category-card-head">
+            <span class="index-num">04</span>
+            <span class="pill pill-teal">محور دوم این جلسه</span>
+          </div>
+          <strong>تبدیل پیام (<bdi dir="ltr" class="en-code">Message Transformation</bdi>)</strong>
+          <span style="font-size:0.9rem; color:var(--on-surface-variant);">رفع ناهمخوانی فرمت داده‌ها، غنی‌سازی، پالایش فیلدها و نرمال‌سازی.</span>
+        </div>
+
+        <div class="category-card">
+          <div class="category-card-head">
+            <span class="index-num">05</span>
+            <span class="pill pill-amber">مبحث جلسه آینده</span>
+          </div>
+          <strong>نقاط پایانی پیام (<bdi dir="ltr" class="en-code">Message Endpoints</bdi>)</strong>
+          <span style="font-size:0.9rem; color:var(--on-surface-variant);">محل اتصال برنامه‌های کاربردی به کانال‌های پیام (نقطه شروع جلسه بعد).</span>
+        </div>
+
+        <div class="category-card">
+          <div class="category-card-head">
+            <span class="index-num">06</span>
+            <span class="pill pill-stone">دسته ششم نقشه</span>
+          </div>
+          <strong>مدیریت سیستم (<bdi dir="ltr" class="en-code">System Management</bdi>)</strong>
+          <span style="font-size:0.9rem; color:var(--on-surface-variant);">پایش، کنترل جریان و نگهداری کل زیرساخت پیام‌رسانی.</span>
+        </div>
+      </div>
+
+      <!-- Recap Details of Channels and Construction -->
+      <div class="recap-grid">
+        <div class="figure-card">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:var(--space-sm); margin-bottom:var(--space-xs);">
+            <h3 style="margin:0; font-family:var(--font-headline); font-size:1.2rem;">مرور دسته اول: کانال‌های پیام</h3>
+            <span class="pill pill-stone">۵ الگوی مرور شده</span>
+          </div>
+          <ul class="recap-list">
+            <li class="recap-item">
+              <strong>کانال نقطه به نقطه (<bdi dir="ltr" class="en-code">Point-to-Point Channel</bdi>)</strong>
+              <span>انتقال مستقیم پیام از یک فرستنده به یک گیرنده مشخص.</span>
+            </li>
+            <li class="recap-item">
+              <strong>کانال انتشار–اشتراک (<bdi dir="ltr" class="en-code">Publish-Subscribe Channel</bdi>)</strong>
+              <span>پخش همزمان یک پیام برای چند مشترک/فراهم‌کننده (مبنای الگوی <bdi dir="ltr" class="en-code">Scatter-Gather</bdi> در ادامه جلسه).</span>
+            </li>
+            <li class="recap-item">
+              <strong>کانال پیام نامعتبر (<bdi dir="ltr" class="en-code">Invalid Message Channel</bdi>)</strong>
+              <span>مقصد پیام‌هایی که معیارهای اعتبارسنجی را ندارند تا بعداً علت خطای آن‌ها بررسی شود (مرتبط با <bdi dir="ltr" class="en-code">Message Filter</bdi>).</span>
+            </li>
+            <li class="recap-item">
+              <strong>کانال نامه مرده (<bdi dir="ltr" class="en-code">Dead Letter Channel</bdi>)</strong>
+              <span>نگهداری پیام‌هایی که تحویل آن‌ها به مقصد با شکست مواجه شده است.</span>
+            </li>
+            <li class="recap-item">
+              <strong>گذرگاه پیام (<bdi dir="ltr" class="en-code">Message Bus</bdi>)</strong>
+              <span>کانال باز و مشترک میان سامانه‌ها که معماری یکپارچه را برای تبادل پیام فراهم می‌کند.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="figure-card">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:var(--space-sm); margin-bottom:var(--space-xs);">
+            <h3 style="margin:0; font-family:var(--font-headline); font-size:1.2rem;">مرور دسته دوم: ساخت پیام</h3>
+            <span class="pill pill-stone">۳ الگوی مرور شده</span>
+          </div>
+          <ul class="recap-list">
+            <li class="recap-item">
+              <strong>درخواست–پاسخ (<bdi dir="ltr" class="en-code">Request-Response</bdi>)</strong>
+              <span>ارسال پیام درخواست و دریافت پاسخ؛ همراه با بررسی سناریوی وجود چندین مصرف‌کننده (<bdi dir="ltr" class="en-code">Consumers</bdi>).</span>
+            </li>
+            <li class="recap-item">
+              <strong>آدرس بازگشت (<bdi dir="ltr" class="en-code">Return Address</bdi>)</strong>
+              <span>درج نشانی کانال بازگشت روی پیام ارسالی؛ تا وقتی چند مصرف‌کننده برای یک فراهم‌کننده پیام می‌فرستند، مشخص باشد پاسخ از کدام کانال باید برگردد.</span>
+            </li>
+            <li class="recap-item">
+              <strong>شناسه همبستگی (<bdi dir="ltr" class="en-code">Correlation Identifier</bdi>)</strong>
+              <span>راه‌حل مشکل وجود چندین فراهم‌کننده سرویس (<bdi dir="ltr" class="en-code">Providers</bdi>): اگر ترتیب پاسخ‌دهی حالت «اولین دریافت‌کننده، اولین پاسخ‌گیرنده» نباشد و تقدم و تأخر رعایت نشود، بدون شناسه همبستگی پاسخ‌ها با درخواست‌ها قاطی می‌شوند.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: MESSAGE ROUTING PATTERNS -->
+    <section id="section-routing">
+      <div class="dossier-bar">
+        <div class="dossier-bar-group">
+          <span class="dossier-pill">بخش ۰۲</span>
+          <span class="dossier-meta">الگوهای مسیریابی پیام</span>
+        </div>
+        <span class="dossier-meta"><bdi dir="ltr" class="en-code">MESSAGE ROUTING PATTERNS</bdi></span>
+      </div>
+
+      <h2 class="section-title">الگوهای مسیریابی پیام: هدایت، پالایش، تفکیک و تجمیع در گذرگاه</h2>
+      <p class="section-lead">
+        وقتی پیامی وارد کانال می‌شود، همیشه قرار نیست مستقیم به یک مقصد واحد برود. بسته به ساختار پیام و تعداد فراهم‌کنندگان سرویس، از هشت الگو و ترکیب زیر برای هدایت دقیق جریان داده استفاده می‌کنیم.
+      </p>
+
+      <!-- Interactive Routing Simulator -->
+      <div class="interactive-panel" id="routing-simulator">
+        <div class="panel-header">
+          <div>
+            <h3 class="panel-title">شبیه‌ساز جریان پیام در الگوهای مسیریابی</h3>
+            <span style="font-size:0.88rem; color:var(--on-surface-variant);">الگو را انتخاب کنید و گام‌های تبدیل جریان پیام را روی کانال ببینید.</span>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="sim-replay-btn" onclick="replayRoutingSimulation()">اجرای مجدد سناریو</button>
+        </div>
+
+        <div class="btn-row" style="margin-bottom:var(--space-md);" id="routing-sim-tabs" role="tablist" aria-label="انتخاب الگو در شبیه‌ساز مسیریابی">
+          <button type="button" class="btn btn-sm is-active" onclick="selectRoutingSim('cbr', this)">Content-Based Router</button>
+          <button type="button" class="btn btn-sm" onclick="selectRoutingSim('filter', this)">Message Filter</button>
+          <button type="button" class="btn btn-sm" onclick="selectRoutingSim('splitter', this)">Splitter</button>
+          <button type="button" class="btn btn-sm" onclick="selectRoutingSim('aggregator', this)">Aggregator</button>
+          <button type="button" class="btn btn-sm" onclick="selectRoutingSim('split-router', this)">Splitter + Router</button>
+          <button type="button" class="btn btn-sm" onclick="selectRoutingSim('cmp', this)">Composed Message Processor</button>
+          <button type="button" class="btn btn-sm" onclick="selectRoutingSim('scatter', this)">Scatter-Gather</button>
+        </div>
+
+        <div class="sim-layout">
+          <div class="sim-canvas" id="routing-sim-svg-wrap" tabindex="0" role="region" aria-label="نمودار مسیریابی پیام">
+            <!-- Populated by JS -->
+          </div>
+          <div class="sim-info">
+            <div class="sim-step-box">
+              <div class="sim-step-label" id="sim-pattern-badge">الگوی ۰۱</div>
+              <h4 id="sim-pattern-title" style="margin:0 0 var(--space-xs) 0; font-family:var(--font-headline); font-size:1.15rem;">مسیریاب مبتنی بر محتوا</h4>
+              <p id="sim-pattern-desc" style="margin:0; font-size:0.93rem;"></p>
+            </div>
+            <div class="figure-card" style="padding:var(--space-md);">
+              <div class="figure-card-label">فرآیند گام‌به‌گام پیام</div>
+              <ol id="sim-steps-list" style="margin:var(--space-xs) 0 0 0; padding-right:1.25rem; font-size:0.9rem; display:flex; flex-direction:column; gap:var(--space-xs);"></ol>
+            </div>
+            <div class="pattern-example">
+              <div class="pattern-example-head">مثال واقعی در کلاس</div>
+              <div id="sim-pattern-example"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detailed 8 Routing Pattern Cards -->
+      <div class="pattern-grid">
+
+        <!-- 01 Content-Based Router -->
+        <article class="pattern-card">
+          <div class="pattern-card-top">
+            <div class="pattern-title-wrap">
+              <h3>۰۱. مسیریاب مبتنی بر محتوا</h3>
+              <span class="pattern-en-name">Content-Based Router</span>
+            </div>
+            <span class="pill pill-amber">مسیریابی</span>
+          </div>
+          <div class="pattern-diagram">
+            <svg viewBox="0 0 360 115" aria-hidden="true">
+              <rect x="8" y="38" width="68" height="36" rx="4" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.2"/>
+              <rect x="16" y="47" width="18" height="18" rx="2" fill="var(--data-3)"/>
+              <rect x="42" y="47" width="18" height="18" rx="2" fill="var(--data-4)"/>
+              <line x1="76" y1="56" x2="128" y2="56" stroke="var(--outline)" stroke-width="1.5"/>
+              <polygon points="128,52 136,56 128,60" fill="var(--outline)"/>
+              <polygon points="175,26 214,56 175,86 136,56" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="175" y="60" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-surface)">Router</text>
+              <line x1="214" y1="45" x2="262" y2="28" stroke="var(--data-3)" stroke-width="1.8"/>
+              <line x1="214" y1="67" x2="262" y2="84" stroke="var(--data-4)" stroke-width="1.8"/>
+              <rect x="266" y="12" width="84" height="32" rx="4" fill="var(--badge-green-bg)" stroke="var(--data-3)" stroke-width="1.3"/>
+              <text x="308" y="32" text-anchor="middle" font-size="10" font-weight="600" fill="var(--on-surface)">Provider 1</text>
+              <rect x="266" y="68" width="84" height="32" rx="4" fill="var(--badge-red-bg)" stroke="var(--data-4)" stroke-width="1.3"/>
+              <text x="308" y="88" text-anchor="middle" font-size="10" font-weight="600" fill="var(--on-surface)">Provider 2</text>
+            </svg>
+          </div>
+          <div class="pattern-body">
+            <p>
+              پیام ورودی (<bdi dir="ltr" class="en-code">Order Message</bdi>) دارای چند بخش است و نمی‌توان کل پیام را فقط به یک فراهم‌کننده فرستاد. روتر محتوای پیام را بررسی کرده و بخش سبز را به کانال فراهم‌کننده اول و بخش قرمز را به کانال فراهم‌کننده دوم هدایت می‌کند (مشابه عملکرد روتر در شبکه‌های کامپیوتری).
+            </p>
+            <div class="pattern-example">
+              <div class="pattern-example-head">مثال استاد: استعلام همزمان هویتی و بانکی</div>
+              درخواستی در دل یک پیام دو نیاز دارد: استعلام هویت فرد از <strong>ثبت احوال</strong> و استعلام اعتبار بانکی از <strong>بانک مرکزی</strong>. چون هیچ‌یک پاسخگوی هر دو نیستند، روتر بر اساس محتوا هر بخش را به مقصد مرتبط می‌فرستد.
+            </div>
+          </div>
+          <div class="pattern-card-footer">
+            <span class="pill pill-stone">بر اساس محتوای پیام</span>
+          </div>
+        </article>
+
+        <!-- 02 Message Filter -->
+        <article class="pattern-card">
+          <div class="pattern-card-top">
+            <div class="pattern-title-wrap">
+              <h3>۰۲. فیلتر پیام</h3>
+              <span class="pattern-en-name">Message Filter</span>
+            </div>
+            <span class="pill pill-red">پالایش کانال</span>
+          </div>
+          <div class="pattern-diagram">
+            <svg viewBox="0 0 360 115" aria-hidden="true">
+              <rect x="8" y="38" width="82" height="36" rx="4" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.2"/>
+              <rect x="16" y="48" width="15" height="15" rx="2" fill="var(--data-1)"/>
+              <rect x="40" y="48" width="15" height="15" rx="2" fill="var(--data-4)"/>
+              <rect x="64" y="48" width="15" height="15" rx="2" fill="var(--data-1)"/>
+              <line x1="90" y1="56" x2="132" y2="56" stroke="var(--outline)" stroke-width="1.5"/>
+              <rect x="134" y="32" width="76" height="48" rx="4" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="172" y="60" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-surface)">Filter</text>
+              <line x1="210" y1="56" x2="258" y2="56" stroke="var(--data-1)" stroke-width="1.8"/>
+              <rect x="260" y="38" width="90" height="36" rx="4" fill="var(--badge-teal-bg)" stroke="var(--data-1)" stroke-width="1.3"/>
+              <text x="305" y="60" text-anchor="middle" font-size="10" font-weight="600" fill="var(--on-surface)">۲ پیام معتبر</text>
+              <line x1="172" y1="80" x2="172" y2="96" stroke="var(--data-4)" stroke-width="1.5" stroke-dasharray="3,2"/>
+              <rect x="115" y="96" width="114" height="17" rx="2" fill="var(--badge-red-bg)" stroke="var(--data-4)" stroke-width="1"/>
+              <text x="172" y="108" text-anchor="middle" font-size="9" font-weight="600" fill="var(--error)">Invalid Msg Channel</text>
+            </svg>
+          </div>
+          <div class="pattern-body">
+            <p>
+              حذف پیام‌های نامطلوب از یک کانال بر اساس معیارهای از پیش تعیین‌شده. اگر ۳ پیام وارد فیلتر شوند و یکی از آن‌ها ناقص، اشتباه یا نامعتبر باشد، فیلتر آن پیام نامطلوب را حذف و برای بررسی بعدی به کانال پیام نامعتبر (<bdi dir="ltr" class="en-code">Invalid Message Channel</bdi>) هدایت می‌کند و تنها ۲ پیام سالم به کانال خروجی می‌رسند.
+            </p>
+            <div class="pattern-example">
+              <div class="pattern-example-head">نکته کلیدی</div>
+              فیلتر پیام روی <strong>کل پیام</strong> تصمیم می‌گیرد (عبور یا طرد)، نه حذف چند فیلد از داخل پیام (که کار <bdi dir="ltr" class="en-code">Content Filter</bdi> در بخش تبدیل پیام است).
+            </div>
+          </div>
+          <div class="pattern-card-footer">
+            <span class="pill pill-stone">حذف پیام نامعتبر</span>
+          </div>
+        </article>
+
+        <!-- 03 Splitter -->
+        <article class="pattern-card">
+          <div class="pattern-card-top">
+            <div class="pattern-title-wrap">
+              <h3>۰۳. جداکننده (اسپلیتر)</h3>
+              <span class="pattern-en-name">Splitter</span>
+            </div>
+            <span class="pill pill-teal">تفکیک پیام</span>
+          </div>
+          <div class="pattern-diagram">
+            <svg viewBox="0 0 360 115" aria-hidden="true">
+              <rect x="8" y="34" width="84" height="44" rx="4" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.2"/>
+              <text x="50" y="50" text-anchor="middle" font-size="9" font-weight="600" fill="var(--on-surface)">Order Msg</text>
+              <rect x="18" y="57" width="28" height="14" rx="2" fill="var(--data-3)"/>
+              <rect x="52" y="57" width="28" height="14" rx="2" fill="var(--data-2)"/>
+              <line x1="92" y1="56" x2="132" y2="56" stroke="var(--outline)" stroke-width="1.5"/>
+              <rect x="134" y="32" width="76" height="48" rx="4" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="172" y="60" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-surface)">Splitter</text>
+              <line x1="210" y1="44" x2="258" y2="28" stroke="var(--data-3)" stroke-width="1.8"/>
+              <line x1="210" y1="68" x2="258" y2="84" stroke="var(--data-2)" stroke-width="1.8"/>
+              <rect x="260" y="14" width="90" height="28" rx="4" fill="var(--badge-green-bg)" stroke="var(--data-3)" stroke-width="1.3"/>
+              <text x="305" y="32" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--on-surface)">Order Item 1</text>
+              <rect x="260" y="70" width="90" height="28" rx="4" fill="var(--badge-amber-bg)" stroke="var(--data-2)" stroke-width="1.3"/>
+              <text x="305" y="88" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--on-surface)">Order Item 2</text>
+            </svg>
+          </div>
+          <div class="pattern-body">
+            <p>
+              شکستن یک پیام ترکیبی به مجموعه‌ای از پیام‌های جداگانه (<bdi dir="ltr" class="en-code">Order Item 1, Order Item 2</bdi>). وقتی مصرف‌کننده یک پیام سفارش شامل دو بخش را وارد کانال می‌کند و یک فراهم‌کننده به‌تنهایی قادر به پاسخگویی نیست، اسپلیتر پیام را به زیرپیام‌ها می‌شکند تا هر زیرپیام جداگانه ارسال شود.
+            </p>
+            <div class="pattern-example">
+              <div class="pattern-example-head">مثال استاد: احراز هویت و محل سکونت</div>
+              درخواست همزمان احراز هویت به <strong>ثبت احوال</strong> و استعلام محل سکونت به <strong>ثبت اسناد و املاک</strong> شکسته و ارسال می‌شود.
+            </div>
+          </div>
+          <div class="pattern-card-footer">
+            <span class="pill pill-stone">یک پیام ← چند زیرپیام</span>
+          </div>
+        </article>
+
+        <!-- 04 Aggregator -->
+        <article class="pattern-card">
+          <div class="pattern-card-top">
+            <div class="pattern-title-wrap">
+              <h3>۰۴. تجمیع‌کننده (اگریگیتور)</h3>
+              <span class="pattern-en-name">Aggregator</span>
+            </div>
+            <span class="pill pill-green">معکوس اسپلیتر</span>
+          </div>
+          <div class="pattern-diagram">
+            <svg viewBox="0 0 360 115" aria-hidden="true">
+              <rect x="8" y="14" width="84" height="28" rx="4" fill="var(--badge-green-bg)" stroke="var(--data-3)" stroke-width="1.3"/>
+              <text x="50" y="32" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--on-surface)">حکم کارگزینی</text>
+              <rect x="8" y="70" width="84" height="28" rx="4" fill="var(--badge-red-bg)" stroke="var(--data-4)" stroke-width="1.3"/>
+              <text x="50" y="88" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--on-surface)">کارکرد ۱۹۰ ساعت</text>
+              <line x1="92" y1="28" x2="136" y2="46" stroke="var(--data-3)" stroke-width="1.8"/>
+              <line x1="92" y1="84" x2="136" y2="66" stroke="var(--data-4)" stroke-width="1.8"/>
+              <rect x="138" y="32" width="80" height="48" rx="4" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="178" y="60" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-surface)">Aggregator</text>
+              <line x1="218" y1="56" x2="258" y2="56" stroke="var(--outline)" stroke-width="1.8"/>
+              <rect x="260" y="32" width="92" height="48" rx="4" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.3"/>
+              <text x="306" y="50" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--on-surface)">Billing</text>
+              <text x="306" y="67" text-anchor="middle" font-size="9" fill="var(--secondary)">پیام ترکیبی فیش</text>
+            </svg>
+          </div>
+          <div class="pattern-body">
+            <p>
+              <strong>دقیقاً معکوس الگوی اسپلیتر</strong> (نکته تأییدشده از پاسخ آقای شریعت در کلاس). مجموعه‌ای از پیام‌های منفرد دریافتی از مصرف‌کنندگان یا سرویس‌های مختلف را با هم ترکیب کرده و یک پیام ترکیبی واحد و قابل فهم برای فراهم‌کننده مقصد ایجاد می‌کند.
+            </p>
+            <div class="pattern-example">
+              <div class="pattern-example-head">مثال استاد: صدور فیش حقوقی (Billing)</div>
+              بخش کارگزینی «آخرین حکم پرسنل» را می‌فرستد و واحد نیروی انسانی «۱۹۰ ساعت کارکرد ماهانه» را؛ اگریگیتور این دو پیام منفرد را به یک پیام واحد تبدیل کرده و به سامانه <bdi dir="ltr" class="en-code">Billing</bdi> برای صدور فیش حقوقی ارسال می‌کند.
+            </div>
+          </div>
+          <div class="pattern-card-footer">
+            <span class="pill pill-stone">چند پیام ← یک پیام ترکیبی</span>
+          </div>
+        </article>
+
+        <!-- 05 Splitter + Router -->
+        <article class="pattern-card">
+          <div class="pattern-card-top">
+            <div class="pattern-title-wrap">
+              <h3>۰۵. ترکیب الگوی اسپلیتر و روتر</h3>
+              <span class="pattern-en-name">Splitter + Content-Based Router</span>
+            </div>
+            <span class="pill pill-amber">الگوی ترکیبی</span>
+          </div>
+          <div class="pattern-diagram">
+            <svg viewBox="0 0 360 115" aria-hidden="true">
+              <rect x="6" y="38" width="54" height="36" rx="4" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.2"/>
+              <circle cx="20" cy="56" r="5" fill="var(--data-3)"/>
+              <circle cx="33" cy="56" r="5" fill="var(--data-4)"/>
+              <circle cx="46" cy="56" r="5" fill="var(--data-3)"/>
+              <line x1="60" y1="56" x2="86" y2="56" stroke="var(--outline)" stroke-width="1.5"/>
+              <rect x="88" y="36" width="60" height="40" rx="4" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.3"/>
+              <text x="118" y="60" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--on-surface)">Splitter</text>
+              <line x1="148" y1="56" x2="176" y2="56" stroke="var(--outline)" stroke-width="1.5"/>
+              <polygon points="208,30 240,56 208,82 176,56" fill="var(--badge-teal-bg)" stroke="var(--secondary)" stroke-width="1.5"/>
+              <text x="208" y="60" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--secondary)">Router</text>
+              <line x1="240" y1="45" x2="274" y2="28" stroke="var(--data-3)" stroke-width="1.8"/>
+              <line x1="240" y1="67" x2="274" y2="84" stroke="var(--data-4)" stroke-width="1.8"/>
+              <rect x="276" y="14" width="76" height="28" rx="4" fill="var(--badge-green-bg)" stroke="var(--data-3)" stroke-width="1.2"/>
+              <text x="314" y="32" text-anchor="middle" font-size="9" font-weight="600" fill="var(--on-surface)">سبزها</text>
+              <rect x="276" y="70" width="76" height="28" rx="4" fill="var(--badge-red-bg)" stroke="var(--data-4)" stroke-width="1.2"/>
+              <text x="314" y="88" text-anchor="middle" font-size="9" font-weight="600" fill="var(--on-surface)">قرمزها</text>
+            </svg>
+          </div>
+          <div class="pattern-body">
+            <p>
+              این الگوها بر اساس ماهیت سامانه با هم ترکیب می‌شوند. فرض کنید پیامی دارای ۳ زیرپیام است: ابتدا پیام وارد <strong>اسپلیتر</strong> می‌شود تا به ۳ زیرپیام مجزا تجزیه گردد؛ سپس <strong>روتر</strong> زیرپیام‌های سبزرنگ را به فراهم‌کننده پیام سبز و زیرپیام‌های قرمزرنگ را به فراهم‌کننده پیام قرمز ارسال می‌کند.
+            </p>
+          </div>
+          <div class="pattern-card-footer">
+            <span class="pill pill-stone">تجزیه و سپس هدایت</span>
+          </div>
+        </article>
+
+        <!-- 06 Extended Aggregator / Sequencer -->
+        <article class="pattern-card">
+          <div class="pattern-card-top">
+            <div class="pattern-title-wrap">
+              <h3>۰۶. تعمیم الگوی ترکیبی با اگریگیتور</h3>
+              <span class="pattern-en-name">Splitter / Sequencer + Router + Aggregator</span>
+            </div>
+            <span class="pill pill-teal">حلقه رفت و برگشت</span>
+          </div>
+          <div class="pattern-diagram">
+            <svg viewBox="0 0 360 115" aria-hidden="true">
+              <rect x="6" y="38" width="60" height="36" rx="4" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.2"/>
+              <text x="36" y="54" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--on-surface)">Splitter</text>
+              <text x="36" y="66" text-anchor="middle" font-size="7.5" fill="var(--on-surface)">(Sequencer)</text>
+              <line x1="66" y1="56" x2="86" y2="56" stroke="var(--outline)" stroke-width="1.3"/>
+              <polygon points="116,32 146,56 116,80 86,56" fill="var(--badge-teal-bg)" stroke="var(--secondary)" stroke-width="1.3"/>
+              <text x="116" y="59" text-anchor="middle" font-size="9" font-weight="700" fill="var(--secondary)">Router</text>
+              <rect x="164" y="14" width="58" height="24" rx="3" fill="var(--badge-green-bg)" stroke="var(--data-3)"/>
+              <text x="193" y="30" text-anchor="middle" font-size="8.5" fill="var(--on-surface)">P1 سبز</text>
+              <rect x="164" y="74" width="58" height="24" rx="3" fill="var(--badge-red-bg)" stroke="var(--data-4)"/>
+              <text x="193" y="90" text-anchor="middle" font-size="8.5" fill="var(--on-surface)">P2 قرمز</text>
+              <line x1="142" y1="45" x2="164" y2="26" stroke="var(--data-3)" stroke-width="1.4"/>
+              <line x1="142" y1="67" x2="164" y2="86" stroke="var(--data-4)" stroke-width="1.4"/>
+              <line x1="222" y1="26" x2="246" y2="48" stroke="var(--data-3)" stroke-width="1.4"/>
+              <line x1="222" y1="86" x2="246" y2="64" stroke="var(--data-4)" stroke-width="1.4"/>
+              <rect x="246" y="36" width="60" height="40" rx="4" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.3"/>
+              <text x="276" y="60" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--on-surface)">Aggregator</text>
+              <line x1="306" y1="56" x2="322" y2="56" stroke="var(--outline)" stroke-width="1.5"/>
+              <rect x="322" y="42" width="32" height="28" rx="3" fill="var(--surface-container)" stroke="var(--outline)"/>
+              <text x="338" y="60" text-anchor="middle" font-size="8" font-weight="600" fill="var(--on-surface)">پاسخ</text>
+            </svg>
+          </div>
+          <div class="pattern-body">
+            <p>
+              پیام سه‌بخشی با <strong>اسپلیتر (یا <bdi dir="ltr" class="en-code">Sequencer</bdi>)</strong> به ۳ زیرپیام تجزیه می‌شود؛ <strong>روتر</strong> هر زیرپیام را به فراهم‌کننده خاص خودش (سبز یا قرمز) می‌فرستد؛ و پس از پاسخگویی هر فراهم‌کننده، <strong>اگریگیتور</strong> پاسخ‌ها را دوباره در قالب یک پیام واحد ترکیب می‌کند تا به مصرف‌کننده تحویل دهد.
+            </p>
+          </div>
+          <div class="pattern-card-footer">
+            <span class="pill pill-stone">نیاز به پاسخ یکپارچه</span>
+          </div>
+        </article>
+
+        <!-- 07 Composed Message Processor -->
+        <article class="pattern-card">
+          <div class="pattern-card-top">
+            <div class="pattern-title-wrap">
+              <h3>۰۷. پردازشگر پیام ترکیبی</h3>
+              <span class="pattern-en-name">Composed Message Processor</span>
+            </div>
+            <span class="pill pill-gold">الگوی جامع</span>
+          </div>
+          <div class="pattern-diagram">
+            <svg viewBox="0 0 360 115" aria-hidden="true">
+              <rect x="10" y="10" width="340" height="95" rx="6" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.2" stroke-dasharray="4,3"/>
+              <text x="180" y="26" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--secondary)">Composed Message Processor</text>
+              <rect x="24" y="42" width="74" height="44" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)"/>
+              <text x="61" y="68" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--on-surface)">۱. جداسازی</text>
+              <line x1="98" y1="64" x2="124" y2="64" stroke="var(--outline)" stroke-width="1.5"/>
+              <rect x="126" y="42" width="90" height="44" rx="4" fill="var(--surface-container-low)" stroke="var(--secondary)"/>
+              <text x="171" y="68" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--secondary)">۲. مسیریابی</text>
+              <line x1="216" y1="64" x2="242" y2="64" stroke="var(--outline)" stroke-width="1.5"/>
+              <rect x="244" y="42" width="92" height="44" rx="4" fill="var(--primary-container)" stroke="var(--outline)"/>
+              <text x="290" y="68" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--on-surface)">۳. تجمیع معتبر</text>
+            </svg>
+          </div>
+          <div class="pattern-body">
+            <p>
+              نام رسمی و کامل ترکیب الگوهای قبل برای پردازش یک پیام ترکیبی: (۱) جداسازی پیام ترکیبی با <bdi dir="ltr" class="en-code">Splitter</bdi>، (۲) مسیریابی هر بخش به مقصد صحیح با <bdi dir="ltr" class="en-code">Router</bdi>، و (۳) تجمیع پاسخ‌های دریافتی در قالب یک پیام معتبر (<bdi dir="ltr" class="en-code">Valid Message</bdi>) با <bdi dir="ltr" class="en-code">Aggregator</bdi> و ارسال به مصرف‌کننده درخواست‌دهنده.
+            </p>
+          </div>
+          <div class="pattern-card-footer">
+            <span class="pill pill-stone">جداسازی + مسیریابی + تجمیع</span>
+          </div>
+        </article>
+
+        <!-- 08 Scatter-Gather -->
+        <article class="pattern-card">
+          <div class="pattern-card-top">
+            <div class="pattern-title-wrap">
+              <h3>۰۸. پخش و جمع‌آوری (اسکتر–گدر)</h3>
+              <span class="pattern-en-name">Scatter-Gather</span>
+            </div>
+            <span class="pill pill-green">پخش همزمان</span>
+          </div>
+          <div class="pattern-diagram">
+            <svg viewBox="0 0 360 115" aria-hidden="true">
+              <rect x="6" y="40" width="66" height="34" rx="4" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.3"/>
+              <text x="39" y="55" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--on-surface)">Pub-Sub</text>
+              <text x="39" y="67" text-anchor="middle" font-size="7.5" fill="var(--on-surface)">یک پیام واحد</text>
+              <line x1="72" y1="48" x2="118" y2="24" stroke="var(--secondary)" stroke-width="1.5"/>
+              <line x1="72" y1="57" x2="118" y2="57" stroke="var(--secondary)" stroke-width="1.5"/>
+              <line x1="72" y1="66" x2="118" y2="90" stroke="var(--secondary)" stroke-width="1.5"/>
+              <rect x="120" y="10" width="84" height="26" rx="3" fill="var(--badge-teal-bg)" stroke="var(--secondary)"/>
+              <text x="162" y="27" text-anchor="middle" font-size="8.5" font-weight="600" fill="var(--on-surface)">Vendor A (اصلی)</text>
+              <rect x="120" y="44" width="84" height="26" rx="3" fill="var(--badge-teal-bg)" stroke="var(--secondary)"/>
+              <text x="162" y="61" text-anchor="middle" font-size="8.5" font-weight="600" fill="var(--on-surface)">Vendor B (پشتیبان)</text>
+              <rect x="120" y="78" width="84" height="26" rx="3" fill="var(--badge-teal-bg)" stroke="var(--secondary)"/>
+              <text x="162" y="95" text-anchor="middle" font-size="8.5" font-weight="600" fill="var(--on-surface)">Vendor C (همسان)</text>
+              <line x1="204" y1="24" x2="242" y2="48" stroke="var(--data-3)" stroke-width="1.5"/>
+              <line x1="204" y1="57" x2="242" y2="57" stroke="var(--data-3)" stroke-width="1.5"/>
+              <line x1="204" y1="90" x2="242" y2="66" stroke="var(--data-context)" stroke-width="1.5" stroke-dasharray="3,2"/>
+              <rect x="244" y="34" width="106" height="46" rx="4" fill="var(--badge-green-bg)" stroke="var(--positive)" stroke-width="1.4"/>
+              <text x="297" y="54" text-anchor="middle" font-size="9" font-weight="700" fill="var(--on-surface)">Aggregator</text>
+              <text x="297" y="68" text-anchor="middle" font-size="8" fill="var(--positive)">انتخاب بهترین پاسخ</text>
+            </svg>
+          </div>
+          <div class="pattern-body">
+            <p>
+              برخلاف الگوی قبل، پیام به زیرپیام‌های متفاوت شکسته نمی‌شود؛ بلکه <strong>یک پیام یکسان</strong> از طریق کانال <strong>انتشار–اشتراک (<bdi dir="ltr" class="en-code">Publish-Subscribe</bdi>)</strong> به چند وندور یا فراهم‌کننده با عملکرد مشابه (مثلاً نسخه اصلی و نسخه پشتیبان) ارسال می‌شود. سپس اگریگیتور پاسخ‌ها را دریافت کرده و بهترین، کامل‌ترین یا در دسترس‌ترین پاسخ را برای مصرف‌کننده می‌فرستد.
+            </p>
+            <div class="pattern-example">
+              <div class="pattern-example-head">مثال بحث کلاسی (آقای شریعت و استاد): سامانه‌های هوش مصنوعی</div>
+              پرسش کاربر همزمان به چند دیتابیس مختلف فرستاده می‌شود: یکی پاسخ نمی‌دهد، یکی ناقص جواب می‌دهد و دو مورد پاسخ کامل می‌دهند؛ اگریگیتور موارد همسان را بررسی و هم‌سازی (تجمیع) کرده و کامل‌ترین پاسخ را به کاربر برمی‌گرداند.
+            </div>
+          </div>
+          <div class="pattern-card-footer">
+            <span class="pill pill-stone">یک پیام ← وندورهای همسان</span>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Critical Distinction Callout -->
+      <div class="callout callout-gold" style="margin-top:var(--space-lg);">
+        <div class="callout-title">
+          <span class="pill pill-gold">نکته طلایی امتحانی</span>
+          <span>تفاوت کلیدی <bdi dir="ltr" class="en-code">Composed Message Processor</bdi> با <bdi dir="ltr" class="en-code">Scatter-Gather</bdi></span>
+        </div>
+        <p>
+          در <strong>پردازشگر پیام ترکیبی</strong>، پیام ورودی شامل چند جزءِ متفاوت است که با اسپلیتر شکسته شده و هر جزء به یک فراهم‌کننده <em>متفاوت</em> و تخصصی می‌رود. اما در <strong><bdi dir="ltr" class="en-code">Scatter-Gather</bdi></strong> جنس پیام یکی است و <em>عین همان یک پیام</em> از طریق کانال <bdi dir="ltr" class="en-code">Publish-Subscribe</bdi> به چند فراهم‌کننده <em>همسان</em> (مثل نسخه اصلی و پشتیبان یا دیتابیس‌های رقیب) فرستاده می‌شود تا اگر یکی از دسترس خارج یا ناقص بود، بهترین پاسخ انتخاب و برگردانده شود.
+        </p>
+      </div>
+
+      <!-- Routing Comparison Table -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>نام الگو</th>
+              <th>شکل ورودی</th>
+              <th>خروجی</th>
+              <th>مکانیزم / کانال کلیدی</th>
+              <th>کاربرد و مثال کلاس</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Content-Based Router</strong><br><span style="color:var(--on-surface-variant); font-size:0.82rem;">مسیریاب مبتنی بر محتوا</span></td>
+              <td>یک پیام با بخش‌های متمایز</td>
+              <td>هدایت به کانال‌های مختلف</td>
+              <td>بررسی محتوای پیام</td>
+              <td>ارسال استعلام هویت به ثبت احوال و اعتبار بانکی به بانک مرکزی</td>
+            </tr>
+            <tr>
+              <td><strong>Message Filter</strong><br><span style="color:var(--on-surface-variant); font-size:0.82rem;">فیلتر پیام</span></td>
+              <td>جریان پیام‌ها (سالم + نامعتبر)</td>
+              <td>عبور سالم‌ها / طرد نامطلوب</td>
+              <td>معیار فیلتر + Invalid Msg Channel</td>
+              <td>ورود ۳ پیام، انتقال ۱ پیام ناقص به کانال نامعتبر و عبور ۲ پیام</td>
+            </tr>
+            <tr>
+              <td><strong>Splitter</strong><br><span style="color:var(--on-surface-variant); font-size:0.82rem;">جداکننده</span></td>
+              <td>یک پیام ترکیبی</td>
+              <td>چند زیرپیام منفرد</td>
+              <td>تجزیه پیام (<bdi dir="ltr" class="en-code">Order Item 1, 2</bdi>)</td>
+              <td>جداسازی استعلام هویت (ثبت احوال) از محل سکونت (ثبت اسناد)</td>
+            </tr>
+            <tr>
+              <td><strong>Aggregator</strong><br><span style="color:var(--on-surface-variant); font-size:0.82rem;">تجمیع‌کننده</span></td>
+              <td>چند پیام منفرد</td>
+              <td>یک پیام ترکیبی واحد</td>
+              <td>معکوس اسپلیتر</td>
+              <td>ترکیب حکم کارگزینی و کارکرد ۱۹۰ ساعت برای سامانه فیش حقوقی (<bdi dir="ltr" class="en-code">Billing</bdi>)</td>
+            </tr>
+            <tr>
+              <td><strong>Composed Message Processor</strong><br><span style="color:var(--on-surface-variant); font-size:0.82rem;">پردازشگر پیام ترکیبی</span></td>
+              <td>یک پیام ترکیبی</td>
+              <td>یک پیام پاسخ معتبر</td>
+              <td>Splitter ← Router ← Aggregator</td>
+              <td>تجزیه پیام سه‌بخشی، ارسال به ارائه‌دهندگان تخصصی و تجمیع پاسخ</td>
+            </tr>
+            <tr>
+              <td><strong>Scatter-Gather</strong><br><span style="color:var(--on-surface-variant); font-size:0.82rem;">پخش و جمع‌آوری</span></td>
+              <td>یک پیام واحد یکسان</td>
+              <td>بهترین / کامل‌ترین پاسخ</td>
+              <td>Pub-Sub Channel ← Aggregator</td>
+              <td>ارسال به وندورهای همسان (اصلی/پشتیبان) یا جست‌وجوی دیتابیس در هوش مصنوعی</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 03: MESSAGE TRANSFORMATION PATTERNS -->
+    <section id="section-transformation">
+      <div class="dossier-bar">
+        <div class="dossier-bar-group">
+          <span class="dossier-pill">بخش ۰۳</span>
+          <span class="dossier-meta">الگوهای تبدیل پیام</span>
+        </div>
+        <span class="dossier-meta"><bdi dir="ltr" class="en-code">MESSAGE TRANSFORMATION PATTERNS</bdi></span>
+      </div>
+
+      <h2 class="section-title">الگوهای تبدیل پیام: همسان‌سازی داده میان سامانه‌های ناهمگون</h2>
+      <p class="section-lead">
+        چرا به تبدیل پیام نیاز داریم؟ به دو دلیل اصلی که در کلاس بیان شد: نخست آن‌که <strong>فرمت داده‌های برنامه‌های کاربردی یکپارچه‌شده با هم متفاوت است</strong>، و دوم آن‌که <strong>امکان تغییر کد و ساختار خود برنامه‌های کاربردی برای سازگاری با دیگر سیستم‌ها وجود ندارد</strong>. بنابراین راهکار کلی، استفاده از چهار الگوی تبدیل پیام در لایه میانی است.
+      </p>
+
+      <!-- Interactive Payload Transformation Workbench -->
+      <div class="interactive-panel" id="transform-workbench">
+        <div class="panel-header">
+          <div>
+            <h3 class="panel-title">آزمایشگاه تعاملی تبدیل ساختار پیام (<bdi dir="ltr" class="en-code">Payload Lab</bdi>)</h3>
+            <span style="font-size:0.88rem; color:var(--on-surface-variant);">هر الگو را انتخاب کنید تا ببینید داده‌های واقعی مثال‌های کلاسی چگونه تغییر شکل می‌دهند.</span>
+          </div>
+          <span class="pill pill-teal" id="transform-active-tag">مدیریت متادیتا و مترجم</span>
+        </div>
+
+        <div class="btn-row" style="margin-bottom:var(--space-md);" role="tablist" aria-label="انتخاب الگوی تبدیل پیام">
+          <button type="button" class="btn btn-sm is-active" onclick="selectTransformLab('metadata', this)">۰۱. Metadata + Translator</button>
+          <button type="button" class="btn btn-sm" onclick="selectTransformLab('enricher', this)">۰۲. Content Enricher</button>
+          <button type="button" class="btn btn-sm" onclick="selectTransformLab('contentFilter', this)">۰۳. Content Filter</button>
+          <button type="button" class="btn btn-sm" onclick="selectTransformLab('normalizer', this)">۰۴. Normalizer</button>
+        </div>
+
+        <div class="payload-grid" id="transform-payload-stage">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Detailed 4 Transformation Pattern Cards -->
+      <div class="pattern-grid">
+
+        <!-- 01 Metadata Management & Translator -->
+        <article class="pattern-card">
+          <div class="pattern-card-top">
+            <div class="pattern-title-wrap">
+              <h3>۰۱. مدیریت متادیتا و مترجم پیام</h3>
+              <span class="pattern-en-name">Metadata Repository &amp; Message Translator</span>
+            </div>
+            <span class="pill pill-teal">تبدیل فرمت</span>
+          </div>
+          <div class="pattern-diagram">
+            <svg viewBox="0 0 360 120" aria-hidden="true">
+              <rect x="8" y="64" width="84" height="44" rx="4" fill="var(--badge-green-bg)" stroke="var(--data-3)"/>
+              <text x="50" y="82" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--on-surface)">App A</text>
+              <text x="50" y="97" text-anchor="middle" font-size="7.5" fill="var(--on-surface-variant)">first, last, zip</text>
+              <line x1="92" y1="86" x2="132" y2="86" stroke="var(--outline)" stroke-width="1.5"/>
+              <rect x="134" y="64" width="92" height="44" rx="4" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="180" y="84" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--on-surface)">Translator</text>
+              <text x="180" y="98" text-anchor="middle" font-size="8" fill="var(--on-surface)">ترجمه فرمت</text>
+              <line x1="180" y1="42" x2="180" y2="64" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="3,2"/>
+              <rect x="116" y="8" width="128" height="34" rx="4" fill="var(--surface-container)" stroke="var(--secondary)" stroke-width="1.3"/>
+              <text x="180" y="23" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--secondary)">Metadata Repository</text>
+              <text x="180" y="36" text-anchor="middle" font-size="7.5" fill="var(--on-surface-variant)">نگهداری در ESB / GSB</text>
+              <line x1="226" y1="86" x2="266" y2="86" stroke="var(--outline)" stroke-width="1.5"/>
+              <rect x="268" y="64" width="84" height="44" rx="4" fill="var(--badge-amber-bg)" stroke="var(--data-2)"/>
+              <text x="310" y="82" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--on-surface)">App B</text>
+              <text x="310" y="97" text-anchor="middle" font-size="7.5" fill="var(--on-surface-variant)">name, state</text>
+            </svg>
+          </div>
+          <div class="pattern-body">
+            <p>
+              تسهیل تبدیل فرمت داده‌ها با کمک <strong>مخزن متادیتا (<bdi dir="ltr" class="en-code">Metadata Repository</bdi>)</strong> که قبلاً ساختار هر دو اپلیکیشن در آن طراحی و تعریف شده است.
+              در مثال کلاس: <strong>App A</strong> دارای سه فیلد <bdi dir="ltr" class="en-code">firstName (String 40)</bdi>، <bdi dir="ltr" class="en-code">lastName (String 40)</bdi> و <bdi dir="ltr" class="en-code">zip (Integer)</bdi> است؛ در حالی که <strong>App B</strong> یک فیلد ترکیبی <bdi dir="ltr" class="en-code">name (String 80)</bdi> و ایالت/استان <bdi dir="ltr" class="en-code">state (String 2، مثلاً CA)</bdi> را می‌خواهد. <strong>مترجم (<bdi dir="ltr" class="en-code">Translator</bdi>)</strong> با خواندن قواعد از متادیتا، نام و نام خانوادگی را ترکیب و کد پستی را به استان تبدیل می‌کند.
+            </p>
+            <div class="pattern-example">
+              <div class="pattern-example-head">پاسخ استاد به سؤال آقای شهبازی: متادیتا کجا نگهداری می‌شود؟</div>
+              نه سمت اپلیکیشن A و نه سمت اپلیکیشن B! بلکه در یک جایگاه مجزا در لایه میانی؛ یعنی در <strong>گذرگاه سرویس سازمانی (<bdi dir="ltr" class="en-code">ESB</bdi>)</strong> در درون یک سازمان یا در <strong>گذرگاه سرویس دولت الکترونیک (<bdi dir="ltr" class="en-code">GSB</bdi>)</strong> برای ارتباط میان نهادهایی مثل ثبت احوال و شهرداری. (آقای قلی‌پور نیز به نقش کد پستی کشورها در ثبت‌نام حساب‌های سونی/پلی‌استیشن اشاره کرد).
+            </div>
+          </div>
+          <div class="pattern-card-footer">
+            <span class="pill pill-stone">تعریف ساختار در ESB / GSB</span>
+          </div>
+        </article>
+
+        <!-- 02 Content Enricher -->
+        <article class="pattern-card">
+          <div class="pattern-card-top">
+            <div class="pattern-title-wrap">
+              <h3>۰۲. غنی‌ساز محتوا</h3>
+              <span class="pattern-en-name">Content Enricher</span>
+            </div>
+            <span class="pill pill-green">افزودن داده</span>
+          </div>
+          <div class="pattern-diagram">
+            <svg viewBox="0 0 360 120" aria-hidden="true">
+              <rect x="8" y="64" width="76" height="44" rx="4" fill="var(--surface-container)" stroke="var(--outline)"/>
+              <text x="46" y="83" text-anchor="middle" font-size="9" font-weight="700" fill="var(--on-surface)">App A</text>
+              <text x="46" y="98" text-anchor="middle" font-size="8" fill="var(--on-surface-variant)">فقط کد ملی</text>
+              <line x1="84" y1="86" x2="124" y2="86" stroke="var(--outline)" stroke-width="1.5"/>
+              <rect x="126" y="62" width="104" height="48" rx="4" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="178" y="82" text-anchor="middle" font-size="9" font-weight="700" fill="var(--on-surface)">Content Enricher</text>
+              <text x="178" y="98" text-anchor="middle" font-size="8" fill="var(--on-surface)">غنی‌سازی پیام</text>
+              <line x1="178" y1="40" x2="178" y2="62" stroke="var(--positive)" stroke-width="1.5"/>
+              <rect x="114" y="8" width="128" height="32" rx="4" fill="var(--badge-green-bg)" stroke="var(--positive)"/>
+              <text x="178" y="27" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--positive)">سامانه املاک / شهرداری</text>
+              <line x1="230" y1="86" x2="266" y2="86" stroke="var(--positive)" stroke-width="1.8"/>
+              <rect x="268" y="64" width="84" height="44" rx="4" fill="var(--badge-teal-bg)" stroke="var(--secondary)"/>
+              <text x="310" y="82" text-anchor="middle" font-size="9" font-weight="700" fill="var(--secondary)">App B</text>
+              <text x="310" y="98" text-anchor="middle" font-size="8" fill="var(--on-surface)">کد ملی + آدرس</text>
+            </svg>
+          </div>
+          <div class="pattern-body">
+            <p>
+              زمانی که سیستم مقصد به اطلاعاتی <strong>بیش از اطلاعات ارائه‌شده توسط سیستم مبدأ</strong> نیاز دارد، <bdi dir="ltr" class="en-code">Content Enricher</bdi> پیش از ارسال پیام به مقصد، داده‌های تکمیلی را از منابع موجود (مانند متادیتا یا سامانه‌های بیرونی) استخراج و به پیام اضافه می‌کند.
+            </p>
+            <div class="pattern-example">
+              <div class="pattern-example-head">دو مثال کلیدی استاد و آقای شهبازی</div>
+              ۱) سیستم مبدأ فقط «کد ملی» را دارد؛ غنی‌ساز آدرس فرد را از <strong>سامانه املاک و اسکان</strong> یافته و با ترکیب «کد ملی + آدرس» به مقصد می‌فرستد.<br>
+              ۲) در استعلام <strong>اداره مالیات</strong> برای خرید و فروش ملک، علاوه‌بر کد پستی و لوکیشن ملک، «شماره و سال صدور پایان کار یا جواز ساخت» نیز برای تعیین میزان مالیات لازم است؛ بنابراین پیش از رسیدن پیام به دارایی، اطلاعات پایان کار از <strong>شهرداری</strong> استعلام و به پیام اضافه می‌شود.
+            </div>
+          </div>
+          <div class="pattern-card-footer">
+            <span class="pill pill-stone">تکمیل اطلاعات ناقص مبدأ</span>
+          </div>
+        </article>
+
+        <!-- 03 Content Filter -->
+        <article class="pattern-card">
+          <div class="pattern-card-top">
+            <div class="pattern-title-wrap">
+              <h3>۰۳. فیلتر محتوا</h3>
+              <span class="pattern-en-name">Content Filter</span>
+            </div>
+            <span class="pill pill-red">کاهش داده اضافی</span>
+          </div>
+          <div class="pattern-diagram">
+            <svg viewBox="0 0 360 120" aria-hidden="true">
+              <rect x="8" y="30" width="96" height="60" rx="4" fill="var(--surface-container)" stroke="var(--outline)"/>
+              <text x="56" y="48" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--on-surface)">پیام ۵ فیلدی</text>
+              <rect x="16" y="55" width="80" height="8" rx="1" fill="var(--data-3)"/>
+              <rect x="16" y="66" width="80" height="8" rx="1" fill="var(--data-context)"/>
+              <rect x="16" y="77" width="80" height="8" rx="1" fill="var(--data-context)"/>
+              <line x1="104" y1="60" x2="136" y2="60" stroke="var(--outline)" stroke-width="1.5"/>
+              <rect x="138" y="34" width="84" height="52" rx="4" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="180" y="57" text-anchor="middle" font-size="9" font-weight="700" fill="var(--on-surface)">Content</text>
+              <text x="180" y="71" text-anchor="middle" font-size="9" font-weight="700" fill="var(--on-surface)">Filter</text>
+              <line x1="222" y1="60" x2="254" y2="60" stroke="var(--data-3)" stroke-width="1.8"/>
+              <rect x="256" y="40" width="96" height="40" rx="4" fill="var(--badge-green-bg)" stroke="var(--positive)"/>
+              <text x="304" y="57" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--positive)">فقط فیلد لازم</text>
+              <text x="304" y="71" text-anchor="middle" font-size="8" fill="var(--on-surface)">کاهش ترافیک شبکه</text>
+            </svg>
+          </div>
+          <div class="pattern-body">
+            <p>
+              حذف داده‌های اضافی و غیرضروری از درون یک پیام. ارسال فیلدهای مازاد سبب ایجاد ترافیک بی‌مورد در شبکه می‌شود؛ بنابراین فیلتر محتوا تنها بخش مورد نیاز مقصد را نگه می‌دارد و بقیه فیلدها را حذف می‌کند.
+            </p>
+            <div class="pattern-example">
+              <div class="pattern-example-head">مثال استاد: خلاصه‌سازی مشخصات ملک</div>
+              پیامی شامل لوکیشن، کد پستی، جواز ساخت، مالیات قبلی و عوارض شهرداری ارسال شده است؛ اگر مقصد فقط به «لوکیشن» نیاز دارد، <bdi dir="ltr" class="en-code">Content Filter</bdi> چهار فیلد اضافی را حذف و صرفاً لوکیشن را ارسال می‌کند.
+            </div>
+          </div>
+          <div class="pattern-card-footer">
+            <span class="pill pill-stone">حذف فیلدهای مازاد پیام</span>
+          </div>
+        </article>
+
+        <!-- 04 Normalizer -->
+        <article class="pattern-card">
+          <div class="pattern-card-top">
+            <div class="pattern-title-wrap">
+              <h3>۰۴. نرمال‌ساز</h3>
+              <span class="pattern-en-name">Normalizer</span>
+            </div>
+            <span class="pill pill-amber">یکسان‌سازی قالب</span>
+          </div>
+          <div class="pattern-diagram">
+            <svg viewBox="0 0 360 120" aria-hidden="true">
+              <rect x="6" y="14" width="38" height="22" rx="3" fill="var(--badge-green-bg)" stroke="var(--data-3)"/>
+              <text x="25" y="29" text-anchor="middle" font-size="8" fill="var(--on-surface)">سبز</text>
+              <rect x="6" y="49" width="38" height="22" rx="3" fill="var(--badge-red-bg)" stroke="var(--data-4)"/>
+              <text x="25" y="64" text-anchor="middle" font-size="8" fill="var(--on-surface)">قرمز</text>
+              <rect x="6" y="84" width="38" height="22" rx="3" fill="var(--badge-amber-bg)" stroke="var(--data-2)"/>
+              <text x="25" y="99" text-anchor="middle" font-size="8" fill="var(--on-surface)">زرد</text>
+              <line x1="44" y1="25" x2="66" y2="54" stroke="var(--data-3)" stroke-width="1.3"/>
+              <line x1="44" y1="60" x2="66" y2="60" stroke="var(--data-4)" stroke-width="1.3"/>
+              <line x1="44" y1="95" x2="66" y2="66" stroke="var(--data-2)" stroke-width="1.3"/>
+              <polygon points="94,35 122,60 94,85 66,60" fill="var(--badge-teal-bg)" stroke="var(--secondary)" stroke-width="1.3"/>
+              <text x="94" y="63" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--secondary)">Router</text>
+              <rect x="148" y="12" width="72" height="24" rx="3" fill="var(--primary-container)" stroke="var(--outline)"/>
+              <text x="184" y="28" text-anchor="middle" font-size="8" font-weight="700" fill="var(--on-surface)">Translator 1</text>
+              <rect x="148" y="48" width="72" height="24" rx="3" fill="var(--primary-container)" stroke="var(--outline)"/>
+              <text x="184" y="64" text-anchor="middle" font-size="8" font-weight="700" fill="var(--on-surface)">Translator 2</text>
+              <rect x="148" y="84" width="72" height="24" rx="3" fill="var(--primary-container)" stroke="var(--outline)"/>
+              <text x="184" y="100" text-anchor="middle" font-size="8" font-weight="700" fill="var(--on-surface)">Translator 3</text>
+              <line x1="118" y1="50" x2="148" y2="24" stroke="var(--data-3)" stroke-width="1.3"/>
+              <line x1="122" y1="60" x2="148" y2="60" stroke="var(--data-4)" stroke-width="1.3"/>
+              <line x1="118" y1="70" x2="148" y2="96" stroke="var(--data-2)" stroke-width="1.3"/>
+              <line x1="220" y1="24" x2="258" y2="54" stroke="var(--outline)" stroke-width="1.3"/>
+              <line x1="220" y1="60" x2="258" y2="60" stroke="var(--outline)" stroke-width="1.3"/>
+              <line x1="220" y1="96" x2="258" y2="66" stroke="var(--outline)" stroke-width="1.3"/>
+              <rect x="260" y="38" width="94" height="44" rx="4" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.4"/>
+              <text x="307" y="57" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--on-surface)">قالب واحد مقصد</text>
+              <text x="307" y="71" text-anchor="middle" font-size="7.5" fill="var(--secondary)">شماره شبا + مبلغ</text>
+            </svg>
+          </div>
+          <div class="pattern-body">
+            <p>
+              پیام‌هایی با فرمت‌های متفاوت (سبز، قرمز، زرد) وارد می‌شوند؛ <strong>روتر</strong> هر پیام را به <strong>مترجم (<bdi dir="ltr" class="en-code">Translator</bdi>) مرتبط</strong> با همان فرمت می‌فرستد تا هر مترجم اطلاعات مدنظر را استخراج و به <strong>یک فرمت استاندارد و مشترک</strong> برای سیستم مقصد تبدیل کند.
+            </p>
+            <div class="pattern-example">
+              <div class="pattern-example-head">مثال آقای شاه‌باغی و استاد: پرداخت‌های بانکی دیجی‌کالا</div>
+              فروشگاهی مانند دیجی‌کالا دریافتی‌هایی از بانک‌های گوناگون (پارسیان، دی، ایران‌زمین) با روش‌های متفاوت (کارت به کارت، شبا، پایا، سپرده به سپرده) دارد. <bdi dir="ltr" class="en-code">Normalizer</bdi> هر پرداخت را به مترجم مخصوص آن بانک می‌فرستد تا همه به یک قالب یکسان (<strong>شماره شبا مقصد + مبلغ پرداختی</strong>) برای بخش حسابداری تبدیل شوند.
+            </div>
+          </div>
+          <div class="pattern-card-footer">
+            <span class="pill pill-stone">چند فرمت ← یک فرمت مشترک</span>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Critical Pedagogical Callouts in Transformation -->
+      <div class="callout callout-warn" style="margin-top:var(--space-lg);">
+        <div class="callout-title">
+          <span class="pill pill-red">تصحیح مفهومی کلاس</span>
+          <span>چه چیزی <bdi dir="ltr" class="en-code">Content Enricher</bdi> <strong>نیست</strong>؟ (بررسی مثال آقای براتی)</span>
+        </div>
+        <p>
+          در کلاس مطرح شد که «لوکیشن می‌دهیم و سیستم هواشناسی دما و رطوبت را برمی‌گرداند»؛ استاد تأکید کرد که این حالت عادی <strong>درخواست–پاسخ</strong> است، نه <bdi dir="ltr" class="en-code">Content Enricher</bdi>! الگوی <bdi dir="ltr" class="en-code">Content Enricher</bdi> زمانی رخ می‌دهد که پیش از رسیدن پیام به مقصد نهایی (مثلاً اداره مالیات)، واسطه بر اساس لوکیشن داده‌ای اضافه (مثل پایان کار از شهرداری) را به خودِ پیام درخواست بیفزاید و سپس پیامِ غنی‌شده را به مقصد بفرستد.
+        </p>
+      </div>
+
+      <!-- Transformation Comparison Table -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>نام الگوی تبدیل</th>
+              <th>مسئله حل‌شده</th>
+              <th>تغییر در ساختار پیام</th>
+              <th>منبع کمکی / اجزای درگیر</th>
+              <th>مثال کلاسی</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Metadata Management &amp; Translator</strong></td>
+              <td>ناهمخوانی نام/نوع فیلدها بین دو سیستم</td>
+              <td>نگاشت و تبدیل ساختار مبدأ به مقصد</td>
+              <td>Translator + Metadata Repository در ESB/GSB</td>
+              <td>تبدیل <bdi dir="ltr" class="en-code">firstName+lastName+zip</bdi> به <bdi dir="ltr" class="en-code">name+state</bdi></td>
+            </tr>
+            <tr>
+              <td><strong>Content Enricher</strong></td>
+              <td>کمبود اطلاعات لازم در پیام ارسالی مبدأ</td>
+              <td>افزودن فیلدهای جدید به پیام</td>
+              <td>منبع خارجی / متادیتا / سامانه جانبی</td>
+              <td>افزودن آدرس از سامانه املاک یا پایان کار از شهرداری برای مالیات</td>
+            </tr>
+            <tr>
+              <td><strong>Content Filter</strong></td>
+              <td>ارسال فیلدهای اضافی و افزایش ترافیک شبکه</td>
+              <td>حذف فیلدهای غیرضروری از داخل پیام</td>
+              <td>فیلتر محتوا</td>
+              <td>حذف کد پستی، عوارض و جواز و ارسال صرفاً «لوکیشن»</td>
+            </tr>
+            <tr>
+              <td><strong>Normalizer</strong></td>
+              <td>ورود پیام‌ها با چندین فرمت متفاوت از منابع گوناگون</td>
+              <td>تبدیل فرمت‌های متنوع به یک فرمت واحد</td>
+              <td>Router + چندین Translator اختصاصی</td>
+              <td>یکسان‌سازی پرداخت‌های بانک‌های مختلف دیجی‌کالا به «شبا + مبلغ»</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 04: INTERACTIVE DIAGNOSTIC QUIZ -->
+    <section id="section-quiz">
+      <div class="dossier-bar">
+        <div class="dossier-bar-group">
+          <span class="dossier-pill">بخش ۰۴</span>
+          <span class="dossier-meta">آزمونک خودارزیابی سناریومحور</span>
+        </div>
+        <span class="dossier-meta"><bdi dir="ltr" class="en-code">8 DIAGNOSTIC SCENARIOS</bdi></span>
+      </div>
+
+      <h2 class="section-title">خودارزیابی: تشخیص الگوی صحیح برای سناریوهای واقعی</h2>
+      <p class="section-lead">
+        پاسخ‌های شما به‌صورت خودکار ذخیره می‌شوند. در هر سناریو الگوی مناسب را انتخاب کنید تا دلیل دقیق انتخاب آن را ببینید.
+      </p>
+
+      <div id="quiz-container">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- SECTION 05: ASSIGNMENT & NEXT SESSION -->
+    <section id="section-assignment">
+      <div class="dossier-bar">
+        <div class="dossier-bar-group">
+          <span class="dossier-pill">بخش ۰۵</span>
+          <span class="dossier-meta">تکلیف پژوهشی و برنامه جلسه آینده</span>
+        </div>
+        <span class="dossier-meta"><bdi dir="ltr" class="en-code">ASSIGNMENT &amp; NEXT SESSION</bdi></span>
+      </div>
+
+      <h2 class="section-title">تکلیف مقاله مروری و نقشه جلسه آینده</h2>
+
+      <div class="assignment-grid">
+        <div class="figure-card" style="border-top: 4px solid var(--primary-container);">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+            <h3 style="margin:0; font-family:var(--font-headline); font-size:1.25rem;">دستورالعمل تمرین کلاسی: مقاله مروری (<bdi dir="ltr" class="en-code">Review Paper</bdi>)</h3>
+            <span class="pill pill-gold">مهم برای درس سمینار</span>
+          </div>
+          <ul class="checklist-steps">
+            <li>
+              <span class="index-num">01</span>
+              <span>مطالعه <strong>۳ مقاله مرتبط</strong> که در یک راستا و موضوع مشترک باشند.</span>
+            </li>
+            <li>
+              <span class="index-num">02</span>
+              <span>استخراج یک <strong>مقاله مروری (<bdi dir="ltr" class="en-code">Review Paper</bdi>)</strong> از دل آن سه مقاله؛ با این ویژگی که روش جدیدی پیشنهاد نمی‌دهید، بلکه کارهای قبلی را بررسی و جمع‌بندی می‌کنید.</span>
+            </li>
+            <li>
+              <span class="index-num">03</span>
+              <span>آماده‌سازی مقاله مطابق قالب یکی از <strong>مجلات علمی‌پژوهشی وزارتین یا دانشگاه آزاد</strong> و پیروی از توضیحات تکمیلی استاد در گروه کلاسی.</span>
+            </li>
+          </ul>
+          <div class="callout" style="margin-bottom:0; margin-top:var(--space-md);">
+            <div class="callout-title">چرا انجام دقیق این تمرین حیاتی است؟</div>
+            <p>به تأکید استاد، اگر این مقاله مروری را از همین الان به‌درستی انجام دهید، هنگام رسیدن به درس <strong>سمینار</strong> تقریباً <strong>۵۰٪ راه (و شاید بیشتر)</strong> را پیشاپیش طی کرده‌اید و زحمتتان بسیار کمتر خواهد شد.</p>
+          </div>
+        </div>
+
+        <div class="figure-card" style="border-top: 4px solid var(--secondary);">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+            <h3 style="margin:0; font-family:var(--font-headline); font-size:1.25rem;">برنامه جلسه آینده و جمع‌بندی</h3>
+            <span class="pill pill-teal">ادامه درس</span>
+          </div>
+          <ul class="checklist-steps">
+            <li>
+              <span class="index-num">01</span>
+              <span><strong>زمان تشکیل کلاس بعدی:</strong> فردا ساعت <strong>۱۱:۲۵</strong> (در صورت نبود مشکل قطعی برق و اینترنت).</span>
+            </li>
+            <li>
+              <span class="index-num">02</span>
+              <span><strong>سرفصل آغازین جلسه بعد:</strong> ورود به دسته پنجم از ۶۵ الگو، یعنی <strong>الگوهای نقاط پایانی پیام (<bdi dir="ltr" class="en-code">Message Endpoints</bdi>)</strong>.</span>
+            </li>
+            <li>
+              <span class="index-num">03</span>
+              <span><strong>نکته حضور و مشارکت در کلاس مجازی:</strong> ثبت اعلام حضور از منوی کنار آیکون آدمک (گزینه دوم <bdi dir="ltr" class="en-code">Agree</bdi>؛ گزینه اول <bdi dir="ltr" class="en-code">Raise Hand</bdi> برای پرسش است) و ارسال پیام‌های متنی در گفت‌وگو با حروف انگلیسی در صورت نمایش‌ندادن صحیح فارسی در نرم‌افزار کلاس.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <footer style="margin-top:var(--space-xl); padding-top:var(--space-md); border-top:var(--section-rule); display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--space-sm); font-size:0.86rem; color:var(--on-surface-variant);">
+        <span>منبع محتوا: فایل صوتی ضبط جلسه درس «الگوهای مهندسی نرم‌افزار» (<bdi dir="ltr" class="en-code">2026-12-09 Patterns in Software Engineering.mp3</bdi>)</span>
+        <span>پوشش کامل تمامی مباحث تدریس‌شده بدون حذف موضوع</span>
+      </footer>
+    </section>
+
+  </main>
+
+  <script>
+    const ROUTING_SIM_DATA = {
+      cbr: {
+        badge: `الگوی ۰۱ مسیریابی`,
+        title: `Content-Based Router — مسیریاب مبتنی بر محتوا`,
+        desc: `بررسی محتوای درونی یک پیام و هدایت هر پیام یا بخش به کانال خروجی و فراهم‌کننده متناسب با آن محتوا.`,
+        steps: [
+          `دریافت پیام سفارش (Order Message) شامل بخش سبز و بخش قرمز از کانال ورودی.`,
+          `بازبینی محتوا در هسته روتر و تشخیص مقصد تخصصی هر بخش.`,
+          `ارسال بخش سبز به کانال فراهم‌کننده اول (ثبت احوال) و بخش قرمز به کانال فراهم‌کننده دوم (بانک مرکزی).`
+        ],
+        example: `استعلام همزمان هویت فرد از «ثبت احوال» و استعلام اعتبار بانکی از «بانک مرکزی» در دل یک درخواست.`,
+        svg: `<svg viewBox="0 0 460 220" aria-hidden="true" class="sim-animate">
+          <rect x="14" y="84" width="96" height="52" rx="5" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+          <text x="62" y="103" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--on-surface)">Order Message</text>
+          <rect x="28" y="112" width="24" height="16" rx="2" fill="var(--data-3)"/>
+          <rect x="66" y="112" width="24" height="16" rx="2" fill="var(--data-4)"/>
+          <line x1="110" y1="110" x2="164" y2="110" stroke="var(--outline)" stroke-width="2"/>
+          <polygon points="164,105 174,110 164,115" fill="var(--outline)"/>
+          <polygon points="225,58 276,110 225,162 174,110" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.8"/>
+          <text x="225" y="107" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">Content</text>
+          <text x="225" y="122" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">Router</text>
+          <line x1="276" y1="95" x2="332" y2="52" stroke="var(--data-3)" stroke-width="2.2"/>
+          <polygon points="330,48 340,46 335,56" fill="var(--data-3)"/>
+          <line x1="276" y1="125" x2="332" y2="168" stroke="var(--data-4)" stroke-width="2.2"/>
+          <polygon points="335,164 340,174 330,172" fill="var(--data-4)"/>
+          <rect x="342" y="24" width="106" height="50" rx="5" fill="var(--badge-green-bg)" stroke="var(--data-3)" stroke-width="1.6"/>
+          <text x="395" y="46" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">ثبت احوال</text>
+          <text x="395" y="63" text-anchor="middle" font-size="9.5" fill="var(--data-3)">پیام سبز (هویت)</text>
+          <rect x="342" y="146" width="106" height="50" rx="5" fill="var(--badge-red-bg)" stroke="var(--data-4)" stroke-width="1.6"/>
+          <text x="395" y="168" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">بانک مرکزی</text>
+          <text x="395" y="185" text-anchor="middle" font-size="9.5" fill="var(--data-4)">پیام قرمز (اعتبار)</text>
+        </svg>`
+      },
+      filter: {
+        badge: `الگوی ۰۲ مسیریابی`,
+        title: `Message Filter — فیلتر پیام`,
+        desc: `حذف پیام‌های نامطلوب یا ناقص از جریان کانال بر اساس معیارهای از پیش تعریف‌شده.`,
+        steps: [
+          `ورود ۳ پیام به کانال اول (دو پیام معتبر آبی و یک پیام نامطلوب قرمز).`,
+          `ارزیابی هر پیام در فیلتر بر پایه قواعد اعتبارسنجی.`,
+          `انتقال پیام نامطلوب به کانال پیام نامعتبر (Invalid Message Channel) و عبور ۲ پیام سالم به کانال مقصد.`
+        ],
+        example: `دریافت ۳ پیام که یکی ناقص یا اشتباه ارسال شده؛ جداسازی پیام خطا برای بررسی بعدی و عبور ۲ پیام سالم.`,
+        svg: `<svg viewBox="0 0 460 220" aria-hidden="true" class="sim-animate">
+          <rect x="14" y="56" width="110" height="52" rx="5" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+          <text x="69" y="74" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-surface)">کانال ورودی (۳ پیام)</text>
+          <rect x="28" y="84" width="18" height="16" rx="2" fill="var(--data-1)"/>
+          <rect x="60" y="84" width="18" height="16" rx="2" fill="var(--data-4)"/>
+          <rect x="92" y="84" width="18" height="16" rx="2" fill="var(--data-1)"/>
+          <line x1="124" y1="82" x2="170" y2="82" stroke="var(--outline)" stroke-width="2"/>
+          <polygon points="170,77 180,82 170,87" fill="var(--outline)"/>
+          <rect x="182" y="48" width="96" height="68" rx="6" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.8"/>
+          <text x="230" y="78" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--on-surface)">Message</text>
+          <text x="230" y="95" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--on-surface)">Filter</text>
+          <line x1="278" y1="82" x2="328" y2="82" stroke="var(--data-1)" stroke-width="2.2"/>
+          <polygon points="328,77 338,82 328,87" fill="var(--data-1)"/>
+          <rect x="340" y="56" width="106" height="52" rx="5" fill="var(--badge-teal-bg)" stroke="var(--data-1)" stroke-width="1.6"/>
+          <text x="393" y="75" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--on-surface)">کانال خروجی</text>
+          <text x="393" y="94" text-anchor="middle" font-size="10" font-weight="600" fill="var(--secondary)">۲ پیام سالم</text>
+          <line x1="230" y1="116" x2="230" y2="152" stroke="var(--data-4)" stroke-width="2" stroke-dasharray="4,3"/>
+          <polygon points="225,152 230,162 235,152" fill="var(--data-4)"/>
+          <rect x="148" y="164" width="164" height="38" rx="4" fill="var(--badge-red-bg)" stroke="var(--data-4)" stroke-width="1.4"/>
+          <text x="230" y="187" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--error)">Invalid Message Channel (۱ پیام)</text>
+        </svg>`
+      },
+      splitter: {
+        badge: `الگوی ۰۳ مسیریابی`,
+        title: `Splitter — جداکننده (اسپلیتر)`,
+        desc: `شکستن یک پیام ترکیبی چندبخشی به مجموعه‌ای از زیرپیام‌های مجزا برای پردازش مستقل.`,
+        steps: [
+          `مصرف‌کننده یک پیام ترکیبی شامل دو بخش (Order Item 1 و Order Item 2) ارسال می‌کند.`,
+          `اسپلیتر پیام را می‌شکند و به دو زیرپیام مستقل تبدیل می‌کند.`,
+          `هر زیرپیام به سمت فراهم‌کننده تخصصی مربوط به خود هدایت می‌شود.`
+        ],
+        example: `درخواست ترکیبی احراز هویت (ارسال به ثبت احوال) و استعلام محل سکونت (ارسال به ثبت اسناد و املاک).`,
+        svg: `<svg viewBox="0 0 460 220" aria-hidden="true" class="sim-animate">
+          <rect x="14" y="74" width="106" height="72" rx="5" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+          <text x="67" y="96" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--on-surface)">پیام ترکیبی</text>
+          <rect x="26" y="106" width="82" height="14" rx="2" fill="var(--data-3)"/>
+          <rect x="26" y="124" width="82" height="14" rx="2" fill="var(--data-2)"/>
+          <line x1="120" y1="110" x2="168" y2="110" stroke="var(--outline)" stroke-width="2"/>
+          <polygon points="168,105 178,110 168,115" fill="var(--outline)"/>
+          <rect x="180" y="74" width="96" height="72" rx="6" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.8"/>
+          <text x="228" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">Splitter</text>
+          <line x1="276" y1="92" x2="328" y2="54" stroke="var(--data-3)" stroke-width="2.2"/>
+          <line x1="276" y1="128" x2="328" y2="166" stroke="var(--data-2)" stroke-width="2.2"/>
+          <rect x="332" y="28" width="114" height="48" rx="5" fill="var(--badge-green-bg)" stroke="var(--data-3)" stroke-width="1.5"/>
+          <text x="389" y="49" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--on-surface)">Item 1 (هویت)</text>
+          <text x="389" y="65" text-anchor="middle" font-size="9.5" fill="var(--data-3)">ثبت احوال</text>
+          <rect x="332" y="144" width="114" height="48" rx="5" fill="var(--badge-amber-bg)" stroke="var(--data-2)" stroke-width="1.5"/>
+          <text x="389" y="165" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--on-surface)">Item 2 (ملک)</text>
+          <text x="389" y="181" text-anchor="middle" font-size="9.5" fill="var(--tertiary)">ثبت اسناد</text>
+        </svg>`
+      },
+      aggregator: {
+        badge: `الگوی ۰۴ مسیریابی`,
+        title: `Aggregator — تجمیع‌کننده (معکوس اسپلیتر)`,
+        desc: `ترکیب مجموعه‌ای از پیام‌های منفرد دریافتی از منابع گوناگون و ساخت یک پیام ترکیبی واحد.`,
+        steps: [
+          `دریافت پیام اول (سبز — آخرین حکم از کارگزینی) و پیام دوم (قرمز — کارکرد ماهانه از نیروی انسانی).`,
+          `جمع‌آوری پیام‌های مرتبط در هسته اگریگیتور و تلفیق داده‌ها.`,
+          `ارسال یک پیام کامل و واحد به فراهم‌کننده Billing برای صدور فیش حقوقی.`
+        ],
+        example: `ترکیب آخرین حکم کارگزینی و ۱۹۰ ساعت کارکرد ماهانه برای صدور فیش حقوقی در سامانه بیلینگ.`,
+        svg: `<svg viewBox="0 0 460 220" aria-hidden="true" class="sim-animate">
+          <rect x="14" y="28" width="116" height="48" rx="5" fill="var(--badge-green-bg)" stroke="var(--data-3)" stroke-width="1.5"/>
+          <text x="72" y="49" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--on-surface)">حکم کارگزینی</text>
+          <text x="72" y="66" text-anchor="middle" font-size="9" fill="var(--data-3)">Consumer 1</text>
+          <rect x="14" y="144" width="116" height="48" rx="5" fill="var(--badge-red-bg)" stroke="var(--data-4)" stroke-width="1.5"/>
+          <text x="72" y="165" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--on-surface)">کارکرد ۱۹۰ ساعت</text>
+          <text x="72" y="182" text-anchor="middle" font-size="9" fill="var(--data-4)">Consumer 2</text>
+          <line x1="130" y1="54" x2="180" y2="92" stroke="var(--data-3)" stroke-width="2.2"/>
+          <line x1="130" y1="166" x2="180" y2="128" stroke="var(--data-4)" stroke-width="2.2"/>
+          <rect x="184" y="74" width="102" height="72" rx="6" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.8"/>
+          <text x="235" y="114" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--on-surface)">Aggregator</text>
+          <line x1="286" y1="110" x2="328" y2="110" stroke="var(--outline)" stroke-width="2"/>
+          <polygon points="328,105 338,110 328,115" fill="var(--outline)"/>
+          <rect x="340" y="74" width="106" height="72" rx="5" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.6"/>
+          <text x="393" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">Billing</text>
+          <text x="393" y="122" text-anchor="middle" font-size="9.5" fill="var(--secondary)">پیام ترکیبی حقوق</text>
+        </svg>`
+      },
+      'split-router': {
+        badge: `الگوی ۰۵ مسیریابی`,
+        title: `Splitter + Router — تجزیه و سپس هدایت`,
+        desc: `ابتدا پیام چندبخشی با اسپلیتر به زیرپیام‌های منفرد می‌شکند و سپس روتر هر زیرپیام را به مقصد تخصصی آن می‌فرستد.`,
+        steps: [
+          `ورود یک پیام حاوی ۳ زیرپیام (دو سبز و یک قرمز) به Splitter.`,
+          `تفکیک به ۳ پیام مستقل و ارسال به Content-Based Router.`,
+          `هدایت پیام‌های سبز به فراهم‌کننده سبز و پیام قرمز به فراهم‌کننده قرمز.`
+        ],
+        example: `وقتی در یک پیام ترکیبی چند آیتم هم‌جنس و ناهم‌جنس وجود دارد که پس از تفکیک باید مسیر متفاوتی بروند.`,
+        svg: `<svg viewBox="0 0 460 220" aria-hidden="true" class="sim-animate">
+          <rect x="10" y="82" width="76" height="56" rx="5" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.4"/>
+          <circle cx="28" cy="110" r="7" fill="var(--data-3)"/>
+          <circle cx="48" cy="110" r="7" fill="var(--data-4)"/>
+          <circle cx="68" cy="110" r="7" fill="var(--data-3)"/>
+          <line x1="86" y1="110" x2="114" y2="110" stroke="var(--outline)" stroke-width="1.8"/>
+          <rect x="116" y="78" width="76" height="64" rx="5" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.6"/>
+          <text x="154" y="114" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">Splitter</text>
+          <line x1="192" y1="110" x2="222" y2="110" stroke="var(--outline)" stroke-width="1.8"/>
+          <polygon points="262,68 302,110 262,152 222,110" fill="var(--badge-teal-bg)" stroke="var(--secondary)" stroke-width="1.8"/>
+          <text x="262" y="114" text-anchor="middle" font-size="11" font-weight="700" fill="var(--secondary)">Router</text>
+          <line x1="302" y1="95" x2="342" y2="54" stroke="var(--data-3)" stroke-width="2"/>
+          <line x1="302" y1="125" x2="342" y2="166" stroke="var(--data-4)" stroke-width="2"/>
+          <rect x="344" y="28" width="104" height="48" rx="5" fill="var(--badge-green-bg)" stroke="var(--data-3)" stroke-width="1.5"/>
+          <text x="396" y="56" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--on-surface)">ارائه‌دهنده سبز</text>
+          <rect x="344" y="144" width="104" height="48" rx="5" fill="var(--badge-red-bg)" stroke="var(--data-4)" stroke-width="1.5"/>
+          <text x="396" y="172" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--on-surface)">ارائه‌دهنده قرمز</text>
+        </svg>`
+      },
+      cmp: {
+        badge: `الگوی ۰۶ و ۰۷ مسیریابی`,
+        title: `Composed Message Processor — پردازشگر پیام ترکیبی`,
+        desc: `تلفیق کامل Splitter (یا Sequencer)، Router و Aggregator برای پردازش یک پیام ترکیبی و بازگرداندن یک پاسخ معتبر.`,
+        steps: [
+          `۱) جداسازی پیام ترکیبی سه‌بخشی به زیرپیام‌های منفرد در Splitter.`,
+          `۲) مسیریابی هر زیرپیام توسط Router به فراهم‌کننده تخصصی خودش و دریافت پاسخ‌ها.`,
+          `۳) تجمیع پاسخ‌های مجزا در Aggregator و تولید یک پیام Valid نهایی برای مصرف‌کننده.`
+        ],
+        example: `ثبت سفارش یا استعلام جامع که بخش‌هایش توسط سازمان‌های مختلف پردازش و نهایتاً یک پاسخ یکپارچه تحویل داده می‌شود.`,
+        svg: `<svg viewBox="0 0 460 220" aria-hidden="true" class="sim-animate">
+          <rect x="10" y="16" width="440" height="188" rx="8" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.3" stroke-dasharray="5,3"/>
+          <text x="230" y="38" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--secondary)">Composed Message Processor</text>
+          <rect x="24" y="80" width="78" height="62" rx="5" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5"/>
+          <text x="63" y="108" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--on-surface)">Splitter</text>
+          <text x="63" y="124" text-anchor="middle" font-size="8.5" fill="var(--on-surface)">Sequencer</text>
+          <line x1="102" y1="111" x2="124" y2="111" stroke="var(--outline)" stroke-width="1.8"/>
+          <polygon points="158,76 192,111 158,146 124,111" fill="var(--badge-teal-bg)" stroke="var(--secondary)" stroke-width="1.5"/>
+          <text x="158" y="115" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--secondary)">Router</text>
+          <rect x="218" y="56" width="76" height="32" rx="4" fill="var(--badge-green-bg)" stroke="var(--data-3)"/>
+          <text x="256" y="76" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--on-surface)">Provider سبز</text>
+          <rect x="218" y="134" width="76" height="32" rx="4" fill="var(--badge-red-bg)" stroke="var(--data-4)"/>
+          <text x="256" y="154" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--on-surface)">Provider قرمز</text>
+          <line x1="184" y1="95" x2="218" y2="72" stroke="var(--data-3)" stroke-width="1.8"/>
+          <line x1="184" y1="127" x2="218" y2="150" stroke="var(--data-4)" stroke-width="1.8"/>
+          <line x1="294" y1="72" x2="322" y2="96" stroke="var(--data-3)" stroke-width="1.8"/>
+          <line x1="294" y1="150" x2="322" y2="126" stroke="var(--data-4)" stroke-width="1.8"/>
+          <rect x="324" y="80" width="84" height="62" rx="5" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5"/>
+          <text x="366" y="108" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--on-surface)">Aggregator</text>
+          <text x="366" y="124" text-anchor="middle" font-size="8.5" fill="var(--on-surface)">پیام Valid</text>
+          <line x1="408" y1="111" x2="438" y2="111" stroke="var(--outline)" stroke-width="1.8"/>
+        </svg>`
+      },
+      scatter: {
+        badge: `الگوی ۰۸ مسیریابی`,
+        title: `Scatter-Gather — پخش همزمان و جمع‌آوری بهترین پاسخ`,
+        desc: `پخش یک پیام واحد در کانال Publish-Subscribe برای چند وندور همسان و انتخاب کامل‌ترین پاسخ در اگریگیتور.`,
+        steps: [
+          `ارسال یک پیام یکسان (بدون تجزیه!) از طریق کانال Publish-Subscribe به چند Vendor هم‌کار.`,
+          `پاسخ‌دهی وندورها (برخی در دسترس، برخی ناقص یا ناموفق).`,
+          `تلفیق و انتخاب بهترین/کامل‌ترین پاسخ در Aggregator و ارسال برای مصرف‌کننده.`
+        ],
+        example: `سامانه‌های هوش مصنوعی که پرسش را به چند دیتابیس می‌فرستند، پاسخ‌های مشابه را هم‌سازی و کامل‌ترین جواب را برمی‌گردانند.`,
+        svg: `<svg viewBox="0 0 460 220" aria-hidden="true" class="sim-animate">
+          <rect x="12" y="76" width="90" height="68" rx="5" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.6"/>
+          <text x="57" y="104" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--on-surface)">Pub-Sub</text>
+          <text x="57" y="122" text-anchor="middle" font-size="9" fill="var(--on-surface)">یک پیام یکسان</text>
+          <line x1="102" y1="92" x2="156" y2="44" stroke="var(--secondary)" stroke-width="2"/>
+          <line x1="102" y1="110" x2="156" y2="110" stroke="var(--secondary)" stroke-width="2"/>
+          <line x1="102" y1="128" x2="156" y2="176" stroke="var(--secondary)" stroke-width="2"/>
+          <rect x="158" y="22" width="112" height="42" rx="4" fill="var(--badge-teal-bg)" stroke="var(--secondary)" stroke-width="1.4"/>
+          <text x="214" y="47" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--on-surface)">Vendor 1 (نسخه اصلی)</text>
+          <rect x="158" y="89" width="112" height="42" rx="4" fill="var(--badge-teal-bg)" stroke="var(--secondary)" stroke-width="1.4"/>
+          <text x="214" y="114" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--on-surface)">Vendor 2 (پشتیبان)</text>
+          <rect x="158" y="156" width="112" height="42" rx="4" fill="var(--surface-container)" stroke="var(--data-context)" stroke-width="1.4"/>
+          <text x="214" y="181" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">Vendor 3 (ناقص/قطع)</text>
+          <line x1="270" y1="43" x2="322" y2="92" stroke="var(--positive)" stroke-width="2"/>
+          <line x1="270" y1="110" x2="322" y2="110" stroke="var(--positive)" stroke-width="2"/>
+          <line x1="270" y1="177" x2="322" y2="128" stroke="var(--data-context)" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <rect x="324" y="74" width="124" height="72" rx="5" fill="var(--badge-green-bg)" stroke="var(--positive)" stroke-width="1.6"/>
+          <text x="386" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">Aggregator</text>
+          <text x="386" y="124" text-anchor="middle" font-size="9.5" fill="var(--positive)">انتخاب کامل‌ترین پاسخ</text>
+        </svg>`
+      }
+    };
+
+    const TRANSFORM_LAB_DATA = {
+      metadata: {
+        tag: `۰۱. مدیریت متادیتا و مترجم`,
+        inputTitle: `پیام مبدأ (Application A)`,
+        inputFields: [
+          { label: `firstName`, val: `String (40)`, cls: `` },
+          { label: `lastName`, val: `String (40)`, cls: `` },
+          { label: `zip`, val: `Integer (کد پستی)`, cls: `` }
+        ],
+        mechTitle: `مترجم + مخزن متادیتا (ESB / GSB)`,
+        mechDesc: `قواعد تبدیل از Metadata Repository خوانده می‌شود: ترکیب نام و نام خانوادگی در String 80 و تبدیل کد پستی به شناسه دوحرفی استان.`,
+        outputTitle: `پیام مقصد (Application B)`,
+        outputFields: [
+          { label: `name`, val: `String (80) — ترکیب‌شده`, cls: `is-merged` },
+          { label: `state`, val: `String (2) — مثل CA یا کد استان`, cls: `is-merged` }
+        ]
+      },
+      enricher: {
+        tag: `۰۲. غنی‌ساز محتوا (Content Enricher)`,
+        inputTitle: `پیام ناقص از مبدأ`,
+        inputFields: [
+          { label: `کد ملی یا کد پستی ملک`, val: `داده موجود در مبدأ`, cls: `` },
+          { label: `آدرس / سال پایان کار`, val: `مفقود در سیستم مبدأ`, cls: `is-dropped` }
+        ],
+        mechTitle: `استعلام از منبع بیرونی (شهرداری / سامانه املاک)`,
+        mechDesc: `واسطه پیش از ارسال به اداره مالیات یا مقصد دوم، بر اساس کد ملی یا لوکیشن ملک، «آدرس» یا «تاریخ پایان کار / جواز ساخت» را استعلام و به پیام اضافه می‌کند.`,
+        outputTitle: `پیام غنی‌شده برای مقصد`,
+        outputFields: [
+          { label: `کد ملی / کد پستی ملک`, val: `حفظ شده`, cls: `` },
+          { label: `آدرس کامل / شماره و سال پایان کار`, val: `اضافه‌شده توسط Enricher`, cls: `is-added` }
+        ]
+      },
+      contentFilter: {
+        tag: `۰۳. فیلتر محتوا (Content Filter)`,
+        inputTitle: `پیام پُر از فیلدهای مازاد`,
+        inputFields: [
+          { label: `لوکیشن (Location)`, val: `مورد نیاز مقصد`, cls: `is-added` },
+          { label: `کد پستی`, val: `مازاد — حذف می‌شود`, cls: `is-dropped` },
+          { label: `جواز ساخت`, val: `مازاد — حذف می‌شود`, cls: `is-dropped` },
+          { label: `مالیات قبلی و عوارض شهرداری`, val: `مازاد — حذف می‌شود`, cls: `is-dropped` }
+        ],
+        mechTitle: `پالایش فیلدها برای کاهش ترافیک شبکه`,
+        mechDesc: `فیلتر محتوا داده‌های غیرضروری درون پیام را می‌زداید تا شبکه بی‌جهت اشغال نشود و فقط بخش ضروری به مقصد برسد.`,
+        outputTitle: `پیام سبک‌شده مقصد`,
+        outputFields: [
+          { label: `لوکیشن (Location)`, val: `تنها فیلد ارسال‌شده`, cls: `is-added` }
+        ]
+      },
+      normalizer: {
+        tag: `۰۴. نرمال‌ساز (Normalizer)`,
+        inputTitle: `ورودی‌های ناهمگون بانکی (دیجی‌کالا)`,
+        inputFields: [
+          { label: `بانک پارسیان`, val: `کارت به کارت (شماره کارت)`, cls: `` },
+          { label: `بانک دی`, val: `انتقال پایا / شبا`, cls: `` },
+          { label: `بانک ایران‌زمین`, val: `سپرده به سپرده (شماره حساب)`, cls: `` }
+        ],
+        mechTitle: `Router + مترجم اختصاصی هر فرمت`,
+        mechDesc: `روتر هر پیام را به مترجم مخصوص بانک/روش خودش می‌فرستد تا شماره شبا مقصد و مبلغ پرداخت استخراج شود.`,
+        outputTitle: `فرمت استاندارد واحد (بخش حسابداری)`,
+        outputFields: [
+          { label: `شماره شبا مقصد`, val: `فرمت یکپارچه IBAN`, cls: `is-merged` },
+          { label: `مبلغ پرداختی`, val: `مقدار استاندارد حسابداری`, cls: `is-merged` }
+        ]
+      }
+    };
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: `۱. درخواستی وارد سیستم می‌شود که همزمان شامل استعلام هویت برای «ثبت احوال» و استعلام اعتبار بانکی برای «بانک مرکزی» است. کدام الگو بر اساس محتوای پیام هر بخش را به کانال مربوطه هدایت می‌کند؟`,
+        options: [`Message Filter`, `Content-Based Router`, `Scatter-Gather`, `Content Filter`],
+        correct: 1,
+        explanation: `مسیریاب مبتنی بر محتوا (Content-Based Router) محتوای پیام را می‌خواند و هر بخش را به کانال فراهم‌کننده متناسب (ثبت احوال یا بانک مرکزی) می‌فرستد.`
+      },
+      {
+        q: `۲. سه پیام وارد کانال می‌شوند که یکی از آن‌ها ناقص است. می‌خواهیم پیام نامطلوب را حذف کرده و به Invalid Message Channel بفرستیم تا فقط ۲ پیام سالم عبور کنند. از کدام الگو استفاده می‌کنیم؟`,
+        options: [`Content Filter`, `Splitter`, `Message Filter`, `Normalizer`],
+        correct: 2,
+        explanation: `Message Filter کل پیام نامعتبر را از کانال حذف و به Invalid Message Channel می‌فرستد؛ در حالی که Content Filter فقط فیلدهای اضافه درون یک پیام سالم را حذف می‌کند.`
+      },
+      {
+        q: `۳. واحد کارگزینی «آخرین حکم پرسنل» و واحد نیروی انسانی «۱۹۰ ساعت کارکرد ماهانه» را می‌فرستند و سیستم صدور فیش حقوقی (Billing) هر دو را با هم در یک پیام نیاز دارد. کدام الگو دقیقاً معکوس Splitter این کار را انجام می‌دهد؟`,
+        options: [`Aggregator`, `Correlation Identifier`, `Return Address`, `Message Bus`],
+        correct: 0,
+        explanation: `Aggregator دقیقاً معکوس Splitter است و پیام‌های منفرد را در قالب یک پیام ترکیبی واحد برای سامانه Billing جمع‌آوری می‌کند.`
+      },
+      {
+        q: `۴. در چه سناریویی از الگوی Scatter-Gather (پخش و جمع‌آوری) به جای Composed Message Processor استفاده می‌کنیم؟`,
+        options: [
+          `وقتی یک پیام شامل چند جزء است و هر جزء به سازمان متفاوتی می‌رود`,
+          `وقتی پیام را می‌خواهیم به فیلدهای کوچک‌تر بشکنیم`,
+          `وقتی عین یک پیام واحد را از کانال Pub-Sub به چند فراهم‌کننده همسان (اصلی و پشتیبان) می‌فرستیم تا بهترین پاسخ انتخاب شود`,
+          `وقتی می‌خواهیم فیلدهای اضافی پیام را حذف کنیم`
+        ],
+        correct: 2,
+        explanation: `در Scatter-Gather یک پیام یکسان به چند وندور همسان (مثلاً نسخه اصلی/پشتیبان یا دیتابیس‌های هوش مصنوعی) فرستاده می‌شود و Aggregator کامل‌ترین پاسخ را انتخاب می‌کند.`
+      },
+      {
+        q: `۵. در الگوی مدیریت متادیتا (Metadata Management)، مخزن متادیتا (Metadata Repository) در کجا نگهداری می‌شود؟`,
+        options: [
+          `درون دیتابیس اپلیکیشن مبدأ (App A)`,
+          `درون دیتابیس اپلیکیشن مقصد (App B)`,
+          `در یک لایه مجزا مثل گذرگاه سرویس سازمانی (ESB) یا گذرگاه دولت الکترونیک (GSB)`,
+          `در مرورگر کاربر نهایی`
+        ],
+        correct: 2,
+        explanation: `طبق پاسخ استاد به پرسش آقای شهبازی، متادیتا نه سمت مبدأ و نه سمت مقصد است؛ بلکه در جایگاهی مجزا مثل ESB یا گذرگاه دولت (GSB) نگهداری می‌شود.`
+      },
+      {
+        q: `۶. هنگام ارسال مشخصات ملک به اداره مالیات، مبدأ فقط کد پستی/لوکیشن را دارد اما اداره مالیات «سال صدور پایان کار یا جواز ساخت» را هم می‌خواهد. اگر واسطه این داده را از شهرداری بگیرد و به پیام بیفزاید، کدام الگو پیاده شده است؟`,
+        options: [`Content Enricher`, `Content Filter`, `Message Filter`, `Splitter`],
+        correct: 0,
+        explanation: `Content Enricher زمانی کاربرد دارد که مقصد به اطلاعاتی بیش از داده مبدأ نیاز دارد و واسطه اطلاعات تکمیلی را از منبع بیرونی (شهرداری/ثبت املاک) به پیام می‌افزاید.`
+      },
+      {
+        q: `۷. پیامی حاوی ۵ فیلد (لوکیشن، کد پستی، جواز ساخت، مالیات قبلی و عوارض شهرداری) ارسال شده اما مقصد فقط به لوکیشن نیاز دارد و برای کاهش ترافیک شبکه بقیه فیلدها را حذف می‌کنیم. این کار کدام الگوست؟`,
+        options: [`Message Filter`, `Content Filter`, `Dead Letter Channel`, `Return Address`],
+        correct: 1,
+        explanation: `Content Filter فیلدهای اضافی و غیرضروری را از درون پیام حذف می‌کند تا ترافیک شبکه کاهش یابد.`
+      },
+      {
+        q: `۸. فروشگاهی مانند دیجی‌کالا پیام‌های پرداخت را از بانک‌های مختلف با فرمت‌های کارت‌به‌کارت، شبا، پایا و سپرده دریافت می‌کند و همه را به یک قالب یکسان «شماره شبا + مبلغ» برای حسابداری تبدیل می‌کند. نام این الگو چیست؟`,
+        options: [`Aggregator`, `Scatter-Gather`, `Normalizer`, `Correlation Identifier`],
+        correct: 2,
+        explanation: `Normalizer پیام‌های دارای فرمت‌های گوناگون را به مترجم اختصاصی هر فرمت هدایت کرده و همه را به یک فرمت استاندارد واحد تبدیل می‌کند.`
+      }
+    ];
+
+    let appState = {
+      quizAnswers: {},
+      activeLab: `metadata`
+    };
+    let currentSimKey = `cbr`;
+
+    function selectRoutingSim(key, btnEl) {
+      currentSimKey = key;
+      const tabWrap = document.getElementById(`routing-sim-tabs`);
+      if (tabWrap) {
+        const btns = tabWrap.querySelectorAll(`button`);
+        btns.forEach(function (b) { b.classList.remove(`is-active`); });
+      }
+      if (btnEl) {
+        btnEl.classList.add(`is-active`);
+      }
+      renderRoutingSim(key);
+    }
+
+    function replayRoutingSimulation() {
+      const wrap = document.getElementById(`routing-sim-svg-wrap`);
+      if (!wrap) return;
+      renderRoutingSim(currentSimKey);
+    }
+
+    function renderRoutingSim(key) {
+      const data = ROUTING_SIM_DATA[key] || ROUTING_SIM_DATA.cbr;
+      const svgWrap = document.getElementById(`routing-sim-svg-wrap`);
+      const badge = document.getElementById(`sim-pattern-badge`);
+      const title = document.getElementById(`sim-pattern-title`);
+      const desc = document.getElementById(`sim-pattern-desc`);
+      const stepsEl = document.getElementById(`sim-steps-list`);
+      const exEl = document.getElementById(`sim-pattern-example`);
+
+      if (svgWrap) svgWrap.innerHTML = data.svg;
+      if (badge) badge.textContent = data.badge;
+      if (title) title.textContent = data.title;
+      if (desc) desc.textContent = data.desc;
+      if (exEl) exEl.textContent = data.example;
+      if (stepsEl) {
+        stepsEl.innerHTML = data.steps.map(function (s) {
+          return `<li>${s}</li>`;
+        }).join(``);
+      }
+    }
+
+    function selectTransformLab(key, btnEl) {
+      appState.activeLab = key;
+      const panel = document.getElementById(`transform-workbench`);
+      if (panel) {
+        const btns = panel.querySelectorAll(`.btn-row button`);
+        btns.forEach(function (b) { b.classList.remove(`is-active`); });
+      }
+      if (btnEl) btnEl.classList.add(`is-active`);
+      renderTransformLab(key);
+    }
+
+    function renderTransformLab(key) {
+      const data = TRANSFORM_LAB_DATA[key] || TRANSFORM_LAB_DATA.metadata;
+      const tag = document.getElementById(`transform-active-tag`);
+      const stage = document.getElementById(`transform-payload-stage`);
+      if (tag) tag.textContent = data.tag;
+      if (!stage) return;
+
+      const renderFields = function (list) {
+        return list.map(function (f) {
+          return `<div class="field-chip ${f.cls}">
+            <strong>${f.label}</strong>
+            <span style="color:var(--on-surface-variant); font-size:0.8rem;">${f.val}</span>
+          </div>`;
+        }).join(``);
+      };
+
+      stage.innerHTML = `
+        <div class="payload-box">
+          <div class="payload-box-title">${data.inputTitle}</div>
+          <div class="payload-fields">${renderFields(data.inputFields)}</div>
+        </div>
+        <div class="payload-box is-mechanism">
+          <div class="payload-box-title">${data.mechTitle}</div>
+          <p style="margin:0; font-size:0.9rem; line-height:1.6;">${data.mechDesc}</p>
+        </div>
+        <div class="payload-box">
+          <div class="payload-box-title">${data.outputTitle}</div>
+          <div class="payload-fields">${renderFields(data.outputFields)}</div>
+        </div>
+      `;
+    }
+
+    function answerQuiz(qIdx, optIdx) {
+      appState.quizAnswers[qIdx] = optIdx;
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+      let score = 0;
+
+      container.innerHTML = QUIZ_QUESTIONS.map(function (item, qIdx) {
+        const chosen = appState.quizAnswers[qIdx];
+        const hasAnswered = chosen !== undefined && chosen !== null;
+        if (hasAnswered && chosen === item.correct) score++;
+
+        const optionsHtml = item.options.map(function (opt, oIdx) {
+          let cls = ``;
+          if (hasAnswered) {
+            if (oIdx === item.correct) cls = `is-correct`;
+            else if (oIdx === chosen) cls = `is-wrong`;
+          }
+          return `<button type="button" class="quiz-opt ${cls}" onclick="answerQuiz(${qIdx}, ${oIdx})">${opt}</button>`;
+        }).join(``);
+
+        const fbClass = hasAnswered ? `is-visible` : ``;
+        const statusPrefix = hasAnswered
+          ? (chosen === item.correct ? `پاسخ صحیح — ` : `پاسخ نادرست — `)
+          : ``;
+
+        return `<div class="quiz-item">
+          <div class="quiz-question">
+            <span class="index-num">0${qIdx + 1}</span>
+            <span>${item.q}</span>
+          </div>
+          <div class="quiz-options">${optionsHtml}</div>
+          <div class="quiz-feedback ${fbClass}">
+            <strong>${statusPrefix}</strong>${item.explanation}
+          </div>
+        </div>`;
+      }).join(``);
+
+      const scoreDisplay = document.getElementById(`quiz-score-display`);
+      if (scoreDisplay) {
+        scoreDisplay.textContent = `${score} / ${QUIZ_QUESTIONS.length}`;
+      }
+    }
+
+    function initArtifact() {
+      renderRoutingSim(currentSimKey);
+      renderTransformLab(appState.activeLab);
+      renderQuiz();
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initArtifact);
+  </script>
+</body>
+</html>
