@@ -1,0 +1,1824 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>جلسه ۵ — نقاط پایانی پیام و مدیریت سیستم — راهنمای مطالعه الگوهای یکپارچه‌سازی سازمانی</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Naskh+Arabic:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing Style: Warm Stone-White Paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts (Persian-first with Briefing serif/sans/mono pairing) */
+      --font-headline: 'Noto Naskh Arabic', 'Source Serif 4', serif;
+      --font-body: 'Vazirmatn', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Vazirmatn', 'Geist Mono', monospace;
+      --font-mono-ltr: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: 0;
+      --label-tracking: 0;
+
+      /* 3. Shared Foundation Tokens */
+      --positive: #2b6e52;
+      --positive-bg: #e7f3ed;
+      --warning: #9a6312;
+      --warning-bg: #f5e6c4;
+      --error-bg: #fbeaea;
+      --info-bg: #e6eff2;
+      --tag-bg: #f5e6c4;
+      --btn-border: #c8c4b8;
+      --focus: #17181a;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2rem, 1.35rem + 2.4vw, 3.15rem);
+      --headline-size: clamp(1.45rem, 1.15rem + 1.1vw, 2rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Page container */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: var(--heading-tracking);
+    }
+    h1 {
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.38;
+    }
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 68ch;
+      color: var(--on-surface);
+    }
+    p:last-child { margin-bottom: 0; }
+    strong { font-weight: 600; color: var(--on-surface); }
+
+    bdi[dir="ltr"] {
+      font-family: 'Plus Jakarta Sans', 'Geist Mono', sans-serif;
+      font-weight: 600;
+      font-size: 0.92em;
+      unicode-bidi: isolate;
+      padding-inline: 0.15em;
+    }
+
+    /* Briefing Defining Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .index-num {
+      font-family: var(--font-mono-ltr);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-block;
+      direction: ltr;
+    }
+
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin-top: var(--space-sm);
+      margin-bottom: var(--space-lg);
+      max-width: 65ch;
+      line-height: 1.65;
+    }
+
+    /* Figure cards & grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.75rem);
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .figure-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    .figure-caption {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Aside / methodology callout */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .aside-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Section Spacing & Animation */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Taxonomy Grid (6 EIP Groups) */
+    .taxonomy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .taxonomy-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .taxonomy-item.is-today {
+      border-color: var(--secondary);
+      box-shadow: inset 0 3px 0 0 var(--primary-container);
+    }
+    .status-tag {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--rounded);
+    }
+    .tag-past {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .tag-today {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .tag-amber {
+      background: var(--tag-bg);
+      color: var(--tertiary);
+    }
+    .tag-error {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    /* Interactive Lab Panels */
+    .lab-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .lab-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--card-border);
+    }
+    .mode-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Buttons (all 8 states + 44px touch target) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--btn-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+    .btn.is-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-danger-soft {
+      background: var(--error-bg);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .btn-danger-soft:hover:not(:disabled) {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Lab Workspace Grid (Spatial Contiguity: Diagram beside Explanation) */
+    .lab-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .diagram-stage {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      min-height: 290px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .diagram-stage .note-diagram-scroll svg { min-width: 540px; }
+    .diagram-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .lab-sidebar {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .log-feed {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      max-height: 185px;
+      overflow-y: auto;
+    }
+    .log-entry {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .log-entry.is-ok { border-right: 3px solid var(--positive); }
+    .log-entry.is-warn { border-right: 3px solid var(--warning); }
+    .log-entry.is-err { border-right: 3px solid var(--error); }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table {
+      width: 100%;
+      min-width: 36rem;
+      border-collapse: collapse;
+      text-align: right;
+      font-size: 0.92rem;
+    }
+    thead th {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+    }
+    tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+
+    /* Classroom Q&A Cards */
+    .qa-wrapper { container-type: inline-size; }
+    .qa-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    @container (max-width: 640px) {
+      .qa-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    .qa-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .qa-question {
+      font-weight: 600;
+      color: var(--secondary);
+      border-bottom: var(--card-border);
+      padding-bottom: var(--space-sm);
+    }
+
+    /* Stepper for Test Message */
+    .stepper-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .step-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .step-btn.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--outline);
+    }
+
+    /* Optional quiz */
+    .quiz-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-opt {
+      min-height: 44px;
+      text-align: right;
+      justify-content: flex-start;
+      padding: var(--space-sm) var(--space-md);
+      line-height: 1.5;
+    }
+    .quiz-opt.is-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+    .quiz-opt.is-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .quiz-feedback {
+      font-size: 0.9rem;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+    }
+    .quiz-feedback.is-ok {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+    .quiz-feedback.is-err {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    .footer-source {
+      border-top: var(--section-rule);
+      padding-top: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.88rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* SVG packet transition */
+    .svg-node-text {
+      font-family: 'Vazirmatn', 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      fill: var(--on-surface);
+    }
+    .svg-sub-text {
+      font-family: 'Plus Jakarta Sans', 'Geist Mono', monospace;
+      font-size: 11px;
+      fill: var(--on-surface-variant);
+    }
+    .svg-pill-text {
+      font-family: 'Vazirmatn', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      fill: var(--on-primary);
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 860px) {
+      .lab-workspace, .card-grid-2 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-xl);
+        gap: var(--space-lg);
+      }
+      .lab-panel {
+        padding: var(--space-md);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="../../session-note.css">
+  <script src="../../session-note.js" defer></script>
+</head>
+<body>
+  <div class="note-masthead">
+    <a href="index.html">فهرست جلسات</a>
+    <span>الگوهای مهندسی نرم‌افزار</span>
+    <time datetime="2026-12-16">چهارشنبه، ۲۵ آذر ۱۴۰۵ (۱۶ دسامبر ۲۰۲۶)</time>
+  </div>
+  <nav class="note-toc" aria-label="فهرست مطالب">
+    <div class="note-toc-list">
+      <a href="#sec-overview" class="toc-link">۱. نقشه الگوها</a>
+      <a href="#sec-endpoints" class="toc-link">۲. نقاط پایانی پیام</a>
+      <a href="#sec-management" class="toc-link">۳. گذرگاه کنترل</a>
+      <a href="#sec-wiretap" class="toc-link">۴. <bdi dir="ltr">Wire Tap</bdi> و <bdi dir="ltr">Smart Proxy</bdi></a>
+      <a href="#sec-testmsg" class="toc-link">۵. پیام آزمایشی</a>
+      <a href="#sec-quiz" class="toc-link">۶. خودارزیابی</a>
+      <a href="#sec-research" class="toc-link">۷. تمرین مقاله</a>
+    </div>
+  </nav>
+
+  <main class="page-grid">
+
+    <!-- Opening Dossier Header -->
+    <header class="section-block">
+      <div class="dossier-bar">
+        <div class="dossier-bar-group">
+          <span class="dossier-pill">پرونده آموزشی جلسه</span>
+          <span class="dossier-meta">الگوهای یکپارچه‌سازی سازمانی · کلاس <bdi dir="ltr">B</bdi> · دانشگاه آزاد اسلامی واحد ساوه</span>
+        </div>
+        <span class="dossier-meta">جلسه ۵</span>
+      </div>
+
+      <div>
+        <h1>نقاط پایانی پیام و الگوهای مدیریت سیستم در یکپارچه‌سازی سازمانی</h1>
+        <p class="standfirst">
+          در شبکه‌های توزیع‌شده و ناهمگون، فرستادن پیام نیمی از کار است؛ نیمه مهم‌تر، نحوه اتصال برنامه به سیستم پیام‌رسانی (<bdi dir="ltr">Message Endpoints</bdi>) و پایش مطمئن ترافیک بدون اختلال در تحویل پیام (<bdi dir="ltr">System Management</bdi>) است.
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <div class="figure-card">
+          <div class="figure-label">نقشه کلان مرجع</div>
+          <div class="value">۶۵ الگو در ۶ گروه</div>
+          <p class="figure-caption">تکمیل آخرین گروه‌های باقی‌مانده از معماری یکپارچه‌سازی سازمانی</p>
+        </div>
+        <div class="figure-card">
+          <div class="figure-label">بخش اول جلسه</div>
+          <div class="value">۳ الگوی نقاط پایانی</div>
+          <p class="figure-caption">پرس‌وجوگر (<bdi dir="ltr">Polling</bdi>)، رویدادمحور (<bdi dir="ltr">Event-Driven</bdi>) و مصرف‌کنندگان رقیب</p>
+        </div>
+        <div class="figure-card">
+          <div class="figure-label">بخش دوم جلسه</div>
+          <div class="value">۴ الگوی مدیریت سیستم</div>
+          <p class="figure-caption"><bdi dir="ltr">Control Bus</bdi>، <bdi dir="ltr">Wire Tap</bdi>، <bdi dir="ltr">Smart Proxy</bdi> و <bdi dir="ltr">Test Message</bdi></p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Section 01: Overview of 6 Groups -->
+    <section id="sec-overview" class="section-block reveal-item">
+      <div class="dossier-bar">
+        <div class="dossier-bar-group">
+          <span class="index-num">01</span>
+          <span class="dossier-meta">جایگاه مبحث امروز در ساختار کلی</span>
+        </div>
+      </div>
+      <h2>دو حلقه پایانی از ۶ گروه الگوهای یکپارچه‌سازی سازمانی</h2>
+      <p>
+        همان‌طور که در مرور اسلاید جامع ابتدای جلسه اشاره شد، تمام سبک‌ها و الگوهای کتاب مرجع در راستای یکپارچه کردن اپلیکیشن‌های درون یک سازمان، در <strong>۶ گروه اصلی</strong> دسته‌بندی می‌شوند. چهار گروه نخست در جلسات گذشته بررسی شدند و جلسه ۵ به دو گروه پایانی یعنی <strong>نقاط پایانی پیام</strong> و <strong>مدیریت سیستم</strong> اختصاص یافت.
+      </p>
+
+      <div class="taxonomy-grid">
+        <div class="taxonomy-item">
+          <span class="status-tag tag-past">تدریس‌شده (قبلی)</span>
+          <h3>۱. ساخت پیام</h3>
+          <p class="figure-caption"><bdi dir="ltr">Message Construction</bdi></p>
+        </div>
+        <div class="taxonomy-item">
+          <span class="status-tag tag-past">تدریس‌شده (قبلی)</span>
+          <h3>۲. مسیریابی پیام</h3>
+          <p class="figure-caption"><bdi dir="ltr">Message Routing</bdi></p>
+        </div>
+        <div class="taxonomy-item">
+          <span class="status-tag tag-past">تدریس‌شده (قبلی)</span>
+          <h3>۳. تبدیل پیام</h3>
+          <p class="figure-caption"><bdi dir="ltr">Message Transformation</bdi></p>
+        </div>
+        <div class="taxonomy-item">
+          <span class="status-tag tag-past">تدریس‌شده (قبلی)</span>
+          <h3>۴. کانال‌های پیام</h3>
+          <p class="figure-caption"><bdi dir="ltr">Message Channels</bdi></p>
+        </div>
+        <div class="taxonomy-item is-today">
+          <span class="status-tag tag-today">مبحث اول امروز</span>
+          <h3>۵. نقاط پایانی پیام</h3>
+          <p class="figure-caption"><bdi dir="ltr">Message Endpoints</bdi> — مرز اتصال برنامه به سیستم پیام‌رسانی</p>
+        </div>
+        <div class="taxonomy-item is-today">
+          <span class="status-tag tag-today">مبحث دوم امروز</span>
+          <h3>۶. مدیریت سیستم</h3>
+          <p class="figure-caption"><bdi dir="ltr">System Management</bdi> — پایش، کنترل و عیب‌یابی شبکه توزیع‌شده</p>
+        </div>
+      </div>
+
+      <div class="aside-box">
+        <div class="aside-title"><span class="index-num">تعریف</span> نقطه پایانی (<bdi dir="ltr">Endpoint</bdi>) دقیقاً کجاست؟</div>
+        <p>
+          فرض کنید دو اپلیکیشن <strong><bdi dir="ltr">A</bdi></strong> و <strong><bdi dir="ltr">B</bdi></strong> قصد ارتباط با یکدیگر را دارند. هر یک از این برنامه‌ها دارای بخشی به نام <strong>نقطه پایانی (<bdi dir="ltr">Endpoint</bdi>)</strong> است که مسئول ارسال یا دریافت پیام‌ها و برقراری اتصال با سیستم پیام‌رسانی است. بنابراین، الگوهای نقاط پایانی هم برای <strong>ارسال‌کننده (<bdi dir="ltr">Sender</bdi>)</strong> و هم برای <strong>دریافت‌کننده (<bdi dir="ltr">Receiver</bdi>)</strong> قابل اعمال هستند.
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 02: Message Endpoints + Interactive Lab 1 -->
+    <section id="sec-endpoints" class="section-block reveal-item">
+      <div class="dossier-bar">
+        <div class="dossier-bar-group">
+          <span class="index-num">02</span>
+          <span class="dossier-meta">نقاط پایانی پیام · <bdi dir="ltr">Message Endpoints</bdi></span>
+        </div>
+      </div>
+      <h2>سه الگوی دریافت در نقاط پایانی: از فراخوانی مستقیم تا پردازش هم‌زمان</h2>
+      <p>
+        الگوهای نقاط پایانی چگونگی ارتباط برنامه کاربردی با سیستم پیام‌رسانی را مشخص می‌کنند. در این جلسه سه الگوی کلیدی برای سمت مصرف‌کننده (<bdi dir="ltr">Consumer</bdi>) بررسی شد که تفاوت اصلی آن‌ها در <strong>کنترل زمان دریافت</strong> و <strong>توزیع هم‌زمان بخش‌های پیام</strong> است.
+      </p>
+
+      <div class="lab-panel" id="endpoint-lab">
+        <div class="lab-controls-row">
+          <div class="mode-group" role="group" aria-label="انتخاب الگوی نقطه پایانی">
+            <button type="button" class="btn is-active" id="btn-ep-polling" onclick="setEndpointMode('polling')">
+              ۱. <bdi dir="ltr">Polling Consumer</bdi>
+            </button>
+            <button type="button" class="btn" id="btn-ep-event" onclick="setEndpointMode('event')">
+              ۲. <bdi dir="ltr">Event-Driven Consumer</bdi>
+            </button>
+            <button type="button" class="btn" id="btn-ep-competing" onclick="setEndpointMode('competing')">
+              ۳. <bdi dir="ltr">Competing Consumers</bdi>
+            </button>
+          </div>
+          <div class="mode-group">
+            <button type="button" class="btn btn-primary" id="btn-ep-send" onclick="triggerEndpointAction('send')">
+              ارسال پیام از فرستنده
+            </button>
+            <button type="button" class="btn" id="btn-ep-poll-now" onclick="triggerEndpointAction('poll')">
+              فراخوانی مستقیم گیرنده (<bdi dir="ltr">Poll</bdi>)
+            </button>
+            <button type="button" class="btn" id="btn-ep-reset" onclick="triggerEndpointAction('reset')">
+              پاک‌سازی
+            </button>
+          </div>
+        </div>
+
+        <div class="lab-workspace">
+          <div class="diagram-stage">
+            <div class="note-diagram-scroll" role="region" aria-label="نمودار الگوی نقطه پایانی پیام" tabindex="0">
+              <svg id="svg-endpoint" class="diagram-svg" viewBox="0 0 600 230" role="img" aria-describedby="ep-mode-desc" aria-label="نمودار تعاملی الگوی نقطه پایانی پیام">
+                <!-- Static background grid lines -->
+                <line x1="20" y1="205" x2="580" y2="205" stroke="var(--outline-variant)" stroke-width="1" />
+                <g id="ep-svg-content"></g>
+              </svg>
+            </div>
+            <div class="dossier-meta" id="ep-stage-caption">وضعیت: آماده برای ارسال پیام آزمایشی به کانال</div>
+          </div>
+
+          <aside class="lab-sidebar" aria-live="polite">
+            <div>
+              <span class="status-tag tag-amber" id="ep-mode-badge">الگوی ۱: فراخوانی مستقیم</span>
+              <h3 id="ep-mode-title" style="margin-top: var(--space-xs);">مصرف‌کننده پرس‌وجوگر (<bdi dir="ltr">Polling Consumer</bdi>)</h3>
+              <p id="ep-mode-desc" style="font-size: 0.92rem; margin-top: var(--space-xs);">
+                ساده‌ترین الگوی دریافت: وقتی فرستنده پیامی ارسال می‌کند، پیام در کانال منتظر می‌ماند تا برنامه کاربردی گیرنده به صورت مستقیم آن را فراخوانی و دریافت کند.
+              </p>
+            </div>
+            <div>
+              <div class="dossier-meta" style="margin-bottom: var(--space-xs);">گزارش رویدادهای شبیه‌ساز</div>
+              <ul class="log-feed" id="ep-log-feed"></ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <div class="table-wrap" role="region" aria-label="مقایسه الگوهای دریافت پیام" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>نام الگو</th>
+              <th>سازوکار دریافت پیام</th>
+              <th>نقش کانال در مدل کلاسی</th>
+              <th>مزیت و کاربرد اصلی</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong><bdi dir="ltr">Polling Consumer</bdi></strong></td>
+              <td>فراخوانی مستقیم و دستی توسط برنامه کاربردی گیرنده</td>
+              <td>پیام در کانال می‌ماند تا مصرف‌کننده درخواست دریافت دهد</td>
+              <td>ساده‌ترین ساختار؛ کنترل کامل زمان دریافت در اختیار مصرف‌کننده است</td>
+            </tr>
+            <tr>
+              <td><strong><bdi dir="ltr">Event-Driven Consumer</bdi></strong></td>
+              <td>تحویل خودکار پیام به محض ورود (<bdi dir="ltr">Event</bdi>)</td>
+              <td>در شکل ساده کتاب جزئیات کانال حذف می‌شود تا واکنش خودکار برجسته شود</td>
+              <td>عدم نیاز به سرکشی مداوم؛ ارجاع فوری و خودکار به گیرنده</td>
+            </tr>
+            <tr>
+              <td><strong><bdi dir="ltr">Competing Consumers</bdi></strong></td>
+              <td>توزیع هم‌زمان بخش‌های پیام بین چند گیرنده تخصصی</td>
+              <td>مثال کلاس: پیام سه‌بخشی (بخش ۱ و ۲ به گیرنده اول، بخش ۳ به گیرنده دوم)</td>
+              <td>پردازش هم‌زمان چند پیام و تخصیص هر بخش به گیرنده مسئول همان نوع پیام</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 03: Why System Management & Control Bus -->
+    <section id="sec-management" class="section-block reveal-item">
+      <div class="dossier-bar">
+        <div class="dossier-bar-group">
+          <span class="index-num">03</span>
+          <span class="dossier-meta">مدیریت سیستم · <bdi dir="ltr">System Management</bdi></span>
+        </div>
+      </div>
+      <h2>چرا سیستم‌های پیام‌رسانی به گذرگاه کنترل (<bdi dir="ltr">Control Bus</bdi>) نیاز دارند؟</h2>
+      <p>
+        سیستم‌های پیام‌رسانی لزوماً هم‌زمان نیستند؛ آن‌ها به‌صورت <strong>ناهم‌زمان (<bdi dir="ltr">Asynchronous</bdi>)</strong> و <strong>توزیع‌شده (<bdi dir="ltr">Distributed</bdi>)</strong> عمل می‌کنند. در یکپارچه‌سازی سازمانی با برنامه‌هایی سرکار داریم که روی سکوهای متفاوتی مثل لینوکس و ویندوز و با زبان‌های برنامه‌نویسی گوناگون نوشته شده‌اند. هرچند هدف سیستم پیام‌رسانی از بین بردن تفاوت این پلتفرم‌هاست، اما همین ناهمگونی باعث می‌شود <strong>پیکربندی (<bdi dir="ltr">Configuration</bdi>)</strong> و <strong>پیدا کردن خطاها</strong> دشوار شود.
+      </p>
+      <p>
+        بنابراین نیازمند <strong>پایش (<bdi dir="ltr">Monitoring</bdi>)</strong> هستیم تا بدانیم کدام اپلیکیشن چه پیامی فرستاده، چه کسی دریافت کرده، پردازش در گیرنده چقدر زمان برده و پاسخ با چه تأخیری بازگشته است. نکته کلیدی اینجاست که راهکار پایش فعالیت‌ها باید بر <strong>اطلاعات داده‌ای پیام‌ها (<bdi dir="ltr">Payload</bdi>)</strong> متمرکز باشد.
+      </p>
+
+      <div class="card-grid-2">
+        <div class="figure-card">
+          <span class="status-tag tag-amber">الگوی پایه مدیریت سیستم</span>
+          <h3 style="margin-top: var(--space-xs);">گذرگاه کنترل (<bdi dir="ltr">Control Bus</bdi>)</h3>
+          <p style="margin-top: var(--space-xs);">
+            ساده‌ترین و اولین الگو برای مدیریت سیستم توزیع‌شده، ایجاد یک نقطه مرکزی کنترل است. پیام‌های کنترلی از طریق گذرگاه به <strong>کنسول مدیریت (<bdi dir="ltr">Management Console</bdi>)</strong> فرستاده می‌شوند تا وضعیت مؤلفه‌ها نمایش داده شده و ترافیک پیام‌ها پایش شود.
+          </p>
+          <p class="figure-caption">
+            <strong>کاربردهای مستقیم:</strong> ارسال پیام‌های پیکربندی، ضربان قلب (<bdi dir="ltr">Heartbeat</bdi>)، پیام تست، استثناها (<bdi dir="ltr">Exceptions</bdi>)، آمار و دستورات کنترلی.
+          </p>
+        </div>
+
+        <div class="aside-box">
+          <div class="aside-title"><span class="index-num">بحث کلاسی</span> شباهت با سیستم‌های واقعی</div>
+          <p style="font-size: 0.94rem;">
+            <strong>۰۱. لاگ‌فایل پایگاه داده و سیستم انتخابات (آقای شجاع و جمع‌بندی استاد):</strong> هنگام <bdi dir="ltr">Insert</bdi>، <bdi dir="ltr">Update</bdi> یا <bdi dir="ltr">Delete</bdi> در دیتابیس، رخداد در یک <bdi dir="ltr">Log File</bdi> ثبت می‌شود. در یک سیستم انتخابات اگر ادعای تقلب شود (مثلاً تغییر رأی یک استان از نامزد <bdi dir="ltr">X</bdi> به <bdi dir="ltr">Y</bdi>)، لاگ‌فایل نشان می‌دهد چه کسی، در چه تاریخ، ساعت، دقیقه، ثانیه و از کدام کنسول تغییر را اعمال کرده است.
+          </p>
+          <p style="font-size: 0.94rem;">
+            <strong>۰۲. فروشگاه‌های زنجیره‌ای سراسری (آقای شهبازی):</strong> شعب متعدد در سراسر کشور هرکدام فرآیند فروش خود را اجرا می‌کنند، اما تمام گزارش‌ها و نظارت‌ها از طریق یک کنسول مرکزی مدیریت و بررسی می‌شود.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 04: Wire Tap & Smart Proxy Lab -->
+    <section id="sec-wiretap" class="section-block reveal-item">
+      <div class="dossier-bar">
+        <div class="dossier-bar-group">
+          <span class="index-num">04</span>
+          <span class="dossier-meta">پایش غیرمستقیم کانال · <bdi dir="ltr">Wire Tap</bdi> و <bdi dir="ltr">Smart Proxy</bdi></span>
+        </div>
+      </div>
+      <h2>چرا یک <bdi dir="ltr">Wire Tap</bdi> کافی نیست و <bdi dir="ltr">Smart Proxy</bdi> چه مشکلی را حل می‌کند؟</h2>
+      <p>
+        برای آنکه بدون ایجاد افزونگی مستقیم در کد فرستنده و گیرنده ترافیک کانال را رصد کنیم، از الگوی <strong>شنود خط (<bdi dir="ltr">Wire Tap</bdi>)</strong> استفاده می‌شود: یک مسیریاب ساده در میانه راه که پیام را تکثیر کرده و به دو کانال خروجی (یکی به سمت گیرنده و یکی به سمت کنسول مدیریت) می‌فرستد. اما این الگو در عمل دو چالش جدی دارد که در آزمایشگاه زیر می‌توانید آن‌ها را آزمایش کنید.
+      </p>
+
+      <div class="lab-panel" id="wiretap-lab">
+        <div class="lab-controls-row">
+          <div class="mode-group" role="group" aria-label="انتخاب سناریوی پایش کانال">
+            <button type="button" class="btn is-active" id="btn-wt-single" onclick="setWiretapMode('single')">
+              ۱. یک <bdi dir="ltr">Wire Tap</bdi> تنها
+            </button>
+            <button type="button" class="btn" id="btn-wt-double" onclick="setWiretapMode('double')">
+              ۲. دو <bdi dir="ltr">Wire Tap</bdi> (مبدأ و مقصد)
+            </button>
+            <button type="button" class="btn" id="btn-wt-proxy" onclick="setWiretapMode('proxy')">
+              ۳. <bdi dir="ltr">Smart Proxy</bdi> (چند کانال پاسخ)
+            </button>
+          </div>
+          <div class="mode-group">
+            <button type="button" class="btn btn-primary" id="btn-wt-run-ok" onclick="runWiretapSim(false)">
+              اجرای انتقال سالم
+            </button>
+            <button type="button" class="btn btn-danger-soft" id="btn-wt-run-drop" onclick="runWiretapSim(true)">
+              شبیه‌سازی قطع مسیر پیش از گیرنده
+            </button>
+          </div>
+        </div>
+
+        <div class="lab-workspace">
+          <div class="diagram-stage">
+            <div class="note-diagram-scroll" role="region" aria-label="نمودار Wire Tap و Smart Proxy" tabindex="0">
+              <svg id="svg-wiretap" class="diagram-svg" viewBox="0 0 600 250" role="img" aria-describedby="wt-desc" aria-label="نمودار تعاملی Wire Tap و Smart Proxy">
+                <g id="wt-svg-content"></g>
+              </svg>
+            </div>
+            <div class="dossier-meta" id="wt-caption">سناریو را انتخاب کرده و یکی از دکمه‌های اجرا را بزنید.</div>
+          </div>
+
+          <aside class="lab-sidebar" aria-live="polite">
+            <div>
+              <span class="status-tag tag-amber" id="wt-badge">نقد یک Wire Tap</span>
+              <h3 id="wt-title" style="margin-top: var(--space-xs);">تکثیر پیام و خطای گزارش تحویل</h3>
+              <p id="wt-desc" style="font-size: 0.9rem; margin-top: var(--space-xs);">
+                با یک <bdi dir="ltr">Wire Tap</bdi> پیش از کانال، کنسول فقط از ارسال پیام مطلع می‌شود. اگر پیام در مسیر از دست برود، کنسول به اشتباه گمان می‌کند گیرنده آن را دریافت کرده است.
+              </p>
+            </div>
+            <div>
+              <div class="dossier-meta" style="margin-bottom: var(--space-xs);">وضعیت ثبت‌شده در کنسول مدیریت</div>
+              <ul class="log-feed" id="wt-log-feed"></ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Classroom Q&A Synthesis -->
+      <div class="qa-wrapper">
+        <h3 style="margin-bottom: var(--space-sm);">جمع‌بندی مباحثه کلاسی درباره <bdi dir="ltr">Wire Tap</bdi> و <bdi dir="ltr">Smart Proxy</bdi></h3>
+        <div class="qa-grid">
+          <article class="qa-card">
+            <div class="qa-question"><span class="index-num">۱</span> آیا <bdi dir="ltr">Wire Tap</bdi> مثل یک فیلتر یا غربالگر عمل می‌کند؟ (خانم مردی)</div>
+            <p style="font-size: 0.93rem;">
+              خیر؛ غربالگری یا حذف پیام انجام نمی‌دهد. کار آن صرفاً شنود شبکه و <strong>تکثیر دقیق پیام</strong> است تا ضمن تحویل به گیرنده اصلی، یک کپی هم برای پایش به کنسول مدیریت ارسال شود.
+            </p>
+          </article>
+
+          <article class="qa-card">
+            <div class="qa-question"><span class="index-num">۲</span> آیا دو بار ارسال منابع ذخیره‌سازی را هدر می‌دهد؟ (آقای فرخزاد)</div>
+            <p style="font-size: 0.93rem;">
+              کانال‌های ارتباطی و میان‌افزارها مثل <strong>پستچی</strong> هستند و خودشان داده را نگهداری نمی‌کنند؛ داده‌ها فقط در فرستنده، گیرنده یا کنسول مدیریت ذخیره می‌شوند. بنابراین مشکل فضای ذخیره‌سازی ایجاد نمی‌شود، اما دو اثر جانبی واقعی داریم: <strong>تغییر شناسه پیام</strong> (چون دو نسخه در دو کانال می‌رود) و <strong>سربار تأخیر زمانی</strong>.
+            </p>
+          </article>
+
+          <article class="qa-card">
+            <div class="qa-question"><span class="index-num">۳</span> آیا تکثیر باعث پردازش اضافه روی داده می‌شود؟ (خانم پیری و آقای شریعت)</div>
+            <p style="font-size: 0.93rem;">
+              در الگوهای یکپارچه‌سازی عمل پردازش تجاری روی داده انجام نمی‌شود (وگرنه نیازی به ارسال به گیرنده نبود). هر پردازشی صرفاً در راستای ارسال و تحویل است؛ اما تکثیر پیام به دو کانال، سرعت انتقال را اندکی کاهش می‌دهد و شناسه ارسال را تغییر می‌دهد.
+            </p>
+          </article>
+
+          <article class="qa-card">
+            <div class="qa-question"><span class="index-num">۴</span> مشکل اصلی با آدرس بازگشت (<bdi dir="ltr">Return Address</bdi>) و راهکار <bdi dir="ltr">Smart Proxy</bdi></div>
+            <p style="font-size: 0.93rem;">
+              وقتی یک ارائه‌دهنده به چند مصرف‌کننده از طریق کانال‌های پاسخ متفاوت جواب می‌دهد، <bdi dir="ltr">Wire Tap</bdi> فرض می‌کند خروجی یک کانال ثابت است و گیج می‌شود. <strong><bdi dir="ltr">Smart Proxy</bdi></strong> در میانه کانال‌ها قرار می‌گیرد، آدرس بازگشت اصلی را ذخیره کرده و با آدرس ثابت کانال پاسخ جایگزین می‌کند، سپس هر رفت‌وبرگشت را به کنسول گزارش می‌دهد.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 05: Test Message Lifecycle -->
+    <section id="sec-testmsg" class="section-block reveal-item">
+      <div class="dossier-bar">
+        <div class="dossier-bar-group">
+          <span class="index-num">05</span>
+          <span class="dossier-meta">تضمین سلامت مسیر · <bdi dir="ltr">Test Message</bdi></span>
+        </div>
+      </div>
+      <h2>تأیید سلامت مؤلفه‌های پردازش با الگوی پیام آزمایشی (<bdi dir="ltr">Test Message</bdi>)</h2>
+      <p>
+        هدف این الگو آن است که کنسول مدیریت گزارش‌های کاملاً دقیق و واقعی از رسیدن پیام‌ها بگیرد و مطمئن شود خط تولید یا کانال پیام سالم کار می‌کند — درست مانند <strong>کد رهگیری یا کد تحویل تیپاکس</strong> که آقای فرخزاد در کلاس مثال زدند. برای این کار دو مؤلفه <bdi dir="ltr">Test Data Generator</bdi> و <bdi dir="ltr">Test Data Verifier</bdi> با هم همکاری می‌کنند.
+      </p>
+
+      <div class="lab-panel" id="testmsg-lab">
+        <div class="lab-controls-row">
+          <div class="stepper-bar" role="group" aria-label="مراحل چرخه پیام آزمایشی">
+            <button type="button" class="step-btn is-active" id="tm-step-0" onclick="setTestMsgStep(0)"><span class="index-num">01</span> ورود پیام‌های اصلی</button>
+            <button type="button" class="step-btn" id="tm-step-1" onclick="setTestMsgStep(1)"><span class="index-num">02</span> تولید پیام آزمایشی</button>
+            <button type="button" class="step-btn" id="tm-step-2" onclick="setTestMsgStep(2)"><span class="index-num">03</span> اطلاع به <bdi dir="ltr">Verifier</bdi></button>
+            <button type="button" class="step-btn" id="tm-step-3" onclick="setTestMsgStep(3)"><span class="index-num">04</span> عبور از جریان پیام</button>
+            <button type="button" class="step-btn" id="tm-step-4" onclick="setTestMsgStep(4)"><span class="index-num">05</span> جداسازی و گزارش سلامت</button>
+          </div>
+          <div class="mode-group">
+            <button type="button" class="btn" id="tm-prev" onclick="moveTestMsgStep(-1)">مرحله قبل</button>
+            <button type="button" class="btn btn-primary" id="tm-next" onclick="moveTestMsgStep(1)">مرحله بعد</button>
+          </div>
+        </div>
+
+        <div class="lab-workspace">
+          <div class="diagram-stage">
+            <div class="note-diagram-scroll" role="region" aria-label="نمودار چرخه پیام آزمایشی" tabindex="0">
+              <svg id="svg-testmsg" class="diagram-svg" viewBox="0 0 600 235" role="img" aria-describedby="tm-desc" aria-label="نمودار گام‌به‌گام الگوی Test Message">
+                <g id="tm-svg-content"></g>
+              </svg>
+            </div>
+            <div class="dossier-meta" id="tm-stage-caption">مرحله ۱ از ۵ — آماده حرکت در مسیر پردازش</div>
+          </div>
+          <aside class="lab-sidebar" aria-live="polite">
+            <div>
+              <span class="status-tag tag-today" id="tm-badge">گام ۰۱ از ۰۵</span>
+              <h3 id="tm-title" style="margin-top: var(--space-xs);">ورود جریان پیام‌های واقعی</h3>
+              <p id="tm-desc" style="font-size: 0.94rem; margin-top: var(--space-xs);">
+                پیام‌های اصلی (مثلاً پیام اول و پیام دوم) وارد گذرگاه ارتباطی می‌شوند تا در مسیر پردازش و تحویل به گیرنده قرار گیرند.
+              </p>
+            </div>
+            <div class="aside-box" style="padding: var(--space-sm) var(--space-md);">
+              <div class="dossier-meta">سایر الگوهای تکمیلی در نقشه ۶۵ الگو</div>
+              <p style="font-size: 0.86rem; margin-top: var(--space-xs);">
+                علاوه بر الگوهای تدریس‌شده، در بخش پایش سیستم الگوهایی مانند <strong>سابقه پیام (<bdi dir="ltr">Message History</bdi>)</strong> و <strong>ذخیره پیام (<bdi dir="ltr">Message Store</bdi>)</strong> نیز در اسلاید نهایی ۶۵ الگو قرار دارند.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 06: Interactive Self-Check Quiz -->
+    <section id="sec-quiz" class="section-block reveal-item">
+      <div class="dossier-bar">
+        <div class="dossier-bar-group">
+          <span class="index-num">06</span>
+          <span class="dossier-meta">سنجش یادگیری مفاهیم جلسه ۵</span>
+        </div>
+      </div>
+      <h2>خودارزیابی نکات کلیدی کلاس</h2>
+      <details>
+        <summary>پرسش‌های خودارزیابی جلسه ۵</summary>
+        <p><button type="button" class="btn" id="btn-reset-quiz" onclick="handleQuizReset(this)">بازنشانی آزمون</button></p>
+        <div class="card-grid-2" id="quiz-container"></div>
+      </details>
+    </section>
+
+    <!-- Section 07: Research & 3-Course Assignment Roadmap -->
+    <section id="sec-research" class="section-block reveal-item">
+      <div class="dossier-bar">
+        <div class="dossier-bar-group">
+          <span class="index-num">07</span>
+          <span class="dossier-meta">بخش پایانی جلسه · راهنمای تمرین ۳ درس</span>
+        </div>
+      </div>
+      <h2>نقشه راه انتخاب موضوع و مقاله برای تمرین (پروژه مشترک ۳ درس)</h2>
+      <p>
+        در بخش پایانی جلسه، استاد تأکید کردند که بخش تمرین مربوط به <strong>سه درس</strong> است و باید کاملاً جدی گرفته شود. در پاسخ به دغدغه دانشجو (آقای شریعت) درباره دشواری یافتن مقالات مرتبط با سازمان‌های دولتی، چهار راهکار عملی زیر مطرح شد:
+      </p>
+
+      <ol class="note-steps">
+        <li><strong>جدی گرفتن تمرین به‌عنوان پروژه مشترک سه درس</strong> تکلیف پژوهشی ارتباط مستقیمی با نمره سه درس دارد و نیازمند برنامه‌ریزی منظم است.</li>
+        <li><strong>انتخاب مجله علمی (ژورنال) معتبر به جای مقالات کنفرانسی</strong> پس از یافتن یک مقاله مرتبط با موضوع (مثل یکپارچه‌سازی در سازمان‌های دولتی)، به سراغ آرشیو همان ژورنال بروید و تمپلیت آن را بررسی کنید.</li>
+        <li><strong>استخراج ۳ مقاله هم‌راستا برای تثبیت صورت مسئله و راهکار</strong> یافتن ۳ مقاله خوب در یک راستا بین ۵۰٪ تا ۷۰٪ مسیر پژوهش را هموار می‌کند و عنوان کار را شفاف می‌سازد.</li>
+        <li><strong>دریافت متن کامل مقالات غیررایگان (ایمیل به نویسنده یا FreePaper / MagPaper)</strong> برای مقالاتی که دسترسی آزاد ندارند، مستقیماً به نویسندگان ایمیل بزنید یا عنوان را در پایگاه‌هایی مانند FreePaper و MagPaper جست‌وجو کنید.</li>
+      </ol>
+
+      <div class="aside-box">
+        <div class="aside-title"><span class="index-num">توصیه کلیدی</span> چرا انتخاب ۳ مقاله معتبر بیش از ۵۰٪ مسیر است؟</div>
+        <p style="font-size: 0.94rem;">
+          یافتن صورت مسئله و عنوان دقیق خودش نیمی از پژوهش است (گاهی حتی برای دانشجویان دکتری تا یک سال زمان می‌برد). اگر بتوانید <strong>۳ مقاله ژورنالی معتبر و هم‌راستا</strong> را از یک مجله علمی مشخص استخراج کنید، هم صورت مسئله و هم بخش مهمی از راهکار از دل آن سه مقاله بیرون می‌آید و قالب (<bdi dir="ltr">Template</bdi>) نگارش مقاله شما نیز دقیقاً مطابق همان مجله خواهد بود.
+        </p>
+      </div>
+    </section>
+
+    <footer class="footer-source">
+      <span>منبع: فایل صوتی جلسه ۵ درس الگوهای یکپارچه‌سازی سازمانی (<bdi dir="ltr">Enterprise Integration Patterns - 2026-12-16.mp3</bdi>) — کلاس <bdi dir="ltr">B</bdi>، دانشگاه آزاد اسلامی واحد ساوه</span>
+      <span>بازنویسی ساختاریافته برای مطالعه دانشجویان</span>
+    </footer>
+
+  </main>
+
+  <script>
+    /* ==========================================================
+       State
+       ========================================================== */
+    const appState = {
+      epMode: 'polling',
+      epChannelHasMsg: false,
+      epDelivered: false,
+      wtMode: 'single',
+      tmStep: 0,
+      quizAnswers: {}
+    };
+
+    const quizQuestions = [
+      {
+        id: `q1`,
+        prompt: `۱. در کدام الگوی نقطه پایانی، دریافت پیام از طریق «فراخوانی مستقیم توسط برنامه کاربردی» انجام می‌شود؟`,
+        options: [
+          `الف) Event-Driven Consumer`,
+          `ب) Polling Consumer`,
+          `ج) Smart Proxy`,
+          `د) Test Message`
+        ],
+        correct: 1,
+        explain: `در Polling Consumer برنامه کاربردی گیرنده به‌طور مستقیم و فعال فراخوانی پیام را کنترل و دریافت می‌کند؛ اما در Event-Driven پیام به‌صورت خودکار با رخداد رویداد به مصرف‌کننده ارجاع می‌شود.`
+      },
+      {
+        id: `q2`,
+        prompt: `۲. در مثال کلاسی Competing Consumers برای یک پیام سه‌بخشی، بخش‌های پیام چگونه توزیع شدند؟`,
+        options: [
+          `الف) هر سه بخش هم‌زمان به یک Receiver ارسال شدند`,
+          `ب) بخش ۱ و ۲ به Receiver اول و بخش ۳ به Receiver دوم رفت`,
+          `ج) بخش ۱ به کنسول مدیریت و بخش‌های ۲ و ۳ به Receiver رفت`,
+          `د) پیام تا دریافت تأییدیه Test Data Verifier متوقف ماند`
+        ],
+        correct: 1,
+        explain: `چون هر Receiver مسئول پاسخگویی به نوع خاصی از پیام است، بخش اول و دوم به گیرنده اول و بخش سوم به گیرنده دوم تحویل داده شد تا پردازش هم‌زمان انجام شود.`
+      },
+      {
+        id: `q3`,
+        prompt: `۳. چرا الگوی Wire Tap با وجود تکثیر پیام، مشکل کمبود فضای ذخیره‌سازی در کانال ایجاد نمی‌کند؟`,
+        options: [
+          `الف) چون پیام کپی‌شده بلافاصله فشرده می‌شود`,
+          `ب) چون کانال‌ها فقط واسطه/پستچی هستند و داده را نگهداری نمی‌کنند`,
+          `ج) چون کنسول مدیریت داده‌ها را پس از ۱ ثانیه پاک می‌کند`,
+          `د) چون Wire Tap فقط هدر پیام را بدون Payload کپی می‌کند`
+        ],
+        correct: 1,
+        explain: `کانال ارتباطی و میان‌افزارها داده‌ها را ذخیره نمی‌کنند؛ نگهداری اطلاعات فقط در فرستنده، گیرنده یا کنسول مدیریت انجام می‌شود. اثر جانبی Wire Tap تغییر شناسه و تأخیر ارسال است.`
+      },
+      {
+        id: `q4`,
+        prompt: `۴. خطای اصلی استفاده از تنها یک Wire Tap در ابتدای مسیر چیست؟`,
+        options: [
+          `الف) پیام‌ها را فیلتر و حذف می‌کند`,
+          `ب) شناسه پیام در گیرنده تغییر نمی‌کند`,
+          `ج) کنسول ارسال را معادل تحویل قطعی به گیرنده فرض می‌کند`,
+          `د) قابلیت ارسال پیام‌های Heartbeat را از بین می‌برد`
+        ],
+        correct: 2,
+        explain: `یک Wire Tap در سمت فرستنده فقط گزارش می‌دهد که پیام «ارسال شد»، اما اگر پیام در میانه کانال به گیرنده نرسد، کنسول به اشتباه گمان می‌کند تحویل انجام شده است.`
+      },
+      {
+        id: `q5`,
+        prompt: `۵. الگوی Smart Proxy چگونه مشکل چند کانال پاسخ و آدرس بازگشت (Return Address) را در Wire Tap حل می‌کند؟`,
+        options: [
+          `الف) آدرس بازگشت اصلی را ذخیره و با آدرس ثابت کانال پاسخ جایگزین می‌کند`,
+          `ب) تمام کانال‌های پاسخ را حذف و به Polling تبدیل می‌کند`,
+          `ج) داده‌های پیام را در دیتابیس مرکزی انتخابات ذخیره می‌کند`,
+          `د) کد آزمایشی ۱۰ را به انتهای پیام‌ها می‌افزاید`
+        ],
+        correct: 0,
+        explain: `Smart Proxy در میان کانال‌ها قرار می‌گیرد، آدرس بازگشت اصلی را ذخیره کرده و با آدرس ثابت جایگزین می‌کند تا بتواند هم ارسال و هم پاسخ را ردیابی و به کنسول گزارش دهد.`
+      },
+      {
+        id: `q6`,
+        prompt: `۶. در الگوی Test Message، پس از عبور پیام آزمایشی از مسیر و پیش از تحویل نهایی به Receiver، چه اتفاقی می‌افتد؟`,
+        options: [
+          `الف) پیام آزمایشی هم همراه پیام‌های اصلی به Receiver تحویل می‌شود`,
+          `ب) پیام آزمایشی جدا و توسط Verifier تأیید شده و به کنسول گزارش می‌شود`,
+          `ج) پیام‌های اصلی حذف و فقط پیام آزمایشی باقی می‌ماند`,
+          `د) Test Data Generator شناسه پیام‌های اصلی را تغییر می‌دهد`
+        ],
+        correct: 1,
+        explain: `پیش از تحویل به گیرنده، پیام آزمایشی از جریان جدا می‌شود تا توسط Test Data Verifier بررسی و سلامت مسیر به کنسول مدیریت گزارش شود، و پیام‌های اصلی سالم تحویل شوند.`
+      }
+    ];
+
+    /* ==========================================================
+       Lab 1: Message Endpoints Simulator
+       ========================================================== */
+    const epMeta = {
+      polling: {
+        badge: `الگوی ۱: فراخوانی مستقیم`,
+        title: `مصرف‌کننده پرس‌وجوگر (Polling Consumer)`,
+        desc: `ساده‌ترین الگوی دریافت: وقتی فرستنده پیامی ارسال می‌کند، پیام در کانال می‌ماند تا برنامه کاربردی گیرنده به صورت مستقیم آن را فراخوانی و دریافت کند.`
+      },
+      event: {
+        badge: `الگوی ۲: تحویل خودکار مبتنی بر رخداد`,
+        title: `مصرف‌کننده رویدادمحور (Event-Driven Consumer)`,
+        desc: `به محض ارسال پیام و وقوع رخداد، پیام به‌صورت خودکار به مصرف‌کننده ارجاع داده می‌شود؛ بدون نیاز به فراخوانی دستی توسط گیرنده.`
+      },
+      competing: {
+        badge: `الگوی ۳: پردازش هم‌زمان چندبخشی`,
+        title: `مصرف‌کنندگان رقیب (Competing Consumers)`,
+        desc: `مثال کلاسی: فرستنده پیام سه‌بخشی ارسال می‌کند. بخش ۱ و ۲ به گیرنده اول و بخش ۳ به گیرنده دوم می‌رود تا پردازش تخصصی هم‌زمان انجام شود.`
+      }
+    };
+
+    function addLogEntry(feedId, text, statusText, levelClass) {
+      const feed = document.getElementById(feedId);
+      if (!feed) return;
+      const li = document.createElement('li');
+      li.className = `log-entry ${levelClass}`;
+      const spanText = document.createElement('span');
+      spanText.textContent = text;
+      const spanStatus = document.createElement('strong');
+      spanStatus.textContent = statusText;
+      li.appendChild(spanText);
+      li.appendChild(spanStatus);
+      feed.prepend(li);
+      while (feed.children.length > 5) {
+        feed.removeChild(feed.lastChild);
+      }
+    }
+
+    function setEndpointMode(mode) {
+      appState.epMode = mode;
+      appState.epChannelHasMsg = false;
+      appState.epDelivered = false;
+
+      const btns = {
+        polling: document.getElementById('btn-ep-polling'),
+        event: document.getElementById('btn-ep-event'),
+        competing: document.getElementById('btn-ep-competing')
+      };
+      Object.keys(btns).forEach((k) => {
+        if (btns[k]) btns[k].classList.toggle('is-active', k === mode);
+      });
+
+      const pollBtn = document.getElementById('btn-ep-poll-now');
+      if (pollBtn) {
+        pollBtn.style.display = mode === 'polling' ? 'inline-flex' : 'none';
+        pollBtn.disabled = true;
+      }
+
+      const info = epMeta[mode];
+      const badgeEl = document.getElementById('ep-mode-badge');
+      const titleEl = document.getElementById('ep-mode-title');
+      const descEl = document.getElementById('ep-mode-desc');
+      if (badgeEl) badgeEl.textContent = info.badge;
+      if (titleEl) titleEl.textContent = info.title;
+      if (descEl) descEl.textContent = info.desc;
+
+      const feed = document.getElementById('ep-log-feed');
+      if (feed) feed.innerHTML = '';
+      addLogEntry('ep-log-feed', `حالت شبیه‌ساز به ${mode} تغییر یافت`, `آماده`, 'is-ok');
+      renderEndpointSvg();
+    }
+
+    function triggerEndpointAction(action) {
+      const captionEl = document.getElementById('ep-stage-caption');
+      const pollBtn = document.getElementById('btn-ep-poll-now');
+
+      if (action === 'reset') {
+        appState.epChannelHasMsg = false;
+        appState.epDelivered = false;
+        if (pollBtn) pollBtn.disabled = true;
+        if (captionEl) captionEl.textContent = `وضعیت: کانال پاک‌سازی شد و آماده ارسال جدید است.`;
+        renderEndpointSvg();
+        return;
+      }
+
+      if (action === 'send') {
+        if (appState.epMode === 'polling') {
+          appState.epChannelHasMsg = true;
+          appState.epDelivered = false;
+          if (pollBtn) pollBtn.disabled = false;
+          if (captionEl) captionEl.textContent = `پیام در کانال قرار گرفت؛ منتظر فراخوانی مستقیم از سوی گیرنده.`;
+          addLogEntry('ep-log-feed', `Sender پیام را در کانال گذاشت`, `در انتظار Poll`, 'is-warn');
+          renderEndpointSvg();
+        } else if (appState.epMode === 'event') {
+          appState.epChannelHasMsg = false;
+          appState.epDelivered = true;
+          if (captionEl) captionEl.textContent = `با رخداد رویداد، پیام بلافاصله و خودکار به مصرف‌کننده تحویل شد.`;
+          addLogEntry('ep-log-feed', `تحویل خودکار مبتنی بر رویداد انجام شد`, `دریافت خودکار`, 'is-ok');
+          renderEndpointSvg();
+        } else if (appState.epMode === 'competing') {
+          appState.epChannelHasMsg = false;
+          appState.epDelivered = true;
+          if (captionEl) captionEl.textContent = `بخش ۱ و ۲ به Receiver اول و بخش ۳ هم‌زمان به Receiver دوم رسید.`;
+          addLogEntry('ep-log-feed', `بخش‌های ۱ و ۲ -> گیرنده اول | بخش ۳ -> گیرنده دوم`, `توزیع هم‌زمان`, 'is-ok');
+          renderEndpointSvg();
+        }
+      }
+
+      if (action === 'poll' && appState.epMode === 'polling' && appState.epChannelHasMsg) {
+        appState.epChannelHasMsg = false;
+        appState.epDelivered = true;
+        if (pollBtn) pollBtn.disabled = true;
+        if (captionEl) captionEl.textContent = `برنامه کاربردی گیرنده پیام را مستقیماً از کانال فراخوانی و دریافت کرد.`;
+        addLogEntry('ep-log-feed', `Polling Consumer پیام را فراخوانی کرد`, `تحویل موفق`, 'is-ok');
+        renderEndpointSvg();
+      }
+    }
+
+    function renderEndpointSvg() {
+      const container = document.getElementById('ep-svg-content');
+      if (!container) return;
+
+      const m = appState.epMode;
+      const inChannel = appState.epChannelHasMsg;
+      const delivered = appState.epDelivered;
+
+      if (m === 'polling') {
+        container.innerHTML = `
+          <rect x="440" y="68" width="130" height="72" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+          <text x="505" y="100" text-anchor="middle" class="svg-node-text">فرستنده (Sender)</text>
+          <text x="505" y="118" text-anchor="middle" class="svg-sub-text">App A Endpoint</text>
+
+          <rect x="235" y="78" width="130" height="52" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5" />
+          <text x="300" y="100" text-anchor="middle" class="svg-node-text">کانال پیام</text>
+          <text x="300" y="118" text-anchor="middle" class="svg-sub-text">Channel Queue</text>
+
+          <rect x="30" y="68" width="140" height="72" rx="6" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2" />
+          <text x="100" y="96" text-anchor="middle" class="svg-node-text">گیرنده (Receiver)</text>
+          <text x="100" y="115" text-anchor="middle" class="svg-sub-text">Polling Consumer</text>
+
+          <line x1="440" y1="104" x2="372" y2="104" stroke="var(--outline)" stroke-width="1.5" />
+          <polygon points="372,99 364,104 372,109" fill="var(--outline)" />
+
+          <line x1="235" y1="104" x2="177" y2="104" stroke="var(--secondary)" stroke-width="2" stroke-dasharray="5 3" />
+          <polygon points="177,99 169,104 177,109" fill="var(--secondary)" />
+          <text x="202" y="90" text-anchor="middle" class="svg-sub-text">فراخوانی مستقیم</text>
+
+          ${inChannel ? `
+            <rect x="275" y="34" width="50" height="26" rx="4" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5" />
+            <text x="300" y="51" text-anchor="middle" class="svg-node-text">پیام</text>
+          ` : ''}
+          ${delivered ? `
+            <rect x="75" y="28" width="50" height="26" rx="4" fill="var(--positive)" />
+            <text x="100" y="45" text-anchor="middle" class="svg-pill-text">دریافت شد</text>
+          ` : ''}
+        `;
+      } else if (m === 'event') {
+        container.innerHTML = `
+          <rect x="420" y="68" width="145" height="72" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+          <text x="492" y="100" text-anchor="middle" class="svg-node-text">فرستنده (Sender)</text>
+          <text x="492" y="118" text-anchor="middle" class="svg-sub-text">تولید پیام جدید</text>
+
+          <rect x="242" y="76" width="116" height="56" rx="6" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-dasharray="4 3" stroke-width="1.5" />
+          <text x="300" y="100" text-anchor="middle" class="svg-node-text">رخداد / کانال</text>
+          <text x="300" y="118" text-anchor="middle" class="svg-sub-text">Event Trigger</text>
+
+          <rect x="35" y="68" width="145" height="72" rx="6" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2" />
+          <text x="107" y="96" text-anchor="middle" class="svg-node-text">مصرف‌کننده رویدادمحور</text>
+          <text x="107" y="115" text-anchor="middle" class="svg-sub-text">Event-Driven Consumer</text>
+
+          <line x1="420" y1="104" x2="364" y2="104" stroke="var(--outline)" stroke-width="1.5" />
+          <polygon points="364,99 356,104 364,109" fill="var(--outline)" />
+          <line x1="242" y1="104" x2="186" y2="104" stroke="var(--secondary)" stroke-width="2" />
+          <polygon points="186,99 178,104 186,109" fill="var(--secondary)" />
+          <text x="212" y="90" text-anchor="middle" class="svg-sub-text">ارجاع خودکار</text>
+
+          ${delivered ? `
+            <rect x="75" y="28" width="66" height="26" rx="4" fill="var(--positive)" />
+            <text x="108" y="45" text-anchor="middle" class="svg-pill-text">تحویل خودکار</text>
+          ` : ''}
+        `;
+      } else {
+        container.innerHTML = `
+          <rect x="435" y="68" width="135" height="72" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+          <text x="502" y="95" text-anchor="middle" class="svg-node-text">فرستنده (Sender)</text>
+          <text x="502" y="115" text-anchor="middle" class="svg-sub-text">پیام [بخش ۱ | ۲ | ۳]</text>
+
+          <rect x="265" y="80" width="110" height="48" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5" />
+          <text x="320" y="109" text-anchor="middle" class="svg-node-text">توزیع هم‌زمان</text>
+
+          <rect x="35" y="28" width="155" height="62" rx="6" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2" />
+          <text x="112" y="55" text-anchor="middle" class="svg-node-text">گیرنده اول (Receiver 1)</text>
+          <text x="112" y="74" text-anchor="middle" class="svg-sub-text">مسئول بخش ۱ و بخش ۲</text>
+
+          <rect x="35" y="120" width="155" height="62" rx="6" fill="var(--surface-container-low)" stroke="var(--tertiary)" stroke-width="2" />
+          <text x="112" y="147" text-anchor="middle" class="svg-node-text">گیرنده دوم (Receiver 2)</text>
+          <text x="112" y="166" text-anchor="middle" class="svg-sub-text">مسئول بخش ۳</text>
+
+          <line x1="435" y1="104" x2="381" y2="104" stroke="var(--outline)" stroke-width="1.5" />
+          <polygon points="381,99 373,104 381,109" fill="var(--outline)" />
+
+          <line x1="265" y1="95" x2="196" y2="60" stroke="var(--secondary)" stroke-width="2" />
+          <polygon points="198,55 190,57 195,64" fill="var(--secondary)" />
+
+          <line x1="265" y1="113" x2="196" y2="148" stroke="var(--tertiary)" stroke-width="2" />
+          <polygon points="195,143 190,151 198,153" fill="var(--tertiary)" />
+
+          ${delivered ? `
+            <rect x="195" y="22" width="60" height="22" rx="4" fill="var(--secondary)" />
+            <text x="225" y="37" text-anchor="middle" class="svg-pill-text">بخش ۱ و ۲</text>
+            <rect x="195" y="158" width="52" height="22" rx="4" fill="var(--tertiary)" />
+            <text x="221" y="173" text-anchor="middle" class="svg-pill-text">بخش ۳</text>
+          ` : ''}
+        `;
+      }
+    }
+
+    /* ==========================================================
+       Lab 2: Wire Tap & Smart Proxy Lab
+       ========================================================== */
+    const wtMeta = {
+      single: {
+        badge: `نقد یک Wire Tap`,
+        title: `تکثیر پیام و خطای گزارش تحویل`,
+        desc: `با یک Wire Tap پیش از کانال، کنسول فقط از ارسال پیام مطلع می‌شود. اگر پیام در مسیر قطع شود، کنسول به اشتباه گمان می‌کند تحویل انجام شده است.`
+      },
+      double: {
+        badge: `راهکار تکمیلی`,
+        title: `استفاده از دو Wire Tap (مبدأ و مقصد)`,
+        desc: `Wire Tap اول «ارسال شد» و Wire Tap دوم در سمت گیرنده «دریافت شد» را گزارش می‌دهد تا عدم تحویل پنهان نماند (با هزینه ارسال ۲ نسخه و تغییر شناسه).`
+      },
+      proxy: {
+        badge: `مدیریت چند کانال پاسخ`,
+        title: `پراکسی هوشمند (Smart Proxy)`,
+        desc: `هر ارسال و دریافت از Smart Proxy می‌گذرد. آدرس بازگشت اصلی ذخیره و با آدرس ثابت کانال پاسخ جایگزین می‌شود و هر دو طرف به کنسول گزارش می‌شوند.`
+      }
+    };
+
+    function setWiretapMode(mode) {
+      appState.wtMode = mode;
+      const btns = {
+        single: document.getElementById('btn-wt-single'),
+        double: document.getElementById('btn-wt-double'),
+        proxy: document.getElementById('btn-wt-proxy')
+      };
+      Object.keys(btns).forEach((k) => {
+        if (btns[k]) btns[k].classList.toggle('is-active', k === mode);
+      });
+
+      const dropBtn = document.getElementById('btn-wt-run-drop');
+      if (dropBtn) {
+        dropBtn.style.display = mode === 'proxy' ? 'none' : 'inline-flex';
+      }
+
+      const info = wtMeta[mode];
+      const badgeEl = document.getElementById('wt-badge');
+      const titleEl = document.getElementById('wt-title');
+      const descEl = document.getElementById('wt-desc');
+      if (badgeEl) badgeEl.textContent = info.badge;
+      if (titleEl) titleEl.textContent = info.title;
+      if (descEl) descEl.textContent = info.desc;
+
+      const feed = document.getElementById('wt-log-feed');
+      if (feed) feed.innerHTML = '';
+      addLogEntry('wt-log-feed', `آماده اجرای شبیه‌ساز (${mode})`, `منتظر`, 'is-ok');
+      renderWiretapSvg(false, false);
+    }
+
+    function runWiretapSim(simulateDrop) {
+      const m = appState.wtMode;
+      const captionEl = document.getElementById('wt-caption');
+      const feed = document.getElementById('wt-log-feed');
+      if (feed) feed.innerHTML = '';
+
+      if (m === 'single') {
+        if (!simulateDrop) {
+          addLogEntry('wt-log-feed', `Wire Tap نسخه کپی را با شناسه جدید فرستاد`, `ارسال شد`, 'is-ok');
+          addLogEntry('wt-log-feed', `گیرنده پیام را دریافت کرد (کپی در کنسول ثبت شد)`, `موفق`, 'is-ok');
+          if (captionEl) captionEl.textContent = `در حالت عادی پیام رسید؛ اما کنسول فقط بر پایه ارسال اول قضاوت کرده است.`;
+        } else {
+          addLogEntry('wt-log-feed', `Wire Tap: پیام برای گیرنده ارسال شد (ثبت در کنسول)`, `گزارش کاذب!`, 'is-warn');
+          addLogEntry('wt-log-feed', `خطا: پیام در مسیر از بین رفت و به گیرنده نرسید`, `تحویل ناموفق`, 'is-err');
+          if (captionEl) captionEl.textContent = `خطای بحرانی: گیرنده پیام را نگرفت ولی کنسول تصور می‌کند تحویل انجام شده است!`;
+        }
+        renderWiretapSvg(true, simulateDrop);
+      } else if (m === 'double') {
+        if (!simulateDrop) {
+          addLogEntry('wt-log-feed', `Wire Tap 1 (مبدأ): فرستنده ارسال کرد`, `مرحله ۱ تایید`, 'is-ok');
+          addLogEntry('wt-log-feed', `Wire Tap 2 (مقصد): گیرنده دریافت کرد`, `تحویل قطعی`, 'is-ok');
+          if (captionEl) captionEl.textContent = `هر دو رخداد ارسال و دریافت در کنسول مدیریت تایید شدند.`;
+        } else {
+          addLogEntry('wt-log-feed', `Wire Tap 1 (مبدأ): فرستنده ارسال کرد`, `ارسال ثبت شد`, 'is-warn');
+          addLogEntry('wt-log-feed', `Wire Tap 2 (مقصد): گزارشی نرسید -> هشدار قطع مسیر`, `تقلب/خطا کشف شد`, 'is-err');
+          if (captionEl) captionEl.textContent = `دو Wire Tap اجازه ندادند خطای تحویل پنهان بماند!`;
+        }
+        renderWiretapSvg(true, simulateDrop);
+      } else {
+        addLogEntry('wt-log-feed', `درخواست مصرف‌کننده با Return Address ذخیره شد`, `ورود به پراکسی`, 'is-ok');
+        addLogEntry('wt-log-feed', `پاسخ با آدرس ثابت برگشت و به آدرس اصلی هدایت شد`, `پایش کامل`, 'is-ok');
+        if (captionEl) captionEl.textContent = `Smart Proxy بدون نیاز به چند Wire Tap تمام درخواست‌ها و پاسخ‌ها را به کنسول گزارش داد.`;
+        renderWiretapSvg(true, false);
+      }
+    }
+
+    function renderWiretapSvg(ran, dropped) {
+      const container = document.getElementById('wt-svg-content');
+      if (!container) return;
+      const m = appState.wtMode;
+
+      if (m === 'single') {
+        container.innerHTML = `
+          <rect x="460" y="35" width="115" height="58" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+          <text x="517" y="68" text-anchor="middle" class="svg-node-text">فرستنده</text>
+
+          <rect x="260" y="35" width="110" height="58" rx="6" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5" />
+          <text x="315" y="62" text-anchor="middle" class="svg-node-text">Wire Tap</text>
+          <text x="315" y="80" text-anchor="middle" class="svg-sub-text">تکثیر پیام</text>
+
+          <rect x="25" y="35" width="120" height="58" rx="6" fill="var(--surface-container-low)" stroke="${dropped ? 'var(--error)' : 'var(--secondary)'}" stroke-width="2" />
+          <text x="85" y="68" text-anchor="middle" class="svg-node-text">گیرنده</text>
+
+          <rect x="240" y="162" width="150" height="58" rx="6" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" />
+          <text x="315" y="190" text-anchor="middle" class="svg-node-text">کنسول مدیریت</text>
+          <text x="315" y="208" text-anchor="middle" class="svg-sub-text">Management Console</text>
+
+          <line x1="460" y1="64" x2="376" y2="64" stroke="var(--outline)" stroke-width="1.5" />
+          <polygon points="376,59 368,64 376,69" fill="var(--outline)" />
+
+          <line x1="260" y1="64" x2="152" y2="64" stroke="${dropped ? 'var(--error)' : 'var(--secondary)'}" stroke-width="2" stroke-dasharray="${dropped ? '4 4' : 'none'}" />
+          <polygon points="152,59 144,64 152,69" fill="${dropped ? 'var(--error)' : 'var(--secondary)'}" />
+
+          <line x1="315" y1="93" x2="315" y2="156" stroke="var(--tertiary)" stroke-width="1.5" />
+          <polygon points="310,156 315,164 320,156" fill="var(--tertiary)" />
+
+          ${ran && dropped ? `
+            <circle cx="205" cy="64" r="13" fill="var(--error)" />
+            <text x="205" y="68" text-anchor="middle" class="svg-pill-text">قطع</text>
+          ` : ''}
+          ${ran && !dropped ? `
+            <rect x="45" y="102" width="80" height="22" rx="4" fill="var(--positive)" />
+            <text x="85" y="117" text-anchor="middle" class="svg-pill-text">تحویل سالم</text>
+          ` : ''}
+        `;
+      } else if (m === 'double') {
+        container.innerHTML = `
+          <rect x="470" y="32" width="105" height="54" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+          <text x="522" y="63" text-anchor="middle" class="svg-node-text">فرستنده</text>
+
+          <rect x="340" y="32" width="90" height="54" rx="6" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5" />
+          <text x="385" y="63" text-anchor="middle" class="svg-node-text">Wire Tap 1</text>
+
+          <rect x="170" y="32" width="90" height="54" rx="6" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5" />
+          <text x="215" y="63" text-anchor="middle" class="svg-node-text">Wire Tap 2</text>
+
+          <rect x="25" y="32" width="105" height="54" rx="6" fill="var(--surface-container-low)" stroke="${dropped ? 'var(--error)' : 'var(--secondary)'}" stroke-width="2" />
+          <text x="77" y="63" text-anchor="middle" class="svg-node-text">گیرنده</text>
+
+          <rect x="215" y="164" width="170" height="56" rx="6" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" />
+          <text x="300" y="190" text-anchor="middle" class="svg-node-text">کنسول مدیریت</text>
+          <text x="300" y="208" text-anchor="middle" class="svg-sub-text">مقایسه ارسال و دریافت</text>
+
+          <line x1="470" y1="59" x2="436" y2="59" stroke="var(--outline)" stroke-width="1.5" />
+          <line x1="340" y1="59" x2="266" y2="59" stroke="${dropped ? 'var(--error)' : 'var(--outline)'}" stroke-width="2" stroke-dasharray="${dropped ? '4 4' : 'none'}" />
+          <line x1="170" y1="59" x2="136" y2="59" stroke="${dropped ? 'var(--data-context)' : 'var(--secondary)'}" stroke-width="2" />
+
+          <line x1="385" y1="86" x2="335" y2="164" stroke="var(--tertiary)" stroke-width="1.5" />
+          <line x1="215" y1="86" x2="265" y2="164" stroke="${dropped ? 'var(--data-context)' : 'var(--positive)'}" stroke-width="1.5" stroke-dasharray="${dropped ? '4 4' : 'none'}" />
+
+          ${ran && dropped ? `
+            <circle cx="303" cy="59" r="13" fill="var(--error)" />
+            <text x="303" y="63" text-anchor="middle" class="svg-pill-text">قطع</text>
+          ` : ''}
+        `;
+      } else {
+        container.innerHTML = `
+          <rect x="445" y="24" width="130" height="48" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+          <text x="510" y="52" text-anchor="middle" class="svg-node-text">مصرف‌کننده ۱ (Reply A)</text>
+
+          <rect x="445" y="94" width="130" height="48" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+          <text x="510" y="122" text-anchor="middle" class="svg-node-text">مصرف‌کننده ۲ (Reply B)</text>
+
+          <rect x="235" y="42" width="135" height="86" rx="6" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2" />
+          <text x="302" y="75" text-anchor="middle" class="svg-node-text">Smart Proxy</text>
+          <text x="302" y="95" text-anchor="middle" class="svg-sub-text">ذخیره آدرس بازگشت</text>
+          <text x="302" y="112" text-anchor="middle" class="svg-sub-text">+ کانال پاسخ ثابت</text>
+
+          <rect x="25" y="56" width="135" height="58" rx="6" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2" />
+          <text x="92" y="89" text-anchor="middle" class="svg-node-text">ارائه‌دهنده (Provider)</text>
+
+          <rect x="225" y="174" width="155" height="52" rx="6" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" />
+          <text x="302" y="204" text-anchor="middle" class="svg-node-text">کنسول مدیریت</text>
+
+          <line x1="445" y1="48" x2="375" y2="70" stroke="var(--outline)" stroke-width="1.5" />
+          <line x1="445" y1="118" x2="375" y2="98" stroke="var(--outline)" stroke-width="1.5" />
+          <line x1="235" y1="85" x2="165" y2="85" stroke="var(--secondary)" stroke-width="2" />
+          <line x1="302" y1="128" x2="302" y2="174" stroke="var(--tertiary)" stroke-width="1.5" />
+          <polygon points="297,168 302,175 307,168" fill="var(--tertiary)" />
+        `;
+      }
+    }
+
+    /* ==========================================================
+       Lab 3: Test Message Stepper
+       ========================================================== */
+    const tmSteps = [
+      {
+        badge: `گام ۰۱ از ۰۵`,
+        title: `ورود جریان پیام‌های واقعی`,
+        desc: `پیام‌های اصلی (پیام اول و پیام دوم) وارد گذرگاه ارتباطی می‌شوند تا در مسیر پردازش و تحویل به گیرنده قرار گیرند.`,
+        caption: `مرحله ۱ از ۵ — پیام‌های عادی منتظر الحاق پیام آزمایشی`
+      },
+      {
+        badge: `گام ۰۲ از ۰۵`,
+        title: `درخواست تولید پیام آزمایشی (Generator)`,
+        desc: `بخش Test Message از مؤلفه Test Data Generator می‌خواهد یک پیام/کد آزمایشی جدید (مثلاً شناسه ۱۰) تولید کند.`,
+        caption: `مرحله ۲ از ۵ — تولید کد رهگیری آزمایشی (۱۰)`
+      },
+      {
+        badge: `گام ۰۳ از ۰۵`,
+        title: `اطلاع‌رسانی هم‌زمان به تأییدکننده (Verifier)`,
+        desc: `مولد داده آزمایشی به Test Data Verifier اعلام می‌کند که کد ۱۰ معتبر (Valid) تولید شده و باید در انتهای مسیر بررسی شود.`,
+        caption: `مرحله ۳ از ۵ — ثبت اعتبار کد ۱۰ در Verifier`
+      },
+      {
+        badge: `گام ۰۴ از ۰۵`,
+        title: `افزودن به جریان پیام و عبور از کانال`,
+        desc: `پیام آزمایشی (۱۰) در کنار پیام‌های ۱ و ۲ قرار می‌گیرد و کل بسته از مسیر پردازشی سیستم عبور می‌کند.`,
+        caption: `مرحله ۴ از ۵ — عبور هم‌زمان پیام‌های اصلی و آزمایشی`
+      },
+      {
+        badge: `گام ۰۵ از ۰۵`,
+        title: `جداسازی، تأیید سلامت و تحویل تمیز به گیرنده`,
+        desc: `پیش از تحویل به گیرنده، پیام آزمایشی جدا و توسط Verifier تأیید می‌شود؛ گزارش سلامت به کنسول مدیریت می‌رود و پیام‌های اصلی سالم تحویل می‌شوند.`,
+        caption: `مرحله ۵ از ۵ — تایید سلامت سیستم و تحویل پیام ۱ و ۲ به Receiver`
+      }
+    ];
+
+    function setTestMsgStep(idx) {
+      appState.tmStep = Math.max(0, Math.min(4, idx));
+      for (let i = 0; i < 5; i++) {
+        const b = document.getElementById(`tm-step-${i}`);
+        if (b) b.classList.toggle('is-active', i === appState.tmStep);
+      }
+      const prevBtn = document.getElementById('tm-prev');
+      const nextBtn = document.getElementById('tm-next');
+      if (prevBtn) prevBtn.disabled = appState.tmStep === 0;
+      if (nextBtn) nextBtn.disabled = appState.tmStep === 4;
+
+      const s = tmSteps[appState.tmStep];
+      const badgeEl = document.getElementById('tm-badge');
+      const titleEl = document.getElementById('tm-title');
+      const descEl = document.getElementById('tm-desc');
+      const capEl = document.getElementById('tm-stage-caption');
+      if (badgeEl) badgeEl.textContent = s.badge;
+      if (titleEl) titleEl.textContent = s.title;
+      if (descEl) descEl.textContent = s.desc;
+      if (capEl) capEl.textContent = s.caption;
+
+      renderTestMsgSvg();
+    }
+
+    function moveTestMsgStep(delta) {
+      setTestMsgStep(appState.tmStep + delta);
+    }
+
+    function renderTestMsgSvg() {
+      const container = document.getElementById('tm-svg-content');
+      if (!container) return;
+      const step = appState.tmStep;
+
+      const genActive = step >= 1;
+      const verActive = step >= 2;
+      const inTransit = step === 3;
+      const verified = step === 4;
+
+      container.innerHTML = `
+        <!-- Generator & Verifier Top Row -->
+        <rect x="355" y="18" width="165" height="54" rx="6" fill="${genActive ? 'var(--primary-container)' : 'var(--surface-container-low)'}" stroke="var(--outline)" stroke-width="1.5" />
+        <text x="437" y="42" text-anchor="middle" class="svg-node-text">Test Data Generator</text>
+        <text x="437" y="59" text-anchor="middle" class="svg-sub-text">تولید کد آزمایشی ۱۰</text>
+
+        <rect x="80" y="18" width="165" height="54" rx="6" fill="${verified ? 'var(--positive-bg)' : (verActive ? 'var(--info-bg)' : 'var(--surface-container-low)')}" stroke="${verified ? 'var(--positive)' : 'var(--secondary)'}" stroke-width="1.5" />
+        <text x="162" y="42" text-anchor="middle" class="svg-node-text">Test Data Verifier</text>
+        <text x="162" y="59" text-anchor="middle" class="svg-sub-text">${verified ? 'تایید شد: کد ۱۰ معتبر است' : 'انتظار بررسی کد ۱۰'}</text>
+
+        <!-- Link Generator -> Verifier -->
+        <line x1="355" y1="45" x2="251" y2="45" stroke="${verActive ? 'var(--secondary)' : 'var(--outline-variant)'}" stroke-width="1.5" stroke-dasharray="4 3" />
+        <polygon points="251,40 244,45 251,50" fill="${verActive ? 'var(--secondary)' : 'var(--outline-variant)'}" />
+
+        <!-- Main Flow -->
+        <rect x="470" y="116" width="105" height="54" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+        <text x="522" y="147" text-anchor="middle" class="svg-node-text">پیام‌های ۱ و ۲</text>
+
+        <rect x="240" y="116" width="135" height="54" rx="6" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" />
+        <text x="307" y="140" text-anchor="middle" class="svg-node-text">گذرگاه پیام</text>
+        <text x="307" y="158" text-anchor="middle" class="svg-sub-text">${inTransit ? '[پیام ۱، ۲ + تست ۱۰]' : 'جریان پردازش'}</text>
+
+        <rect x="25" y="116" width="115" height="54" rx="6" fill="var(--surface-container-low)" stroke="${verified ? 'var(--positive)' : 'var(--secondary)'}" stroke-width="2" />
+        <text x="82" y="140" text-anchor="middle" class="svg-node-text">گیرنده نهایی</text>
+        <text x="82" y="158" text-anchor="middle" class="svg-sub-text">${verified ? 'فقط پیام ۱ و ۲' : 'Receiver'}</text>
+
+        <line x1="470" y1="143" x2="381" y2="143" stroke="var(--outline)" stroke-width="1.5" />
+        <polygon points="381,138 374,143 381,148" fill="var(--outline)" />
+        <line x1="240" y1="143" x2="146" y2="143" stroke="var(--outline)" stroke-width="1.5" />
+        <polygon points="146,138 139,143 146,148" fill="var(--outline)" />
+
+        <!-- Injection / Extraction arrows -->
+        <line x1="437" y1="72" x2="345" y2="116" stroke="${genActive ? 'var(--tertiary)' : 'var(--outline-variant)'}" stroke-width="1.5" />
+        <line x1="260" y1="116" x2="180" y2="72" stroke="${verified ? 'var(--positive)' : 'var(--outline-variant)'}" stroke-width="1.5" />
+
+        <!-- Management Console bottom -->
+        <rect x="215" y="188" width="185" height="38" rx="4" fill="${verified ? 'var(--positive)' : 'var(--surface-container)'}" stroke="var(--outline)" stroke-width="1" />
+        <text x="307" y="211" text-anchor="middle" class="${verified ? 'svg-pill-text' : 'svg-node-text'}">
+          ${verified ? 'گزارش کنسول: زنجیره کاملاً سالم است' : 'کنسول مدیریت (Management Console)'}
+        </text>
+        ${verified ? `<line x1="162" y1="72" x2="215" y2="195" stroke="var(--positive)" stroke-width="1.5" stroke-dasharray="3 3" />` : ''}
+      `;
+    }
+
+    /* ==========================================================
+       Section 06: Interactive Quiz
+       ========================================================== */
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      if (!container) return;
+      container.innerHTML = '';
+
+      quizQuestions.forEach((q) => {
+        const chosen = appState.quizAnswers[q.id];
+        const hasAnswered = typeof chosen === 'number';
+        const isCorrect = hasAnswered && chosen === q.correct;
+
+        const card = document.createElement('div');
+        card.className = 'quiz-item';
+
+        const qTitle = document.createElement('div');
+        qTitle.style.fontWeight = '600';
+        qTitle.textContent = q.prompt;
+        card.appendChild(qTitle);
+
+        const optsWrap = document.createElement('div');
+        optsWrap.className = 'quiz-options';
+
+        q.options.forEach((optText, optIdx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn quiz-opt';
+          if (hasAnswered) {
+            if (optIdx === q.correct) btn.classList.add('is-correct');
+            else if (optIdx === chosen) btn.classList.add('is-wrong');
+          }
+          btn.textContent = optText;
+          btn.onclick = function() {
+            selectQuizAnswer(q.id, optIdx);
+          };
+          optsWrap.appendChild(btn);
+        });
+        card.appendChild(optsWrap);
+
+        if (hasAnswered) {
+          const fb = document.createElement('div');
+          fb.className = `quiz-feedback ${isCorrect ? 'is-ok' : 'is-err'}`;
+          fb.textContent = `${isCorrect ? 'پاسخ صحیح: ' : 'نیاز به مرور: '}${q.explain}`;
+          card.appendChild(fb);
+        }
+
+        container.appendChild(card);
+      });
+    }
+
+    function selectQuizAnswer(qId, optIdx) {
+      appState.quizAnswers[qId] = optIdx;
+      renderQuiz();
+    }
+
+    function handleQuizReset(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `برای تایید دوباره کلیک کنید`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `بازنشانی آزمون`;
+      appState.quizAnswers = {};
+      renderQuiz();
+    }
+
+    /* ==========================================================
+       Scroll Reveal & Init
+       ========================================================== */
+    function setupRevealObserver() {
+      const items = document.querySelectorAll('.reveal-item');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach((el) => el.classList.add('is-visible'));
+        return;
+      }
+      const obs = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      items.forEach((el) => obs.observe(el));
+    }
+
+    function initApp() {
+      setEndpointMode('polling');
+      setWiretapMode('single');
+      setTestMsgStep(0);
+      renderQuiz();
+      setupRevealObserver();
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
