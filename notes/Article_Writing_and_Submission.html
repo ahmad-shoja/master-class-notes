@@ -1,0 +1,1776 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>راهنمای جامع نگارش، قالب‌بندی و ارسال مقالات علمی و پایان‌نامه</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Editorial Warm Paper Design System (Briefing Palette) */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --border-soft: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --on-secondary: #ffffff;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Tinted surfaces for semantic callouts & tags */
+      --tag-bg: #f5e6c4;
+      --teal-tint: #eef4f6;
+      --gold-tint: #fdf5d9;
+      --positive-tint: #eaf3ee;
+      --error-tint: #fceceb;
+
+      /* Semantic & focus */
+      --positive: #2b6e52;
+      --warning: #d99000;
+      --focus: #1f4e5f;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Vazirmatn', 'Source Serif 4', serif;
+      --font-body: 'Vazirmatn', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Vazirmatn', 'Geist Mono', monospace;
+      --font-mono: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+      --badge-radius: 2px;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --teal-accent-border: 4px solid var(--secondary);
+      --gold-accent-border: 4px solid var(--primary-container);
+      --error-accent-border: 4px solid var(--error);
+
+      /* Type Scale (Narrative) */
+      --display-size: clamp(2rem, 1.4rem + 2.4vw, 3.125rem);
+      --headline-size: clamp(1.45rem, 1.15rem + 1.2vw, 2.05rem);
+      --subhead-size: clamp(1.1rem, 1rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.08rem);
+      --label-size: 0.78rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 3.75rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.75;
+      letter-spacing: 0;
+      text-rendering: optimizeLegibility;
+    }
+    header { position: static !important; }
+    #overview { scroll-margin-top: 4.5rem; }
+    .notes-back { display: inline-block; margin-block-end: 1rem; color: var(--secondary); }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Sticky Top TOC Strip */
+    .toc-strip {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--background);
+      border-bottom: var(--section-rule);
+      padding: var(--space-sm) var(--space-lg);
+    }
+    .toc-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: var(--label-size);
+      font-weight: 600;
+      white-space: nowrap;
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background-color: var(--surface-container);
+      color: var(--secondary);
+    }
+    .toc-link.active {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Page Grid Container */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero Masthead */
+    .masthead {
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--section-rule);
+    }
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .tag-chip {
+      display: inline-block;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+      vertical-align: middle;
+      background-color: var(--tag-bg);
+      color: var(--tertiary);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .tag-chip.teal {
+      background-color: var(--teal-tint);
+      color: var(--secondary);
+    }
+    .tag-chip.positive {
+      background-color: var(--positive-tint);
+      color: var(--positive);
+    }
+
+    h1.title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--secondary);
+      margin: 0 0 var(--space-md) 0;
+      max-width: 70ch;
+      line-height: 1.6;
+    }
+    .prose {
+      max-width: 70ch;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .kpi-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .kpi-card.gold {
+      border-top-color: var(--primary-container);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+      font-weight: 800;
+      color: var(--on-surface);
+      line-height: 1.2;
+      margin-bottom: var(--space-xs);
+    }
+    .kpi-label {
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    /* Section Headings */
+    section.dossier-section {
+      padding-top: var(--space-md);
+      scroll-margin-top: 4.5rem;
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .section-deck {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--secondary);
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 70ch;
+    }
+    h3.subhead {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: var(--space-lg) 0 var(--space-sm) 0;
+    }
+
+    /* Cards & Grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .two-col-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .equal-split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .figure-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .figure-card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .figure-card-header > .subhead {
+      flex: 1 1 12rem;
+    }
+    .figure-card-header > .tag-chip {
+      flex: 0 0 auto;
+    }
+    .index-num {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: var(--secondary);
+      background-color: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      flex-shrink: 0;
+    }
+
+    /* Callout & Payload Boxes */
+    .payload-box {
+      background-color: var(--surface-container);
+      border-right: var(--teal-accent-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-md) 0;
+    }
+    .payload-box.gold {
+      background-color: var(--gold-tint);
+      border-right: var(--gold-accent-border);
+    }
+    .payload-box.error {
+      background-color: var(--error-tint);
+      border-right: var(--error-accent-border);
+    }
+    .payload-box h4 {
+      margin: 0 0 var(--space-xs) 0;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .payload-box p {
+      margin: 0;
+      font-size: 0.96rem;
+      color: var(--on-surface);
+    }
+    .aside-box {
+      background-color: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+
+    /* Deep Dive Collapsibles */
+    .deep-dive {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      margin-top: var(--space-md);
+      overflow: hidden;
+    }
+    .deep-dive summary {
+      cursor: pointer;
+      padding: var(--space-md) var(--space-lg);
+      font-weight: 700;
+      color: var(--secondary);
+      background-color: var(--surface-container);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 44px;
+      user-select: none;
+    }
+    .deep-dive summary::-webkit-details-marker { display: none; }
+    .deep-dive-body {
+      padding: var(--space-md) var(--space-lg);
+      border-top: var(--card-border);
+    }
+
+    /* Responsive Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table.editorial-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+      font-size: 0.93rem;
+    }
+    table.editorial-table thead th {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      white-space: nowrap;
+    }
+    table.editorial-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+    }
+    table.editorial-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    table.editorial-table tbody tr:hover {
+      background-color: var(--surface-container);
+    }
+
+    /* Chart Container */
+    .chart-box {
+      position: relative;
+      width: 100%;
+      min-height: 320px;
+      height: 340px;
+    }
+
+    /* Interactive Controls & Forms */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 220px;
+    }
+    .field-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .text-input, .select-input, .textarea-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      transition: box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .textarea-input {
+      min-height: 120px;
+      line-height: 1.65;
+      resize: vertical;
+    }
+    .select-input {
+      padding-left: var(--space-xl);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+    }
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--border-soft);
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-container);
+    }
+    .btn-filter {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-filter.is-active {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+    }
+
+    /* Affiliation & Code Block */
+    .mono-block {
+      background-color: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      direction: ltr;
+      text-align: left;
+      overflow-x: auto;
+      line-height: 1.6;
+    }
+    .fa-template-block {
+      background-color: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 0.94rem;
+      line-height: 1.7;
+    }
+
+    /* Lists */
+    ul.clean-list, ol.clean-list {
+      margin: 0;
+      padding-right: var(--space-lg);
+    }
+    ul.clean-list li, ol.clean-list li {
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Stepper / Process Timeline */
+    .step-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .step-item {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .step-item h4 {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--on-surface);
+    }
+    .step-item p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Checklist Interactive */
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .checklist-item:hover {
+      background-color: var(--surface-container);
+    }
+    .checklist-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      accent-color: var(--secondary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .checklist-item.is-done {
+      background-color: var(--positive-tint);
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background-color: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin: var(--space-sm) 0;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* SVG A4 Layout Schematic */
+    .svg-schematic-wrap {
+      background-color: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      justify-content: center;
+    }
+    .svg-schematic-wrap svg {
+      width: 100%;
+      max-width: 440px;
+      height: auto;
+      display: block;
+    }
+
+    /* Reveal animation */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    /* Footer */
+    footer.page-footer {
+      border-top: var(--section-rule);
+      padding: var(--space-lg) 0 var(--space-xl) 0;
+      margin-top: var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 860px) {
+      .two-col-split, .equal-split {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .toc-strip {
+        padding: var(--space-xs) var(--space-md);
+      }
+      .figure-card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="toc-strip" aria-label="فهرست بخش‌های راهنما">
+    <div class="toc-inner">
+      <a href="#overview" class="toc-link active">نمای کلی</a>
+      <a href="#authorship" class="toc-link">قواعد نویسندگان</a>
+      <a href="#ai-guide" class="toc-link">هوش مصنوعی و ۱۲ ابزار</a>
+      <a href="#sample-papers" class="toc-link">تحلیل ۵ مقاله نمونه</a>
+      <a href="#formatting" class="toc-link">ساختار، صفحه‌آرایی و ارسال</a>
+      <a href="#workbench" class="toc-link">میزکار و چک‌لیست</a>
+    </div>
+  </nav>
+
+  <main class="page-grid">
+    <!-- Hero / Overview -->
+    <header class="masthead" id="overview">
+      <a class="notes-back" href="../index.html#notes">→ بازگشت به یادداشت‌ها</a>
+      <div class="dossier-bar">
+        <span class="dossier-pill">دفترچه جامع پژوهش | <bdi dir="ltr">Research Dossier</bdi></span>
+        <span class="dossier-meta">مقاطع کارشناسی ارشد و دکتری — مهندسی کامپیوتر و معماری سازمانی</span>
+        <span class="tag-chip teal">مبتنی بر ۵۲ منبع کلاس و گروه پژوهشی</span>
+      </div>
+
+      <h1 class="title">نقشه راه جامع نگارش، قالب‌بندی و ارسال مقالات علمی و پایان‌نامه</h1>
+      <p class="standfirst">
+        از بهره‌گیری شفاف از ۱۲ ابزار هوش مصنوعی و قواعد نویسندگی تا مهندسی قالب Word همایش <bdi dir="ltr">ICAEA2026</bdi> و ارتقا به مجلات علمی‌پژوهشی و <bdi dir="ltr">ISI</bdi>
+      </p>
+
+      <p class="prose">
+        پژوهش دانشگاهی — چه در قالب مقاله درس سمینار و چه در تدوین پایان‌نامه کارشناسی ارشد و رساله دکتری — اگر به صورت کاملاً فردی پیش برود، پژوهشگر را درگیر ابهام‌های تکراری می‌کند. این راهنمای ساختاریافته حاصل جمع‌بندی رهنمودهای اساتید راهنما (دکتر رضا رضایی)، تجارب فارغ‌التحصیلان و پژوهشگران گروه (دکتر علی راضی و مهندس محمدرضا صفایی)، و تحلیل پنج مقاله نمونه فارسی و انگلیسی است تا مسیر انتخاب موضوع، تدوین مقاله مروری یا اصیل، رعایت ضوابط سجاوندی و ارسال سه‌فایلی بدون خطا پیش روی شما قرار گیرد.
+      </p>
+
+      <p>پیش از نگارش، <a href="How_to_research.html#sec-gap">انتخاب موضوع، روش تحقیق و شکاف پژوهشی</a>، <a href="How_to_research.html#sec-venues">انتخاب مجله یا همایش</a> و <a href="How_to_research.html#academic-role">جایگاه مقاله در سمینار و دفاع</a> را در راهنمای روش پژوهش بررسی کنید.</p>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value">۶ تا ۱۰ صفحه</div>
+          <div class="kpi-label">۶ صفحه استاندارد + ۲ صفحه مازاد (<bdi dir="ltr">3,500,000</bdi> ریال)؛ سقف توصیه ۱۰ صفحه</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">۲۰۰ کلمه</div>
+          <div class="kpi-label">سقف مجاز چکیده + ۵ تا ۱۰ کلمه کلیدی مرتب‌شده</div>
+        </div>
+        <div class="kpi-card gold">
+          <div class="kpi-value">۱۲ ابزار <bdi dir="ltr">AI</bdi></div>
+          <div class="kpi-label">ابزارهای تخصصی پژوهش همراه با فرم تعهدنامه شفافیت</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Section 4: Authorship, Affiliation, Supervisor Approval -->
+    <section class="dossier-section reveal-section" id="authorship">
+      <div class="dossier-bar">
+        <span class="dossier-pill">بخش ۰۱ | <bdi dir="ltr">Authorship &amp; Approval</bdi></span>
+        <span class="dossier-meta">ترتیب قطعی نویسندگان، ساختار وابستگی سازمانی و تأیید پیش از ارسال</span>
+      </div>
+      <h2 class="section-title">قواعد قطعی نویسندگان، وابستگی سازمانی و الزام تأیید استاد پیش از سابمیت</h2>
+      <p class="section-deck">
+        در این بخش هرگونه ابهام میان دستورالعمل عمومی همایش و ضابطه الزامی استاد راهنما به‌صراحت برطرف شده است.
+      </p>
+
+      <div class="payload-box error">
+        <h4>قاعده قطعی و لازم‌الاجرا در ترتیب نویسندگان (رفع تعارض با راهنمای عمومی همایش)</h4>
+        <p>
+          اگرچه در متن الگوی عمومی PDF همایش <bdi dir="ltr">ICAEA2026</bdi> به صورت کلی قید شده که «نویسنده مسئول می‌تواند نویسنده اول، دوم یا اولویت‌های بعدی باشد» (با سقف حداکثر ۳ نویسنده)، اما <strong>طبق دستور صریح استاد راهنما برای همه مقالات این گروه: دانشجو حتماً به عنوان «نویسنده اول» و استاد راهنما (جناب آقای دکتر رضا رضایی) حتماً به عنوان «نویسنده دوم» و هم‌زمان «نویسنده مسئول (<bdi dir="ltr">Corresponding Author</bdi>)» همراه با علامت ستاره (<bdi dir="ltr">*</bdi>) در کنار نام ایشان</strong> درج می‌شوند؛ هم در متن فایل مقاله و هم در فرم ثبت نهایی سامانه همایش یا مجله.
+        </p>
+      </div>
+
+      <div class="equal-split" style="margin-top: var(--space-lg);">
+        <div class="figure-card">
+          <h3 class="subhead" style="margin-top:0;">ساختار دقیق وابستگی سازمانی (<bdi dir="ltr">Affiliation</bdi>)</h3>
+          <ul class="clean-list">
+            <li>در ردیف اسامی نویسندگان، از ذکر عناوین تشریفاتی مانند <strong>استاد، دکتر، مهندس</strong> و نظایر آن خودداری کنید (رتبه علمی در صورت تمایل به صورت زیرنویس/پانویس می‌آید).</li>
+            <li>ساختار اجباری شامل پنج جزء است: <strong>گروه آموزشی، دانشکده، واحد دانشگاهی، شهر و کشور، و آدرس پست الکترونیکی</strong>.</li>
+            <li>دانشجو برای وابستگی سازمانی خود از الگوی دانشگاه محل تحصیل استفاده کند و برای استاد راهنما یا مشاور، دقیقاً الگوی زیر را درج نماید:</li>
+          </ul>
+          <p style="font-size:0.86rem; font-weight:700; margin: var(--space-sm) 0 var(--space-xs) 0;">الگوی فارسی (درون متن مقاله):</p>
+          <div class="fa-template-block">
+            نام و نام خانوادگی دانشجو <sup>۱</sup>، رضا رضایی <sup>۲*</sup><br>
+            <small>۱. دانشجوی ...، گروه کامپیوتر، دانشکده فنی و مهندسی، واحد [نام واحد]، دانشگاه آزاد اسلامی، [شهر]، ایران، ایمیل دانشجو</small><br>
+            <small>۲. گروه کامپیوتر، دانشکده فنی و مهندسی، واحد ساوه، دانشگاه آزاد اسلامی، ساوه، ایران، <bdi dir="ltr">rezarezaei@iau-saveh.ac.ir</bdi> (یا <bdi dir="ltr">rezarezaei@iau.ir</bdi>)</small>
+          </div>
+          <p style="font-size:0.86rem; font-weight:700; margin: var(--space-md) 0 var(--space-xs) 0;">الگوی انگلیسی (مطابق مقالات آقای مظفری و <bdi dir="ltr">ArchStabl</bdi>):</p>
+          <div class="mono-block">
+Student Full Name¹, Reza Rezaei²*<br>
+Department of Computer Engineering, Saveh Branch, Islamic Azad University, Saveh, Iran<br>
+*Corresponding author: Reza Rezaei, e-mail: rezarezaei@iau.ir
+          </div>
+        </div>
+
+        <div class="figure-card">
+          <h3 class="subhead" style="margin-top:0;">پروتکل تأیید استاد و پاسخ به داوران</h3>
+          <div class="step-list" style="grid-template-columns: 1fr;">
+            <div class="step-item">
+              <h4>گام اول: بازبینی نهایی توسط استاد</h4>
+              <p>همه دانشجویان موظف‌اند فایل نهایی مقاله (فرمت‌شده در <bdi dir="ltr">Word</bdi>) را <strong>پیش از هرگونه <bdi dir="ltr">Submit</bdi> در سامانه همایش یا مجله</strong> برای استاد ارسال کنند. ارسال نهایی فقط پس از تأیید صریح استاد مجاز است.</p>
+            </div>
+            <div class="step-item">
+              <h4>گام دوم: پیگیری ایمیل و داوری</h4>
+              <p>پس از ثبت مقاله، نویسندگان باید ایمیل خود را پیگیری کنند. در صورت بازگشت مقاله برای اصلاحات (<bdi dir="ltr">Revision</bdi>)، علاوه بر فایل اصلاح‌شده مقاله، تهیه و ارسال یک <strong>فایل <bdi dir="ltr">Word</bdi> مستقل برای پاسخ به نظرات داوران</strong> ضروری است.</p>
+            </div>
+            <div class="step-item">
+              <h4>گام سوم: جایگاه نویسنده سوم (در صورت وجود)</h4>
+              <p>حداکثر تعداد نویسندگان در همایش <bdi dir="ltr">ICAEA2026</bdi> سه نفر است؛ بنابراین در صورت حضور استاد مشاور یا همکار پژوهشی، نفر سوم پس از دانشجو (نفر اول) و استاد راهنما و مسئول (نفر دوم با علامت <bdi dir="ltr">*</bdi>) قرار می‌گیرد.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: AI Guide & 12 Tools -->
+    <section class="dossier-section reveal-section" id="ai-guide">
+      <div class="dossier-bar">
+        <span class="dossier-pill">بخش ۰۲ | <bdi dir="ltr">AI Research Workflow</bdi></span>
+        <span class="dossier-meta">۱۲ ابزار تخصصی هوش مصنوعی، پرامپت‌نویسی قالب‌بندی و تعهدنامه شفافیت</span>
+      </div>
+      <h2 class="section-title">هوش مصنوعی مشاور و ابزار سرعت‌بخش است؛ فرمان پژوهش در دست شما و شفافیت الزامی است</h2>
+      <p class="section-deck">
+        «خودتان راننده باشید و هوش مصنوعی فقط در انتخاب مسیر کمک کند، هرگز فرمان ماشین را به دست هوش مصنوعی نسپارید.» — در همایش‌های جدید استفاده از هوش مصنوعی با تکمیل تعهدنامه شفافیت مجاز شده است.
+      </p>
+
+      <div class="card-grid" style="margin-bottom: var(--space-lg);">
+        <article class="figure-card">
+          <div class="figure-card-header">
+            <h3 class="subhead" style="margin:0;">ترجمه فارسی به انگلیسی</h3>
+            <span class="tag-chip positive">مخصوص <bdi dir="ltr">ISI</bdi></span>
+          </div>
+          <p class="prose">دغدغه قدیمی دانشجویان برای ترجمه متون علمی جهت ارسال به مجلات الزویر و اشپرینگر با کمک ابزارهای زبانی هوش مصنوعی به حداقل رسیده و سرعت آماده‌سازی مقالات انگلیسی چند برابر شده است.</p>
+        </article>
+        <article class="figure-card">
+          <div class="figure-card-header">
+            <h3 class="subhead" style="margin:0;">تطبیق با قالب از طریق پرامپت</h3>
+            <span class="tag-chip">الگوی <bdi dir="ltr">Word</bdi></span>
+          </div>
+          <p class="prose">پس از استخراج موضوع و تدوین پیش‌نویس انسانی، فایل پیش‌نویس و فایل الگوی همایش (<bdi dir="ltr">Template</bdi>) را به هوش مصنوعی بدهید و با پرامپت‌نویسی بخواهید متن را بدون تغییر هدر، فوتر و ابعاد استاندارد، با سبک‌ها و فونت‌های الگو تطبیق دهد.</p>
+        </article>
+        <article class="figure-card">
+          <div class="figure-card-header">
+            <h3 class="subhead" style="margin:0;">خواناسازی شکل‌ها و تحلیل</h3>
+            <span class="tag-chip teal">طراحی بصری</span>
+          </div>
+          <p class="prose">ترکیب کار انسانی با هوش مصنوعی برای منظم‌تر و خواناتر کردن نمودارها، اصلاح شکل‌ها، ساختاردهی جدول‌های تطبیقی و جمع‌بندی یافته‌ها کیفیت ظاهری مقاله را نزد داوران ارتقا می‌دهد.</p>
+        </article>
+        <article class="figure-card">
+          <div class="figure-card-header">
+            <h3 class="subhead" style="margin:0;">تعهدنامه شفافیت <bdi dir="ltr">AI</bdi></h3>
+            <span class="tag-chip">الزام سابمیت</span>
+          </div>
+          <p class="prose">در سامانه همایش <bdi dir="ltr">ICAEA2026</bdi> فرم ساده <bdi dir="ltr">Word</bdi> تعهدنامه استفاده از هوش مصنوعی (دارای چک‌لیست و توضیحات کوتاه) قرار دارد که نویسنده مسئول باید آن را تکمیل و همراه مقاله ارسال کند.</p>
+        </article>
+      </div>
+
+      <!-- Interactive 12 AI Tools Explorer -->
+      <div class="figure-card">
+        <div class="figure-card-header">
+          <div>
+            <h3 class="subhead" style="margin:0;">جدول جامع ۱۲ ابزار هوش مصنوعی معرفی‌شده در منابع پژوهش</h3>
+            <p style="margin: var(--space-xs) 0 0 0; font-size:0.88rem; color:var(--on-surface-variant);">
+              فیلتر بر اساس مرحله پژوهش یا جستجوی نام ابزار — به‌همراه ابزارهای مکمل گروه (<bdi dir="ltr">Elicit</bdi>، <bdi dir="ltr">Typeset.io</bdi>، <bdi dir="ltr">DeepSeek</bdi>، <bdi dir="ltr">Qwen</bdi>، <bdi dir="ltr">Grok</bdi>، <bdi dir="ltr">Copilot</bdi> و <bdi dir="ltr">GapGPT</bdi>)
+            </p>
+          </div>
+          <span class="index-num" id="aiToolsCount">۱۲ ابزار</span>
+        </div>
+
+        <div class="controls-row">
+          <div class="field-group">
+            <label for="aiSearchInput" class="field-label">جستجو در نام ابزار یا کاربرد</label>
+            <input type="text" id="aiSearchInput" class="text-input" placeholder="مثال: استناد، گرامر، پایتون، مشابهت..." oninput="filterAiTools()">
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-xs);" role="group" aria-label="فیلتر دسته‌بندی ابزارهای هوش مصنوعی">
+            <button type="button" class="btn btn-filter is-active" data-cat="all" onclick="setAiCategory('all', this)">همه (۱۲)</button>
+            <button type="button" class="btn btn-filter" data-cat="discovery" onclick="setAiCategory('discovery', this)">جستجو و استناد</button>
+            <button type="button" class="btn btn-filter" data-cat="writing" onclick="setAiCategory('writing', this)">نگارش و ویراستاری</button>
+            <button type="button" class="btn btn-filter" data-cat="integrity" onclick="setAiCategory('integrity', this)">اصالت‌سنجی</button>
+            <button type="button" class="btn btn-filter" data-cat="analytics" onclick="setAiCategory('analytics', this)">تحلیل داده و آمار</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="editorial-table">
+            <thead>
+              <tr>
+                <th>ردیف</th>
+                <th>نام ابزار</th>
+                <th>مرحله پژوهش</th>
+                <th>کاربرد تخصصی در تدوین مقاله</th>
+                <th>محدودیت و نکته شفافیت</th>
+              </tr>
+            </thead>
+            <tbody id="aiToolsBody"></tbody>
+          </table>
+        </div>
+
+        <div class="aside-box" style="margin-top: var(--space-md);">
+          <strong>ابزارهای مکمل معرفی‌شده در کانال و گروه تلگرامی:</strong>
+          برای تسریع مرور ادبیات تحقیق از <bdi dir="ltr">elicit.com</bdi>، برای خودکارسازی استناددهی و قالب‌بندی از <bdi dir="ltr">Typeset.io</bdi>، و برای دسترسی به مدل‌های گفتگومحور از <bdi dir="ltr">gapgpt.app</bdi>، <bdi dir="ltr">chat.deepseek.com</bdi>، <bdi dir="ltr">chat.qwen.ai</bdi>، <bdi dir="ltr">chat.z.ai</bdi>، <bdi dir="ltr">grok.com</bdi>، <bdi dir="ltr">copilot.microsoft.com</bdi> و <bdi dir="ltr">chatgpt.com</bdi> بهره ببرید؛ ولی هرگز استناد یا عدد تأییدنشده را بدون بررسی منبع اصلی در مقاله نیاورید.
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Analysis of All 5 Sample Papers -->
+    <section class="dossier-section reveal-section" id="sample-papers">
+      <div class="dossier-bar">
+        <span class="dossier-pill">بخش ۰۳ | <bdi dir="ltr">Case Studies</bdi></span>
+        <span class="dossier-meta">تحلیل کامل ۵ مقاله نمونه موجود در منابع گروه (فارسی و انگلیسی)</span>
+      </div>
+      <h2 class="section-title">الگوگیری عملی از ۵ مقاله نمونه استاد، فارغ‌التحصیلان و دانشجویان پژوهشگر</h2>
+      <p class="section-deck">
+        بررسی ساختار، نحوه نگارش عنوان و وابستگی، طراحی جدول‌های تطبیقی و شیوه ارائه نتایج در پنج مقاله واقعی موجود در دفترچه.
+      </p>
+
+      <div class="card-grid" style="grid-template-columns: 1fr;">
+        <!-- Paper 1: Pishro (Ali Mozafari) -->
+        <article class="figure-card">
+          <div class="figure-card-header">
+            <div>
+              <span class="tag-chip">نمونه ۰۱ — مقاله فارسی اصیل</span>
+              <h3 class="subhead" style="margin-top:var(--space-xs);">«پیشرو: پیش‌بینی ریسک تغییر کلاس‌ها با انتقال دانش بین پروژه‌ها و توضیح‌پذیری مبتنی بر شاپلی»</h3>
+              <p style="margin:0; font-size:0.9rem; color:var(--on-surface-variant);">
+                نویسندگان: علی مظفری (نویسنده اول)، رضا رضایی* (نویسنده دوم و مسئول) — گروه کامپیوتر، واحد ساوه، دانشگاه آزاد اسلامی
+              </p>
+            </div>
+            <span class="index-num">PAPER 01</span>
+          </div>
+          <p class="prose">
+            این مقاله یک نمونه استاندارد و دقیق از <strong>مقاله اصیل (<bdi dir="ltr">Original Paper</bdi>)</strong> در مهندسی نرم‌افزار است که مسئله کمبود داده برچسب‌دار در پروژه‌های تازه را با انتقال دانش بین سه پروژه جاوای متن‌باز (شامل ۲۴٬۷۵۲ کلاس و از جمله پروژه هدوپ) حل می‌کند.
+          </p>
+          <details class="deep-dive">
+            <summary>جزئیات ساختار، سهم علمی ۴گانه و نتایج کمی مقاله پیشرو</summary>
+            <div class="deep-dive-body">
+              <ul class="clean-list">
+                <li><strong>پنج پرسش پژوهشی دقیق (پرسش ۱ تا ۵):</strong> سنجش افت انتقال مستقیم در توان تفکیک و کالیبراسیون، اثر روش سبک بدون برچسب مقصد، ارزش افزوده ویژگی‌های معماری نسبت به تعداد خطوط کد (<bdi dir="ltr">LOC</bdi>)، نیاز به برچسب مقصد، و ویژگی‌های مؤثر با <bdi dir="ltr">SHAP</bdi>.</li>
+                <li><strong>سهم علمی چهارگانه (<bdi dir="ltr">Contribution</bdi>):</strong> (۱) پروتکل جابه‌جایی پروژه مقصد روی ۲۴٬۷۵۲ کلاس بدون نشت زمانی؛ (۲) روش «پیشرو» با همترازی چندکی ویژگی‌ها، مدل تقویت گرادیانی تنظیم‌شده فقط روی پروژه‌های مبدأ و بازکالیبراسیون پلت؛ (۳) تحلیل توضیح‌پذیری <bdi dir="ltr">SHAP</bdi>؛ (۴) مقایسه صادقانه با مدل پایه ساده اندازه + تغییرهای پیشین.</li>
+                <li><strong>نتایج کلیدی:</strong> انتقال مستقیم خطای کالیبراسیون را از ۰٫۰۱۴ به ۰٫۰۷۸ (بیش از ۵ برابر) می‌رساند؛ «پیشرو» بدون هیچ برچسب مقصد خطای کالیبراسیون را به ۰٫۰۳۲ کاهش می‌دهد (بیش از نصف) و <bdi dir="ltr">AUC</bdi> را به ۰٫۸۳۳ (و با ۱۰٪ برچسب مقصد به ۰٫۸۵۲) می‌رساند؛ در حالی که مدل پایه ساده اندازه و تغییرهای پیشین با همترازی چندکی به <bdi dir="ltr">AUC = 0.841</bdi> دست می‌یابد.</li>
+                <li><strong>درس اجرایی برای دانشجو:</strong> رعایت دقیق ساختار وابستگی سازمانی، پرسش‌های پژوهش هدفمند، تحلیل استواری در چندک‌های ۷۰، ۸۰ و ۹۰ و بیان پیامدهای عملی صادقانه حتی در جایی که ویژگی‌های معماری پروژه‌محور باشند (اسپیرمن ۰٫۵۷ تا ۰٫۸۲).</li>
+              </ul>
+            </div>
+          </details>
+        </article>
+
+        <!-- Paper 2: Rezaei et al. 2014 -->
+        <article class="figure-card">
+          <div class="figure-card-header">
+            <div>
+              <span class="tag-chip positive">نمونه ۰۲ — مقاله مروری <bdi dir="ltr">ISI (Elsevier)</bdi></span>
+              <h3 class="subhead" style="margin-top:var(--space-xs);"><bdi dir="ltr">A review on E-business Interoperability Frameworks</bdi> (<bdi dir="ltr">Rezaei et al., 2014</bdi>)</h3>
+              <p style="margin:0; font-size:0.9rem; color:var(--on-surface-variant);">
+                منتشرشده در <bdi dir="ltr">The Journal of Systems and Software</bdi> (جلد ۹۳، صفحات ۱۹۹–۲۱۶) — نویسندگان: رضا رضایی (دانشگاه مالایا و دانشگاه آزاد ساوه، نویسنده مسئول)، <bdi dir="ltr">Thiam Kian Chiew</bdi>، <bdi dir="ltr">Sai Peck Lee</bdi>
+              </p>
+            </div>
+            <span class="index-num">PAPER 02</span>
+          </div>
+          <p class="prose">
+            این مقاله الگوی مرجع اساتید برای <strong>مقاله مروری (<bdi dir="ltr">Review Paper</bdi>)</strong> در سطح ژورنال‌های <bdi dir="ltr">ISI</bdi> الزویر است و دقیقاً نشان می‌دهد چگونه پس از تعریف پارامترهای ارزیابی، جدول تطبیقی میان کارهای پیشین ساخته می‌شود.
+          </p>
+          <details class="deep-dive">
+            <summary>ساختار طبقه‌بندی ۴سطحی و ماتریس تطبیقی پارامترها در مقاله مروری</summary>
+            <div class="deep-dive-body">
+              <ul class="clean-list">
+                <li><strong>معماری ۴ سطح دانه‌بندی (<bdi dir="ltr">Granularity Levels</bdi>):</strong> سطح اول (تعامل‌پذیری داده، فرآیند، قواعد، فرهنگ، اشیاء و سامانه‌های نرم‌افزاری)، سطح دوم (دانش، سرویس‌ها، شبکه‌های اجتماعی، هویت الکترونیکی)، سطح سوم (تعامل‌پذیری ابری <bdi dir="ltr">Cloud</bdi>) و سطح چهارم (اکوسیستم‌های دیجیتال و بنگاه‌های مجازی).</li>
+                <li><strong>مقایسه ۴ چارچوب شاخص:</strong> <bdi dir="ltr">IDEAS</bdi>، <bdi dir="ltr">ATHENA Interoperability Framework (AIF)</bdi>، <bdi dir="ltr">Enterprise Interoperability Framework (INTEROP / ISO 14258)</bdi> و <bdi dir="ltr">GridWise Interoperability Context-Setting Framework</bdi>.</li>
+                <li><strong>الگوی جدول تطبیقی (<bdi dir="ltr">Tables 1–4</bdi>):</strong> هر جدول زیرپارامترهای یک بُعد (مثل نمایش معنایی داده، استانداردسازی داده، تطبیق شما، میانجی‌گری داده یا <bdi dir="ltr">RFID</bdi> و اشیاء هوشمند) را در ردیف/ستون با نمادهای وضعیت شفاف (<bdi dir="ltr">√</bdi> پوشش کامل، <bdi dir="ltr">×</bdi> عدم پوشش، <bdi dir="ltr">?</bdi> نامشخص/مبهم) مقایسه می‌کند.</li>
+                <li><strong>درس اجرایی برای دانشجو:</strong> اگر به دنبال کسب استناد بالا در درس سمینار یا پایان‌نامه هستید، مدل‌سازی بصری مفاهیم (<bdi dir="ltr">Fig. 1</bdi>) در کنار ماتریس‌های تطبیقی چندبعدی بهترین روش اثبات شکاف پژوهشی است.</li>
+              </ul>
+            </div>
+          </details>
+        </article>
+
+        <!-- Paper 3: NCAEA2020 -->
+        <article class="figure-card">
+          <div class="figure-card-header">
+            <div>
+              <span class="tag-chip teal">نمونه ۰۳ — مقاله فارسی کنفرانسی</span>
+              <h3 class="subhead" style="margin-top:var(--space-xs);">«ضرورت ارائه متدولوژی چابک بر مبنای چارچوب ملی معماری سازمانی ایران: بررسی راهکارها و ویژگی‌ها»</h3>
+              <p style="margin:0; font-size:0.9rem; color:var(--on-surface-variant);">
+                شناسه: <bdi dir="ltr">NCAEA2020-Paper_002</bdi> — نویسندگان: علی راضی (۱)، رضا رضایی (۲)، احمدعلی یزدان‌پناه (۳)
+              </p>
+            </div>
+            <span class="index-num">PAPER 03</span>
+          </div>
+          <p class="prose">
+            نمونه شاخص مقاله فارسی در همایش‌های ملی معماری سازمانی است که ضرورت ترکیب چارچوب ملی معماری سازمانی ایران (مقتبس از <bdi dir="ltr">TOGAF ADM</bdi>) با اصول چابکی را بررسی کرده و متدولوژی‌های چابک موجود را ارزیابی می‌کند.
+          </p>
+          <details class="deep-dive">
+            <summary>ابعاد ۵گانه متدولوژی چابک، استانداردهای مدل‌سازی و نتایج ارزیابی متدولوژی‌ها</summary>
+            <div class="deep-dive-body">
+              <ul class="clean-list">
+                <li><strong>کلمات کلیدی هدفمند:</strong> چارچوب ملی معماری سازمانی ایران، معماری سازمانی چابک، متدولوژی چابک، توگف چابک، تجارب عملی چابک.</li>
+                <li><strong>پوشش ۵ بُعد راهکار چابک:</strong> (۱) برنامه‌ریزی چابک (برنامه‌ریزی اولیه سبک، تکرار، انتشار، مخزن معماری، جلسات ایستاده روزانه، بازنگری، تخمین و کنترل بصری با برد اسکرام/کانبان — شکل ۱)؛ (۲) تیم‌های چابک (کوچک، چندمهارته، خودسازمانده، کار دونفره و نقش‌هایی چون مربی چابک و مالک معماری)؛ (۳) تولید و کمینه‌سازی فرآورده‌ها با مدل‌سازی استاندارد (<bdi dir="ltr">UML, BPMN, ArchiMate, SoaML, BMM, FAML</bdi>)؛ (۴) مدیریت نیازمندی‌های چابک مبتنی بر استاندارد <bdi dir="ltr">BABOK</bdi>، داستان‌های کاربری و مصاحبه؛ (۵) ارزیابی چابکی و زیرساخت.</li>
+                <li><strong>نتیجه ارزیابی متدولوژی‌های موجود:</strong> بررسی متدولوژی‌هایی مانند مدل‌سازی چابک امبلر، <bdi dir="ltr">SOEA</bdi>، <bdi dir="ltr">IEAF</bdi> و <bdi dir="ltr">ScrumEA</bdi> نشان داد اکثر متدولوژی‌ها در ابعاد «پاسخگویی معماران»، «تعامل‌پذیری با سرویس‌های دولت الکترونیک» و «ارزیابی چابکی» ضعف دارند و جای بهبود گسترده‌ای برای پژوهش جدید وجود دارد.</li>
+                <li><strong>درس اجرایی برای دانشجو:</strong> نمونه دقیق نحوه شماره‌گذاری دو‌سطحی (<bdi dir="ltr">2-2</bdi>، <bdi dir="ltr">3-2</bdi>، <bdi dir="ltr">5-2</bdi>)، ارجاع دقیق به شکل‌ها در متن و جمع‌بندی شکاف متدولوژی‌های موجود.</li>
+              </ul>
+            </div>
+          </details>
+        </article>
+
+        <!-- Paper 4: ArchStabl -->
+        <article class="figure-card">
+          <div class="figure-card-header">
+            <div>
+              <span class="tag-chip positive">نمونه ۰۴ — مقاله انگلیسی اصیل</span>
+              <h3 class="subhead" style="margin-top:var(--space-xs);"><bdi dir="ltr">ArchStabl: A Multi-View Framework for Predicting Class-Level Change-Based Architectural Instability in Evolving Java Systems</bdi></h3>
+              <p style="margin:0; font-size:0.9rem; color:var(--on-surface-variant);">
+                نویسندگان: <bdi dir="ltr">Ali Mozafari¹</bdi> (نویسنده اول)، <bdi dir="ltr">Reza Rezaei¹*</bdi> (نویسنده دوم و مسئول) — واحد ساوه، دانشگاه آزاد اسلامی
+              </p>
+            </div>
+            <span class="index-num">PAPER 04</span>
+          </div>
+          <p class="prose">
+            این مقاله یک الگوی کامل و استاندارد بین‌المللی برای نگارش مقالات تجربی مهندسی نرم‌افزار (مناسب مجلات <bdi dir="ltr">ISI</bdi> و انتشارات الزویر/اشپرینگر) است که پایداری معماری در سطح کلاس را از سه دیدگاه ترکیب می‌کند.
+          </p>
+          <details class="deep-dive">
+            <summary>سه دیدگاه چارچوب ArchStabl، پروتکل ضدنشت داده و آزمون‌های حساسیت RQ1–RQ4</summary>
+            <div class="deep-dive-body">
+              <ul class="clean-list">
+                <li><strong>ترکیب سه‌دیدگاهی:</strong> (۱) متریک‌های ایستا (مجموعه <bdi dir="ltr">Chidamber–Kemerer</bdi> و معیارهای چسبندگی و جفت‌شدگی)، (۲) تحلیل شبکه وابستگی (<bdi dir="ltr">Degree/Betweenness/PageRank</bdi>) و (۳) شبیه‌سازی مونت‌کارلوی انتشار تغییر.</li>
+                <li><strong>مجموعه داده ۲۴٬۷۵۲ کلاسی:</strong> <bdi dir="ltr">Spring Framework</bdi> (۵٬۲۹۴ کلاس، نقطه برش <bdi dir="ltr">2020-10-31</bdi>، آستانه ۷ تغییر)، <bdi dir="ltr">Elasticsearch</bdi> (۱۳٬۴۳۷ کلاس، <bdi dir="ltr">2021-09-30</bdi>، آستانه ۱۰ تغییر) و <bdi dir="ltr">Hadoop</bdi> (۶٬۰۲۱ کلاس، <bdi dir="ltr">2018-07-31</bdi>، آستانه ۶ تغییر) با برچسب ناپایداری در صدک ۸۰.</li>
+                <li><strong>کنترل نشت داده و آزمون‌های آماری:</strong> تقسیم طبقه‌بندی‌شده ۸۰/۲۰ با بذر ۴۲، برازش آستانه و <bdi dir="ltr">RFECV</bdi> منحصراً روی داده آموزش، آزمایش انتقال بین‌پروژه‌ای (<bdi dir="ltr">LOPO</bdi> در <bdi dir="ltr">RQ4</bdi> با <bdi dir="ltr">XGBoost, SVM, Logistic Regression</bdi>)، آزمون‌های ماژول‌محور و تعدیل هولم (<bdi dir="ltr">Holm adjustment</bdi>).</li>
+                <li><strong>بخش‌های استاندارد ژورنالی:</strong> وجود بخش‌های شفاف <bdi dir="ltr">Threats to Validity</bdi>، <bdi dir="ltr">Data Availability Statement</bdi> (ارائه کد روی گیت‌هاب و هش کامیت‌ها) و <bdi dir="ltr">Declarations / Author Contributions</bdi> (<bdi dir="ltr">A.M.</bdi> و <bdi dir="ltr">Dr.R.R.</bdi>).</li>
+              </ul>
+            </div>
+          </details>
+        </article>
+
+        <!-- Paper 5: Smart Home IoT -->
+        <article class="figure-card">
+          <div class="figure-card-header">
+            <div>
+              <span class="tag-chip">نمونه ۰۵ — مقاله فارسی طراحی معماری</span>
+              <h3 class="subhead" style="margin-top:var(--space-xs);">«طراحی معماری تبدیل خودکار مدل‌سازی رفتاری و ساختاری به برنامه‌های خانه هوشمند بر اساس طراحی مبتنی بر ویژگی کیفی»</h3>
+              <p style="margin:0; font-size:0.9rem; color:var(--on-surface-variant);">
+                نویسندگان: محمدرضا صفائی (*، ۱ — دانشجوی ارشد و نویسنده مسئول در مقاله پیشین)، رضا رضائی (۲) — واحد ساوه، دانشگاه آزاد اسلامی
+              </p>
+            </div>
+            <span class="index-num">PAPER 05</span>
+          </div>
+          <p class="prose">
+            مقاله سوم ارسالی در گروه پژوهشی توسط مهندس صفائی، نمونه‌ای ملموس از پژوهش در حوزه <strong>معماری نرم‌افزار، روش طراحی مبتنی بر ویژگی کیفی (<bdi dir="ltr">ADD</bdi>) و اینترنت اشیا (<bdi dir="ltr">IoT</bdi>)</strong> برای تبدیل خودکار مدل‌های <bdi dir="ltr">UML</bdi> به کد اجرایی جاوا در خانه هوشمند است.
+          </p>
+          <details class="deep-dive">
+            <summary>نحوه تعریف سناریوهای ویژگی کیفی (QAR) و تولید خودکار کد در مقاله خانه هوشمند</summary>
+            <div class="deep-dive-body">
+              <ul class="clean-list">
+                <li><strong>مسئله و نوآوری:</strong> بسیاری از دستگاه‌ها و سنسورهای خانه هوشمند قابلیت یکپارچه‌سازی ندارند؛ این پژوهش با پشتیبانی هم‌زمان از مدل‌سازی رفتاری (نمودار فعالیت) و ساختاری (نمودار کامپوننت) بر پایه طراحی مبتنی بر ویژگی کیفی، کد اجرایی <bdi dir="ltr">Java</bdi> قابل استقرار تولید می‌کند.</li>
+                <li><strong>الگوی جدول سناریوی ویژگی کیفی (<bdi dir="ltr">QAR</bdi> — جدول ۳):</strong> ساختار شش‌بخشی دقیق شامل «منبع محرک» (کاربر نهایی)، «محرک» (اجرا و پیکربندی مدل‌ها)، «محیط» (زمان اجرا)، «مصنوع» (مدل‌سازی <bdi dir="ltr">UML</bdi> و برنامه تولید کد)، «پاسخ» (استفاده مؤثر و درک فرآیند) و «اندازه‌گیری پاسخ» (زمان مدل‌سازی و تولید کد).</li>
+                <li><strong>بررسی سناریوی قابلیت همکاری (بخش ۷):</strong> مدل‌سازی هم‌زمان دو مطالعه موردی (سیستم روشنایی هوشمند و سیستم امنیتی هوشمند) در یک ویرایشگر مدل واحد <bdi dir="ltr">UML</bdi> و تبدیل مدل جاوا به کد جاوا (<bdi dir="ltr">Model-to-Text</bdi>).</li>
+                <li><strong>تذکر تطبیقی برای مقالات جدید:</strong> در این مقاله قدیمی‌تر دانشجو ستاره داشته، اما مطابق قاعده جدید و قطعی استاد راهنما برای مقالات پیش‌رو، دانشجو حتماً نویسنده اول و استاد راهنما نویسنده دوم با علامت <bdi dir="ltr">*</bdi> (نویسنده مسئول) است.</li>
+              </ul>
+            </div>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 7: Structure, Page Engineering, Punctuation & ICAEA2026 Submission -->
+    <section class="dossier-section reveal-section" id="formatting">
+      <div class="dossier-bar">
+        <span class="dossier-pill">بخش ۰۴ | <bdi dir="ltr">Structure, Style &amp; Submission</bdi></span>
+        <span class="dossier-meta">معماری بخش‌ها، مهندسی صفحه‌آرایی Word، سجاوندی و ارسال سه‌فایلی ICAEA2026</span>
+      </div>
+      <h2 class="section-title">ضوابط دقیق ساختار، صفحه‌آرایی A4، قواعد نگارش فارسی و پروتکل ارسال سه‌فایلی</h2>
+      <p class="section-deck">
+        همایش <bdi dir="ltr">ICAEA2026</bdi> مقالاتی را که خارج از چارچوب استاندارد تهیه شوند نمی‌پذیرد؛ تمام اعداد، سبک‌ها و قواعد نگارشی این بخش خط قرمز داوری شکلی هستند.
+      </p>
+
+      <!-- Interactive Comparison: Review Paper vs Original Paper -->
+      <div class="figure-card" style="margin-bottom: var(--space-lg);">
+        <div class="figure-card-header">
+          <div>
+            <h3 class="subhead" style="margin:0;">مقایسه‌گر تعاملی ساختار مقاله: مروری (<bdi dir="ltr">Review</bdi>) در برابر اصیل (<bdi dir="ltr">Original</bdi>)</h3>
+            <p style="margin: var(--space-xs) 0 0 0; font-size:0.88rem; color:var(--on-surface-variant);">نوع مقاله را انتخاب کنید تا نقشه بخش‌ها، هدف هر بخش و الزامات اختصاصی آن نمایش داده شود.</p>
+          </div>
+          <div style="display:flex; gap:var(--space-xs);" role="group" aria-label="انتخاب نوع مقاله">
+            <button type="button" class="btn btn-filter is-active" id="btnTypeReview" onclick="switchPaperType('review')">مقاله مروری (<bdi dir="ltr">Review Paper</bdi>)</button>
+            <button type="button" class="btn btn-filter" id="btnTypeOriginal" onclick="switchPaperType('original')">مقاله اصیل (<bdi dir="ltr">Original Paper</bdi>)</button>
+          </div>
+        </div>
+        <div id="paperStructureView"></div>
+      </div>
+
+      <!-- Page Engineering & Visual A4 Schematic -->
+      <div class="two-col-split" style="margin-bottom: var(--space-lg);">
+        <div class="figure-card">
+          <h3 class="subhead" style="margin-top:0;">مهندسی صفحه‌آرایی، فونت‌ها، سبک‌های <bdi dir="ltr">Word</bdi> و سقف صفحات</h3>
+          <ul class="clean-list">
+            <li><strong>قطع کاغذ و ستون‌بندی:</strong> کاغذ <bdi dir="ltr">A4</bdi> با حاشیه‌های ثابت الگوی رسمی؛ بخش عنوان، نویسندگان و چکیده یک‌ستونه و متن بدنه اصلی <strong>دوستونه</strong> (تغییر هدر، فوتر و حاشیه‌ها مجاز نیست).</li>
+            <li><strong>فونت‌های استاندارد:</strong> قلم‌های فارسی استاندارد الگو (<bdi dir="ltr">B Mitra</bdi> برای متن بدنه و قلم‌های مشخص‌شده الگو) و قلم <bdi dir="ltr">Times New Roman</bdi> برای واژگان و بخش‌های انگلیسی.</li>
+            <li><strong>سبک‌های (<bdi dir="ltr">Styles</bdi>) ازپیش‌تعریف‌شده در <bdi dir="ltr">Word</bdi>:</strong>
+              <div style="display:flex; flex-wrap:wrap; gap:var(--space-xs); margin-top:var(--space-xs);">
+                <span class="tag-chip"><bdi dir="ltr">Title</bdi> (عنوان)</span>
+                <span class="tag-chip"><bdi dir="ltr">Author</bdi> (نویسندگان)</span>
+                <span class="tag-chip"><bdi dir="ltr">Heading 0</bdi> (عنوان چکیده)</span>
+                <span class="tag-chip"><bdi dir="ltr">Abstract / Abstract2</bdi></span>
+                <span class="tag-chip teal"><bdi dir="ltr">Heading 1</bdi> (بخش‌های اصلی و نتیجه‌گیری)</span>
+                <span class="tag-chip teal"><bdi dir="ltr">Figure Caption</bdi> (عنوان شکل/جدول)</span>
+                <span class="tag-chip teal"><bdi dir="ltr">Figure Text</bdi> (متن داخل شکل/جدول)</span>
+              </div>
+            </li>
+            <li><strong>قواعد عنوان، چکیده و کلمات کلیدی:</strong>
+              عنوان در ۱ یا ۲ سطر (در عنوان دوسطری، <strong>طول سطر دوم نباید از سطر اول بیشتر باشد</strong>). چکیده حداکثر <strong>۲۰۰ کلمه</strong> در ۱ یا ۲ پاراگراف، بیان صریح موضوع و نتایج، <strong>بدون جزئیات، شکل، جدول، فرمول و مرجع</strong>. حداقل <strong>۵ و حداکثر ۱۰ کلمه کلیدی</strong> به ترتیب بیشترین وابستگی به مقاله و جداشده با ویرگول (شکل کامل مخفف‌ها در پرانتز آورده شود).
+            </li>
+            <li><strong>سقف صفحات و هزینه مازاد همایش:</strong>
+              تعداد صفحات استاندارد همایش <strong>۶ صفحه</strong> است؛ در صورت نیاز حداکثر <strong>۲ صفحه مازاد</strong> (تا ۸ صفحه) با پرداخت هزینه <strong>۳,۵۰۰,۰۰۰ ریال</strong> قابل پذیرش است؛ همچنین بر اساس توصیه استاد در ویس راهنما، مقاله همایشی <strong>نباید از ۱۰ صفحه بیشتر شود</strong>.
+            </li>
+            <li><strong>ضابطه شکل‌ها و جدول‌ها:</strong>
+              عنوان شکل در <strong>زیر شکل</strong> و عنوان جدول در <strong>بالای جدول</strong> (هر دو با سبک <bdi dir="ltr">Figure Caption</bdi>) و شماره‌گذاری مجزا از ۱ داخل پرانتز مثلاً «شکل (۱)» و «جدول (۱)» قرار می‌گیرد. به کار بردن عباراتی مانند «شکل زیر» یا «جدول فوق» ممنوع است و همه اشکال و جداول باید با شماره در متن ارجاع داده شوند. در صورت اقتباس از منبع دیگر، ذکر شماره مرجع در عنوان الزامی است.
+            </li>
+          </ul>
+        </div>
+
+        <div class="figure-card">
+          <div class="figure-card-header">
+            <div>
+              <h3 class="subhead" style="margin:0;">شماتیک هندسی صفحه اول (<bdi dir="ltr">A4</bdi>)</h3>
+              <p style="margin:0; font-size:0.86rem; color:var(--on-surface-variant);">ساختار بصری سبک‌های <bdi dir="ltr">Word</bdi> در الگوی <bdi dir="ltr">ICAEA2026</bdi></p>
+            </div>
+            <span class="index-num">A4 SPEC</span>
+          </div>
+          <div class="svg-schematic-wrap">
+            <svg viewBox="0 0 420 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="شماتیک هندسی صفحه‌آرایی استاندارد A4 دو ستونه مقاله">
+              <rect x="10" y="10" width="400" height="540" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+              <rect x="28" y="26" width="364" height="508" fill="none" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 3"/>
+              <!-- Header band -->
+              <rect x="34" y="32" width="352" height="20" fill="var(--surface-container)"/>
+              <text x="210" y="46" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="9" fill="var(--on-surface-variant)">سربرگ ثابت الگو — تغییر ندهید (ICAEA2026)</text>
+              <!-- Title block -->
+              <rect x="42" y="60" width="336" height="36" rx="3" fill="var(--gold-tint)" stroke="var(--primary-container)" stroke-width="1"/>
+              <text x="210" y="76" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">عنوان مقاله (Style: Title — ۱ یا ۲ سطر)</text>
+              <text x="210" y="90" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="8.5" fill="var(--tertiary)">سطر دوم کوتاه‌تر یا مساوی سطر اول</text>
+              <!-- Authors block -->
+              <rect x="42" y="104" width="336" height="44" rx="3" fill="var(--teal-tint)" stroke="var(--secondary)" stroke-width="1"/>
+              <text x="210" y="121" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="9.5" font-weight="700" fill="var(--secondary)">دانشجو (نویسنده اول)، استاد راهنما* (نویسنده دوم و مسئول)</text>
+              <text x="210" y="137" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="8" fill="var(--on-surface-variant)">گروه، دانشکده، واحد دانشگاهی، شهر، ایمیل (Style: Author — بدون دکتر/مهندس)</text>
+              <!-- Abstract block -->
+              <rect x="42" y="156" width="336" height="72" rx="3" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1"/>
+              <text x="366" y="172" text-anchor="end" font-family="Vazirmatn, sans-serif" font-size="9.5" font-weight="700" fill="var(--on-surface)">چکیده (Heading 0) + متن (Abstract / Abstract2)</text>
+              <text x="210" y="190" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="8.5" fill="var(--on-surface-variant)">حداکثر ۲۰۰ کلمه (۱ یا ۲ پاراگراف) — بدون شکل، جدول، فرمول و مرجع</text>
+              <rect x="52" y="200" width="316" height="20" rx="2" fill="var(--tag-bg)"/>
+              <text x="210" y="214" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="8.5" font-weight="600" fill="var(--tertiary)">کلمات کلیدی: ۵ تا ۱۰ واژه به ترتیب وابستگی، جداشده با ویرگول</text>
+              <!-- Two Columns -->
+              <!-- Right Column (in RTL, main reading starts right) -->
+              <rect x="216" y="240" width="162" height="260" rx="3" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1"/>
+              <text x="368" y="258" text-anchor="end" font-family="Vazirmatn, sans-serif" font-size="9.5" font-weight="700" fill="var(--secondary)">ستون راست (شروع متن)</text>
+              <text x="368" y="275" text-anchor="end" font-family="Vazirmatn, sans-serif" font-size="8.5" fill="var(--on-surface)">۱. مقدمه (Heading 1)</text>
+              <text x="368" y="290" text-anchor="end" font-family="Vazirmatn, sans-serif" font-size="8" fill="var(--on-surface-variant)">تعریف عنوان از انتها به ابتدا</text>
+              <text x="368" y="308" text-anchor="end" font-family="Vazirmatn, sans-serif" font-size="8.5" fill="var(--on-surface)">۲. ادبیات تحقیق</text>
+              <text x="368" y="323" text-anchor="end" font-family="Vazirmatn, sans-serif" font-size="8" fill="var(--on-surface-variant)">تعاریف + پارامترهای ارزیابی</text>
+              <!-- Table placement demo -->
+              <text x="297" y="350" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="8" font-weight="700" fill="var(--secondary)">جدول (۱): عنوان بالای جدول</text>
+              <rect x="226" y="356" width="142" height="58" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1"/>
+              <line x1="226" y1="374" x2="368" y2="374" stroke="var(--outline)" stroke-width="1"/>
+              <line x1="226" y1="394" x2="368" y2="394" stroke="var(--outline-variant)" stroke-width="1"/>
+              <text x="297" y="368" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="7.5" fill="var(--on-surface)">کارهای قبلی × پارامترها</text>
+              <text x="297" y="388" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="7.5" fill="var(--on-surface-variant)">Figure Text</text>
+              <text x="297" y="450" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="8" fill="var(--on-surface-variant)">قلم B Mitra + Times New Roman</text>
+
+              <!-- Left Column -->
+              <rect x="42" y="240" width="162" height="260" rx="3" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1"/>
+              <text x="194" y="258" text-anchor="end" font-family="Vazirmatn, sans-serif" font-size="9.5" font-weight="700" fill="var(--secondary)">ستون چپ (ادامه متن)</text>
+              <text x="194" y="275" text-anchor="end" font-family="Vazirmatn, sans-serif" font-size="8.5" fill="var(--on-surface)">۳. پیشینه / روش پیشنهادی</text>
+              <!-- Figure placement demo -->
+              <rect x="52" y="290" width="142" height="64" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="1"/>
+              <text x="123" y="325" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="8" fill="var(--secondary)">نمودار / مدل معماری</text>
+              <text x="123" y="368" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="8" font-weight="700" fill="var(--secondary)">شکل (۱): عنوان زیر شکل</text>
+              <text x="194" y="396" text-anchor="end" font-family="Vazirmatn, sans-serif" font-size="8.5" fill="var(--on-surface)">نتیجه‌گیری (Heading 1)</text>
+              <text x="194" y="412" text-anchor="end" font-family="Vazirmatn, sans-serif" font-size="8" fill="var(--on-surface-variant)">بیان Contribution؛ بدون تکرار چکیده</text>
+              <text x="194" y="434" text-anchor="end" font-family="Vazirmatn, sans-serif" font-size="8.5" fill="var(--on-surface)">مراجع (الفبایی فارسی و انگلیسی)</text>
+
+              <!-- Footer band -->
+              <rect x="34" y="510" width="352" height="18" fill="var(--surface-container)"/>
+              <text x="210" y="522" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="8.5" fill="var(--on-surface-variant)">پاورقی ثابت الگو | سقف ۶ صفحه استاندارد + حداکثر ۲ صفحه مازاد</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Writing Rules, Punctuation, Hamzeh -->
+      <div class="figure-card" style="margin-bottom: var(--space-lg);">
+        <h3 class="subhead" style="margin-top:0;">قواعد نگارش فارسی، سجاوندی، املای همزه و مراجع</h3>
+        <div class="card-grid">
+          <div>
+            <h4 style="color:var(--secondary); margin-top:0;">شیوایی، ساده‌نویسی و معادل فارسی</h4>
+            <ul class="clean-list">
+              <li>جملات را کوتاه، رسا و گویا بنویسید؛ از جملات تودرتو با ساختار انگلیسی پرهیز کنید و در صورت طولانی شدن، جمله را بشکنید.</li>
+              <li>به جای افعال سنگین و اداری مثل «می‌باشد»، «گردید» و «بوده باشد» از افعال ساده و روان «است» و «شد» استفاده کنید.</li>
+              <li>واژگان فنی را تا حد امکان به معادل فارسی بنویسید («پردازش» به جای «پروسس»، «ریزپردازنده» به جای «میکروپروسسور»، «مایکروسافت» به جای <bdi dir="ltr">Microsoft</bdi>) و در نخستین کاربرد معادل فارسی ناآشنا، معادل انگلیسی را در <strong>آخرنویس/پانویس</strong> بیاورید. اگر ناچار به درج کلمه انگلیسی در متن شدید، پیش و پس از آن فاصله کافی بگذارید.</li>
+            </ul>
+          </div>
+          <div>
+            <h4 style="color:var(--secondary); margin-top:0;">سجاوندی دقیق و فاصله‌گذاری</h4>
+            <ul class="clean-list">
+              <li>علائم نقطه (.)، ویرگول (،)، نقطه‌ویرگول (؛)، دونقطه (:) و علامت سؤال (؟) باید <strong>به کلمه قبل بچسبند</strong> و با کلمه بعد دقیقاً یک فاصله داشته باشند.</li>
+              <li>خط تیره (–) از کلمه قبل و بعد یک فاصله دارد؛ مگر آنکه به عدد بچسبد.</li>
+              <li>نقطه‌ویرگول برای جداسازی دو جمله دارای ارتباط معنایی، پرانتز (هلالین) برای توضیح جانبی قابل حذف بدون خلل به جمله، و گیومه («») برای برجسته‌سازی بخشی از جمله به کار می‌رود.</li>
+            </ul>
+          </div>
+          <div>
+            <h4 style="color:var(--secondary); margin-top:0;">املای همزه، کسره اضافه و مراجع</h4>
+            <ul class="clean-list">
+              <li>املای صحیح کلمات حاوی همزه را رعایت کنید: <strong>«مسأله»</strong>، <strong>«منشأ»</strong>، <strong>«رئیس»</strong>.</li>
+              <li>همزه در انتهای کلمات مختوم به الف نوشته نمی‌شود («اجرا شده») و در صورت اضافه شدن به کلمه بعدی از «ی» استفاده می‌شود («اجرای برنامه»).</li>
+              <li>مراجع باید به‌روز باشند و در انتهای مقاله بر اساس استاندارد فهرست شوند (ترتیب الفبایی نام خانوادگی نویسندگان در مراجع فارسی و انگلیسی مطابق الگوی همایش، و هم‌خوانی کامل ارجاعات داخل متن با فهرست مراجع).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Submission Workflow for ICAEA2026 -->
+      <div class="figure-card">
+        <div class="figure-card-header">
+          <div>
+            <h3 class="subhead" style="margin:0;">فرآیند گام‌به‌گام ثبت‌نام و ارسال سه‌فایلی در سامانه دهمین همایش پیشرفت‌های معماری سازمانی (<bdi dir="ltr">ICAEA2026</bdi>)</h3>
+            <p style="margin: var(--space-xs) 0 0 0; font-size:0.88rem; color:var(--on-surface-variant);">نمایه‌سازی رسمی در پایگاه‌های علمی و استنادی <bdi dir="ltr">CIVILICA</bdi> و <bdi dir="ltr">ISC</bdi>؛ مهلت ارسال تا روز هجدهم</p>
+          </div>
+          <span class="index-num">۳ فایل الزامی</span>
+        </div>
+
+        <div class="step-list">
+          <div class="step-item">
+            <span class="index-num" style="align-self:flex-start;">گام ۰۱</span>
+            <h4>ثبت‌نام و دریافت الگو</h4>
+            <p>ورود به سایت همایش <bdi dir="ltr">ICAEA2026</bdi>، ایجاد پروفایل، بررسی محورهای کنفرانس و دانلود قالب رسمی فارسی یا انگلیسی (همچنین بررسی نمونه همایش‌های مشابه مانند <bdi dir="ltr">cita2027.scu.ac.ir</bdi>).</p>
+          </div>
+          <div class="step-item">
+            <span class="index-num" style="align-self:flex-start;">گام ۰۲</span>
+            <h4>ورود فراداده‌ها و انتخاب محور</h4>
+            <p>ثبت مشخصات حداکثر ۳ نویسنده به ترتیب، تعیین استاد راهنما به‌عنوان نویسنده دوم و مسئول، عنوان، چکیده فارسی، چکیده انگلیسی، کلمات کلیدی و انتخاب محور هم‌راستا (مبنای تقسیم‌بندی داوران تخصصی).</p>
+          </div>
+          <div class="step-item">
+            <span class="index-num" style="align-self:flex-start;">گام ۰۳</span>
+            <h4>ارسال هم‌زمان ۳ فایل</h4>
+            <p>بارگذاری: (۱) فایل <bdi dir="ltr">Word</bdi> مقاله مطابق الگو، (۲) فایل <bdi dir="ltr">PDF</bdi> مقاله، و (۳) فایل <bdi dir="ltr">Word</bdi> تکمیل‌شده تعهدنامه شفافیت هوش مصنوعی.</p>
+          </div>
+          <div class="step-item">
+            <span class="index-num" style="align-self:flex-start;">گام ۰۴</span>
+            <h4>دریافت کد، داوری و نمایه</h4>
+            <p>دریافت کد پیگیری و ارجاع به هیئت داوران؛ در صورت نیاز به اصلاحات، ارسال فایل <bdi dir="ltr">Word</bdi> پاسخ به داوران. پس از پذیرش: نمایه‌سازی در <bdi dir="ltr">CIVILICA</bdi> و <bdi dir="ltr">ISC</bdi>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 8: Interactive Workbench (Abstract/Keywords/Page Fee Checker + Persistent Checklist) -->
+    <section class="dossier-section reveal-section" id="workbench">
+      <div class="dossier-bar">
+        <span class="dossier-pill">بخش ۰۵ | <bdi dir="ltr">Interactive Workbench</bdi></span>
+        <span class="dossier-meta">ابزار بررسی ضوابط چکیده، کلمات کلیدی، هزینه صفحات و چک‌لیست ارسال مقاله</span>
+      </div>
+      <h2 class="section-title">میزکار کنترل نهایی پیش از تحویل مقاله به استاد و بارگذاری در سامانه</h2>
+      <p class="section-deck">
+        پنج دقیقه پیش از ارسال نهایی، چکیده، کلمات کلیدی، تعداد صفحات و موارد الزامی چک‌لیست خود را با این ابزارک بسنجید. وضعیت چک‌لیست شما ذخیره می‌شود.
+      </p>
+
+      <div class="equal-split">
+        <!-- Validator Tool: Abstract, Keywords & Page Fee -->
+        <div class="figure-card">
+          <h3 class="subhead" style="margin-top:0;">سنجشگر چکیده، کلمات کلیدی و هزینه صفحات همایش</h3>
+
+          <div class="field-group" style="margin-bottom: var(--space-md);">
+            <label for="abstractInput" class="field-label">متن چکیده مقاله (حداکثر ۲۰۰ کلمه مجاز)</label>
+            <textarea id="abstractInput" class="textarea-input" placeholder="متن چکیده فارسی یا انگلیسی خود را برای شمارش دقیق کلمات اینجا بنویسید یا جایگذاری کنید..." oninput="evaluateDraftMetrics()"></textarea>
+            <div id="abstractFeedback" style="font-size:0.88rem; font-weight:600; color:var(--on-surface-variant);">۰ از ۲۰۰ کلمه (آماده بررسی)</div>
+          </div>
+
+          <div class="field-group" style="margin-bottom: var(--space-md);">
+            <label for="keywordsInput" class="field-label">کلمات کلیدی (۵ تا ۱۰ مورد، جداشده با ویرگول فارسی «،» یا انگلیسی «,»)</label>
+            <input type="text" id="keywordsInput" class="text-input" placeholder="مثال: معماری سازمانی، متدولوژی چابک، توگف، اینترنت اشیا، طراحی مبتنی بر ویژگی" oninput="evaluateDraftMetrics()">
+            <div id="keywordsFeedback" style="font-size:0.88rem; font-weight:600; color:var(--on-surface-variant);">۰ کلمه کلیدی (بازه مجاز: ۵ تا ۱۰ مورد)</div>
+          </div>
+
+          <div class="controls-row" style="margin-bottom:0;">
+            <div class="field-group">
+              <label for="pageCountSlider" class="field-label">تعداد صفحات مقاله (اسلایدر)</label>
+              <input type="range" id="pageCountSlider" min="1" max="12" value="6" oninput="syncPagesFromSlider(this.value)" style="min-height:44px; accent-color: var(--secondary);">
+            </div>
+            <div class="field-group" style="flex: 0 0 130px;">
+              <label for="pageCountNumber" class="field-label">تعداد صفحه</label>
+              <input type="number" id="pageCountNumber" class="text-input" min="1" max="12" value="6" oninput="syncPagesFromNumber(this.value)">
+            </div>
+          </div>
+          <div id="pageFeeBox" class="payload-box" style="margin-top: var(--space-md); margin-bottom:0;">
+            <h4 id="pageFeeTitle">۶ صفحه — در سقف استاندارد رایگان همایش</h4>
+            <p id="pageFeeDesc">هزینه مازاد صفحه: ۰ ریال. منطبق با استاندارد ۶ صفحه‌ای قالب و سقف توصیه ۱۰ صفحه‌ای.</p>
+          </div>
+        </div>
+
+        <!-- Persistent Submission Checklist -->
+        <div class="figure-card">
+          <div class="figure-card-header">
+            <div>
+              <h3 class="subhead" style="margin:0;">چک‌لیست تعاملی آماده‌سازی و ارسال مقاله</h3>
+              <p id="checklistSummary" style="margin: var(--space-xs) 0 0 0; font-size:0.88rem; color:var(--on-surface-variant);">۰ از ۹ مورد تکمیل شده</p>
+            </div>
+            <button type="button" class="btn btn-secondary" id="resetChecklistBtn" onclick="resetChecklist(this)">بازنشانی چک‌لیست</button>
+          </div>
+
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="checklistProgressFill"></div>
+          </div>
+
+          <div id="checklistContainer" style="display:flex; flex-direction:column; gap:var(--space-sm); margin-top:var(--space-md);"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <p style="margin:0;">
+        تدوین‌شده بر پایه مجموع ۵۲ منبع آموزشی، ویس‌های راهنمای اساتید (دکتر رضا رضایی، دکتر علی راضی و مهندس محمدرضا صفایی)، راهنمای رسمی قالب فارسی دهمین همایش پیشرفت‌های معماری سازمانی (<bdi dir="ltr">ICAEA2026</bdi>) و پنج مقاله نمونه فارسی و انگلیسی گروه پژوهشی.
+      </p>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // Data Arrays (backtick strings only, no trailing commas)
+    const AI_TOOLS_DATA = [
+      {
+        id: 1,
+        name: `Scite.ai`,
+        category: `discovery`,
+        catLabel: `جستجو و استناد`,
+        role: `تحلیل هوشمند استنادات (حمایتی، متضاد یا توصیفی) و سنجش اعتبار واقعی مقالات پیش از ارجاع‌دهی`,
+        note: `تضمین اعتبار منابع در بخش ادبیات و پیشینه تحقیق`
+      },
+      {
+        id: 2,
+        name: `ScholarGPT`,
+        category: `discovery`,
+        catLabel: `جستجو و استناد`,
+        role: `جستجوی هدفمند مقالات علمی، استخراج ایده‌های کلیدی و کمک به یافتن شکاف‌های پژوهشی`,
+        note: `الزام به بررسی مستقیم متن اصلی مقاله یافت‌شده`
+      },
+      {
+        id: 3,
+        name: `Perplexity.ai`,
+        category: `discovery`,
+        catLabel: `جستجو و استناد`,
+        role: `جستجوی پژوهش‌محور با ارائه فوری لینک و نام منابع دانشگاهی برای رصد روندهای جدید`,
+        note: `مناسب برای مرور سریع موضوعات روز و پرسش‌های تحقیق`
+      },
+      {
+        id: 4,
+        name: `Grammarly`,
+        category: `writing`,
+        catLabel: `نگارش و ویراستاری`,
+        role: `اصلاح خطاهای گرامری، املایی، نشانه‌گذاری و لحن آکادمیک متون انگلیسی`,
+        note: `مناسب پس از ترجمه مقاله برای مجلات بین‌المللی`
+      },
+      {
+        id: 5,
+        name: `QuillBot Academic`,
+        category: `writing`,
+        catLabel: `نگارش و ویراستاری`,
+        role: `بازنویسی ساختاریافته جملات علمی و ارتقای روانی متن برای کاهش شباهت‌های ناخواسته`,
+        note: `حفظ دقیق معنای علمی جملات پس از بازنویسی کنترل شود`
+      },
+      {
+        id: 6,
+        name: `ChatGPT-5`,
+        category: `writing`,
+        catLabel: `نگارش و ویراستاری`,
+        role: `ساختاردهی متن، پرامپت‌نویسی برای تطبیق پیش‌نویس با استایل‌های قالب Word، ترجمه فارسی به انگلیسی و جمع‌بندی`,
+        note: `تغییر ندادن هدر، فوتر و حاشیه‌های الگو با پرامپت دقیق`
+      },
+      {
+        id: 7,
+        name: `Jenni.ai`,
+        category: `writing`,
+        catLabel: `نگارش و ویراستاری`,
+        role: `دستیار نگارش پاراگراف‌های آکادمیک همراه با پیشنهاد ارجاع درون‌متنی`,
+        note: `کنترل صحت تمام رفرنس‌های پیشنهادی در Google Scholar`
+      },
+      {
+        id: 8,
+        name: `PaperPal`,
+        category: `writing`,
+        catLabel: `نگارش و ویراستاری`,
+        role: `ویراستاری تخصصی مقالات ژورنالی انگلیسی و بررسی آمادگی پیش از سابمیت در ناشرانی مانند Elsevier و Springer`,
+        note: `کاهش نرخ ریجکت شکلی و زبانی در مجلات ISI`
+      },
+      {
+        id: 9,
+        name: `Turnitin`,
+        category: `integrity`,
+        catLabel: `اصالت‌سنجی`,
+        role: `ارزیابی میزان تشابه متنی و بررسی سرقت ادبی پیش از ارسال به مجلات و همایش‌های معتبر`,
+        note: `ضروری پیش از سابمیت در مجلات بین‌المللی`
+      },
+      {
+        id: 10,
+        name: `Copyleaks Academic`,
+        category: `integrity`,
+        catLabel: `اصالت‌سنجی`,
+        role: `تشخیص شباهت متنی و ارزیابی اصالت نگارش علمی و میزان ردپای تولید ماشینی متن`,
+        note: `شفافیت کامل در فرم تعهدنامه هوش مصنوعی همایش`
+      },
+      {
+        id: 11,
+        name: `SPSS AI Assistant`,
+        category: `analytics`,
+        catLabel: `تحلیل داده و آمار`,
+        role: `کمک به انتخاب آزمون‌های آماری متناسب، تحلیل پرسشنامه‌ها و تفسیر خروجی‌های کمی`,
+        note: `راستی‌آزمایی مفروضات آماری توسط پژوهشگر`
+      },
+      {
+        id: 12,
+        name: `Python Pandas + GPT`,
+        category: `analytics`,
+        catLabel: `تحلیل داده و آمار`,
+        role: `پاک‌سازی داده‌های تجربی، محاسبه معیارهای ارزیابی، تحلیل استواری و تولید نمودارهای خوانا و باکیفیت`,
+        note: `خواناسازی شکل‌ها مطابق سبک Figure Text الگو`
+      }
+    ];
+
+    const CHECKLIST_ITEMS = [
+      { id: `c1`, text: `تکمیل مراحل انتخاب موضوع و پژوهش در کارگاه راهنمای روش پژوهش` },
+      { id: `c3`, text: `ترتیب قطعی نویسندگان: دانشجو نویسنده اول، استاد راهنما نویسنده دوم و مسئول با علامت ستاره (*)` },
+      { id: `c4`, text: `تنظیم دقیق Affiliation بدون عناوین دکتر/مهندس و رعایت کامل سبک‌های قالب Word` },
+      { id: `c5`, text: `رعایت قاعده مقدمه «از انتها به ابتدا» و تشکیل جدول تطبیقی (کارهای قبلی در سطر، پارامترها در ستون)` },
+      { id: `c6`, text: `کنترل چکیده (حداکثر ۲۰۰ کلمه، بدون شکل/جدول/فرمول/مرجع) و ۵ تا ۱۰ کلمه کلیدی مرتب‌شده` },
+      { id: `c7`, text: `بررسی سقف صفحات (۶ صفحه استاندارد؛ حداکثر ۸ صفحه با مازاد یا تا ۱۰ صفحه) و قرارگیری درست عناوین شکل/جدول` },
+      { id: `c8`, text: `بازبینی نگارش فارسی: سجاوندی چسبیده به کلمه قبل، افعال ساده، املای همزه (مسأله، منشأ، رئیس) و مراجع الفبایی` },
+      { id: `c9`, text: `ارسال فایل نهایی به استاد راهنما و دریافت تأیید کتبی پیش از بارگذاری در سامانه` },
+      { id: `c10`, text: `تکمیل تعهدنامه شفافیت هوش مصنوعی و آپلود هر ۳ فایل (Word مقاله، PDF مقاله، Word تعهدنامه)` }
+    ];
+
+    let activeAiCategory = `all`;
+    let activePaperType = `review`;
+    let checklistState = {};
+
+    function renderAiTools() {
+      const tbody = document.getElementById(`aiToolsBody`);
+      const countEl = document.getElementById(`aiToolsCount`);
+      const searchEl = document.getElementById(`aiSearchInput`);
+      if (!tbody) return;
+
+      const query = searchEl ? searchEl.value.trim().toLowerCase() : ``;
+      const filtered = AI_TOOLS_DATA.filter(function(item) {
+        const matchCat = activeAiCategory === `all` || item.category === activeAiCategory;
+        const haystack = (item.name + ` ` + item.catLabel + ` ` + item.role + ` ` + item.note).toLowerCase();
+        const matchQuery = !query || haystack.indexOf(query) !== -1;
+        return matchCat && matchQuery;
+      });
+
+      if (countEl) {
+        countEl.textContent = filtered.length.toLocaleString(`fa-IR`) + ` ابزار`;
+      }
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:var(--space-lg); color:var(--on-surface-variant);">ابزاری با این فیلتر یا کلیدواژه یافت نشد. فیلتر را روی «همه» بگذارید یا عبارت جستجو را تغییر دهید.</td></tr>`;
+        return;
+      }
+
+      let html = ``;
+      for (let i = 0; i < filtered.length; i++) {
+        const t = filtered[i];
+        html += `<tr>
+          <td><span class="index-num">${t.id < 10 ? `0` + t.id : `` + t.id}</span></td>
+          <td><strong><bdi dir="ltr">${t.name}</bdi></strong></td>
+          <td><span class="tag-chip teal">${t.catLabel}</span></td>
+          <td>${t.role}</td>
+          <td style="color:var(--on-surface-variant);">${t.note}</td>
+        </tr>`;
+      }
+      tbody.innerHTML = html;
+    }
+
+    function setAiCategory(cat, btn) {
+      activeAiCategory = cat;
+      const buttons = document.querySelectorAll(`[data-cat]`);
+      for (let i = 0; i < buttons.length; i++) {
+        buttons[i].classList.remove(`is-active`);
+      }
+      if (btn) btn.classList.add(`is-active`);
+      renderAiTools();
+    }
+
+    function filterAiTools() {
+      renderAiTools();
+    }
+
+    function switchPaperType(type) {
+      activePaperType = type;
+      const btnRev = document.getElementById(`btnTypeReview`);
+      const btnOrig = document.getElementById(`btnTypeOriginal`);
+      if (btnRev && btnOrig) {
+        if (type === `review`) {
+          btnRev.classList.add(`is-active`);
+          btnOrig.classList.remove(`is-active`);
+        } else {
+          btnOrig.classList.add(`is-active`);
+          btnRev.classList.remove(`is-active`);
+        }
+      }
+      renderPaperStructure();
+      saveState();
+    }
+
+    function renderPaperStructure() {
+      const container = document.getElementById(`paperStructureView`);
+      if (!container) return;
+
+      const isReview = activePaperType === `review`;
+      const bannerTitle = isReview
+        ? `مقاله مروری (Review Paper) — مناسب دانشجویان دارای درس، سمینار و پایان‌نامه‌های در حال تعریف مسئله`
+        : `مقاله اصیل (Original Paper) — ویژه دانشجویان فارغ‌التحصیل یا در شرف دفاع که پایان‌نامه را کامل کرده‌اند`;
+      const bannerDesc = isReview
+        ? `هدف اصلی در مقاله مروری، مرور حداقل ۳ تا ۱۰ پژوهش هم‌راستا، استخراج پارامترهای کلیدی ارزیابی و اثبات شکاف پژوهشی در قالب جدول تطبیقی است. برای ارسال به همایش‌ها و کسب استناد بالا بسیار توصیه می‌شود.`
+        : `مقاله اصلی مستلزم اتمام کامل پایان‌نامه است: بررسی کارهای قبلی، استخراج پارامترها، تطبیق در جدول مقایسه، ارائه روش پیشنهادی جدید و انجام ارزیابی تجربی یا شبیه‌سازی روی داده‌ها.`;
+
+      const middleSteps = isReview
+        ? `<div class="step-item">
+             <span class="index-num" style="align-self:flex-start;">بخش ۰۴</span>
+             <h4>تحلیل تطبیقی شکاف‌ها</h4>
+             <p>بررسی سطر به سطر جدول مقایسه (کارهای قبلی × پارامترها) و اثبات اینکه کدام پارامترهای مهم در پژوهش‌های پیشین پوشش داده نشده‌اند.</p>
+           </div>`
+        : `<div class="step-item">
+             <span class="index-num" style="align-self:flex-start;">بخش ۰۴</span>
+             <h4>روش پیشنهادی (<bdi dir="ltr">Proposed Method</bdi>)</h4>
+             <p>تلفیق سازوکارهای برتر پژوهش‌های قبلی همراه با تغییرات اختصاصی؛ طراحی و تشریح دقیق معماری، الگوریتم یا متدولوژی پیشنهادی به گونه‌ای که خلأهای شناسایی‌شده در جدول تطبیقی را پوشش دهد.</p>
+           </div>
+           <div class="step-item">
+             <span class="index-num" style="align-self:flex-start;">بخش ۰۵</span>
+             <h4>ارزیابی و نتایج تجربی</h4>
+             <p>معرفی مجموعه داده، شاخص‌های ارزیابی، اجرای آزمایش‌ها یا مطالعات موردی و مقایسه کمی روش پیشنهادی با کارهای قبلی. پیاده‌سازی کدی تنها در موضوعاتی لازم است که ماهیتشان ایجاب کند.</p>
+           </div>`;
+
+      container.innerHTML = `
+        <div class="payload-box ${isReview ? `` : `gold`}" style="margin-top:0;">
+          <h4>${bannerTitle}</h4>
+          <p>${bannerDesc}</p>
+        </div>
+        <div class="step-list">
+          <div class="step-item">
+            <span class="index-num" style="align-self:flex-start;">بخش ۰۰</span>
+            <h4>عنوان، نویسندگان، چکیده و کلیدواژه‌ها</h4>
+            <p>عنوان کوتاه و رسا (۱ یا ۲ سطر)؛ دانشجو نویسنده اول، استاد نویسنده دوم و مسئول (*)؛ چکیده حداکثر ۲۰۰ کلمه؛ ۵ تا ۱۰ کلمه کلیدی.</p>
+          </div>
+          <div class="step-item">
+            <span class="index-num" style="align-self:flex-start;">بخش ۰۱</span>
+            <h4>مقدمه (از انتها به ابتدا)</h4>
+            <p>تعریف مفاهیم عنوان از آخر به اول تا رسیدن به صورت مسئله و ضرورت پژوهش؛ برای مثال، در ارزیابی معماری سازمانی، دامنه کلی و اهمیت ارزیابی را توضیح دهید. پرسش‌ها یا اهداف اصلی مقاله را بیان کنید.</p>
+          </div>
+          <div class="step-item">
+            <span class="index-num" style="align-self:flex-start;">بخش ۰۲</span>
+            <h4>ادبیات تحقیق و پارامترها</h4>
+            <p>ارائه تمام تعاریف بنیادی با رفرنس دقیق؛ نام‌بردن، تعریف‌کردن و ارجاع‌دهی هر یک از پارامترهای مهم ارزیابی مرتبط با عنوان.</p>
+          </div>
+          <div class="step-item">
+            <span class="index-num" style="align-self:flex-start;">بخش ۰۳</span>
+            <h4>پیشینه تحقیق و جدول تطبیقی</h4>
+            <p>مرور کارهای قبلی همراه با مرجع و تشکیل جدول جامع انتهایی: <strong>کارهای قبلی در سطرها</strong> و <strong>پارامترها در ستون‌ها</strong>.</p>
+          </div>
+          ${middleSteps}
+          <div class="step-item">
+            <span class="index-num" style="align-self:flex-start;">بخش پایانی</span>
+            <h4>نتیجه‌گیری و مراجع الفبایی</h4>
+            <p>مرور نتایج، بیان صریح سهم علمی (<bdi dir="ltr">Contribution</bdi>) و پژوهش‌های آتی بدون تکرار چکیده؛ فهرست الفبایی مراجع به‌روز فارسی و انگلیسی.</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function evaluateDraftMetrics() {
+      const absEl = document.getElementById(`abstractInput`);
+      const absFb = document.getElementById(`abstractFeedback`);
+      if (absEl && absFb) {
+        const text = absEl.value.trim();
+        const words = text ? text.split(/\s+/).filter(function(w) { return w.length > 0; }) : [];
+        const count = words.length;
+        if (count === 0) {
+          absFb.textContent = `۰ از ۲۰۰ کلمه (آماده بررسی)`;
+          absFb.style.color = `var(--on-surface-variant)`;
+        } else if (count <= 200) {
+          absFb.textContent = count.toLocaleString(`fa-IR`) + ` از ۲۰۰ کلمه — در محدوده استاندارد الگو (بدون شکل، جدول، فرمول و مرجع باشد)`;
+          absFb.style.color = `var(--positive)`;
+        } else {
+          absFb.textContent = count.toLocaleString(`fa-IR`) + ` کلمه — ` + (count - 200).toLocaleString(`fa-IR`) + ` کلمه بیش از سقف ۲۰۰ کلمه‌ای الگو است!`;
+          absFb.style.color = `var(--error)`;
+        }
+      }
+
+      const kwEl = document.getElementById(`keywordsInput`);
+      const kwFb = document.getElementById(`keywordsFeedback`);
+      if (kwEl && kwFb) {
+        const raw = kwEl.value.trim();
+        const list = raw ? raw.split(/[،,]+/).map(function(s) { return s.trim(); }).filter(function(s) { return s.length > 0; }) : [];
+        const kCount = list.length;
+        if (kCount === 0) {
+          kwFb.textContent = `۰ کلمه کلیدی (بازه مجاز: ۵ تا ۱۰ مورد)`;
+          kwFb.style.color = `var(--on-surface-variant)`;
+        } else if (kCount >= 5 && kCount <= 10) {
+          kwFb.textContent = kCount.toLocaleString(`fa-IR`) + ` کلمه کلیدی — کاملاً منطبق با بازه ۵ تا ۱۰ کلمه (ترتیب وابستگی را رعایت کنید)`;
+          kwFb.style.color = `var(--positive)`;
+        } else if (kCount < 5) {
+          kwFb.textContent = kCount.toLocaleString(`fa-IR`) + ` کلمه کلیدی — حداقل به ` + (5 - kCount).toLocaleString(`fa-IR`) + ` مورد دیگر نیاز دارید`;
+          kwFb.style.color = `var(--tertiary)`;
+        } else {
+          kwFb.textContent = kCount.toLocaleString(`fa-IR`) + ` کلمه کلیدی — از سقف ۱۰ مورد بیشتر شده است!`;
+          kwFb.style.color = `var(--error)`;
+        }
+      }
+    }
+
+    function updatePageFeeDisplay(val) {
+      const pages = Math.max(1, Math.min(12, parseInt(val, 10) || 6));
+      const box = document.getElementById(`pageFeeBox`);
+      const title = document.getElementById(`pageFeeTitle`);
+      const desc = document.getElementById(`pageFeeDesc`);
+      if (!box || !title || !desc) return;
+
+      box.classList.remove(`gold`, `error`);
+      if (pages <= 6) {
+        title.textContent = pages.toLocaleString(`fa-IR`) + ` صفحه — در سقف استاندارد رایگان همایش`;
+        desc.textContent = `هزینه مازاد صفحه: ۰ ریال. کاملاً مطابق با استاندارد ۶ صفحه‌ای قالب رسمی ICAEA2026.`;
+      } else if (pages <= 8) {
+        box.classList.add(`gold`);
+        title.textContent = pages.toLocaleString(`fa-IR`) + ` صفحه — مشمول صفحات مازاد مجاز (` + (pages - 6).toLocaleString(`fa-IR`) + ` صفحه اضافه)`;
+        desc.textContent = `مطابق ضوابط همایش تا ۲ صفحه مازاد مجاز است و هزینه مازاد ۳,۵۰۰,۰۰۰ ریال لحاظ می‌شود (در محدوده توصیه حداکثر ۱۰ صفحه).`;
+      } else if (pages <= 10) {
+        box.classList.add(`error`);
+        title.textContent = pages.toLocaleString(`fa-IR`) + ` صفحه — فراتر از سقف استاندارد ۶+۲ صفحه همایش`;
+        desc.textContent = `هرچند در ویس راهنما توصیه شده مقاله همایشی بیشتر از ۱۰ صفحه نباشد، اما طبق ضوابط رسمی الگو حداکثر پذیرش با مازاد تا ۸ صفحه است؛ متن را فشرده‌سازی کنید.`;
+      } else {
+        box.classList.add(`error`);
+        title.textContent = pages.toLocaleString(`fa-IR`) + ` صفحه — غیرمجاز (فراتر از ۸ صفحه قالب و ۱۰ صفحه توصیه)`;
+        desc.textContent = `تعداد صفحات بیش از حد مجاز است؛ پیش از ارسال به همایش بخش‌های تکراری را خلاصه کنید یا مقاله را برای مجله علمی-پژوهشی آماده نمایید.`;
+      }
+    }
+
+    function syncPagesFromSlider(val) {
+      const numEl = document.getElementById(`pageCountNumber`);
+      if (numEl) numEl.value = val;
+      updatePageFeeDisplay(val);
+    }
+
+    function syncPagesFromNumber(val) {
+      const clamped = Math.max(1, Math.min(12, parseInt(val, 10) || 1));
+      const sliderEl = document.getElementById(`pageCountSlider`);
+      if (sliderEl) sliderEl.value = clamped;
+      updatePageFeeDisplay(clamped);
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById(`checklistContainer`);
+      const summary = document.getElementById(`checklistSummary`);
+      const fill = document.getElementById(`checklistProgressFill`);
+      if (!container) return;
+
+      let doneCount = 0;
+      let html = ``;
+      for (let i = 0; i < CHECKLIST_ITEMS.length; i++) {
+        const item = CHECKLIST_ITEMS[i];
+        const checked = Boolean(checklistState[item.id]);
+        if (checked) doneCount++;
+        html += `<label class="checklist-item ${checked ? `is-done` : ``}" for="chk_${item.id}">
+          <input type="checkbox" id="chk_${item.id}" ${checked ? `checked` : ``} onchange="toggleChecklistItem('${item.id}', this.checked)">
+          <span>${item.text}</span>
+        </label>`;
+      }
+      container.innerHTML = html;
+
+      const pct = Math.round((doneCount / CHECKLIST_ITEMS.length) * 100);
+      if (summary) {
+        summary.textContent = doneCount.toLocaleString(`fa-IR`) + ` از ` + CHECKLIST_ITEMS.length.toLocaleString(`fa-IR`) + ` مورد تکمیل شده (` + pct.toLocaleString(`fa-IR`) + `٪)`;
+      }
+      if (fill) {
+        fill.style.width = pct + `%`;
+      }
+    }
+
+    function toggleChecklistItem(id, isChecked) {
+      checklistState[id] = Boolean(isChecked);
+      renderChecklist();
+      saveState();
+    }
+
+    function resetChecklist(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `برای تأیید بازنشانی دوباره کلیک کنید`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `بازنشانی چک‌لیست`;
+      checklistState = {};
+      renderChecklist();
+      saveState();
+    }
+
+    async function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            checklistState: checklistState,
+            activePaperType: activePaperType
+          });
+        } catch (err) {
+          // Ignore persistence errors in non-host environments
+        }
+      }
+    }
+
+    async function loadState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.checklistState && typeof saved.checklistState === `object`) {
+              checklistState = saved.checklistState;
+            }
+            if (saved.activePaperType === `review` || saved.activePaperType === `original`) {
+              activePaperType = saved.activePaperType;
+            }
+          }
+        } catch (err) {
+          // Fallback to defaults
+        }
+        if (typeof window.notebookAppApi.notifyAppReady === `function`) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      }
+    }
+
+    function initTocTracking() {
+      const links = document.querySelectorAll(`.toc-link`);
+      const sections = document.querySelectorAll(`header.masthead, section.dossier-section`);
+      if (!links.length || !sections.length || typeof IntersectionObserver === `undefined`) return;
+
+      const observer = new IntersectionObserver(function(entries) {
+        for (let i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            const id = entries[i].target.getAttribute(`id`);
+            for (let j = 0; j < links.length; j++) {
+              const href = links[j].getAttribute(`href`);
+              if (href === `#` + id) {
+                links[j].classList.add(`active`);
+              } else {
+                links[j].classList.remove(`active`);
+              }
+            }
+          }
+        }
+      }, { rootMargin: `-20% 0px -65% 0px`, threshold: 0.05 });
+
+      for (let i = 0; i < sections.length; i++) {
+        observer.observe(sections[i]);
+      }
+    }
+
+    async function bootstrap() {
+      await loadState();
+      renderAiTools();
+      switchPaperType(activePaperType);
+      evaluateDraftMetrics();
+      updatePageFeeDisplay(6);
+      renderChecklist();
+      initTocTracking();
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, bootstrap);
+  </script>
+</body>
+</html>

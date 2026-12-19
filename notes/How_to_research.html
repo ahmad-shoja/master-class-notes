@@ -8,7 +8,7 @@
   <title>راهنمای جامع روش پژوهش، گوگل اسکولار و کشف شکاف پژوهشی</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Naskh+Arabic:wght@500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
   <style>
     :root {
@@ -50,9 +50,10 @@
       --data-context: #c4bfb2;
 
       /* Fonts (Persian first for RTL + monospace for numeric/LTR indices) */
-      --font-headline: 'Noto Naskh Arabic', 'Vazirmatn', serif;
-      --font-body: 'Vazirmatn', sans-serif;
-      --font-label: 'Geist Mono', 'Vazirmatn', monospace;
+      --font-headline: 'Vazirmatn', Tahoma, sans-serif;
+      --font-body: 'Vazirmatn', Tahoma, sans-serif;
+      --font-label: 'Vazirmatn', Tahoma, sans-serif;
+      --font-mono: 'Geist Mono', 'Vazirmatn', monospace;
 
       /* Shape */
       --rounded: 0.25rem;
@@ -177,13 +178,13 @@
       font-size: 0.9375rem;
     }
     .mono-num {
-      font-family: var(--font-label);
+      font-family: var(--font-mono);
       font-variant-numeric: lining-nums tabular-nums;
       direction: ltr;
       unicode-bidi: isolate;
     }
     .ltr-pill {
-      font-family: var(--font-label);
+      font-family: var(--font-mono);
       font-size: var(--label-size);
       letter-spacing: var(--label-tracking);
       text-transform: uppercase;
@@ -816,6 +817,7 @@
         scroll-behavior: auto !important;
       }
     }
+    .venue-chart-box { position: relative; height: 300px; }
     .notes-back { display: inline-block; margin-block-end: 1rem; color: var(--secondary); }
   </style>
 </head>
@@ -839,12 +841,15 @@
         مسئله‌ای نوآورانه و قابل دفاع تعریف کنیم.
       </p>
 
+      <p>برای مرحله بعد، <a href="Article_Writing_and_Submission.html">راهنمای نگارش، صفحه‌آرایی و ارسال مقاله</a> را مطالعه کنید.</p>
+
       <nav class="toc-strip" aria-label="فهرست بخش‌های راهنما">
         <a class="toc-link" href="#sec-scholar"><span class="index-num">01</span> جست‌وجو در گوگل اسکولار</a>
         <a class="toc-link" href="#sec-hindex"><span class="index-num">02</span> کالبدشکافی h-index</a>
         <a class="toc-link" href="#sec-venues"><span class="index-num">03</span> مجله، همایش و اقتصاد نشر</a>
-        <a class="toc-link" href="#sec-gap"><span class="index-num">04</span> ماتریس پارامترها و شکاف پژوهشی</a>
-        <a class="toc-link" href="#sec-roadmap"><span class="index-num">05</span> ساختار ۶بخشی و چک‌لیست ترم</a>
+        <a class="toc-link" href="#academic-role"><span class="index-num">۰۴</span> جایگاه مقاله در تحصیل</a>
+        <a class="toc-link" href="#sec-gap"><span class="index-num">۰۵</span> ماتریس پارامترها و شکاف پژوهشی</a>
+        <a class="toc-link" href="#sec-roadmap"><span class="index-num">۰۶</span> کارگاه تکلیف ترم</a>
       </nav>
     </header>
 
@@ -928,6 +933,7 @@
           </div>
         </div>
       </div>
+      <p>برای تکمیل جست‌وجو، در <bdi dir="ltr">ScienceDirect</bdi> و منابع ناشر <bdi dir="ltr">Elsevier</bdi> مقالات به‌روز را بررسی کنید. در موضوعات تخصصی، مقالات تازه بر کتاب‌ها اولویت دارند. شبکه‌ها و کانال‌های تخصصی (مانند کانال معماری سازمانی چابک در تلگرام، لینکدین، یوتیوب، واتس‌اپ، اینستاگرام، بله، روبیکا، فیسبوک و جاب‌ویژن) نیز برای رصد روندها و ابزارهای نو مفیدند.</p>
     </section>
 
     <!-- Section 02: Citation Metrics & Interactive h-index Lab -->
@@ -1043,30 +1049,50 @@
           <tbody>
             <tr class="is-highlighted">
               <td><strong>۱. مجلات بین‌المللی <bdi dir="ltr">ISI</bdi> (<bdi dir="ltr">Elsevier / Springer</bdi>)</strong></td>
-              <td><span class="tag tag-positive">بالاترین اعتبار جهانی</span></td>
+              <td><span class="tag tag-positive">بالاترین اعتبار جهانی · ۷٫۵ تا ۸ امتیاز</span></td>
               <td>پایان‌نامه ممتاز، اپلای دکترا، هیئت‌علمی و دعوت به داوری مجله</td>
               <td>انگلیسی، دیجیتال، بدون محدودیت سخت صفحه (معمولاً ۸+ صفحه)</td>
             </tr>
             <tr>
               <td><strong>۲. مجلات علمی وزارت علوم</strong></td>
-              <td><span class="tag tag-secondary">اعتبار رسمی داخلی</span></td>
-              <td>دفاع از پایان‌نامه ارشد و ارتقای نمره پژوهشی در داخل کشور</td>
+              <td><span class="tag tag-secondary">اعتبار رسمی داخلی · ۶ امتیاز</span></td>
+              <td>دفاع از پایان‌نامه، مقاله مروری سمینار و ارتقای نمره پژوهشی؛ جست‌وجوی مجلات در <bdi dir="ltr">journals.msrt.ir</bdi> و تطبیق محور مجله با موضوع</td>
               <td>فارسی (با چکیده انگلیسی)، ساختار استاندارد علمی-پژوهشی</td>
             </tr>
             <tr>
               <td><strong>۳. مجلات دانشگاه آزاد اسلامی</strong></td>
-              <td><span class="tag">معتبر در سطح دانشگاه</span></td>
-              <td>انتشار پژوهش‌های تخصصی داخلی و دریافت امتیاز پژوهشی واحد</td>
+              <td><span class="tag">معتبر در سطح دانشگاه · ۶ امتیاز</span></td>
+              <td>انتشار مقاله مروری یا اصیل در نشریات فنی‌مهندسی دانشگاه آزاد؛ تطبیق با قالب مجله</td>
               <td>فارسی / انگلیسی، انتشار دیجیتال فصلی</td>
             </tr>
             <tr>
               <td><strong>۴. همایش‌ها و کنفرانس‌های داخلی</strong></td>
-              <td><span class="tag tag-error">اعتبار پایین‌تر نسبت به مجله</span></td>
-              <td>کشف سریع محورهای روز و ایده‌یابی از کتابچه چکیده مقالات</td>
+              <td><span class="tag tag-error">اعتبار کمتر · ۱٫۵ امتیاز</span></td>
+              <td>کشف محورهای روز، تجربه ارسال، داوری و ارائه؛ نمایه‌هایی مانند <bdi dir="ltr">CIVILICA</bdi> و <bdi dir="ltr">ISC</bdi></td>
               <td>فارسی و انگلیسی، معمولاً ۸ صفحه دوستونه</td>
             </tr>
           </tbody>
         </table>
+      </div>
+
+      <div class="figure-card">
+          <div class="panel-header">
+            <div>
+              <h3 class="card-title" style="margin-top:0;">نمودار امتیاز پژوهشی ۴ مسیر انتشار</h3>
+              <p style="margin:0; font-size:0.88rem; color:var(--on-surface-variant);">مقایسه امتیاز ارزیابی در مصاحبه‌های علمی و استخدامی</p>
+            </div>
+            <span class="index-num">FIG 01</span>
+          </div>
+          <p class="muted">همایش ۱٫۵، وزارت علوم ۶، دانشگاه آزاد ۶، مجلات بین‌المللی ۷٫۵ تا ۸ امتیاز (بر اساس منابع کلاس).</p>
+          <div class="venue-chart-box">
+            <canvas id="venuesChart" aria-label="نمودار مقایسه امتیاز ۴ مسیر انتشار مقاله"></canvas>
+          </div>
+        </div>
+      <div class="interactive-panel">
+        <h4>راهبرد پیشنهادی اساتید برای عبور از همایش به ژورنال</h4>
+        <p>
+          ابتدا یک مقاله برای همایش معتبر مورد تأیید (مانند دهمین همایش پیشرفت‌های معماری سازمانی) آماده و ارسال کنید تا با یک چرخه واقعی قالب‌بندی، سابمیت، داوری و پذیرش آشنا شوید. بلافاصله پس از این تجربه نخست، تمرکز اصلی خود را به جای همایش‌های ۱٫۵ امتیازی، بر مجلات علمی-پژوهشی وزارتین و دانشگاه آزاد (۶ امتیاز) یا ژورنال‌های <bdi dir="ltr">ISI</bdi> (۷٫۵ تا ۸ امتیاز) بگذارید.
+        </p>
       </div>
 
       <div class="interactive-panel">
@@ -1106,16 +1132,78 @@
       </div>
     </section>
 
-    <!-- Section 04: Parameter Extraction & Research Gap Matrix -->
+    <section class="section-block reveal-section" id="academic-role">
+      <div class="dossier-bar">
+        <span class="tag tag-secondary">بخش ۰۴ | <bdi dir="ltr">Academic Impact</bdi></span>
+        <span class="dossier-meta">جایگاه مقاله در دروس، سمینار، جلسه دفاع پایان‌نامه و مقطع دکتری</span>
+      </div>
+      <h2 class="section-title">از نمره کامل کلاسی و حذف گزارش سمینار تا مجوز دفاع، امتیاز جلسه دفاع و ورود به دکتری</h2>
+      <p class="section-deck">
+        سیاست آموزشی اساتید گروه، پیوند مستقیم میان تولید مقاله علمی و ارزیابی مراحل مختلف تحصیلی است.
+      </p>
+      <p class="muted">برای مراحل اداری سمینار، پروپوزال و دفاع، <a href="Master_Degree_Roadmap.html#sec-thesis">نقشه راه کارشناسی ارشد</a> را ببینید.</p>
+
+      <div class="card-grid">
+        <article class="figure-card">
+          <div class="panel-header">
+            <h3 class="card-title" style="margin:0;">دانشجویان دارای درس</h3>
+            <span class="tag">مقاله مروری</span>
+          </div>
+          <p class="prose">
+            آماده‌سازی و ارسال (<bdi dir="ltr">Submit</bdi>) یک مقاله مرتبط، <strong>نمره کامل فعالیت کلاسی</strong> را برای هر سه درس به همراه دارد. این دانشجویان با تدوین یک مقاله مروری بر پایه مطالعات درسی، اطلاعات پایه پایان‌نامه آینده خود را از همین الان گردآوری می‌کنند.
+          </p>
+        </article>
+
+        <article class="figure-card">
+          <div class="panel-header">
+            <h3 class="card-title" style="margin:0;">دانشجویان درس سمینار</h3>
+            <span class="tag tag-secondary">جایگزین گزارش</span>
+          </div>
+          <p class="prose">
+            دانشجو حداقل <strong>۳ مقاله هم‌راستا</strong> در حوزه معماری سازمانی یا موضوع سمینار را مطالعه کرده و یک <strong>مقاله مروری (<bdi dir="ltr">Review Paper</bdi>)</strong> با صورت‌مسئله شفاف آماده و برای مجلات وزارتین یا دانشگاه آزاد ارسال می‌کند. این ارسال <strong>به‌طور کامل جایگزین گزارش سمینار</strong> است و نیازی به گزارش جداگانه نیست.
+          </p>
+        </article>
+
+        <article class="figure-card">
+          <div class="panel-header">
+            <h3 class="card-title" style="margin:0;">پایان‌نامه و روز دفاع</h3>
+            <span class="tag tag-positive">مجوز و نمره دفاع</span>
+          </div>
+          <p class="prose">
+            آماده‌سازی و سابمیت مقاله، <strong>اجازه قطعی دفاع</strong> را برای دانشجوی پایان‌نامه به همراه دارد. در جلسه دفاع، ارائه مقاله (به‌ویژه مقاله پذیرفته‌شده) در <strong>اسلایدهای پایانی پاورپوینت دفاع</strong> — همانند تجربه آقای معینی — نشانگر صحت پژوهش است، سخت‌گیری و پرسش‌های چالشی داوران را به شدت کاهش می‌دهد و بر نمره نهایی تأثیر چشمگیری دارد.
+          </p>
+        </article>
+
+        <article class="figure-card">
+          <div class="panel-header">
+            <h3 class="card-title" style="margin:0;">مقطع دکتری و استخدام</h3>
+            <span class="tag">الزام رزومه</span>
+          </div>
+          <p class="prose">
+            ادامه تحصیل در مقطع دکتری بدون داشتن مقاله پژوهشی عملاً ممکن نیست و برای استخدام در جایگاه‌های حرفه‌ای نیز نقشی کلیدی دارد (همچون نمونه آقای مظفری که پس از دفاع و فارغ‌التحصیلی، چند مقاله جهت تکمیل رزومه تدوین کرد).
+          </p>
+        </article>
+      </div>
+
+      <div class="interactive-panel">
+        <h4>چرا مقاله مروری (<bdi dir="ltr">Review Paper</bdi>) گاهی از مقاله اصیل هم بیشتر استناد می‌گیرد؟</h4>
+        <p>
+          برخلاف تصور رایج قدیمی که مقاله مروری را کم‌اهمیت می‌دانست، تجربه واقعی در پروفایل <bdi dir="ltr">Google Scholar</bdi> اساتید (از جمله دکتر رضایی) نشان می‌دهد مقالات مروری به دلیل بررسی، نقد و مقایسه ساختارمند مثلاً ۱۰ روش پیشین در یک جدول جامع، <strong>تعداد ارجاعات (<bdi dir="ltr">Citations</bdi>) بسیار بالاتری</strong> نسبت به مقالات اصیل دریافت می‌کنند و اعتبار پژوهشی نویسنده را به‌سرعت بالا می‌برند.
+        </p>
+      </div>
+    </section>
+
+    <!-- Parameter Extraction & Research Gap Matrix -->
     <section id="sec-gap" class="section-block reveal-section">
       <div class="dossier-bar">
         <div class="dossier-left">
-          <span class="index-num">04</span>
+          <span class="index-num">05</span>
           <h2 class="section-title">مهندسی شکاف پژوهشی: از تمثیل خودرو تا جدول پارامترهای معماری سازمانی</h2>
         </div>
         <span class="tag tag-secondary">نوآوری و تلفیق</span>
       </div>
 
+      <p>موضوع را با توجه به علاقه و توانمندی خود در حوزه‌هایی مانند مهندسی نرم‌افزار، معماری سازمانی چابک، اینترنت اشیا یا هوش مصنوعی انتخاب کنید. پیش از تثبیت آن، با استادان، دانشجویان پیشین و متخصصان صنعت مشورت کنید.</p>
       <div class="narrative-split">
         <div class="prose-col">
           <p>
@@ -1193,69 +1281,74 @@
           </div>
         </div>
       </div>
+      <div class="interactive-panel">
+        <h3 class="card-title">بانک اطلاعاتی خبرگان</h3>
+        <p>نام متخصصان داخلی و بین‌المللی، حوزه تخصص، راه‌های ارتباطی و محدودیت‌های دسترسی به آن‌ها را در فایل اکسل گردآوری کنید تا برای ارزیابی و جمع‌آوری داده آماده باشید.</p>
+      </div>
+      <div class="interactive-panel">
+        <h4>محدودیت‌های پژوهش (<bdi dir="ltr">Research Limitations</bdi>) را صادقانه و از ابتدا بسنجید</h4>
+        <p>
+          هر پژوهش در شرایط واقعی اقتصادی، اجتماعی، تحریم‌ها و شرایط بحرانی یا جنگی انجام می‌شود و با محدودیت‌های <strong>زمانی، مالی، مکانی و جغرافیایی، دسترسی به اساتید و خبرگان، تأمین‌پذیری منابع و داده‌ها، سرعت بالای تغییرات فناوری و هماهنگی میان ذینفعان</strong> روبه‌روست. اگرچه در فایل‌های پروپوزال این بخش معمولاً در انتها می‌آید، اما در عمل باید پیش از انتخاب موضوع آن‌ها را در نظر بگیرید و در گزارش پژوهش به‌صورت شفاف و صادقانه بیان کنید تا داوران و اساتید ناظر ارزیابی واقع‌بینانه‌ای داشته باشند.
+        </p>
+      </div>
+
+      <details class="interactive-panel" open>
+        <summary>
+          <span>کتاب‌نامه مرجع روش تحقیق (منابع فارسی و انگلیسی معرفی‌شده برای مقاله، پروپوزال و رساله)</span>
+          <span class="tag">۱۴ کتاب مرجع</span>
+        </summary>
+        <div class="deep-dive-body">
+          <p class="prose" style="margin-bottom: var(--space-md);">
+            هرچند در مباحث تخصصی روز، مقالات علمی بر کتاب‌ها اولویت دارند، اما در <strong>روش تحقیق</strong>، مطالعه یک یا دو کتاب معتبر پایه و مبنای کار است:
+          </p>
+          <div class="narrative-split">
+            <div>
+              <h4 style="margin-top:0; color:var(--secondary);">منابع روش تحقیق فارسی</h4>
+              <ul class="clean-list">
+                <li>روش تحقیق — <strong>دکتر طبیبی</strong></li>
+                <li>روش تحقیق در علوم رفتاری — <strong>علی دلاور</strong></li>
+                <li>روش تحقیق با رویکرد پایان‌نامه‌نویسی — <strong>علی دلاور</strong></li>
+                <li>روش‌های تحقیق در علوم رفتاری — <strong>سرمد، بازرگان و حجازی</strong></li>
+                <li>روش تحقیق در مدیریت — <strong>محمد مقیمی</strong></li>
+                <li>روش تحقیق در علوم انسانی — <strong>حافظ‌نیا</strong></li>
+                <li>روش‌شناسی پژوهش‌های کیفی — <strong>محمدرضا عابدی</strong> و سایر منابع تخصصی پژوهش کیفی</li>
+              </ul>
+            </div>
+            <div>
+              <h4 style="margin-top:0; color:var(--secondary);">منابع روش تحقیق بین‌المللی</h4>
+              <ul class="clean-list" dir="ltr" style="text-align:left; padding-left: var(--space-lg); padding-right:0;">
+                <li><strong>Case Study Research and Applications</strong> — Robert K. Yin</li>
+                <li><strong>Research Design</strong> — John W. Creswell</li>
+                <li><strong>Qualitative Inquiry and Research Design</strong> — John W. Creswell</li>
+                <li><strong>Designing Research</strong> — Creswell &amp; Guetterman</li>
+                <li><strong>Design Science Research Methods and Patterns</strong> — Ken Peffers et al.</li>
+                <li><strong>Research Methods for Business Students</strong> — Saunders et al.</li>
+                <li><strong>Researching Information Systems and Computing</strong> — Briony J. Oates</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </details>
     </section>
 
     <!-- Section 05: 6-Step Paper Structure & Persistent Term Checklist -->
     <section id="sec-roadmap" class="section-block reveal-section">
       <div class="dossier-bar">
         <div class="dossier-left">
-          <span class="index-num">05</span>
-          <h2 class="section-title">ساختار ۶بخشی مقاله و کارگاه پیگیری تکلیف ترم</h2>
+          <span class="index-num">06</span>
+          <h2 class="section-title">کارگاه پیگیری تکلیف ترم</h2>
         </div>
         <span class="tag tag-secondary">چارچوب نگارش و پیاده‌سازی</span>
       </div>
 
       <p>
         اکثر دانشجویانی که در نگارش مقاله موفق نمی‌شوند نه به‌دلیل دشواری موضوع، بلکه به‌دلیل نابلدی مسیر است. پیوستگی
-        روزانه—هر روز خواندن، فکر کردن و رصد مقالات تازه—در کنار رعایت ساختار استاندارد شش‌بخشی، مسیر را از دو سال انتظار
+        روزانه—هر روز خواندن، فکر کردن و رصد مقالات تازه—در کنار رعایت ساختار مناسب مقاله، مسیر را از دو سال انتظار
         به سه ماه کاهش می‌دهد. توجه داشته باشید که پیاده‌سازی نرم‌افزاری شرط ثابت همه مقاله‌ها نیست و کاملاً به موضوع
         انتخابی بستگی دارد.
       </p>
 
-      <div class="structure-steps">
-        <article class="step-card">
-          <div class="step-card-head">
-            <span class="index-num">01</span>
-            <h3 class="card-title">مقدمه و تعاریف</h3>
-          </div>
-          <p class="muted">معرفی دامنه کلی (مثلاً معماری سازمانی)، اهمیت زیربخش انتخابی (ارزیابی) و تعریف مفاهیم پایه.</p>
-        </article>
-        <article class="step-card">
-          <div class="step-card-head">
-            <span class="index-num">02</span>
-            <h3 class="card-title">مرور کارهای قبلی</h3>
-          </div>
-          <p class="muted">معرفی ۴ تا ۵ مقاله کلیدی (مانند رضایی، ایکس و احمدی) و استخراج پارامترهای ارزیابی در یک جدول.</p>
-        </article>
-        <article class="step-card">
-          <div class="step-card-head">
-            <span class="index-num">03</span>
-            <h3 class="card-title">بیان مسئله (شکاف)</h3>
-          </div>
-          <p class="muted">نشان‌دادن ترکیب پارامتری که هیچ‌یک از روش‌های پیشین هم‌زمان پوشش نداده‌اند.</p>
-        </article>
-        <article class="step-card">
-          <div class="step-card-head">
-            <span class="index-num">04</span>
-            <h3 class="card-title">روش پیشنهادی</h3>
-          </div>
-          <p class="muted">تلفیق هوشمندانه سازوکارهای برتر مقالات قبلی همراه با تغییرات اختصاصی برای پوشش همه پارامترها.</p>
-        </article>
-        <article class="step-card">
-          <div class="step-card-head">
-            <span class="index-num">05</span>
-            <h3 class="card-title">ارزیابی (و پیاده‌سازی)</h3>
-          </div>
-          <p class="muted">سنجش روش پیشنهادی؛ پیاده‌سازی کدی تنها در موضوعاتی که ماهیتشان ایجاب کند انجام می‌شود.</p>
-        </article>
-        <article class="step-card">
-          <div class="step-card-head">
-            <span class="index-num">06</span>
-            <h3 class="card-title">نتیجه‌گیری</h3>
-          </div>
-          <p class="muted">جمع‌بندی دستاوردها، مقایسه نهایی با کارهای گذشته و پیشنهاد مسیرهای آینده.</p>
-        </article>
-      </div>
+      <p>پس از تعیین مسئله و روش پیشنهادی، <a href="Article_Writing_and_Submission.html#formatting">مقایسه‌گر ساختار مقاله مروری و اصیل</a> را برای نگارش بخش‌ها و ارزیابی مطالعه کنید.</p>
 
       <!-- Persistent Interactive Checklist -->
       <div class="interactive-panel panel-container">
@@ -1298,7 +1391,7 @@
 
     <footer class="dossier-footer">
       <span>منبع محتوا: فایل‌های صوتی جلسات ۹ و ۱۱ کلاس روش پژوهش و معماری سازمانی (دکتر شهبازی — دانشگاه آزاد اسلامی واحد ساوه)</span>
-      <span class="ltr-pill">EDITORIAL WARM PAPER • BRIEFING EDITION</span>
+      <span>مطالب تکمیلی: راهنمای نگارش مقاله بر پایه منابع گروه پژوهشی و رهنمودهای دکتر رضا رضایی، دکتر علی راضی و مهندس محمدرضا صفایی؛ <a href="Article_Writing_and_Submission.html">راهنمای نگارش و ارسال مقاله</a></span>
     </footer>
   </main>
 
@@ -1360,7 +1453,7 @@
       {
         id: `step_topic`,
         title: `۱. انتخاب زیرشاخه به‌روز و زنده (دوری از موضوعات منسوخ)`,
-        desc: `بررسی محورهای همایش‌ها (مانند هوشمندسازی معماری سازمانی) و رصد مقالات پژوهشگران برتر در گوگل اسکولار.`
+        desc: `بررسی محورهای همایش‌ها و رصد مقالات پژوهشگران برتر؛ انتخاب موضوع با توجه به علاقه و محدودیت‌ها و تشکیل بانک خبرگان.`
       },
       {
         id: `step_profile`,
@@ -1384,8 +1477,8 @@
       },
       {
         id: `step_write6`,
-        title: `۶. نگارش ساختار ۶بخشی مقاله (قالب استاندارد ۸ صفحه دوستونه)`,
-        desc: `تکمیل مقدمه، کارهای قبلی، بیان مسئله، روش پیشنهادی، ارزیابی (و پیاده‌سازی در صورت نیاز) و نتیجه‌گیری.`
+        title: `۶. آماده‌سازی مقاله بر اساس نوع و قالب مقصد`,
+        desc: `تکمیل بخش‌های مقاله با استفاده از راهنمای نگارش و ارسال مقاله.`
       }
     ];
 
@@ -1986,6 +2079,75 @@
       }
     }
 
+    function initVenueChart() {
+      const canvas = document.getElementById(`venuesChart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const styles = getComputedStyle(document.documentElement);
+      const c1 = styles.getPropertyValue(`--data-1`).trim();
+      const c2 = styles.getPropertyValue(`--data-2`).trim();
+      const c3 = styles.getPropertyValue(`--data-3`).trim();
+      const cCtx = styles.getPropertyValue(`--data-context`).trim();
+      const cInk = styles.getPropertyValue(`--on-surface`).trim();
+
+      new Chart(canvas, {
+        type: `bar`,
+        data: {
+          labels: [
+            `همایش معتبر (ISC)`,
+            `مجلات علمی-پژوهشی وزارت علوم`,
+            `مجلات علمی-پژوهشی دانشگاه آزاد`,
+            `مجلات بین‌المللی ISI (حداقل)`,
+            `مجلات بین‌المللی ISI (حداکثر)`
+          ],
+          datasets: [{
+            label: `امتیاز ارزیابی علمی و استخدامی`,
+            data: [1.5, 6, 6, 7.5, 8],
+            backgroundColor: [cCtx, c1, c1, c2, c3],
+            borderRadius: 4,
+            barThickness: 28
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          indexAxis: `y`,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              rtl: true,
+              textDirection: `rtl`,
+              callbacks: {
+                label: function(context) {
+                  return `امتیاز: ` + context.parsed.x + ` از ۸`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              max: 9,
+              title: {
+                display: true,
+                text: `امتیاز علمی در مصاحبه دکتری و استخدام`,
+                color: cInk,
+                font: { family: `Vazirmatn`, size: 12, weight: `600` }
+              },
+              ticks: { color: cInk }
+            },
+            y: {
+              ticks: {
+                color: cInk,
+                font: { family: `Vazirmatn`, size: 12, weight: `600` }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', initVenueChart);
     document.addEventListener('DOMContentLoaded', initApp);
   </script>
 </body>
