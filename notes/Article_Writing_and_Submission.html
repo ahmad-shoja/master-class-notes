@@ -705,6 +705,19 @@
         scroll-behavior: auto !important;
       }
     }
+    .formula-specimen { padding: var(--space-md); background: var(--surface-container); }
+    .formula-line { display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: end; }
+    .formula-math { direction: ltr; text-align: left; font-family: serif; overflow-wrap: anywhere; flex: 1 1 18rem; }
+    .formula-indent { display: block; padding-inline-start: 1rem; }
+    .formula-num { flex-shrink: 0; }
+    .optional-before, .optional-after { border-inline-start: 4px solid var(--primary-container); }
+    .refs-anchor { border-inline-start: 4px solid var(--secondary); }
+    .filter-bar, .protocol-tabs { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-block-end: var(--space-md); }
+    .linter-results { display: grid; gap: var(--space-sm); margin-top: var(--space-md); }
+    .lint-alert { padding: var(--space-sm); border-inline-start: 3px solid var(--warning); background: var(--gold-tint); }
+    .lint-alert.issue, .tag-chip.error { color: var(--error); background: var(--error-tint); }
+    .lint-alert.ok { color: var(--positive); background: var(--positive-tint); border-color: var(--positive); }
+    #conference-resources, #post-review { scroll-margin-block-start: 5rem; }
   </style>
 </head>
 <body>
@@ -715,6 +728,7 @@
       <a href="#ai-guide" class="toc-link">هوش مصنوعی و ۱۲ ابزار</a>
       <a href="#sample-papers" class="toc-link">تحلیل ۵ مقاله نمونه</a>
       <a href="#formatting" class="toc-link">ساختار، صفحه‌آرایی و ارسال</a>
+      <a href="#post-review" class="toc-link">پس از داوری</a>
       <a href="#workbench" class="toc-link">میزکار و چک‌لیست</a>
     </div>
   </nav>
@@ -805,7 +819,7 @@ Department of Computer Engineering, Saveh Branch, Islamic Azad University, Saveh
             </div>
             <div class="step-item">
               <h4>گام دوم: پیگیری ایمیل و داوری</h4>
-              <p>پس از ثبت مقاله، نویسندگان باید ایمیل خود را پیگیری کنند. در صورت بازگشت مقاله برای اصلاحات (<bdi dir="ltr">Revision</bdi>)، علاوه بر فایل اصلاح‌شده مقاله، تهیه و ارسال یک <strong>فایل <bdi dir="ltr">Word</bdi> مستقل برای پاسخ به نظرات داوران</strong> ضروری است.</p>
+              <p>پس از ثبت مقاله، نویسندگان باید ایمیل خود را پیگیری کنند. برای اصلاح مقاله، پاسخ به نظرات داوران و سایر وضعیت‌ها، <a href="#post-review">پروتکل اقدام پس از داوری</a> را دنبال کنید.</p>
             </div>
             <div class="step-item">
               <h4>گام سوم: جایگاه نویسنده سوم (در صورت وجود)</h4>
@@ -1091,14 +1105,14 @@ Department of Computer Engineering, Saveh Branch, Islamic Azad University, Saveh
         <div class="figure-card">
           <h3 class="subhead" style="margin-top:0;">مهندسی صفحه‌آرایی، فونت‌ها، سبک‌های <bdi dir="ltr">Word</bdi> و سقف صفحات</h3>
           <ul class="clean-list">
-            <li><strong>قطع کاغذ و ستون‌بندی:</strong> کاغذ <bdi dir="ltr">A4</bdi> با حاشیه‌های ثابت الگوی رسمی؛ بخش عنوان، نویسندگان و چکیده یک‌ستونه و متن بدنه اصلی <strong>دوستونه</strong> (تغییر هدر، فوتر و حاشیه‌ها مجاز نیست).</li>
+            <li><strong>قطع کاغذ و ستون‌بندی:</strong> کاغذ <bdi dir="ltr">A4</bdi> با حاشیه‌های ثابت الگوی رسمی؛ بخش عنوان، نویسندگان و چکیده یک‌ستونه و متن بدنه اصلی <strong>دوستونه</strong> (تغییر هدر، فوتر و حاشیه‌ها مجاز نیست). عرض هر ستون ۸٫۲ سانتی‌متر، حاشیه بالای صفحه اول ۵ سانتی‌متر و صفحات بعد ۲٫۵ سانتی‌متر است. شماره صفحات و پاصفحه را دستی درج نکنید.</li>
             <li><strong>فونت‌های استاندارد:</strong> قلم‌های فارسی استاندارد الگو (<bdi dir="ltr">B Mitra</bdi> برای متن بدنه و قلم‌های مشخص‌شده الگو) و قلم <bdi dir="ltr">Times New Roman</bdi> برای واژگان و بخش‌های انگلیسی.</li>
             <li><strong>سبک‌های (<bdi dir="ltr">Styles</bdi>) ازپیش‌تعریف‌شده در <bdi dir="ltr">Word</bdi>:</strong>
               <div style="display:flex; flex-wrap:wrap; gap:var(--space-xs); margin-top:var(--space-xs);">
                 <span class="tag-chip"><bdi dir="ltr">Title</bdi> (عنوان)</span>
                 <span class="tag-chip"><bdi dir="ltr">Author</bdi> (نویسندگان)</span>
                 <span class="tag-chip"><bdi dir="ltr">Heading 0</bdi> (عنوان چکیده)</span>
-                <span class="tag-chip"><bdi dir="ltr">Abstract / Abstract2</bdi></span>
+                <span class="tag-chip"><bdi dir="ltr">Abstract / Abstract2</bdi> (بند اول و دوم چکیده)</span>
                 <span class="tag-chip teal"><bdi dir="ltr">Heading 1</bdi> (بخش‌های اصلی و نتیجه‌گیری)</span>
                 <span class="tag-chip teal"><bdi dir="ltr">Figure Caption</bdi> (عنوان شکل/جدول)</span>
                 <span class="tag-chip teal"><bdi dir="ltr">Figure Text</bdi> (متن داخل شکل/جدول)</span>
@@ -1111,7 +1125,7 @@ Department of Computer Engineering, Saveh Branch, Islamic Azad University, Saveh
               تعداد صفحات استاندارد همایش <strong>۶ صفحه</strong> است؛ در صورت نیاز حداکثر <strong>۲ صفحه مازاد</strong> (تا ۸ صفحه) با پرداخت هزینه <strong>۳,۵۰۰,۰۰۰ ریال</strong> قابل پذیرش است؛ همچنین بر اساس توصیه استاد در ویس راهنما، مقاله همایشی <strong>نباید از ۱۰ صفحه بیشتر شود</strong>.
             </li>
             <li><strong>ضابطه شکل‌ها و جدول‌ها:</strong>
-              عنوان شکل در <strong>زیر شکل</strong> و عنوان جدول در <strong>بالای جدول</strong> (هر دو با سبک <bdi dir="ltr">Figure Caption</bdi>) و شماره‌گذاری مجزا از ۱ داخل پرانتز مثلاً «شکل (۱)» و «جدول (۱)» قرار می‌گیرد. به کار بردن عباراتی مانند «شکل زیر» یا «جدول فوق» ممنوع است و همه اشکال و جداول باید با شماره در متن ارجاع داده شوند. در صورت اقتباس از منبع دیگر، ذکر شماره مرجع در عنوان الزامی است.
+              عنوان شکل در <strong>زیر شکل</strong> و عنوان جدول در <strong>بالای جدول</strong> (هر دو با سبک <bdi dir="ltr">Figure Caption</bdi>) و شماره‌گذاری مجزا از ۱ داخل پرانتز مثلاً «شکل (۱)» و «جدول (۱)» قرار می‌گیرد. به کار بردن عباراتی مانند «شکل زیر» یا «جدول فوق» ممنوع است و همه اشکال و جداول باید با شماره در متن ارجاع داده شوند. در صورت اقتباس از منبع دیگر، ذکر شماره مرجع در عنوان الزامی است (مثلاً «شکل (۲): چارچوب هم‌افزایی سازمانی [۵]»). در Word گزینه <bdi dir="ltr">In line with text</bdi> را برای تصاویر انتخاب کنید؛ برای شکل یا جدول عریض، بخش‌بندی تک‌ستونه یا تمام‌عرض را بدون برهم‌زدن ستون‌های قبل و بعد به کار ببرید.
             </li>
           </ul>
         </div>
@@ -1182,6 +1196,87 @@ Department of Computer Engineering, Saveh Branch, Islamic Azad University, Saveh
         </div>
       </div>
 
+      <!-- 2.2 Equations & Algorithms -->
+      <div class="figure-card" style="margin-bottom: var(--space-lg);">
+        <div class="figure-card-header" style="margin-bottom: var(--space-sm);">
+          <h3 style="margin: 0; font-size: var(--subhead-size);">قواعد کامل فرمول‌های ریاضی و الگوریتم‌ها</h3>
+          <span class="tag-chip teal">Equation Editor &amp; Indentation</span>
+        </div>
+        <p style="margin: 0 0 var(--space-sm) 0;">
+          فرمول‌ها با فونت <bdi dir="ltr">B Mitra 11</bdi> (و معادل لاتین یک واحد کوچک‌تر در <bdi dir="ltr">Times New Roman</bdi>) و با ابزار <strong>Equation Editor</strong> نوشته می‌شوند. هر فرمول یا الگوریتم <strong>حتماً باید بعد از ارجاع آن در متن</strong> ظاهر شود. برای ارجاع به متغیرهای ساده درون متن، به جای Equation Editor از بالانویسی، زیرنویسی و نمادهای یونانی استفاده کنید تا فاصله بین خطوط (Single با Before/After صفر) برهم نریزد.
+        </p>
+
+        <div class="formula-specimen">
+          <div style="font-size: var(--label-size); font-weight: 700; color: var(--secondary); margin-bottom: var(--space-xs);">
+            نمونه استاندارد چندخطی با تورفتگی (Indentation) و شماره راست‌چین/تراز‌شده:
+          </div>
+          <p style="margin: 0 0 var(--space-xs) 0; font-size: 0.92rem;">
+            در متن ابتدا به رابطه ارجاع داده می‌شود: «... میزان برهم‌کنش مؤلفه‌ها از رابطه (۲) محاسبه می‌گردد:»
+          </p>
+          <div class="formula-line">
+            <div class="formula-math">
+              I(r<sub>2</sub>) = &gamma;<sub>1</sub>&lambda; &int;<sub>0</sub><sup>2&pi;</sup> F(r, &phi;) dr d&phi; = [&sigma;r<sub>2</sub> / (2&mu;<sub>0</sub>)]
+              <span class="formula-indent">&middot; &int;<sub>0</sub><sup>&infin;</sup> exp(&minus;&lambda; |z<sub>j</sub> &minus; z<sub>i</sub>|) &lambda;<sup>&minus;1</sup> J<sub>1</sub>(&lambda;r<sub>2</sub>) J<sub>0</sub>(&lambda;r<sub>i</sub>) d&lambda;</span>
+            </div>
+            <div class="formula-num">(۲)</div>
+          </div>
+          <ul style="margin: var(--space-sm) 0 0; padding-right: 1.2rem; font-size: 0.9rem; color: var(--on-surface-variant);">
+            <li><strong>تورفتگی سطر دوم به بعد:</strong> اگر رابطه در یک سطر جا نشود، سطرهای دوم و بعدی با <strong>تورفتگی</strong> شروع می‌شوند و شماره فرمول در انتهای رابطه (یا در یک سطر مستقل زیر آن) با تراز راست قرار می‌گیرد.</li>
+            <li><strong>تعریف متغیرها:</strong> بلافاصله پس از فرمول («که در آن <bdi dir="ltr">&lambda;</bdi> ... و <bdi dir="ltr">&mu;<sub>0</sub></bdi> ... است») متغیرها تعریف می‌شوند؛ اگر تعداد پارامترها زیاد است، به‌صورت فهرست زیر رابطه یا در فهرست علائم بخش پیوست‌ها آورده شود.</li>
+            <li><strong>الگوریتم‌ها:</strong> الگوریتم‌ها نیز دقیقاً همانند عبارات ریاضی شماره‌گذاری شده و پیش از نمایش، در متن به شماره آن‌ها ارجاع داده می‌شود.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 2.3 Exact Order of End Sections -->
+      <div class="figure-card" style="margin-bottom: var(--space-lg);">
+        <div class="figure-card-header" style="margin-bottom: var(--space-sm);">
+          <h3 style="margin: 0; font-size: var(--subhead-size);">ترتیب دقیق بخش‌های اصلی و اختیاری انتهای مقاله در Word</h3>
+          <span class="tag-chip">ترتیب اجباری بخش‌ها و سبک‌ها</span>
+        </div>
+        <p style="margin: 0 0 var(--space-md) 0; font-size: 0.94rem; color: var(--on-surface-variant);">
+          نکته کلیدی و پرتکرار در رد فرمت مقالات، جابه‌جایی جایگاه «سپاسگزاری»، «پیوست‌ها» و «زیرنویس‌ها» نسبت به بخش «مراجع» است:
+        </p>
+        <div class="step-list">
+          <div class="step-item">
+            <div class="index-num">۰۱</div>
+            <strong>چکیده و کلمات کلیدی</strong>
+            <div style="font-size: 0.85rem; color: var(--on-surface-variant);">بدون شماره؛ بند اول و دوم با سبک‌های مجزا</div>
+            <span class="tag-chip">Heading 0 + Abstract / Abstract2</span>
+          </div>
+          <div class="step-item">
+            <div class="index-num">۰۲ تا N</div>
+            <strong>مقدمه تا نتیجه‌گیری</strong>
+            <div style="font-size: 0.85rem; color: var(--on-surface-variant);">شماره‌گذاری از ۱ (مقدمه) تا آخرین شماره (نتیجه‌گیری)</div>
+            <span class="tag-chip">Heading 1 / 2 / 3</span>
+          </div>
+          <div class="step-item optional-before">
+            <div class="index-num">اختیاری ۱ — قبل از مراجع</div>
+            <strong>سپاسگزاری</strong>
+            <div style="font-size: 0.85rem; color: var(--on-surface-variant);">کوتاه و در یک بند، بدون شماره، حتماً پیش از مراجع</div>
+            <span class="tag-chip">Heading 0</span>
+          </div>
+          <div class="step-item optional-before">
+            <div class="index-num">اختیاری ۲ — قبل از مراجع</div>
+            <strong>پیوست‌ها (ضمایم)</strong>
+            <div style="font-size: 0.85rem; color: var(--on-surface-variant);">اثبات فرمول‌ها، داده‌های مطالعه موردی و جداول مقایسه</div>
+            <span class="tag-chip">Heading 0</span>
+          </div>
+          <div class="step-item refs-anchor">
+            <div class="index-num">مرجع اصلی انتها</div>
+            <strong>مراجع</strong>
+            <div style="font-size: 0.85rem; color: var(--on-surface-variant);">ابتدا فارسی (<bdi dir="ltr">REF</bdi>، عنوان پررنگ) سپس انگلیسی (<bdi dir="ltr">EN_REF</bdi>، عنوان Italic) به ترتیب الفبا</div>
+            <span class="tag-chip">Heading 0 + REF / EN_REF</span>
+          </div>
+          <div class="step-item optional-after">
+            <div class="index-num">اختیاری ۳ — پس از مراجع</div>
+            <strong>زیرنویس‌ها (پانویس‌ها)</strong>
+            <div style="font-size: 0.85rem; color: var(--on-surface-variant);">تنها بخشی که بعد از بخش مراجع قرار می‌گیرد (بدون شماره)</div>
+            <span class="tag-chip">Heading 0 (پانویس)</span>
+          </div>
+        </div>
+      </div>
+
       <!-- Writing Rules, Punctuation, Hamzeh -->
       <div class="figure-card" style="margin-bottom: var(--space-lg);">
         <h3 class="subhead" style="margin-top:0;">قواعد نگارش فارسی، سجاوندی، املای همزه و مراجع</h3>
@@ -1189,7 +1284,7 @@ Department of Computer Engineering, Saveh Branch, Islamic Azad University, Saveh
           <div>
             <h4 style="color:var(--secondary); margin-top:0;">شیوایی، ساده‌نویسی و معادل فارسی</h4>
             <ul class="clean-list">
-              <li>جملات را کوتاه، رسا و گویا بنویسید؛ از جملات تودرتو با ساختار انگلیسی پرهیز کنید و در صورت طولانی شدن، جمله را بشکنید.</li>
+              <li>جملات را کوتاه، رسا و گویا بنویسید؛ از جملات تودرتو با ساختار انگلیسی (مانند نمونه iTunes/DRM/AAC در سند فرمت) پرهیز کنید و در صورت طولانی شدن، جمله را بشکنید.</li>
               <li>به جای افعال سنگین و اداری مثل «می‌باشد»، «گردید» و «بوده باشد» از افعال ساده و روان «است» و «شد» استفاده کنید.</li>
               <li>واژگان فنی را تا حد امکان به معادل فارسی بنویسید («پردازش» به جای «پروسس»، «ریزپردازنده» به جای «میکروپروسسور»، «مایکروسافت» به جای <bdi dir="ltr">Microsoft</bdi>) و در نخستین کاربرد معادل فارسی ناآشنا، معادل انگلیسی را در <strong>آخرنویس/پانویس</strong> بیاورید. اگر ناچار به درج کلمه انگلیسی در متن شدید، پیش و پس از آن فاصله کافی بگذارید.</li>
             </ul>
@@ -1205,8 +1300,8 @@ Department of Computer Engineering, Saveh Branch, Islamic Azad University, Saveh
           <div>
             <h4 style="color:var(--secondary); margin-top:0;">املای همزه، کسره اضافه و مراجع</h4>
             <ul class="clean-list">
-              <li>املای صحیح کلمات حاوی همزه را رعایت کنید: <strong>«مسأله»</strong>، <strong>«منشأ»</strong>، <strong>«رئیس»</strong>.</li>
-              <li>همزه در انتهای کلمات مختوم به الف نوشته نمی‌شود («اجرا شده») و در صورت اضافه شدن به کلمه بعدی از «ی» استفاده می‌شود («اجرای برنامه»).</li>
+              <li>املای صحیح کلمات حاوی همزه را رعایت کنید: <strong>«مسأله»</strong>، <strong>«منشأ»</strong>، <strong>«رئیس»</strong> (طبق الگوی همایش به جای مسئله/مساله، منشاء و رییس).</li>
+              <li>همزه در انتهای کلمات مختوم به الف نوشته نمی‌شود («اجرا شده»، نه «اجراء شده») و در صورت اضافه شدن به کلمه بعدی از «ی» استفاده می‌شود («اجرای برنامه»).</li>
               <li>مراجع باید به‌روز باشند و در انتهای مقاله بر اساس استاندارد فهرست شوند (ترتیب الفبایی نام خانوادگی نویسندگان در مراجع فارسی و انگلیسی مطابق الگوی همایش، و هم‌خوانی کامل ارجاعات داخل متن با فهرست مراجع).</li>
             </ul>
           </div>
@@ -1218,7 +1313,7 @@ Department of Computer Engineering, Saveh Branch, Islamic Azad University, Saveh
         <div class="figure-card-header">
           <div>
             <h3 class="subhead" style="margin:0;">فرآیند گام‌به‌گام ثبت‌نام و ارسال سه‌فایلی در سامانه دهمین همایش پیشرفت‌های معماری سازمانی (<bdi dir="ltr">ICAEA2026</bdi>)</h3>
-            <p style="margin: var(--space-xs) 0 0 0; font-size:0.88rem; color:var(--on-surface-variant);">نمایه‌سازی رسمی در پایگاه‌های علمی و استنادی <bdi dir="ltr">CIVILICA</bdi> و <bdi dir="ltr">ISC</bdi>؛ مهلت ارسال تا روز هجدهم</p>
+            <p style="margin: var(--space-xs) 0 0 0; font-size:0.88rem; color:var(--on-surface-variant);">تقویم اعلام‌شده در منابع همایش سال ۱۴۰۵ (تاریخ‌های گذشته)؛ نمایه‌های <bdi dir="ltr">ISC، Civilica، IEEE Iran Section</bdi></p>
           </div>
           <span class="index-num">۳ فایل الزامی</span>
         </div>
@@ -1227,7 +1322,7 @@ Department of Computer Engineering, Saveh Branch, Islamic Azad University, Saveh
           <div class="step-item">
             <span class="index-num" style="align-self:flex-start;">گام ۰۱</span>
             <h4>ثبت‌نام و دریافت الگو</h4>
-            <p>ورود به سایت همایش <bdi dir="ltr">ICAEA2026</bdi>، ایجاد پروفایل، بررسی محورهای کنفرانس و دانلود قالب رسمی فارسی یا انگلیسی (همچنین بررسی نمونه همایش‌های مشابه مانند <bdi dir="ltr">cita2027.scu.ac.ir</bdi>).</p>
+            <p>ورود به <a href="https://icaea.sbu.ac.ir/2026/fa">سایت همایش <bdi dir="ltr">ICAEA2026</bdi></a>، ایجاد پروفایل، بررسی محورهای کنفرانس و دانلود قالب رسمی فارسی یا انگلیسی.</p>
           </div>
           <div class="step-item">
             <span class="index-num" style="align-self:flex-start;">گام ۰۲</span>
@@ -1242,16 +1337,68 @@ Department of Computer Engineering, Saveh Branch, Islamic Azad University, Saveh
           <div class="step-item">
             <span class="index-num" style="align-self:flex-start;">گام ۰۴</span>
             <h4>دریافت کد، داوری و نمایه</h4>
-            <p>دریافت کد پیگیری و ارجاع به هیئت داوران؛ در صورت نیاز به اصلاحات، ارسال فایل <bdi dir="ltr">Word</bdi> پاسخ به داوران. پس از پذیرش: نمایه‌سازی در <bdi dir="ltr">CIVILICA</bdi> و <bdi dir="ltr">ISC</bdi>.</p>
+            <p>دریافت کد پیگیری و ارجاع به هیئت داوران تخصصی. برای مراحل بعدی، <a href="#post-review">پروتکل اقدام پس از داوری</a> را ببینید.</p>
           </div>
         </div>
       </div>
+      <div class="figure-card" id="conference-resources" style="margin-top:var(--space-lg);">
+        <h3 class="subhead">تقویم اعلام‌شده همایش ICAEA2026</h3>
+      <div class="step-list" aria-label="خط زمانی دقیق دهمین همایش معماری سازمانی">
+        <div class="step-item">
+          <div class="index-num">تا ۱۷ مهر ۱۴۰۵ (تمدیدشده)</div>
+          <div class="subhead">مهلت ارسال مقاله و تعهدنامه</div>
+          <p class="prose">تمدید مهلت طبق تقویم اعلام‌شده در منابع گروه.</p>
+        </div>
+        <div class="step-item">
+          <div class="index-num">۱۵ تا ۲۵ آبان ۱۴۰۵</div>
+          <div class="subhead">اعلام نتایج داوری</div>
+          <p class="prose">داوری موضوعی همسو با محورهای همایش؛ رصد ایمیل نویسنده اول و مسئول و اجرای پروتکل اصلاح یا جایگزینی.</p>
+        </div>
+        <div class="step-item">
+          <div class="index-num">۳ و ۴ آذر ۱۴۰۵</div>
+          <div class="subhead">برگزاری همایش در شهید بهشتی</div>
+          <p class="prose">ارائه شفاهی یا پوستری مقالات پذیرفته‌شده در دانشگاه شهید بهشتی و اخذ گواهی برای درج در پاورپوینت دفاع.</p>
+        </div>
+        <div class="step-item">
+          <div class="index-num">پس از همایش</div>
+          <div class="subhead">نمایه‌سازی رسمی مقالات</div>
+          <p class="prose">ثبت مقالات پذیرفته‌شده و ارائه‌شده در نمایه‌های اعلام‌شده.</p>
+        </div>
+      </div>
+
+        <h3 class="subhead">نشانی همایش‌های جایگزین معرفی‌شده</h3>
+        <p class="prose">تاریخ‌ها و نشانی‌ها از منابع کلاس نقل شده‌اند؛ پیش از ارسال مجدد، مهلت و محور هر همایش را بررسی کنید. برای <a href="How_to_research.html#sec-venues">نشریات</a> و <a href="How_to_research.html#sec-scholar">کانال‌های پژوهشی</a> راهنمای روش پژوهش را ببینید.</p>
+        <div class="table-wrap"><table class="editorial-table"><thead><tr><th>همایش یا مرجع</th><th>نشانی</th><th>کاربرد</th></tr></thead><tbody><tr><td>پایگاه همایش‌های علمی استنادی علوم (ISC)</td><td><a dir="ltr" href="https://conf.isc.ac/fa/">conf.isc.ac/fa/</a></td><td>جستجو و انتخاب همایش‌های معتبر دارای نمایه ISC برای شروع یا ارسال مجدد در صورت عدم پذیرش مقاله در همایش نخست.</td></tr>
+<tr><td>همایش جایگزین CITA 2027 (دانشگاه شهید چمران اهواز)</td><td><a dir="ltr" href="https://cita2027.scu.ac.ir/fa/page.php?rid=14">cita2027.scu.ac.ir/fa/page.php?rid=14</a></td><td>گزینه جایگزین معرفی‌شده برای ارسال مجدد مقالاتی که در همایش اول مورد پذیرش قرار نگرفته‌اند.</td></tr>
+<tr><td>همایش جایگزین پژوهشگاه دانش‌های بنیادی (IPM — ۱۴۰۵)</td><td><a dir="ltr" href="https://cs.ipm.ac.ir/nic/1405">cs.ipm.ac.ir/nic/1405</a></td><td>همایش تخصصی حوزه علوم کامپیوتر و فناوری اطلاعات معرفی‌شده به‌عنوان مسیر جایگزین.</td></tr>
+<tr><td>همایش جایگزین داده‌کاوی دانشگاه آزاد خمینی‌شهر (DM2026)</td><td><a dir="ltr" href="https://conf.khsh.iau.ir/dm2026">conf.khsh.iau.ir/dm2026</a></td><td>گزینه جایگزین برای مقالات حوزه داده‌کاوی، سیستم‌های هوشمند و مهندسی نرم‌افزار.</td></tr>
+<tr><td>همایش جایگزین مهندسی نرم‌افزار و هوش مصنوعی شیراز (AISoft26)</td><td><a dir="ltr" href="https://aisoft26.shirazu.ac.ir">aisoft26.shirazu.ac.ir</a></td><td>همایش دانشگاه شیراز به‌عنوان چهارمین مسیر جایگزین معرفی‌شده برای مقالات ردشده.</td></tr>
+</tbody></table></div>
+      </div>
+    </section>
+
+    <section class="dossier-section reveal-section" id="post-review">
+      <div class="dossier-bar">
+        <span class="dossier-pill">بخش ۰۵ | <bdi dir="ltr">Post-Review</bdi></span>
+        <span class="dossier-meta">پاسخ به داوران، پذیرش و ارسال مجدد</span>
+      </div>
+      <h2 class="section-title">پروتکل اقدام پس از داوری</h2>
+        <p>وضعیت داوری را انتخاب کنید تا اقدامات لازم نمایش داده شود. <a href="How_to_research.html#defense-slide">الگوی اسلاید ارائه مقاله در دفاع</a> را نیز ببینید.</p>
+      <div class="protocol-tabs" role="tablist" aria-label="وضعیت‌های نتیجه داوری">
+        <button type="button" class="btn btn-filter is-active" role="tab" aria-selected="true" data-status="revision" onclick="selectReviewStatus('revision', this)">اصلاح و ارسال مجدد</button>
+        <button type="button" class="btn btn-filter" role="tab" aria-selected="false" data-status="poster" onclick="selectReviewStatus('poster', this)">پذیرش پوستری</button>
+        <button type="button" class="btn btn-filter" role="tab" aria-selected="false" data-status="delay" onclick="selectReviewStatus('delay', this)">پیگیری تأخیر داوری</button>
+        <button type="button" class="btn btn-filter" role="tab" aria-selected="false" data-status="reject" onclick="selectReviewStatus('reject', this)">عدم پذیرش و همایش جایگزین</button>
+        <button type="button" class="btn btn-filter" role="tab" aria-selected="false" data-status="accept" onclick="selectReviewStatus('accept', this)">پذیرش نهایی (ارائه شفاهی)</button>
+      </div>
+
+      <div id="protocol-detail-panel" class="figure-card" aria-live="polite"></div>
     </section>
 
     <!-- Section 8: Interactive Workbench (Abstract/Keywords/Page Fee Checker + Persistent Checklist) -->
     <section class="dossier-section reveal-section" id="workbench">
       <div class="dossier-bar">
-        <span class="dossier-pill">بخش ۰۵ | <bdi dir="ltr">Interactive Workbench</bdi></span>
+        <span class="dossier-pill">بخش ۰۶ | <bdi dir="ltr">Interactive Workbench</bdi></span>
         <span class="dossier-meta">ابزار بررسی ضوابط چکیده، کلمات کلیدی، هزینه صفحات و چک‌لیست ارسال مقاله</span>
       </div>
       <h2 class="section-title">میزکار کنترل نهایی پیش از تحویل مقاله به استاد و بارگذاری در سامانه</h2>
@@ -1297,7 +1444,7 @@ Department of Computer Engineering, Saveh Branch, Islamic Azad University, Saveh
           <div class="figure-card-header">
             <div>
               <h3 class="subhead" style="margin:0;">چک‌لیست تعاملی آماده‌سازی و ارسال مقاله</h3>
-              <p id="checklistSummary" style="margin: var(--space-xs) 0 0 0; font-size:0.88rem; color:var(--on-surface-variant);">۰ از ۹ مورد تکمیل شده</p>
+              <p id="checklistSummary" style="margin: var(--space-xs) 0 0 0; font-size:0.88rem; color:var(--on-surface-variant);">۰ از ۱۶ مورد تکمیل شده</p>
             </div>
             <button type="button" class="btn btn-secondary" id="resetChecklistBtn" onclick="resetChecklist(this)">بازنشانی چک‌لیست</button>
           </div>
@@ -1309,11 +1456,36 @@ Department of Computer Engineering, Saveh Branch, Islamic Azad University, Saveh
           <div id="checklistContainer" style="display:flex; flex-direction:column; gap:var(--space-sm); margin-top:var(--space-md);"></div>
         </div>
       </div>
+      <div style="margin-top:var(--space-lg);">
+        <div class="figure-card">
+          <div class="figure-card-header" style="margin-bottom: var(--space-sm);">
+            <h3 style="margin: 0; font-size: var(--subhead-size);">آزمونگر املای همزه، ارجاع شکل و سقف چکیده</h3>
+            <span class="tag-chip teal" id="word-count-badge">۰ کلمه</span>
+          </div>
+
+          <div class="filter-bar" style="margin-bottom: var(--space-sm);">
+            <button type="button" class="btn btn-secondary" onclick="loadLinterSample('orthography')">نمونه خطای همزه و فاصله</button>
+            <button type="button" class="btn btn-secondary" onclick="loadLinterSample('caption')">نمونه ارجاع «شکل زیر» و اقتباس</button>
+            <button type="button" class="btn btn-secondary" onclick="loadLinterSample('clean')">نمونه استاندارد</button>
+          </div>
+
+          <label for="linter-input" class="field-label">متن چکیده، پاراگراف مقاله یا عنوان شکل/جدول را وارد کنید:</label>
+          <textarea id="linter-input" class="textarea-input" oninput="runPersianLinter()" placeholder="متن پاراگراف یا عنوان شکل/جدول خود را اینجا جای‌گذاری کنید..."></textarea>
+
+          <div class="filter-bar" style="margin-top: var(--space-sm); margin-bottom: 0;">
+            <button type="button" class="btn btn-primary" onclick="runPersianLinter()">ممیزی متن</button>
+            <button type="button" class="btn btn-secondary" onclick="applyAutoFix()">اعمال اصلاحات خودکار املایی</button>
+          </div>
+
+          <div id="linter-output" class="linter-results" aria-live="polite"></div>
+        </div>
+
+      </div>
     </section>
 
     <footer class="page-footer">
       <p style="margin:0;">
-        تدوین‌شده بر پایه مجموع ۵۲ منبع آموزشی، ویس‌های راهنمای اساتید (دکتر رضا رضایی، دکتر علی راضی و مهندس محمدرضا صفایی)، راهنمای رسمی قالب فارسی دهمین همایش پیشرفت‌های معماری سازمانی (<bdi dir="ltr">ICAEA2026</bdi>) و پنج مقاله نمونه فارسی و انگلیسی گروه پژوهشی.
+        تدوین‌شده بر پایه مجموع ۵۲ منبع آموزشی، ویس‌های راهنمای اساتید (دکتر رضا رضایی، دکتر علی راضی و مهندس محمدرضا صفایی)، راهنمای رسمی قالب فارسی دهمین همایش پیشرفت‌های معماری سازمانی (<bdi dir="ltr">ICAEA2026</bdi>) و پنج مقاله نمونه فارسی و انگلیسی گروه پژوهشی. جزئیات فنی، تقویم و پروتکل داوری از متمم جامع راهنمای مقاله افزوده شده‌اند.
       </p>
     </footer>
   </main>
@@ -1425,10 +1597,17 @@ Department of Computer Engineering, Saveh Branch, Islamic Azad University, Saveh
       { id: `c3`, text: `ترتیب قطعی نویسندگان: دانشجو نویسنده اول، استاد راهنما نویسنده دوم و مسئول با علامت ستاره (*)` },
       { id: `c4`, text: `تنظیم دقیق Affiliation بدون عناوین دکتر/مهندس و رعایت کامل سبک‌های قالب Word` },
       { id: `c5`, text: `رعایت قاعده مقدمه «از انتها به ابتدا» و تشکیل جدول تطبیقی (کارهای قبلی در سطر، پارامترها در ستون)` },
-      { id: `c6`, text: `کنترل چکیده (حداکثر ۲۰۰ کلمه، بدون شکل/جدول/فرمول/مرجع) و ۵ تا ۱۰ کلمه کلیدی مرتب‌شده` },
+      { id: `c6`, text: `کنترل چکیده (حداکثر ۲۰۰ کلمه، بدون شکل/جدول/فرمول/مرجع، بند اول Abstract و بند دوم Abstract2) و ۵ تا ۱۰ کلمه کلیدی مرتب‌شده` },
       { id: `c7`, text: `بررسی سقف صفحات (۶ صفحه استاندارد؛ حداکثر ۸ صفحه با مازاد یا تا ۱۰ صفحه) و قرارگیری درست عناوین شکل/جدول` },
       { id: `c8`, text: `بازبینی نگارش فارسی: سجاوندی چسبیده به کلمه قبل، افعال ساده، املای همزه (مسأله، منشأ، رئیس) و مراجع الفبایی` },
       { id: `c9`, text: `ارسال فایل نهایی به استاد راهنما و دریافت تأیید کتبی پیش از بارگذاری در سامانه` },
+      { id: `chk_no_pagenum`, text: `حذف کامل شماره‌گذاری دستی صفحات و پاصفحه؛ حفظ هدر صفحه اول مطابق الگو` },
+      { id: `chk_inline_img`, text: `تنظیم Layout / Wrap Text تمامی شکل‌ها روی گزینه In line with text` },
+      { id: `chk_wide_tbl`, text: `رعایت چیدمان یک‌ستونه (۸.۲ سانتی‌متر) یا بخش‌بندی استاندارد برای شکل/جدول عریض` },
+      { id: `chk_no_below`, text: `حذف عبارات «شکل زیر» / «جدول بالا» و جایگزینی با ارجاع عددی دقیق مثل شکل (۱)` },
+      { id: `chk_ref_caption`, text: `ذکر شماره مرجع داخل عنوان شکل‌ها و جدول‌های اقتباسی (مانند [۴])` },
+      { id: `chk_formula`, text: `نگارش فرمول با Equation Editor، ارجاع پیش از نمایش، تعریف متغیرها و تورفتگی چندخطی` },
+      { id: `chk_end_order`, text: `قرارگیری سپاسگزاری و پیوست‌ها (Heading 0) قبل از مراجع، و زیرنویس‌ها پس از مراجع` },
       { id: `c10`, text: `تکمیل تعهدنامه شفافیت هوش مصنوعی و آپلود هر ۳ فایل (Word مقاله، PDF مقاله، Word تعهدنامه)` }
     ];
 
@@ -1757,7 +1936,209 @@ Department of Computer Engineering, Saveh Branch, Islamic Azad University, Saveh
       }
     }
 
+    const REVIEW_PROTOCOLS = {
+      revision: {
+        title: `پروتکل وضعیت «اصلاح و ارسال مجدد» (Minor / Major Revision)`,
+        tag: `اقدام فوری در بازه اعلام نتایج`,
+        tagClass: `tag-chip`,
+        summary: `بازگشت مقاله برای اصلاحات به معنای تأیید کلی موضوع و فرصت قطعی برای پذیرش نهایی است؛ کیفیت پاسخ به داوران سرنوشت مقاله را تعیین می‌کند.`,
+        steps: [
+          `تمامی نظرات فنی، ساختاری و نگارشی هر داور را به دقت دسته‌بندی و بدون حذف یا نادیده‌گرفتن هیچ نکته‌ای در متن مقاله اعمال کنید.`,
+          `<strong>تهیه فایل Word جداگانه برای پاسخ به نظرات داوران (Response to Reviewers):</strong> در این فایل، متن نظر هر داور را عیناً نقل کنید و در زیر آن توضیح دهید دقیقاً چه اصلاحی در کدام بخش/شماره صفحه انجام شده یا در صورت اختلاف نظر علمی، استدلال مستند ارائه دهید.`,
+          `مطمئن شوید اصلاحات جدید نظم دو ستونه، فونت B Mitra، حاشیه‌ها، شماره شکل‌ها و قواعد ارجاع را برهم نزده باشد.`,
+          `نسخه اصلاح‌شده مقاله (Word و PDF) را به همراه فایل جداگانه پاسخ به داوران برای تأیید استاد (نویسنده مسئول) ارسال و سپس در سامانه بارگذاری کنید.`
+        ]
+      },
+      poster: {
+        title: `پروتکل وضعیت «پذیرش پوستری» (Poster Acceptance)`,
+        tag: `پذیرفته و دارای گواهی معتبر`,
+        tagClass: `tag-chip positive`,
+        summary: `پذیرش پوستری به معنای پذیرش علمی کامل مقاله است و از نظر امتیاز رزومه، گواهی همایش و نمایه‌سازی در ISC، Civilica و IEEE Iran Section تفاوتی با ارائه شفاهی ندارد.`,
+        steps: [
+          `فایل راهنما و ابعاد استاندارد پوستر همایش را از بخش اطلاع‌رسانی سایت <bdi dir="ltr">icaea.sbu.ac.ir/2026/fa</bdi> دریافت کنید.`,
+          `چکیده دستاورد، جدول مقایسه کارهای قبلی (در مقالات مروری) یا نتایج ارزیابی (در مقالات اصلی) را به صورت بصری و خوانا در قالب پوستر طراحی کنید.`,
+          `در تاریخ اعلام‌شده همایش حضور یافته و در نشست پوستری از کار خود دفاع کنید.`,
+          `گواهی پذیرش و ارائه پوستر را به همراه تصویر صفحه اول مقاله در اسلاید پایانی پاورپوینت جلسه دفاع پایان‌نامه (الگوی آقای معینی) درج کنید.`
+        ]
+      },
+      delay: {
+        title: `پروتکل «پیگیری تأخیر داوری» (پس از ۲۵ آبان)`,
+        tag: `مسئولیت پیگیری با نویسنده مسئول (*)`,
+        tagClass: `tag-chip teal`,
+        summary: `در تقویم اعلام‌شده ICAEA2026، بازه نتایج داوری ۱۵ تا ۲۵ آبان ۱۴۰۵ بود. با توجه به طبقه‌بندی داوران در گروه‌های تخصصی، ممکن است نتیجه برخی محورها با چند روز تأخیر ثبت شود.`,
+        steps: [
+          `دانشجو (نویسنده اول) باید ایمیل ثبت‌شده در پروفایل سامانه و بخش اسپم (Spam) را به‌صورت روزانه بررسی کند.`,
+          `وضعیت کد رهگیری مقاله را از طریق حساب کاربری در پورتال همایش کنترل کنید.`,
+          `در صورت گذشت بازه اعلام‌شده و تغییرنکردن وضعیت، <strong>نویسنده مسئول</strong> (که علامت <bdi dir="ltr">*</bdi> کنار نام اوست) از طریق مکاتبه رسمی با دبیرخانه همایش یا تلفن پشتیبانی پیگیری را انجام می‌دهد.`,
+          `تا پیش از دریافت نتیجه قطعی از همین همایش، از ارسال هم‌زمان همان مقاله به همایش یا نشریه دیگری خودداری کنید (ممنوعیت ارسال هم‌زمان).`
+        ]
+      },
+      reject: {
+        title: `پروتکل «عدم پذیرش (Reject)» و مسیر ۴ همایش جایگزین`,
+        tag: `انتقال سریع به کنفرانس جایگزین`,
+        tagClass: `tag-chip error`,
+        summary: `عدم پذیرش در یک همایش به معنای توقف پژوهش نیست؛ خصوصاً در اولین تجربه ارسال. مقاله را با استفاده از بازخورد داوران اصلاح کرده و بلافاصله در یکی از مسیرهای جایگزین ثبت کنید.`,
+        steps: [
+          `دلایل ردشدن مقاله (نبود نوآوری کافی، ناهمسویی با محورها یا نقص ساختاری/فرمت) را تحلیل و اصلاح کنید.`,
+          `به پایگاه جامع همایش‌های علمی <bdi dir="ltr"><strong>conf.isc.ac/fa/</strong></bdi> مراجعه کرده و همایش‌های دارای نمایه ISC با مهلت ارسال فعال را بررسی کنید.`,
+          `از میان <a href="#conference-resources">۴ همایش جایگزین معرفی‌شده</a> در گروه، نزدیک‌ترین گزینه به موضوع خود را انتخاب و قالب جدید آن را دانلود کنید.`,
+          `در صورت تکمیل پایان‌نامه (Original Paper)، می‌توانید مستقیم مجلات مرتبط را در <bdi dir="ltr">journals.msrt.ir</bdi> یا <bdi dir="ltr">eval.journals.iau.ir</bdi> بررسی و پس از تأیید استاد ارسال کنید.`
+        ]
+      },
+      accept: {
+        title: `پروتکل «پذیرش نهایی (Accept)» و ارائه شفاهی`,
+        tag: `تکمیل فرآیند و ثبت در رزومه`,
+        tagClass: `tag-chip positive`,
+        summary: `تبریک! پس از دریافت نامه پذیرش، نوبت آماده‌سازی نسخه نهایی (Camera-Ready)، تسویه ثبت‌نام و آماده‌سازی ارائه دفاعی و همایشی است.`,
+        steps: [
+          `نسخه نهایی مقاله را بدون هیچ‌گونه خطای صفحه‌آرایی یا جاافتادن نام و وابستگی سازمانی (Affiliation) ارسال کنید.`,
+          `فایل اسلاید ارائه همایش را آماده و در زمان اعلام‌شده همایش ارائه دهید.`,
+          `مدارک پذیرش و ارائه را برای ثبت در پرونده آموزشی (نمره کامل فعالیت کلاسی، جایگزین گزارش سمینار، یا مجوز دفاع) تحویل دهید.`,
+          `یک اسلاید اختصاصی مطابق الگوی آقای معینی در انتهای پاورپوینت دفاع پایان‌نامه برای نمایش مشخصات مقاله و نمایه ISC / Civilica / IEEE Iran Section اضافه کنید.`
+        ]
+      }
+    };
+
+    let activeReviewStatus = `revision`;
+    function loadLinterSample(type) {
+      const area = document.getElementById(`linter-input`);
+      if (!area) return;
+      if (type === `orthography`) {
+        area.value = `در این پژوهش مساله اصلی، اجراء برنامه ارزیابی معماری سازمانی است که رییس و منشاء خطاهای آن، بررسی شده است . نتیجه نشان داد اجراء شده بسیار دقیق است.`;
+      } else if (type === `caption`) {
+        area.value = `همانطور که در شکل زیر مشاهده می‌شود، چارچوب پیشنهادی از مدل مرجع اقتباس شده است. جدول (۲): مقایسه چارچوب‌های معماری سازمانی.`;
+      } else {
+        area.value = `این پژوهش مسأله ارزیابی چابکی را با بررسی اجرای برنامه در سازمان‌های پیشرو تحلیل می‌کند. همان‌گونه که در شکل (۱) نشان داده شده است، چارچوب مفهومی بر اساس مدل مرجع [۴] تدوین گردید.`;
+      }
+      runPersianLinter();
+    }
+
+    function runPersianLinter() {
+      const area = document.getElementById(`linter-input`);
+      const out = document.getElementById(`linter-output`);
+      const wcBadge = document.getElementById(`word-count-badge`);
+      if (!area || !out) return;
+
+      const text = area.value.trim();
+      const words = text ? text.split(/\s+/).filter(Boolean) : [];
+      if (wcBadge) wcBadge.textContent = words.length + ` کلمه`;
+
+      if (!text) {
+        out.innerHTML = `<div class="lint-alert warn">متنی وارد نشده است. یکی از نمونه‌های بالا را انتخاب کنید یا پاراگراف خود را اینجا بنویسید.</div>`;
+        return;
+      }
+
+      const findings = [];
+
+      if (/مسئله/.test(text) || /مساله/.test(text)) {
+        findings.push({
+          cls: `issue`,
+          msg: `<strong>خطای املای همزه:</strong> واژه «مسئله/مساله» یافت شد. طبق ضوابط سند فرمت فارسی، صورت مصوب <strong>«مسأله»</strong> است.`
+        });
+      }
+      if (/منشاء/.test(text)) {
+        findings.push({
+          cls: `issue`,
+          msg: `<strong>خطای املای همزه:</strong> واژه «منشاء» یافت شد. صورت صحیح طبق الگو <strong>«منشأ»</strong> است.`
+        });
+      }
+      if (/رییس/.test(text)) {
+        findings.push({
+          cls: `issue`,
+          msg: `<strong>خطای املای همزه:</strong> واژه «رییس» یافت شد. صورت صحیح طبق الگو <strong>«رئیس»</strong> است.`
+        });
+      }
+      if (/اجراء/.test(text)) {
+        findings.push({
+          cls: `issue`,
+          msg: `<strong>خطای کسره اضافه در مختوم به الف:</strong> «اجراء» با همزه پایانی نادرست است؛ از <strong>«اجرا شده»</strong> یا در حالت اضافه از <strong>«اجرای برنامه»</strong> استفاده کنید.`
+        });
+      }
+      if (/(شکل\s*زیر|جدول\s*زیر|شکل\s*بالا|جدول\s*بالا|جدول\s*فوق|شکل\s*فوق)/.test(text)) {
+        findings.push({
+          cls: `issue`,
+          msg: `<strong>ارجاع نسبی ممنوع:</strong> عبارت «شکل زیر/بالا» یا «جدول زیر/بالا» یافت شد. طبق ضوابط بخش ۴ باید دقیقاً شماره را بنویسید، مانند <strong>«شکل (۱)»</strong> یا <strong>«جدول (۱)»</strong>.`
+        });
+      }
+      if (/(شکل|جدول)\s*\([۰-۹0-9]+\)\s*:/.test(text) && !/\[[۰-۹0-9]+\]/.test(text)) {
+        findings.push({
+          cls: `warn`,
+          msg: `<strong>بررسی اقتباس در عنوان شکل/جدول:</strong> عنوان شکل یا جدول شناسایی شد. اگر این شکل/جدول از منبع دیگری اقتباس شده است، حتماً شماره مرجع آن را در انتهای عنوان ذکر کنید (مانند <bdi dir="ltr">[4]</bdi>).`
+        });
+      }
+      if (/\s+[،؛:.؟]/.test(text)) {
+        findings.push({
+          cls: `issue`,
+          msg: `<strong>خطای نشانه‌گذاری (فاصله قبل از علامت):</strong> پیش از علائمی مانند نقطه، ویرگول، دونقطه یا علامت سؤال نباید فاصله باشد؛ علامت باید به کلمه قبلی بچسبد.`
+        });
+      }
+      if (words.length > 200) {
+        findings.push({
+          cls: `warn`,
+          msg: `<strong>تجاوز از سقف چکیده:</strong> متن شما ` + words.length + ` کلمه است. اگر این متن برای چکیده مقاله است، حداکثر مجاز <strong>۲۰۰ کلمه</strong> (در یک یا دو بند با سبک Abstract و Abstract2) است.`
+        });
+      }
+
+      if (findings.length === 0) {
+        out.innerHTML = `<div class="lint-alert ok">بررسی تکمیل شد: هیچ یک از خطاهای رایج همزه، کسره اضافه، ارجاع نسبی یا فاصله نشانه‌گذاری در این متن مشاهده نشد.</div>`;
+      } else {
+        out.innerHTML = findings.map(function (f) {
+          return `<div class="lint-alert ${f.cls}">${f.msg}</div>`;
+        }).join(``);
+      }
+    }
+
+    function applyAutoFix() {
+      const area = document.getElementById(`linter-input`);
+      if (!area) return;
+      let val = area.value;
+      val = val.replace(/مسئله/g, `مسأله`).replace(/مساله/g, `مسأله`);
+      val = val.replace(/منشاء/g, `منشأ`);
+      val = val.replace(/رییس/g, `رئیس`);
+      val = val.replace(/اجراء\s+شده/g, `اجرا شده`);
+      val = val.replace(/اجراء\s+برنامه/g, `اجرای برنامه`);
+      val = val.replace(/اجراء/g, `اجرا`);
+      val = val.replace(/\s+([،؛:.؟])/g, `$1`);
+      area.value = val;
+      runPersianLinter();
+    }
+
+    function renderReviewProtocol() {
+      const panel = document.getElementById(`protocol-detail-panel`);
+      if (!panel) return;
+      const data = REVIEW_PROTOCOLS[activeReviewStatus] || REVIEW_PROTOCOLS.revision;
+      panel.innerHTML = `
+        <div class="figure-card-header" style="margin-bottom: var(--space-sm);">
+          <h3 style="margin: 0; font-size: var(--subhead-size);">${data.title}</h3>
+          <span class="${data.tagClass}">${data.tag}</span>
+        </div>
+        <p style="margin: 0 0 var(--space-sm) 0; color: var(--on-surface-variant);">${data.summary}</p>
+        <ol class="clean-list">
+          ${data.steps.map(function (s) { return `<li>` + s + `</li>`; }).join(``)}
+        </ol>
+      `;
+    }
+
+    function selectReviewStatus(statusKey, btn) {
+      activeReviewStatus = statusKey;
+      const tablist = document.querySelector(`[aria-label="وضعیت‌های نتیجه داوری"]`);
+      if (tablist) {
+        const tabs = tablist.querySelectorAll(`button`);
+        for (let i = 0; i < tabs.length; i++) {
+          tabs[i].classList.remove(`is-active`);
+          tabs[i].setAttribute(`aria-selected`, `false`);
+        }
+      }
+      if (btn) {
+        btn.classList.add(`is-active`);
+        btn.setAttribute(`aria-selected`, `true`);
+      }
+      renderReviewProtocol();
+    }
+
     async function bootstrap() {
+      renderReviewProtocol();
+      runPersianLinter();
       await loadState();
       renderAiTools();
       switchPaperType(activePaperType);
