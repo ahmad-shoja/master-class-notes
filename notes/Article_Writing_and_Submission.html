@@ -718,6 +718,16 @@
     .lint-alert.issue, .tag-chip.error { color: var(--error); background: var(--error-tint); }
     .lint-alert.ok { color: var(--positive); background: var(--positive-tint); border-color: var(--positive); }
     #conference-resources, #post-review { scroll-margin-block-start: 5rem; }
+    .copy-address {
+      margin-inline-start: var(--space-xs);
+      padding: .2rem .45rem;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--secondary);
+      cursor: pointer;
+      font: .75rem var(--font-body);
+    }
   </style>
 </head>
 <body>
@@ -1366,13 +1376,27 @@ Department of Computer Engineering, Saveh Branch, Islamic Azad University, Saveh
         </div>
       </div>
 
-        <h3 class="subhead">نشانی همایش‌های جایگزین معرفی‌شده</h3>
-        <p class="prose">تاریخ‌ها و نشانی‌ها از منابع کلاس نقل شده‌اند؛ پیش از ارسال مجدد، مهلت و محور هر همایش را بررسی کنید. برای <a href="How_to_research.html#sec-venues">نشریات</a> و <a href="How_to_research.html#sec-scholar">کانال‌های پژوهشی</a> راهنمای روش پژوهش را ببینید.</p>
-        <div class="table-wrap"><table class="editorial-table"><thead><tr><th>همایش یا مرجع</th><th>نشانی</th><th>کاربرد</th></tr></thead><tbody><tr><td>پایگاه همایش‌های علمی استنادی علوم (ISC)</td><td><a dir="ltr" href="https://conf.isc.ac/fa/">conf.isc.ac/fa/</a></td><td>جستجو و انتخاب همایش‌های معتبر دارای نمایه ISC برای شروع یا ارسال مجدد در صورت عدم پذیرش مقاله در همایش نخست.</td></tr>
-<tr><td>همایش جایگزین CITA 2027 (دانشگاه شهید چمران اهواز)</td><td><a dir="ltr" href="https://cita2027.scu.ac.ir/fa/page.php?rid=14">cita2027.scu.ac.ir/fa/page.php?rid=14</a></td><td>گزینه جایگزین معرفی‌شده برای ارسال مجدد مقالاتی که در همایش اول مورد پذیرش قرار نگرفته‌اند.</td></tr>
-<tr><td>همایش جایگزین پژوهشگاه دانش‌های بنیادی (IPM — ۱۴۰۵)</td><td><a dir="ltr" href="https://cs.ipm.ac.ir/nic/1405">cs.ipm.ac.ir/nic/1405</a></td><td>همایش تخصصی حوزه علوم کامپیوتر و فناوری اطلاعات معرفی‌شده به‌عنوان مسیر جایگزین.</td></tr>
-<tr><td>همایش جایگزین داده‌کاوی دانشگاه آزاد خمینی‌شهر (DM2026)</td><td><a dir="ltr" href="https://conf.khsh.iau.ir/dm2026">conf.khsh.iau.ir/dm2026</a></td><td>گزینه جایگزین برای مقالات حوزه داده‌کاوی، سیستم‌های هوشمند و مهندسی نرم‌افزار.</td></tr>
-<tr><td>همایش جایگزین مهندسی نرم‌افزار و هوش مصنوعی شیراز (AISoft26)</td><td><a dir="ltr" href="https://aisoft26.shirazu.ac.ir">aisoft26.shirazu.ac.ir</a></td><td>همایش دانشگاه شیراز به‌عنوان چهارمین مسیر جایگزین معرفی‌شده برای مقالات ردشده.</td></tr>
+        <h3 class="subhead">نشانی‌های رسمی، نشریات، کانال‌ها و همایش‌های جایگزین</h3>
+        <p class="prose">این فهرست کاملِ نشانی‌های معرفی‌شده در متمم راهنمای مقاله است. پیش از ارسال، فعال بودن مهلت، محور همایش یا شرایط نشریه را بررسی کنید. برای توضیح روش انتخاب نشریه و کشف شکاف پژوهشی، <a href="How_to_research.html#sec-venues">راهنمای روش پژوهش</a> را ببینید.</p>
+        <div class="filter-bar" role="group" aria-label="فیلتر نشانی‌های رسمی">
+          <button type="button" class="btn btn-filter is-active" data-directory-filter="all" onclick="filterDirectory('all', this)">همه (۱۲)</button>
+          <button type="button" class="btn btn-filter" data-directory-filter="conference" onclick="filterDirectory('conference', this)">همایش‌ها</button>
+          <button type="button" class="btn btn-filter" data-directory-filter="journal" onclick="filterDirectory('journal', this)">نشریات و ناشر</button>
+          <button type="button" class="btn btn-filter" data-directory-filter="community" onclick="filterDirectory('community', this)">کانال‌ها و گروه‌ها</button>
+        </div>
+        <div class="table-wrap"><table class="editorial-table" id="portal-directory"><thead><tr><th>دسته</th><th>مرجع</th><th>نشانی</th><th>کاربرد</th></tr></thead><tbody>
+<tr data-directory-category="conference"><td>همایش اصلی</td><td>دهمین همایش پیشرفت‌های معماری سازمانی ایران (<bdi dir="ltr">ICAEA2026</bdi>)</td><td><a dir="ltr" href="https://icaea.sbu.ac.ir/2026/fa">icaea.sbu.ac.ir/2026/fa</a></td><td>ثبت‌نام، دریافت قالب فارسی یا انگلیسی، فرم تعهدنامه هوش مصنوعی و ارسال مقاله.</td></tr>
+<tr data-directory-category="conference"><td>مرجع همایش</td><td>پایگاه همایش‌های علمی استنادی علوم (<bdi dir="ltr">ISC</bdi>)</td><td><a dir="ltr" href="https://conf.isc.ac/fa/">conf.isc.ac/fa/</a></td><td>جست‌وجوی همایش‌های معتبر دارای نمایه <bdi dir="ltr">ISC</bdi> برای شروع یا ارسال مجدد.</td></tr>
+<tr data-directory-category="journal"><td>نشریات علمی</td><td>سامانه نشریات علمی وزارت علوم</td><td><a dir="ltr" href="https://journals.msrt.ir">journals.msrt.ir</a></td><td>بررسی مجلات علمی‌پژوهشی فنی‌مهندسی مورد تأیید وزارت علوم.</td></tr>
+<tr data-directory-category="journal"><td>نشریات علمی</td><td>سامانه ارزیابی نشریات علمی دانشگاه آزاد اسلامی</td><td><a dir="ltr" href="https://eval.journals.iau.ir">eval.journals.iau.ir</a></td><td>انتخاب مجله برای مقاله مروری سمینار یا مقاله اصیل پایان‌نامه.</td></tr>
+<tr data-directory-category="journal"><td>ناشر بین‌المللی</td><td>الزویر و اشپرینگر</td><td><a dir="ltr" href="https://sciencedirect.com">sciencedirect.com</a> / <a dir="ltr" href="https://elsevier.com">elsevier.com</a></td><td>مسیر انتشار بین‌المللی برای مقالات انگلیسی با نوآوری بالا.</td></tr>
+<tr data-directory-category="community"><td>کانال پژوهشی</td><td>کانال معماری سازمانی چابک</td><td><a dir="ltr" href="https://t.me/AgileEA">t.me/AgileEA</a></td><td>رصد موضوعات روز معماری سازمانی چابک، توسعه نرم‌افزار و ابزارهای پژوهش.</td></tr>
+<tr data-directory-category="community"><td>کانال پژوهشی</td><td>کانال تخصصی روش تحقیق</td><td><a dir="ltr" href="https://t.me/RaveshTahghigh">t.me/RaveshTahghigh</a></td><td>منابع تکمیلی روش تحقیق، پروپوزال، پایان‌نامه و مقاله پژوهشی.</td></tr>
+<tr data-directory-category="community"><td>گروه پژوهشی</td><td>گروه پژوهشی و دانلود مقاله در پیام‌رسان بله</td><td><bdi dir="ltr">@freefreepaper</bdi></td><td>تبادل مقالات علمی و پیگیری نکات اجرایی گروه.</td></tr>
+<tr data-directory-category="conference"><td>همایش جایگزین</td><td>همایش <bdi dir="ltr">CITA 2027</bdi> دانشگاه شهید چمران اهواز</td><td><a dir="ltr" href="https://cita2027.scu.ac.ir/fa/page.php?rid=14">cita2027.scu.ac.ir/fa/page.php?rid=14</a></td><td>مسیر جایگزین برای ارسال مجدد مقاله پذیرفته‌نشده.</td></tr>
+<tr data-directory-category="conference"><td>همایش جایگزین</td><td>همایش پژوهشگاه دانش‌های بنیادی (<bdi dir="ltr">IPM</bdi> — ۱۴۰۵)</td><td><a dir="ltr" href="https://cs.ipm.ac.ir/nic/1405">cs.ipm.ac.ir/nic/1405</a></td><td>مسیر تخصصی جایگزین در علوم کامپیوتر و فناوری اطلاعات.</td></tr>
+<tr data-directory-category="conference"><td>همایش جایگزین</td><td>همایش داده‌کاوی دانشگاه آزاد خمینی‌شهر (<bdi dir="ltr">DM2026</bdi>)</td><td><a dir="ltr" href="https://conf.khsh.iau.ir/dm2026">conf.khsh.iau.ir/dm2026</a></td><td>گزینه مناسب برای داده‌کاوی، سیستم‌های هوشمند و مهندسی نرم‌افزار.</td></tr>
+<tr data-directory-category="conference"><td>همایش جایگزین</td><td>همایش مهندسی نرم‌افزار و هوش مصنوعی شیراز (<bdi dir="ltr">AISoft26</bdi>)</td><td><a dir="ltr" href="https://aisoft26.shirazu.ac.ir">aisoft26.shirazu.ac.ir</a></td><td>چهارمین مسیر جایگزین معرفی‌شده برای مقاله‌های ردشده.</td></tr>
 </tbody></table></div>
       </div>
     </section>
@@ -1936,6 +1960,40 @@ Department of Computer Engineering, Saveh Branch, Islamic Azad University, Saveh
       }
     }
 
+    function filterDirectory(category, button) {
+      const table = document.getElementById(`portal-directory`);
+      if (!table) return;
+      const rows = table.querySelectorAll(`tbody tr[data-directory-category]`);
+      for (let i = 0; i < rows.length; i++) {
+        rows[i].hidden = category !== `all` && rows[i].dataset.directoryCategory !== category;
+      }
+      const buttons = document.querySelectorAll(`[data-directory-filter]`);
+      for (let i = 0; i < buttons.length; i++) {
+        buttons[i].classList.toggle(`is-active`, buttons[i] === button);
+      }
+    }
+
+    function addDirectoryCopyButtons() {
+      const links = document.querySelectorAll(`#portal-directory td a[dir="ltr"]`);
+      for (let i = 0; i < links.length; i++) {
+        const link = links[i];
+        if (link.nextElementSibling && link.nextElementSibling.classList.contains(`copy-address`)) continue;
+        const button = document.createElement(`button`);
+        button.type = `button`;
+        button.className = `copy-address`;
+        button.textContent = `کپی`;
+        button.addEventListener(`click`, function () {
+          navigator.clipboard.writeText(link.href).then(function () {
+            button.textContent = `کپی شد`;
+            window.setTimeout(function () { button.textContent = `کپی`; }, 1200);
+          }).catch(function () {
+            button.textContent = `کپی نشد`;
+          });
+        });
+        link.parentElement.appendChild(button);
+      }
+    }
+
     const REVIEW_PROTOCOLS = {
       revision: {
         title: `پروتکل وضعیت «اصلاح و ارسال مجدد» (Minor / Major Revision)`,
@@ -2139,6 +2197,7 @@ Department of Computer Engineering, Saveh Branch, Islamic Azad University, Saveh
     async function bootstrap() {
       renderReviewProtocol();
       runPersianLinter();
+      addDirectoryCopyButtons();
       await loadState();
       renderAiTools();
       switchPaperType(activePaperType);
