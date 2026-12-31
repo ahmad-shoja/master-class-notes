@@ -1,0 +1,1841 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>جلسه ۷ — راهنمای جامع مطالعه: اصول یکپارچه‌سازی و معماری سرویس‌گرا (SOA)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@600;700&family=Vazirmatn:wght@400;500;600;700&family=Source+Serif+4:wght@600&family=Plus+Jakarta+Sans:wght@400;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: Editorial Warm Paper (Briefing) */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #e7f0f3;
+      --tertiary: #785008;
+      --chip-bg: #f5e6c4;
+      --error: #b42318;
+      --error-bg: #fdeceb;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Semantic tokens */
+      --positive: #2b6e52;
+      --positive-bg: #e7f3ec;
+      --warning: #785008;
+      --warning-bg: #f5e6c4;
+      --focus: #1f4e5f;
+
+      /* Typography */
+      --font-headline: 'Noto Naskh Arabic', 'Source Serif 4', serif;
+      --font-body: 'Vazirmatn', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Vazirmatn', 'Geist Mono', monospace;
+      --font-mono: 'Geist Mono', 'Vazirmatn', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+      --badge-radius: 2px;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --row-border: 1px solid var(--outline-variant);
+      --button-border: 1px solid var(--data-context);
+      --heading-tracking: 0;
+      --label-tracking: 0;
+
+      /* Type Scale (Narrative) */
+      --display-size: clamp(2rem, 1.35rem + 2.4vw, 3.1rem);
+      --headline-size: clamp(1.45rem, 1.15rem + 1.1vw, 2.05rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.08rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.82rem);
+
+      /* Spacing Scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Dossier Section Bars & Pills */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-start {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-body);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+    .dossier-code {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 600;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    /* Typography */
+    h1.title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.28;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.6;
+      color: var(--secondary);
+      margin: 0 0 var(--space-md);
+      max-width: 68ch;
+    }
+    h2.section-heading {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.35;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+    h3.sub-heading {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.45;
+      margin: 0 0 var(--space-xs);
+      color: var(--secondary);
+    }
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 68ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    /* Tag Chips */
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .tag-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--chip-bg);
+      color: var(--tertiary);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .tag-chip.teal {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+
+    /* KPI & Figure Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-card.accent-top {
+      border-top: var(--section-rule);
+    }
+    .kpi-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kpi-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2.1rem);
+      font-weight: 700;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.2;
+    }
+    .kpi-value.teal { color: var(--secondary); }
+    .kpi-value.amber { color: var(--tertiary); }
+    .kpi-value.alert { color: var(--error); }
+    .kpi-value.good { color: var(--positive); }
+    .kpi-note {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+
+    /* Index Numbers */
+    .index-num {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-block;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    /* Editorial Layout Splits */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-equal {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+
+    /* Aside / Callout Box */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .aside-title {
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .quote-highlight {
+      background: var(--surface-container);
+      border-right: 3px solid var(--primary-container);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      margin: var(--space-md) 0;
+    }
+
+    /* Structured Tables */
+    .table-wrap {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow-x: auto;
+    }
+    table.briefing-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+      font-size: 0.94rem;
+    }
+    .briefing-table thead th {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      white-space: nowrap;
+    }
+    .briefing-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--row-border);
+      vertical-align: top;
+      line-height: 1.65;
+    }
+    .briefing-table tbody tr:last-child td { border-bottom: none; }
+    .briefing-table tbody tr:hover { background: var(--background); }
+
+    /* Buttons & Controls */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      border: var(--button-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover { background: var(--surface-container); }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn-active:hover {
+      background: var(--secondary);
+      color: var(--on-primary);
+    }
+    .btn-gold {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary-container);
+    }
+    .btn-gold:hover {
+      background: var(--chip-bg);
+    }
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-sm);
+    }
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 200px;
+    }
+    .input-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--secondary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    /* Interactive Diagram Containers */
+    .viz-frame {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 290px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    .viz-svg {
+      width: 100%;
+      height: auto;
+      max-height: 330px;
+      display: block;
+    }
+
+    /* Interactive Layer Nodes */
+    .layer-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .layer-band {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .layer-band-title {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-sm);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .node-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .arch-node {
+      flex: 1 1 150px;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      text-align: right;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .arch-node:hover {
+      background: var(--surface-container);
+    }
+    .arch-node.selected {
+      background: var(--secondary-soft);
+      box-shadow: inset 0 0 0 2px var(--secondary);
+    }
+    .arch-node.impacted {
+      background: var(--warning-bg);
+      box-shadow: inset 0 0 0 2px var(--tertiary);
+    }
+    .arch-node.failed {
+      background: var(--error-bg);
+      box-shadow: inset 0 0 0 2px var(--error);
+    }
+    .arch-node-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--on-surface);
+    }
+    .arch-node-sub {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Timeline Strip for Architecture Evolution */
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .era-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .era-card.highlight {
+      border-top-color: var(--primary-container);
+      background: var(--surface-container);
+    }
+
+    /* Quiz & Checklist */
+    .quiz-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-opt {
+      text-align: right;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-size: 0.93rem;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover { background: var(--surface-container); }
+    .quiz-opt.correct {
+      background: var(--positive-bg);
+      box-shadow: inset 0 0 0 2px var(--positive);
+      font-weight: 600;
+    }
+    .quiz-opt.wrong {
+      background: var(--error-bg);
+      box-shadow: inset 0 0 0 2px var(--error);
+    }
+    .quiz-feedback {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.92rem;
+      line-height: 1.6;
+      display: none;
+    }
+    .quiz-feedback.visible { display: block; }
+    .quiz-feedback.correct {
+      background: var(--positive-bg);
+      color: var(--on-surface);
+      border-right: 3px solid var(--positive);
+    }
+    .quiz-feedback.wrong {
+      background: var(--error-bg);
+      color: var(--on-surface);
+      border-right: 3px solid var(--error);
+    }
+
+    /* Section Reveal */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    .status-note {
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    @media (max-width: 780px) {
+      .split-layout, .split-equal {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .figure-card, .quiz-card {
+        padding: var(--space-md);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="../../session-note.css">
+  <script src="../../session-note.js" defer></script>
+</head>
+<body>
+  <div class="note-masthead">
+    <a href="index.html">فهرست جلسات</a>
+    <span>الگوهای مهندسی نرم‌افزار</span>
+    <time datetime="2026-12-30">چهارشنبه، ۹ دی ۱۴۰۵ (۳۰ دسامبر ۲۰۲۶)</time>
+  </div>
+  <nav class="note-toc" aria-label="فهرست مطالب">
+    <div class="note-toc-list">
+      <a href="#sec-spaghetti" class="toc-link">۱. اتصالات و گذرگاه سرویس</a>
+      <a href="#sec-concepts" class="toc-link">۲. مفاهیم یکپارچه‌سازی</a>
+      <a href="#sec-types" class="toc-link">۳. گونه‌ها و مدل‌ها</a>
+      <a href="#sec-eai-soa" class="toc-link">۴. مقایسهٔ EAI و SOA</a>
+      <a href="#sec-granularity" class="toc-link">۵. دانه‌بندی سرویس</a>
+      <a href="#sec-orch-choreo" class="toc-link">۶. ارکستریشن و کوریوگرافی</a>
+      <a href="#sec-quiz" class="toc-link">۷. مرور و خودآزمایی</a>
+    </div>
+  </nav>
+  <main class="page-grid">
+
+    <!-- HEADER / MASTHEAD -->
+    <header class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-start">
+          <span class="dossier-pill">جزوه تحلیلی درس</span>
+          <span class="dossier-meta">الگوهای مهندسی نرم‌افزار · جلسه ۷</span>
+        </div>
+        <span class="dossier-code">SOA-INT-01</span>
+      </div>
+
+      <h1 class="title">از «سازمان‌های اسپاگتی» تا معماری سرویس‌گرا و گذرگاه سرویس سازمانی</h1>
+      <p class="standfirst">
+        راهنمای جامع مطالعه و مرور امتحانی اصول پایه یکپارچه‌سازی سازمانی، تفاوت <bdi dir="ltr">EAI</bdi> و <bdi dir="ltr">SOA</bdi>، دانه‌بندی سرویس‌ها، و تمایز بنیادین ارکستریشن و کوریوگرافی بر پایه جلسه درسی و کتاب مرجع <bdi dir="ltr">SOA Integration Blueprint</bdi>.
+      </p>
+
+      <div class="chip-row" aria-label="برچسب‌های کلیدی جلسه">
+        <span class="tag-chip">معماری سرویس‌گرا (SOA)</span>
+        <span class="tag-chip">گذرگاه سرویس سازمانی (ESB)</span>
+        <span class="tag-chip teal">مثال‌های واقعی: کاتب، دهک‌بندی، ماده ۱۴، شهرداری</span>
+        <span class="tag-chip teal">مرجع امتحان پایان ترم</span>
+      </div>
+
+      <!-- KPI SUMMARY GRID -->
+      <section class="kpi-grid" aria-label="شاخص‌های کلیدی و نقشه راه جلسه">
+        <article class="kpi-card">
+          <span class="kpi-label">۰۱ · منبع اصلی</span>
+          <span class="kpi-value teal">Integration Blueprint</span>
+          <span class="kpi-note">مبنای فصل اصول پایه یکپارچه‌سازی و معماری سرویس‌گرا</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">۰۲ · سطوح یکپارچه‌سازی</span>
+          <span class="kpi-value">۳ سطح فنی</span>
+          <span class="kpi-note">داده (<bdi dir="ltr">FTP</bdi>)، شیء و فرآیند؛ سطح فرآیند مطلوب‌ترین است</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">۰۳ · تکلیف و ارائه</span>
+          <span class="kpi-value amber">۲ هفته پایانی</span>
+          <span class="kpi-note">ارائه مجازی مقالات + تحقیق <bdi dir="ltr">Orchestration vs Choreography</bdi></span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">۰۴ · محدوده امتحان</span>
+          <span class="kpi-value">تا پایان بخش ESB</span>
+          <span class="kpi-note">شامل مفاهیم پایه، لایه‌بندی سرویس، ارکستریشن و تاب‌آوری</span>
+        </article>
+      </section>
+
+      <!-- QUICK NAVIGATION INDEX -->
+    </header>
+
+    <!-- SECTION 1: SPAGHETTI ORGANIZATIONS & ESB TOPOLOGY SIMULATOR -->
+    <section id="sec-spaghetti" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-start">
+          <span class="dossier-pill">بخش ۰۱</span>
+          <span class="dossier-meta">چرا سیستم‌های سازمانی از هم گسیخته می‌شوند؟</span>
+        </div>
+        <span class="dossier-code">POINT-TO-POINT VS ESB</span>
+      </div>
+
+      <h2 class="section-heading">سازمان‌های اسپاگتی، شکست «برنامه جامع» و ضرورت گذرگاه سرویس</h2>
+
+      <div class="split-layout">
+        <div>
+          <p>
+            در بسیاری از سازمان‌ها، ده‌ها نرم‌افزار و سامانه مجزا وجود دارد که پشت هر یک پایگاه‌داده مستقلی قرار گرفته است. وقتی یک برنامه بخواهد با برنامه دیگر ارتباط بگیرد، معمولاً یک <strong>اتصال مستقیم (نقطه‌به‌نقطه)</strong> میان اپلیکیشن‌ها یا پایگاه‌های داده برقرار می‌شود. با افزایش تعداد نرم‌افزارها، تعداد پیوندها به‌صورت درجه دوم رشد می‌کند و مدیریت آن‌ها از کنترل خارج می‌شود؛ به این وضعیت <strong>«سازمان اسپاگتی» (Spaghetti Organization)</strong> می‌گویند.
+          </p>
+
+          <div class="figure-card" style="margin-bottom: var(--space-md);">
+            <h3 class="sub-heading">چهار چالش اصلی سیستم‌های اطلاعاتی فعلی</h3>
+            <div class="table-wrap" style="border: none;">
+              <table class="briefing-table">
+                <thead>
+                  <tr>
+                    <th>ردیف</th>
+                    <th>چالش ساختاری</th>
+                    <th>پیامد عملیاتی در سازمان</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="index-num">01</span></td>
+                    <td><strong>داده‌ها و سیستم‌های ناهمگون</strong></td>
+                    <td>عدم هم‌خوانی ساختار پایگاه‌داده‌ها، زبان‌ها و فناوری‌های هر بخش</td>
+                  </tr>
+                  <tr>
+                    <td><span class="index-num">02</span></td>
+                    <td><strong>اطلاعات ناقص، متناقض و غیرجامع</strong></td>
+                    <td>تکرار داده‌ها (<bdi dir="ltr">Replication</bdi>) در چند جا بدون همگام‌سازی که باعث تضاد آماری می‌شود</td>
+                  </tr>
+                  <tr>
+                    <td><span class="index-num">03</span></td>
+                    <td><strong>فرآیندهای پیچیده و غیرقابل گسترش</strong></td>
+                    <td>ناتوانی در توسعه سامانه و افزودن نیازمندی‌های جدید کسب‌وکار</td>
+                  </tr>
+                  <tr>
+                    <td><span class="index-num">04</span></td>
+                    <td><strong>مدیریت دشوار و عدم انعطاف</strong></td>
+                    <td>هزینه بالای نگهداری اتصالات درهم‌تنیده و شکنندگی در برابر تغییر</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <aside class="aside-box">
+            <div class="aside-title">چرا ایده قدیمی «برنامه جامع» شکست خورد؟</div>
+            <p>
+              زمانی در سازمان‌ها گرایش به ساخت یک <strong>«برنامه جامع»</strong> وجود داشت تا همه نیازها یکجا جمع شوند. دو اشکال بزرگ باعث شکست این الگو شد: نخست اینکه با اضافه‌شدن یک بخش یا نیاز جدید، انعطاف لازم برای توسعه وجود نداشت و باید ارتباطات همه بخش‌ها دستخوش تغییر می‌شد؛ دوم اینکه اگر سامانه جامع از کار می‌افتاد، <strong>کل خدمات سازمان یکجا متوقف می‌شد</strong> (نقطه شکست واحد).
+            </p>
+          </aside>
+        </div>
+
+        <!-- INTERACTIVE MODULE 1: SPAGHETTI VS ESB SIMULATOR -->
+        <div class="figure-card accent-top">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+            <h3 class="sub-heading" style="margin:0;">آزمایشگاه توپولوژی: اسپاگتی در برابر ESB</h3>
+            <span class="index-num" id="topo-badge">اسپاگتی</span>
+          </div>
+          <p class="kpi-note" style="margin-bottom:var(--space-md);">
+            تعداد اپلیکیشن‌های سازمان را تغییر دهید تا انفجار اتصالات مستقیم را با معماری گذرگاه سرویس (<bdi dir="ltr">Enterprise Service Bus</bdi>) مقایسه کنید.
+          </p>
+
+          <div class="control-row" style="margin-bottom: var(--space-md);">
+            <div class="input-group">
+              <label class="input-label" for="slider-apps">تعداد اپلیکیشن‌های سازمان: <strong id="apps-count-label">۶ سامانه</strong></label>
+              <input type="range" id="slider-apps" min="3" max="14" value="6" oninput="updateTopologyCount(this.value)">
+            </div>
+            <div style="display:flex; gap:var(--space-xs);">
+              <button type="button" class="btn btn-active" id="btn-mode-spaghetti" onclick="setTopologyMode('spaghetti')">مدل اسپاگتی</button>
+              <button type="button" class="btn" id="btn-mode-esb" onclick="setTopologyMode('esb')">مدل <bdi dir="ltr">ESB</bdi></button>
+            </div>
+          </div>
+
+          <div class="viz-frame note-diagram-scroll" tabindex="0" role="region" aria-label="نمودار اتصالات و گذرگاه سرویس" style="margin-bottom: var(--space-md);">
+            <svg id="topology-svg" class="viz-svg" viewBox="0 0 420 260" role="img" aria-label="نمودار مقایسه توپولوژی اتصالات اسپاگتی و گذرگاه سرویس سازمانی"></svg>
+          </div>
+
+          <div class="kpi-grid" style="margin:0; grid-template-columns: repeat(2, minmax(0, 1fr));">
+            <div class="kpi-card" style="padding: var(--space-sm) var(--space-md);">
+              <span class="kpi-label">تعداد پیوند در مدل اسپاگتی</span>
+              <span class="kpi-value alert" id="kpi-spaghetti-links">۱۵</span>
+              <span class="kpi-note">فرمول: <bdi dir="ltr">N × (N - 1) / 2</bdi></span>
+            </div>
+            <div class="kpi-card" style="padding: var(--space-sm) var(--space-md);">
+              <span class="kpi-label">تعداد پیوند با ESB</span>
+              <span class="kpi-value good" id="kpi-esb-links">۶</span>
+              <span class="kpi-note">فقط <bdi dir="ltr">N</bdi> اتصال استاندارد به گذرگاه</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: CORE CONCEPTS COMPARISON -->
+    <section id="sec-concepts" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-start">
+          <span class="dossier-pill">بخش ۰۲</span>
+          <span class="dossier-meta">واژه‌شناسی دقیق و مرزهای مفهومی</span>
+        </div>
+        <span class="dossier-code">INTEGRATION · INTEGRITY · INTEROPERABILITY</span>
+      </div>
+
+      <h2 class="section-heading">تمایز سه‌گانه: یکپارچه‌سازی، یکپارچگی (صحت) و تعامل‌پذیری</h2>
+      <p>
+        در ادبیات مهندسی نرم‌افزار و معماری سرویس‌گرا، سه مفهوم هم‌خانواده وجود دارند که در پرسش‌های امتحانی به‌طور ویژه تفکیک می‌شوند. یکپارچه‌سازی به معنای <strong>«اشتراک نامحدود اطلاعات و فرآیندهای کسب‌وکار میان برنامه‌های متصل‌شده و منابع داده»</strong> و هماهنگی سرویس‌ها جهت ایجاد کاربردی واحد است.
+      </p>
+
+      <div class="card-grid">
+        <article class="figure-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-sm);">
+            <span class="index-num">01</span>
+            <span class="tag-chip teal">درون‌سازمانی</span>
+          </div>
+          <h3 class="sub-heading">یکپارچه‌سازی / یکپارچه‌پذیری (<bdi dir="ltr">Integrability</bdi>)</h3>
+          <p>
+            توانایی متصل‌کردن آسان سیستم‌های مجزا و مؤلفه‌های نرم‌افزاری به یکدیگر در دل اپلیکیشن‌های <strong>یک سازمان واحد</strong>، به‌طوری که در نهایت مجموعه‌ای از وظیفه‌مندی‌های یکپارچه تولید شود.
+          </p>
+        </article>
+
+        <article class="figure-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-sm);">
+            <span class="index-num">02</span>
+            <span class="tag-chip">امنیت و صحت داده</span>
+          </div>
+          <h3 class="sub-heading">یکپارچگی / صحت (<bdi dir="ltr">Integrity</bdi>)</h3>
+          <p>
+            تضمین صحت داده‌ها و <strong>عدم تغییر غیرمجاز آن‌ها</strong>. یعنی اگر داده‌ای قرار است ویرایش یا جابه‌جا شود، صرفاً از طریق مجاری و دسترسی‌های مجاز رخ دهد و نه دست‌کاری‌های غیرمجاز.
+          </p>
+        </article>
+
+        <article class="figure-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-sm);">
+            <span class="index-num">03</span>
+            <span class="tag-chip">بین‌سازمانی</span>
+          </div>
+          <h3 class="sub-heading">تعامل‌پذیری (<bdi dir="ltr">Interoperability</bdi>)</h3>
+          <p>
+            قابلیت تبادل اطلاعات مهم و مفید میان دو یا چند سیستم <strong>در میان سازمان‌های مستقل</strong>؛ مانند ارتباط سازمان ثبت احوال با سازمان ثبت اسناد یا با سامانه‌های قوه قضائیه.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 3: ORGANIZATIONAL VIEWS, METHODS & REAL-WORLD IRANIAN EXAMPLES -->
+    <section id="sec-types" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-start">
+          <span class="dossier-pill">بخش ۰۳</span>
+          <span class="dossier-meta">گونه‌ها، روش‌ها و سطوح سه‌گانه یکپارچه‌سازی</span>
+        </div>
+        <span class="dossier-code">A2A · B2B · B2C &amp; LEVELS</span>
+      </div>
+
+      <h2 class="section-heading">گونه‌های سازمانی، سه مدل پیاده‌سازی و سطوح فنی یکپارچه‌سازی</h2>
+
+      <div class="figure-card accent-top" style="margin-bottom: var(--space-lg);">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md);">
+          <div>
+            <h3 class="sub-heading" style="margin:0;">کاوشگر تعاملی سناریوها و مثال‌های بومی کلاس</h3>
+            <span class="kpi-note">روی هر الگو کلیک کنید تا منطق معماری و مثال واقعی مطرح‌شده در کلاس را ببینید.</span>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-xs);">
+            <button type="button" class="btn btn-active" id="tab-view-org" onclick="selectTaxonomyGroup('org')">دیدگاه سازمانی (<bdi dir="ltr">A2A / B2B / B2C</bdi>)</button>
+            <button type="button" class="btn" id="tab-view-method" onclick="selectTaxonomyGroup('method')">انواع روش پیاده‌سازی</button>
+            <button type="button" class="btn" id="tab-view-level" onclick="selectTaxonomyGroup('level')">سطوح فنی و جهت‌گیری</button>
+          </div>
+        </div>
+
+        <div id="taxonomy-cards" class="card-grid"></div>
+      </div>
+
+      <div class="quote-highlight">
+        <strong>نکته کلیدی از مثال دهک‌بندی یارانه در کلاس:</strong>
+        وقتی داده‌های مشترک و دقیق میان نهادها تعریف نشود، استعلام ساده از اداره گذرنامه صرفاً فهرست «خروج از کشور» را برمی‌گرداند و نمی‌تواند انگیزه سفر (مثلاً سفر اربعین در برابر سفرهای لوکس) را تفکیک کند. نتیجه این نقص یکپارچه‌سازی داده، قطع اشتباه یارانه و دشواری بازگرداندن و تفکیک دوباره پرونده‌هاست.
+      </div>
+    </section>
+
+    <!-- SECTION 4: EAI VS SOA & HISTORICAL EVOLUTION -->
+    <section id="sec-eai-soa" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-start">
+          <span class="dossier-pill">بخش ۰۴</span>
+          <span class="dossier-meta">گذار از یکپارچه‌سازی سنتی به معماری سرویس‌گرا</span>
+        </div>
+        <span class="dossier-code">EAI VS SOA · 1980–PRESENT</span>
+      </div>
+
+      <h2 class="section-heading">مقایسه <bdi dir="ltr">EAI</bdi> با <bdi dir="ltr">SOA</bdi> و مسیر تکامل معماری نرم‌افزار</h2>
+      <p>
+        راهکار <strong><bdi dir="ltr">EAI</bdi> (یکپارچه‌سازی برنامه‌های کاربردی سازمانی)</strong> یک محصول واحد نیست، بلکه مجموعه‌ای از فرآیندها، نرم‌افزارها، استانداردها و سخت‌افزارهاست تا چند برنامه متفاوت در نگاه کاربر شبیه یک سیستم واحد به نظر برسند. با این حال، رویکرد <bdi dir="ltr">EAI</bdi> در بلندمدت دچار مشکلات جدی می‌شود که ظهور <bdi dir="ltr">SOA</bdi> را رقم زد.
+      </p>
+
+      <div class="table-wrap" style="margin-bottom: var(--space-lg);">
+        <table class="briefing-table">
+          <thead>
+            <tr>
+              <th>محور مقایسه</th>
+              <th>یکپارچه‌سازی برنامه‌های کاربردی (<bdi dir="ltr">EAI</bdi>)</th>
+              <th>معماری سرویس‌گرا (<bdi dir="ltr">SOA</bdi>)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>جهت‌گیری اصلی</strong></td>
+              <td><strong>داده‌محور (<bdi dir="ltr">Data-Oriented</bdi>)</strong> — تمرکز بر تبادل داده؛ فرآیندهای کسب‌وکار محور توجه نیستند</td>
+              <td><strong>فرآیندمحور (<bdi dir="ltr">Process-Oriented</bdi>)</strong> — از فرآیندهای کسب‌وکار حمایت و آن‌ها را هماهنگ می‌کند</td>
+            </tr>
+            <tr>
+              <td><strong>تعریف وظایف</strong></td>
+              <td>وظایف به‌صورت مستقل از یکدیگر و مقطعی تعریف می‌شوند</td>
+              <td>استخراج سرویس‌های قابل اشتراک و هماهنگی آن‌ها از طریق وب‌سرویس‌ها</td>
+            </tr>
+            <tr>
+              <td><strong>ماهیت ارتباطات</strong></td>
+              <td>پیچیده، موقت، کوتاه‌مدت و وابسته به محصول خاص</td>
+              <td>استاندارد، شفاف و مبتنی بر قرارداد سرویس (<bdi dir="ltr">Service Contract</bdi>)</td>
+            </tr>
+            <tr>
+              <td><strong>استفاده مجدد (<bdi dir="ltr">Reusability</bdi>)</strong></td>
+              <td>بسیار پایین؛ دانش محصول خاص قابل تعمیم به سایر پروژه‌ها نیست</td>
+              <td>بسیار بالا به کمک دانه‌بندی و ساخت سرویس‌های اتمیک</td>
+            </tr>
+            <tr>
+              <td><strong>هزینه بلندمدت</strong></td>
+              <td>در طول زمان معادل <strong>معماری اسپاگتی</strong> پرهزینه و شکننده می‌شود</td>
+              <td>مقیاس‌پذیر، قابل توسعه و کنترل‌شده در گذرگاه سرویس سازمانی</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-heading">تکامل تاریخی معماری‌های سازمانی (از پردازش دسته‌ای تا SOA)</h3>
+      <div class="timeline-grid" style="margin-bottom: var(--space-md);">
+        <article class="era-card">
+          <span class="index-num">دوران ۰۱</span>
+          <strong>پردازش دسته‌ای (<bdi dir="ltr">Batch</bdi>)</strong>
+          <span class="kpi-note">اجرای نوبتی و آفلاین کارها پیش از عصر برنامه‌های تعاملی</span>
+        </article>
+        <article class="era-card">
+          <span class="index-num">دهه ۱۹۸۰</span>
+          <strong>اپلیکیشن منفرد (<bdi dir="ltr">Single App</bdi>)</strong>
+          <span class="kpi-note">تولید برنامه‌های مجزا و منفک بدون ارتباط شبکه‌ای پایدار</span>
+        </article>
+        <article class="era-card">
+          <span class="index-num">دهه ۱۹۹۰</span>
+          <strong>کلاینت-سرور (<bdi dir="ltr">Client-Server</bdi>)</strong>
+          <span class="kpi-note">کلاینت‌های نصبی متصل به سرور (نیاز به نرم‌افزار خاص روی سیستم)</span>
+        </article>
+        <article class="era-card">
+          <span class="index-num">دهه ۲۰۰۰</span>
+          <strong>کلاینت تحت وب (<bdi dir="ltr">Web Client</bdi>)</strong>
+          <span class="kpi-note">انتقال ثبت‌نام و انتخاب واحد دانشگاهی از مراجعه حضوری به مرورگر وب</span>
+        </article>
+        <article class="era-card highlight">
+          <span class="index-num">عصر مدرن</span>
+          <strong>معماری سرویس‌گرا (<bdi dir="ltr">SOA</bdi>)</strong>
+          <span class="kpi-note">هم‌افزایی در سه سطح: سازمان سرویس‌گرا، معماری سرویس‌گرا و زیرساخت سرویس‌گرا</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 5: ECOSYSTEM, GRANULARITY, LAYERING & CASE STUDY -->
+    <section id="sec-granularity" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-start">
+          <span class="dossier-pill">بخش ۰۵</span>
+          <span class="dossier-meta">مخزن سرویس، جنس سرویس‌ها، دانه‌بندی و مطالعه موردی واقعی</span>
+        </div>
+        <span class="dossier-code">GRANULARITY &amp; CASE STUDY</span>
+      </div>
+
+      <h2 class="section-heading">اکوسیستم سرویس، دانه‌بندی (<bdi dir="ltr">Granularity</bdi>) و لایه‌بندی در عمل</h2>
+
+      <div class="split-equal" style="margin-bottom: var(--space-lg);">
+        <article class="figure-card">
+          <h3 class="sub-heading">مثلث تعامل سرویس (<bdi dir="ltr">Service Triangle</bdi>)</h3>
+          <p>
+            برای اینکه سرویس‌ها در سازمان یا اینترنت کشف و مصرف شوند، سه نقش کلیدی در تعامل‌اند:
+          </p>
+          <ul style="margin:0; padding-right: 1.25rem; display:flex; flex-direction:column; gap: var(--space-xs);">
+            <li><strong>تأمین‌کننده سرویس (<bdi dir="ltr">Service Provider</bdi>):</strong> سرویس را پیاده‌سازی و منتشر می‌کند (مانند گوگل مپ).</li>
+            <li><strong>مخزن سرویس (<bdi dir="ltr">Service Repository</bdi>):</strong> فهرست و محل انتشار رسمی سرویس‌ها برای جست‌وجوی دیگران.</li>
+            <li><strong>مصرف‌کننده سرویس (<bdi dir="ltr">Service Consumer</bdi>):</strong> به مخزن مراجعه کرده، سرویس مناسب را پیدا و در اپلیکیشن خود مصرف می‌کند.</li>
+          </ul>
+        </article>
+
+        <article class="figure-card">
+          <h3 class="sub-heading">انواع و جنس سرویس‌ها (مثال شهرداری در کلاس)</h3>
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: var(--space-sm);">
+            <div style="background:var(--background); padding:var(--space-sm); border:var(--card-border); border-radius:var(--rounded);">
+              <strong>۱. سرویس‌های کسب‌وکار</strong>
+              <div class="kpi-note">مأموریت مستقیم سازمان: ترمیم آسفالت، رفع آبگرفتگی، سد معبر، اجاره تابلوهای تبلیغاتی</div>
+            </div>
+            <div style="background:var(--background); padding:var(--space-sm); border:var(--card-border); border-radius:var(--rounded);">
+              <strong>۲. سرویس‌های اینترنتی</strong>
+              <div class="kpi-note">ثبت‌نام طرح ترافیک، سامانه ۱۳۷، محاسبه عوارض نوسازی، پرداخت عوارض خودرو</div>
+            </div>
+            <div style="background:var(--background); padding:var(--space-sm); border:var(--card-border); border-radius:var(--rounded);">
+              <strong>۳. سرویس‌های نرم‌افزاری</strong>
+              <div class="kpi-note">دریافت اطلاعات، انجام محاسبات، به‌روزرسانی و پردازش داده‌ها</div>
+            </div>
+            <div style="background:var(--background); padding:var(--space-sm); border:var(--card-border); border-radius:var(--rounded);">
+              <strong>۴. سرویس‌های زیرساختی</strong>
+              <div class="kpi-note">سرویس‌های پایه و عمومی مانند پست الکترونیک (ایمیل)</div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- INTERACTIVE MODULE 3: SERVICE LAYERING & FAILURE IMPACT -->
+      <div class="figure-card accent-top" style="margin-bottom: var(--space-lg);">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md);">
+          <div>
+            <h3 class="sub-heading" style="margin:0;">نمودار تعاملی لایه‌بندی و دانه‌بندی سرویس (مثال سفارش آنلاین)</h3>
+            <span class="kpi-note">روی هر سرویس کلیک کنید تا نقش آن را ببینید، یا «شبیه‌سازی اختلال» را فعال کنید تا پاسخ سؤال تاب‌آوری در کلاس را بررسی کنید.</span>
+          </div>
+          <button type="button" class="btn btn-gold" id="btn-toggle-failure" onclick="toggleInventoryFailure()">
+            شبیه‌سازی اختلال در «مدیریت موجودی»
+          </button>
+        </div>
+
+        <div class="split-layout">
+          <div class="layer-stack">
+            <div class="layer-band">
+              <div class="layer-band-title">
+                <span>لایه مصرف‌کنندگان (اپلیکیشن‌ها)</span>
+                <span class="dossier-code">APPLICATIONS</span>
+              </div>
+              <div class="node-row">
+                <button type="button" class="arch-node" data-node="app-online" onclick="selectArchNode('app-online')">
+                  <span class="arch-node-title">برنامه سفارش آنلاین</span>
+                  <span class="arch-node-sub">ثبت، پیگیری و لغو سفارش مشتری</span>
+                </button>
+                <button type="button" class="arch-node" data-node="app-warehouse" onclick="selectArchNode('app-warehouse')">
+                  <span class="arch-node-title">نرم‌افزار انبارداری</span>
+                  <span class="arch-node-sub">کنترل موجودی کالا و سوابق مشتریان</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="layer-band">
+              <div class="layer-band-title">
+                <span>لایه فرآیند (<bdi dir="ltr">Process Service Layer</bdi>)</span>
+                <span class="dossier-code">ORCHESTRATION</span>
+              </div>
+              <div class="node-row">
+                <button type="button" class="arch-node" data-node="proc-cancel" onclick="selectArchNode('proc-cancel')">
+                  <span class="arch-node-title">سرویس فرآیندی لغو سفارش</span>
+                  <span class="arch-node-sub">هماهنگی لغو سفارش و برگشت موجودی با «سفارش و حمل»</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="layer-band">
+              <div class="layer-band-title">
+                <span>لایه سرویس‌های میانی مرکب (<bdi dir="ltr">Composite Business Services</bdi>)</span>
+                <span class="dossier-code">COMPOSITE</span>
+              </div>
+              <div class="node-row">
+                <button type="button" class="arch-node" data-node="comp-ship" onclick="selectArchNode('comp-ship')">
+                  <span class="arch-node-title">سرویس ترکیبی «سفارش و حمل»</span>
+                  <span class="arch-node-sub">تلفیق منطق سفارشات و موجودی چون هر سفارش نیازمند حمل است</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="layer-band">
+              <div class="layer-band-title">
+                <span>لایه سرویس‌های پایه / اتمیک (<bdi dir="ltr">Atomic Services</bdi>) — دانه‌بندی</span>
+                <span class="dossier-code">ATOMIC / REUSABLE</span>
+              </div>
+              <div class="node-row">
+                <button type="button" class="arch-node" data-node="atom-orders" onclick="selectArchNode('atom-orders')">
+                  <span class="arch-node-title">مدیریت سفارشات</span>
+                  <span class="arch-node-sub">سرویس اتمیک مستقل</span>
+                </button>
+                <button type="button" class="arch-node" data-node="atom-inventory" onclick="selectArchNode('atom-inventory')">
+                  <span class="arch-node-title">مدیریت موجودی</span>
+                  <span class="arch-node-sub">سرویس اتمیک پایه</span>
+                </button>
+                <button type="button" class="arch-node" data-node="atom-customers" onclick="selectArchNode('atom-customers')">
+                  <span class="arch-node-title">مدیریت مشتریان</span>
+                  <span class="arch-node-sub">سرویس اتمیک مشترک</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="aside-box" id="arch-detail-panel" aria-live="polite">
+            <div class="aside-title" id="arch-detail-title">راهنمای دانه‌بندی (<bdi dir="ltr">Granularity</bdi>)</div>
+            <p id="arch-detail-body">
+              <strong>دانه‌بندی سرویس</strong> به معنای شکستن قابلیت‌ها به سرویس‌های اتمیک و تک‌منظوره است تا هر اپلیکیشنی (مثل سفارش آنلاین یا انبارداری) بتواند دوباره از آن‌ها استفاده کند. برای مثال، سرویس نقشه گوگل هم در موبایل و هم در وب‌سایت‌های مختلف استفاده مجدد می‌شود. روی هر گره در سمت راست کلیک کنید تا وابستگی‌های آن نمایش داده شود.
+            </p>
+            <div class="chip-row" id="arch-detail-tags">
+              <span class="tag-chip">استفاده مجدد (<bdi dir="ltr">Reusability</bdi>)</span>
+              <span class="tag-chip teal">جداسازی لایه‌ها</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- CASE STUDY: ARTICLE 14 MUNICIPALITY & ENGINEERING SYSTEM -->
+      <article class="figure-card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-xs);">
+          <h3 class="sub-heading" style="margin:0;">مطالعه موردی کلاس: پرونده ماده ۱۴ (نظام مهندسی و سازمان شهرداری‌ها)</h3>
+          <span class="tag-chip">مثال واقعی دانشجویی (آقای شهبازی)</span>
+        </div>
+        <p>
+          در ارسال اطلاعات پروانه آپارتمان‌ها و خانه‌های مسکونی برای ماده ۱۴، خروجی نرم‌افزارهای نظام مهندسی شهرهای مختلف ساختار یکسانی ندارد و <strong>سازمان شهرداری‌ها فیلدهای فایل خروجی را نمی‌شناسد</strong>. راه‌حل مهندسی مطرح‌شده در کلاس، طراحی یک <strong>وب‌سرویس یا سامانه واسط تبدیل‌گر (<bdi dir="ltr">Message Transformation / Field Mapping</bdi>)</strong> است که فایل خروجی نظام مهندسی را دریافت و فیلدهای آن را به قالب استاندارد مورد فهم سازمان شهرداری‌ها تبدیل و ارسال می‌کند.
+        </p>
+      </article>
+    </section>
+
+    <!-- SECTION 6: ESB DUTIES, ORCHESTRATION VS CHOREOGRAPHY & RESILIENCE -->
+    <section id="sec-orch-choreo" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-start">
+          <span class="dossier-pill">بخش ۰۶</span>
+          <span class="dossier-meta">وظایف گذرگاه سرویس و تکلیف تحلیلی جلسه آینده</span>
+        </div>
+        <span class="dossier-code">ORCHESTRATION VS CHOREOGRAPHY</span>
+      </div>
+
+      <h2 class="section-heading">گذرگاه سرویس (<bdi dir="ltr">ESB</bdi>)، ارکستریشن در برابر کوریوگرافی و تاب‌آوری در برابر قطعی</h2>
+
+      <div class="figure-card" style="margin-bottom: var(--space-lg);">
+        <h3 class="sub-heading">شش وظیفه اصلی <bdi dir="ltr">Enterprise Service Bus (ESB)</bdi></h3>
+        <div class="chip-row" style="margin-bottom:var(--space-sm);">
+          <span class="tag-chip teal">۱. نگاشت سرویس (<bdi dir="ltr">Service Mapping</bdi>)</span>
+          <span class="tag-chip teal">۲. تبدیل پیام (<bdi dir="ltr">Message Transformation</bdi>)</span>
+          <span class="tag-chip teal">۳. مسیریابی (<bdi dir="ltr">Routing</bdi>)</span>
+          <span class="tag-chip teal">۴. امنیت (<bdi dir="ltr">Security</bdi>)</span>
+          <span class="tag-chip teal">۵. پردازش پیام (<bdi dir="ltr">Message Processing</bdi>)</span>
+          <span class="tag-chip">۶. ارکستریشن و کوریوگرافی</span>
+        </div>
+        <p class="kpi-note">
+          در معماری <bdi dir="ltr">ESB</bdi>، یک سرویس‌گیرنده (<bdi dir="ltr">Client</bdi>) به جای برقراری ده‌ها ارتباط مستقیم با سرویس‌دهندگان متعدد (<bdi dir="ltr">Service Providers</bdi>)، پیام خود را به <bdi dir="ltr">ESB</bdi> می‌سپارد تا نگاشت، تبدیل ساختار (مانند تبدیل فیلدهای نظام مهندسی)، احراز امنیت و مسیریابی به مقصد نهایی انجام شود.
+        </p>
+      </div>
+
+      <!-- INTERACTIVE MODULE 4: ORCHESTRATION VS CHOREOGRAPHY -->
+      <div class="figure-card accent-top" style="margin-bottom: var(--space-lg);">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md);">
+          <div>
+            <h3 class="sub-heading" style="margin:0;">شبیه‌ساز زنده: ارکستریشن (رهبر ارکستر) در برابر کوریوگرافی (رقص هماهنگ)</h3>
+            <span class="kpi-note">تمثیل اصلی کلاس برای درک تفاوت کنترل متمرکز و هماهنگی غیرمتمرکز بین سرویس‌ها</span>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-xs);">
+            <button type="button" class="btn btn-active" id="btn-sim-orch" onclick="setPatternMode('orchestration')">ارکستریشن (<bdi dir="ltr">Orchestration</bdi>)</button>
+            <button type="button" class="btn" id="btn-sim-choreo" onclick="setPatternMode('choreography')">کوریوگرافی (<bdi dir="ltr">Choreography</bdi>)</button>
+            <button type="button" class="btn btn-primary" id="btn-sim-step" onclick="advancePatternStep()">گام بعدی</button>
+            <button type="button" class="btn" id="btn-sim-reset" onclick="resetPatternStep()">بازنشانی</button>
+          </div>
+        </div>
+
+        <div class="split-layout">
+          <div class="viz-frame note-diagram-scroll" tabindex="0" role="region" aria-label="نمودار هماهنگی سرویس‌ها">
+            <svg id="pattern-svg" class="viz-svg" viewBox="0 0 460 250" role="img" aria-label="شبیه‌سازی تفاوت ارکستریشن و کوریوگرافی"></svg>
+          </div>
+
+          <div class="aside-box" id="pattern-narration" aria-live="polite">
+            <div class="aside-title" id="pattern-step-badge">حالت: ارکستریشن · گام ۱ از ۴</div>
+            <h4 style="margin:0 0 var(--space-xs); font-size:1rem;" id="pattern-step-title">رهبر ارکستر فرمان شروع می‌دهد</h4>
+            <p id="pattern-step-desc">
+              در ارکستریشن، یک هماهنگ‌کننده مرکزی (مانند رهبر ارکستر برای ۱۰، ۱۰۰ یا ۵۰۰ نوازنده) تمام دستورات را صادر می‌کند. سرویس‌های اجراکننده فقط با رهبر در ارتباط‌اند و از ترتیب کل فرآیند بی‌خبرند.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- RESILIENCE SECTION -->
+      <article class="figure-card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-xs);">
+          <h3 class="sub-heading" style="margin:0;">تاب‌آوری سرویس و پیشگیری از قطعی زنجیره‌ای (پرسش و پاسخ پایانی کلاس)</h3>
+          <span class="tag-chip">پرسش آقای شاهباقی</span>
+        </div>
+        <p>
+          <strong>پرسش مطرح‌شده:</strong> اگر یکی از سرویس‌های میانی (مثلاً سرویس بررسی موجودی در سفارش آنلاین، یا سرویس ثبت احوال در شعب بانک‌ها) دچار اختلال شود، چگونه از زمین‌گیر شدن کل سامانه جلوگیری کنیم؟
+        </p>
+        <div class="split-equal" style="margin-top: var(--space-sm);">
+          <div style="background:var(--background); padding:var(--space-md); border:var(--card-border); border-radius:var(--rounded);">
+            <span class="index-num">راهکار اول</span>
+            <h4 style="margin: var(--space-xs) 0;">تعریف اصولی و استاندارد سرویس از ابتدا</h4>
+            <p class="kpi-note" style="font-size:0.9rem;">
+              بسیاری از قطعی‌های واقعی در سامانه‌های کشور نه به دلیل سخت‌افزار، بلکه به دلیل <strong>«سرهم‌بندی» و طراحی ناقص وب‌سرویس</strong> رخ می‌دهد؛ یعنی داده‌ها، امنیت و کارایی از روز نخست درست و کامل طراحی نمی‌شوند و بعداً نیاز به وصله‌پینه دارند.
+            </p>
+          </div>
+          <div style="background:var(--background); padding:var(--space-md); border:var(--card-border); border-radius:var(--rounded);">
+            <span class="index-num">راهکار دوم</span>
+            <h4 style="margin: var(--space-xs) 0;">افزونگی، نسخه‌های پشتیبان و توزیع جغرافیایی</h4>
+            <p class="kpi-note" style="font-size:0.9rem;">
+              به جای اتکا به یک تک‌نسخه، باید <strong>کپی‌ها و نسخه‌های پشتیبان (<bdi dir="ltr">Backup / Replicated Instances</bdi>)</strong> از همان سرویس را روی بخش‌ها و مناطق مختلف توزیع کرد (مانند توزیع سرویس‌های گوگل برای خاورمیانه و اروپا).
+            </p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- SECTION 7: SELF-CHECK QUIZ AND STUDY TOPICS -->
+    <section id="sec-quiz" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-start">
+          <span class="dossier-pill">بخش ۰۷</span>
+          <span class="dossier-meta">خودآزمایی و موضوعات مرور جلسه ۷</span>
+        </div>
+        <span class="dossier-code">SELF-CHECK</span>
+      </div>
+
+      <h2 class="section-heading">مرور و خودآزمایی جلسه ۷</h2>
+      <details class="figure-card">
+        <summary>شش پرسش خودارزیابی</summary>
+        <div id="quiz-container" style="display:grid; gap:var(--space-md); margin-top:var(--space-md);"></div>
+      </details>
+
+      <div class="figure-card accent-top">
+        <h3 class="sub-heading">موضوعات مرور برای امتحان و ارائهٔ هفتهٔ آینده</h3>
+        <ul>
+          <li>تسلط بر تفاوت Integration، Integrity و Interoperability با مثال ثبت احوال و ثبت اسناد</li>
+          <li>مرور گونه‌های A2A، B2B و B2C و انواع پورتال اطلاعاتی (کاتب) و داده مشترک (دهک‌بندی)</li>
+          <li>تسلط بر جدول مقایسه EAI (داده‌محور) در برابر SOA (فرآیندمحور) و تکامل تاریخی معماری‌ها</li>
+          <li>درک دانه‌بندی سرویس (Atomic)، سرویس مرکب (Composite) و لایه فرآیند (Process Layer)</li>
+          <li>آماده‌سازی تحقیق و ارائه تکلیف «Service Orchestration و Process Choreography» برای جلسه بعد</li>
+          <li>آماده‌سازی فایل ارائه مقاله دانشجویی برای کلاس‌های مجازی دو هفته آینده</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FOOTER / SOURCE CREDIT -->
+    <footer style="border-top: var(--section-rule); padding-top: var(--space-md); color: var(--on-surface-variant); font-size: var(--label-size); display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--space-sm);">
+      <span>منبع محتوا: فایل صوتی جلسه ۷ درس الگوهای مهندسی نرم‌افزار (<bdi dir="ltr">patterns-in-software-engineering-2026-12-30.mp3</bdi>)</span>
+      <span>کتاب مرجع معرفی‌شده در جلسه: <bdi dir="ltr">Service-Oriented Architecture: Integration Blueprint</bdi></span>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* ================================================================
+       DATA MODELS (Using backticks for all strings per defensive JS)
+       ================================================================ */
+    var TAXONOMY_DATA = {
+      org: [
+        {
+          code: `A2A`,
+          tag: `درون یک سازمان`,
+          title: `Application-to-Application`,
+          desc: `یکپارچه‌سازی برنامه‌های کاربردی و سیستم‌های اطلاعاتی با یکدیگر در سطح داخلی یک سازمان؛ مانند اتصال نرم‌افزار فروش داخلی به نرم‌افزار انبارداری.`
+        },
+        {
+          code: `B2B`,
+          tag: `بین کسب‌وکارها`,
+          title: `Business-to-Business`,
+          desc: `یکپارچه‌سازی فرآیندها و برنامه‌های شرکای تجاری و تأمین‌کنندگان. مثال کلاس: کارخانه خودروسازی با تأمین‌کنندگان قطعه، یا سایت تجمیع‌کننده بیمه‌ای (ازکی) در تعامل با بیمه‌های دی، تجارت نو، نوین و آرمان.`
+        },
+        {
+          code: `B2C`,
+          tag: `مصرف‌کننده نهایی`,
+          title: `Business-to-Consumer`,
+          desc: `یکپارچه‌سازی مستقیم مصرف‌کنندگان (کلاینت‌ها) با فرآیندهای داخلی سازمان، مشروط بر داشتن دسترسی‌های مجاز؛ مانند خرید آنلاین بیمه یا ثبت درخواست شهروندی.`
+        }
+      ],
+      method: [
+        {
+          code: `UI Portal`,
+          tag: `یکپارچه‌سازی رابط کاربری`,
+          title: `پورتال‌های اطلاعاتی`,
+          desc: `تجمیع اطلاعات چندین سامانه در یک صفحه واحد برای یکدست‌سازی نمایش؛ به‌طوری که کاربر دیگر نیاز به ورود به سایت‌های جداگانه ندارد. مثال کلاس: سامانه «کاتب» سازمان ثبت اسناد برای مشاوران املاک، دفاتر ازدواج و طلاق و وکلا.`
+        },
+        {
+          code: `Shared Data`,
+          tag: `اشتراک‌گذاری در سطح داده`,
+          title: `داده‌های مشترک`,
+          desc: `پیاده‌سازی از طریق اشتراک‌گذاری پایگاه‌داده (DB Sharing)، تکرار فایل (File Replication) یا انتقال داده. مثال کلاس: استعلام گذرنامه برای دهک‌بندی یارانه که نبود داده جامع باعث قطع یارانه زائران اربعین شد.`
+        },
+        {
+          code: `Shared Ops`,
+          tag: `منطق متمرکز کسب‌وکار`,
+          title: `عملیات حرفه‌ای مشترک`,
+          desc: `به اشتراک‌گذاری منطق کسب‌وکار به‌شکل متمرکز میان سامانه‌های مختلف؛ جهت جلوگیری از افزونگی و انجام تکراری یک کار به روش‌های پرهزینه و ناهماهنگ.`
+        }
+      ],
+      level: [
+        {
+          code: `Data Level`,
+          tag: `سطح پایه`,
+          title: `یکپارچه‌سازی در سطح داده (FTP)`,
+          desc: `تبادل خام داده میان سیستم‌های مختلف. فناوری پرکاربرد کلاسیک در این سطح، پروتکل انتقال فایل (FTP) است.`
+        },
+        {
+          code: `Object Level`,
+          tag: `سطح میانی`,
+          title: `یکپارچه‌سازی در سطح شیء`,
+          desc: `فراخوانی اشیا و متدها در خارج از مرز یک برنامه کاربردی خاص (فراخوانی اشیای توزیع‌شده).`
+        },
+        {
+          code: `Process Level`,
+          tag: `مطلوب‌ترین سطح`,
+          title: `یکپارچه‌سازی در سطح فرآیند + جهت‌گیری`,
+          desc: `اشتراک‌گذاری فرآیندهای سرتاسری سازمان (مانند انتخاب واحد، حذف و اضافه یا فارغ‌التحصیلی) که مطلوب‌ترین سطح است. همچنین یکپارچه‌سازی عمودی (درون‌سازمانی) و افقی (بین‌سازمانی) با دو مدل رفتاری و اجرایی تحلیل می‌شود.`
+        }
+      ]
+    };
+
+    var ARCH_NODES = {
+      'app-online': {
+        title: `برنامه سفارش آنلاین (مصرف‌کننده)`,
+        body: `این اپلیکیشن برای ثبت و پیگیری سفارش با لایه سرویس‌های پایه (مشتریان، سفارشات و موجودی) یا از طریق سرویس ترکیبی «سفارش و حمل» و سرویس فرآیندی «لغو سفارش» تعامل برقرار می‌کند.`,
+        tags: [`لایه اپلیکیشن`, `مصرف‌کننده سرویس`]
+      },
+      'app-warehouse': {
+        title: `نرم‌افزار انبارداری (مصرف‌کننده)`,
+        body: `این برنامه صرفاً با دو سرویس اتمیک «مدیریت موجودی» و «مدیریت مشتریان» در ارتباط است و از منطق تکراری مستقل بی‌نیاز می‌شود.`,
+        tags: [`لایه اپلیکیشن`, `استفاده مجدد از سرویس`]
+      },
+      'proc-cancel': {
+        title: `سرویس فرآیندی لغو سفارش (Process Layer)`,
+        body: `در بالاترین لایه سرویس قرار دارد و جریان کاری لغو را هماهنگ می‌کند؛ برای تکمیل لغو، دوباره با سرویس میانی «سفارش و حمل» ارتباط برقرار می‌نماید تا موجودی آزاد و ارسال متوقف شود.`,
+        tags: [`Process Service Layer`, `ارکستریشن`]
+      },
+      'comp-ship': {
+        title: `سرویس مرکب «سفارش و حمل» (Composite Service)`,
+        body: `چون هرجا سفارش ثبت می‌شود، فرآیند حمل نیز در پی آن است، این سرویس میانی دو سرویس اتمیک «مدیریت سفارشات» و «مدیریت موجودی» را ترکیب می‌کند تا ارتباط مستقیم بین سرویس‌های اتمیک را سامان دهد.`,
+        tags: [`Composite Business Service`, `کاهش پیچیدگی`]
+      },
+      'atom-orders': {
+        title: `سرویس اتمیک مدیریت سفارشات`,
+        body: `یک سرویس پایه که دقیقاً برای یک وظیفه مشخص نوشته شده است. هر اپلیکیشنی در سازمان که به مدیریت سفارش نیاز داشته باشد، از همین سرویس مشترک استفاده می‌کند.`,
+        tags: [`Atomic Service`, `دانه‌بندی استاندارد`]
+      },
+      'atom-inventory': {
+        title: `سرویس اتمیک مدیریت موجودی`,
+        body: `هسته مشترک بررسی موجودی کالا برای هم «سفارش آنلاین» و هم «نرم‌افزار انبارداری». اگر این سرویس بدون طراحی استاندارد و نسخه پشتیبان دچار اختلال شود، هر دو سامانه مصرف‌کننده متأثر می‌شوند.`,
+        tags: [`Atomic Service`, `نقطه حساس تاب‌آوری`]
+      },
+      'atom-customers': {
+        title: `سرویس اتمیک مدیریت مشتریان`,
+        body: `سرویس پایه داده‌ها و وضعیت مشتریان که هم برنامه سفارش آنلاین و هم انبارداری از آن استفاده مجدد می‌کنند تا داده مشتری در سازمان تکرار و متناقض نشود.`,
+        tags: [`Atomic Service`, `داده یکتا`]
+      }
+    };
+
+    var PATTERN_STEPS = {
+      orchestration: [
+        {
+          title: `رهبر ارکستر فرمان شروع می‌دهد`,
+          desc: `در ارکستریشن، یک هماهنگ‌کننده مرکزی (ESB / Orchestrator) مانند رهبر ارکستر که گروهی ۱۰ تا ۵۰۰ نوازنده را هدایت می‌کند، گام نخست را با فراخوانی «سرویس سفارش» آغاز می‌کند.`
+        },
+        {
+          title: `ارسال دستور بررسی موجودی از مرکز`,
+          desc: `پاسخ به رهبر برمی‌گردد و رهبر بلافاصله دستور بررسی کالا را به «سرویس موجودی» می‌دهد. سرویس‌ها مستقیماً با هم صحبت نمی‌کنند.`
+        },
+        {
+          title: `فراخوانی سرویس پرداخت توسط رهبر`,
+          desc: `پس از تأیید موجودی، هماهنگ‌کننده مرکزی «سرویس پرداخت» را فراخوانی می‌کند و وضعیت کل جریان کار را نزد خود نگه می‌دارد.`
+        },
+        {
+          title: `تکمیل فرآیند و فرمان ارسال`,
+          desc: `در آخرین گام، رهبر به «سرویس ارسال» فرمان تحویل می‌دهد. مزیت: کنترل و پایش متمرکز؛ چالش: وابستگی به نقطه هماهنگ‌کننده مرکزی.`
+        }
+      ],
+      choreography: [
+        {
+          title: `شروع غیرمتمرکز بدون رهبر`,
+          desc: `در کوریوگرافی، مانند یک رقص گروهی هماهنگ که هیچ رهبری وجود ندارد، با ثبت رویداد در «سرویس سفارش»، خود سرویس رویداد را منتشر می‌کند.`
+        },
+        {
+          title: `واکنش مستقیم «سرویس موجودی»`,
+          desc: `«سرویس موجودی» با دریافت رویداد همتای خود وارد عمل می‌شود و پس از رزرو کالا، سیگنال مرحله بعد را بدون واسطه مرکزی صادر می‌کند.`
+        },
+        {
+          title: `توازن و تعامل با «سرویس پرداخت»`,
+          desc: `«سرویس پرداخت» با همان قرارداد مشترک، تراکنش را پردازش کرده و هماهنگی را به گام بعد منتقل می‌نماید؛ همه اعضا هم‌زمان و متوازن عمل می‌کنند.`
+        },
+        {
+          title: `تکمیل خودکار در «سرویس ارسال»`,
+          desc: `«سرویس ارسال» با شنیدن تکمیل پرداخت، بسته را ارسال می‌کند. مزیت: نبود گلوگاه مرکزی؛ نیاز: قراردادهای بسیار دقیق بین سرویس‌ها.`
+        }
+      ]
+    };
+
+    var QUIZ_DATA = [
+      {
+        id: `q1`,
+        question: `تفاوت اصلی میان «یکپارچه‌سازی (Integration)» و «تعامل‌پذیری (Interoperability)» در چیست؟`,
+        options: [
+          `یکپارچه‌سازی فقط با FTP انجام می‌شود ولی تعامل‌پذیری با وب‌سرویس است`,
+          `یکپارچه‌سازی میان اپلیکیشن‌های یک سازمان واحد است، اما تعامل‌پذیری میان دو یا چند سازمان مستقل رخ می‌دهد`,
+          `تعامل‌پذیری مربوط به امنیت داده‌هاست و یکپارچه‌سازی مربوط به رابط کاربری`,
+          `هیچ تفاوتی ندارند و هر دو معادل برنامه جامع هستند`
+        ],
+        correctIdx: 1,
+        explanation: `درست است: مطابق تدریس استاد، Integration در دل اپلیکیشن‌های یک سازمان انجام می‌شود، در حالی که Interoperability بین سازمان‌های مختلف است (مانند ارتباط ثبت احوال با ثبت اسناد یا قوه قضائیه).`
+      },
+      {
+        id: `q2`,
+        question: `کدام سطح از یکپارچه‌سازی از نظر معماری سازمانی «مطلوب‌ترین سطح» به شمار می‌آید؟`,
+        options: [
+          `سطح داده با پروتکل FTP`,
+          `سطح شیء (Object Level)`,
+          `سطح فرآیند (Process Level)`,
+          `سطح کلاینت-سرور سنتی`
+        ],
+        correctIdx: 2,
+        explanation: `درست است: یکپارچه‌سازی در سطح فرآیند (مانند اشتراک فرآیند انتخاب واحد یا فارغ‌التحصیلی بین بخش‌های مختلف) مطلوب‌ترین سطح یکپارچه‌سازی در سازمان است.`
+      },
+      {
+        id: `q3`,
+        question: `چرا روش EAI در بلندمدت هزینه‌ای معادل «معماری اسپاگتی» ایجاد می‌کند؟`,
+        options: [
+          `چون داده‌محور (Data-Oriented) است، به فرآیند توجه ندارد، پیچیده و موقت است و قابلیت استفاده مجدد کمی دارد`,
+          `چون از کلاینت‌های تحت وب استفاده می‌کند`,
+          `چون صرفاً برای پورتال‌های اطلاعاتی مانند سامانه کاتب طراحی شده است`,
+          `چون تعداد سرویس‌های اتمیک را بیش از حد افزایش می‌دهد`
+        ],
+        correctIdx: 0,
+        explanation: `درست است: EAI برخلاف SOA که فرآیندمحور است، رویکرد داده‌محور و وابسته به دانش خاص محصول دارد؛ بنابراین ارتباطات آن کوتاه‌مدت و کم‌تکرار شده و در بلندمدت شبیه معماری اسپاگتی پرهزینه می‌شود.`
+      },
+      {
+        id: `q4`,
+        question: `منظور از «دانه‌بندی سرویس (Service Granularity)» و ساخت سرویس‌های اتمیک چیست؟`,
+        options: [
+          `جمع‌کردن کل سازمان در یک برنامه جامع تک‌هسته‌ای`,
+          `شکستن سرویس‌ها به سطح پایه و تک‌منظوره تا قابلیت استفاده مجدد (Reusability) توسط اپلیکیشن‌های متعدد فراهم شود`,
+          `حذف مخزن سرویس و اتصال مستقیم دیتابیس‌ها`,
+          `جایگزینی لایه فرآیند با ارسال فایل اکسل`
+        ],
+        correctIdx: 1,
+        explanation: `درست است: سرویس‌های اتمیک (مانند مدیریت سفارشات یا گوگل مپ) در یک سطح دانه‌بندی مناسب تعریف می‌شوند تا هر برنامه‌ای بتواند بارها از آن‌ها استفاده مجدد کند.`
+      },
+      {
+        id: `q5`,
+        question: `تفاوت بنیادین «ارکستریشن (Orchestration)» و «کوریوگرافی (Choreography)» کدام است؟`,
+        options: [
+          `ارکستریشن یک رهبر مرکزی برای صدور دستورات دارد، اما در کوریوگرافی هماهنگی بدون رهبر مرکزی و از طریق تعامل متوازن اعضا انجام می‌شود`,
+          `کوریوگرافی فقط برای یک سازمان است و ارکستریشن بین‌سازمانی است`,
+          `ارکستریشن بدون ESB کار می‌کند ولی کوریوگرافی حتماً رهبر مرکزی می‌خواهد`,
+          `در ارکستریشن داده‌ها رمزنگاری نمی‌شوند`
+        ],
+        correctIdx: 0,
+        explanation: `درست است: ارکستریشن مانند ارکستر موسیقی دارای رهبر مرکزی است، اما کوریوگرافی مانند رقص گروهی هماهنگ است که بدون رهبر مرکزی، همه اعضا هم‌زمان و متوازن عمل می‌کنند.`
+      },
+      {
+        id: `q6`,
+        question: `بر اساس پاسخ استاد به پرسش انتهای کلاس، دو راهکار اصلی برای جلوگیری از زمین‌گیر شدن سیستم هنگام اختلال در یک وب‌سرویس چیست؟`,
+        options: [
+          `بازگشت به پردازش دسته‌ای (Batch) و قطع اتصال با سایر سازمان‌ها`,
+          `طراحی استاندارد و کامل سرویس از ابتدا (پرهیز از سرهم‌بندی) و ایجاد نسخه‌های پشتیبان و توزیع‌شده از سرویس`,
+          `حذف تمام سرویس‌های میانی و اتصال مستقیم به جدول پایگاه‌داده`,
+          `استفاده از FTP به جای وب‌سرویس`
+        ],
+        correctIdx: 1,
+        explanation: `درست است: نخست باید سرویس را از نظر امنیت، کارایی و کامل‌بودن داده به‌صورت اصولی تعریف کرد؛ دوم باید نسخه‌های پشتیبان و کپی‌های توزیع‌شده از سرویس روی بخش‌ها یا مناطق مختلف مستقر ساخت.`
+      }
+    ];
+
+    // Local simulator and quiz state for the open page.
+    var appState = {
+      topologyApps: 6,
+      topologyMode: `spaghetti`,
+      taxonomyGroup: `org`,
+      selectedArchNode: `atom-inventory`,
+      inventoryFailed: false,
+      patternMode: `orchestration`,
+      patternStep: 0,
+      quizAnswers: {}
+    };
+
+    /* ================================================================
+       MODULE 1: SPAGHETTI VS ESB TOPOLOGY SIMULATOR
+       ================================================================ */
+    function toPersianDigits(num) {
+      var map = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+      return String(num).replace(/\d/g, function (d) { return map[Number(d)]; });
+    }
+
+    function updateTopologyCount(val) {
+      var count = Number(val);
+      if (isNaN(count) || count < 3) count = 3;
+      if (count > 14) count = 14;
+      appState.topologyApps = count;
+      renderTopology();
+    }
+
+    function setTopologyMode(mode) {
+      appState.topologyMode = mode;
+      renderTopology();
+    }
+
+    function renderTopology() {
+      var n = appState.topologyApps;
+      var mode = appState.topologyMode;
+      var slider = document.getElementById('slider-apps');
+      var countLabel = document.getElementById('apps-count-label');
+      var badge = document.getElementById('topo-badge');
+      var btnSpag = document.getElementById('btn-mode-spaghetti');
+      var btnEsb = document.getElementById('btn-mode-esb');
+      var kpiSpag = document.getElementById('kpi-spaghetti-links');
+      var kpiEsb = document.getElementById('kpi-esb-links');
+      var svg = document.getElementById('topology-svg');
+
+      if (slider) slider.value = String(n);
+      if (countLabel) countLabel.textContent = toPersianDigits(n) + ` سامانه`;
+      if (badge) badge.textContent = mode === 'spaghetti' ? `اسپاگتی (N×(N-1)/2)` : `گذرگاه ESB (خطی)`;
+      if (btnSpag) btnSpag.className = mode === 'spaghetti' ? 'btn btn-active' : 'btn';
+      if (btnEsb) btnEsb.className = mode === 'esb' ? 'btn btn-active' : 'btn';
+
+      var spagLinks = (n * (n - 1)) / 2;
+      if (kpiSpag) kpiSpag.textContent = toPersianDigits(spagLinks);
+      if (kpiEsb) kpiEsb.textContent = toPersianDigits(n);
+
+      if (!svg) return;
+      var cx = 210;
+      var cy = 130;
+      var r = 95;
+      var pts = [];
+      for (var i = 0; i < n; i++) {
+        var angle = (2 * Math.PI * i) / n - Math.PI / 2;
+        pts.push({
+          x: cx + r * Math.cos(angle),
+          y: cy + r * Math.sin(angle)
+        });
+      }
+
+      var markup = ``;
+      if (mode === 'spaghetti') {
+        for (var a = 0; a < n; a++) {
+          for (var b = a + 1; b < n; b++) {
+            markup += `<line x1="${pts[a].x.toFixed(1)}" y1="${pts[a].y.toFixed(1)}" x2="${pts[b].x.toFixed(1)}" y2="${pts[b].y.toFixed(1)}" stroke="var(--data-4)" stroke-width="1.35" stroke-opacity="0.72" />`;
+          }
+        }
+      } else {
+        for (var k = 0; k < n; k++) {
+          markup += `<line x1="${cx}" y1="${cy}" x2="${pts[k].x.toFixed(1)}" y2="${pts[k].y.toFixed(1)}" stroke="var(--data-1)" stroke-width="2" />`;
+        }
+        markup += `<rect x="${cx - 42}" y="${cy - 20}" width="84" height="40" rx="6" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5" />`;
+        markup += `<text x="${cx}" y="${cy + 5}" text-anchor="middle" fill="var(--on-primary-container)" font-family="Geist Mono, monospace" font-size="13" font-weight="700">ESB</text>`;
+      }
+
+      for (var j = 0; j < n; j++) {
+        markup += `<circle cx="${pts[j].x.toFixed(1)}" cy="${pts[j].y.toFixed(1)}" r="14" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />`;
+        markup += `<text x="${pts[j].x.toFixed(1)}" y="${(pts[j].y + 4).toFixed(1)}" text-anchor="middle" fill="var(--on-surface)" font-family="Geist Mono, monospace" font-size="10" font-weight="600">A${j + 1}</text>`;
+      }
+
+      svg.innerHTML = markup;
+    }
+
+    /* ================================================================
+       MODULE 2: TAXONOMY EXPLORER
+       ================================================================ */
+    function selectTaxonomyGroup(group) {
+      if (!TAXONOMY_DATA[group]) return;
+      appState.taxonomyGroup = group;
+      renderTaxonomy();
+    }
+
+    function renderTaxonomy() {
+      var group = appState.taxonomyGroup;
+      var container = document.getElementById('taxonomy-cards');
+      var btnOrg = document.getElementById('tab-view-org');
+      var btnMethod = document.getElementById('tab-view-method');
+      var btnLevel = document.getElementById('tab-view-level');
+
+      if (btnOrg) btnOrg.className = group === 'org' ? 'btn btn-active' : 'btn';
+      if (btnMethod) btnMethod.className = group === 'method' ? 'btn btn-active' : 'btn';
+      if (btnLevel) btnLevel.className = group === 'level' ? 'btn btn-active' : 'btn';
+      if (!container) return;
+
+      var items = TAXONOMY_DATA[group] || [];
+      var html = ``;
+      for (var i = 0; i < items.length; i++) {
+        var it = items[i];
+        html += `<article class="figure-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-xs); margin-bottom:var(--space-xs);">
+            <span class="index-num">${it.code}</span>
+            <span class="tag-chip">${it.tag}</span>
+          </div>
+          <h4 style="margin:0 0 var(--space-xs); font-size:1.02rem; color:var(--secondary);">${it.title}</h4>
+          <p style="font-size:0.93rem;">${it.desc}</p>
+        </article>`;
+      }
+      container.innerHTML = html;
+    }
+
+    /* ================================================================
+       MODULE 3: GRANULARITY & FAILURE IMPACT
+       ================================================================ */
+    function selectArchNode(nodeId) {
+      if (!ARCH_NODES[nodeId]) return;
+      appState.selectedArchNode = nodeId;
+      renderArchDiagram();
+    }
+
+    function toggleInventoryFailure() {
+      appState.inventoryFailed = !appState.inventoryFailed;
+      renderArchDiagram();
+    }
+
+    function renderArchDiagram() {
+      var nodes = document.querySelectorAll('.arch-node');
+      var btnFail = document.getElementById('btn-toggle-failure');
+      var titleEl = document.getElementById('arch-detail-title');
+      var bodyEl = document.getElementById('arch-detail-body');
+      var tagsEl = document.getElementById('arch-detail-tags');
+
+      var impactedNodes = ['comp-ship', 'proc-cancel', 'app-online', 'app-warehouse'];
+
+      for (var i = 0; i < nodes.length; i++) {
+        var el = nodes[i];
+        var id = el.getAttribute('data-node');
+        el.classList.remove('selected', 'failed', 'impacted');
+
+        if (appState.inventoryFailed) {
+          if (id === 'atom-inventory') {
+            el.classList.add('failed');
+          } else if (impactedNodes.indexOf(id) !== -1) {
+            el.classList.add('impacted');
+          }
+        }
+        if (id === appState.selectedArchNode) {
+          el.classList.add('selected');
+        }
+      }
+
+      if (btnFail) {
+        btnFail.textContent = appState.inventoryFailed
+          ? `پایان شبیه‌سازی اختلال (بازگشت به وضعیت عادی)`
+          : `شبیه‌سازی اختلال در «مدیریت موجودی»`;
+        btnFail.className = appState.inventoryFailed ? 'btn btn-primary' : 'btn btn-gold';
+      }
+
+      if (appState.inventoryFailed) {
+        if (titleEl) titleEl.textContent = `هشدار اختلال زنجیره‌ای: قطع سرویس «مدیریت موجودی»`;
+        if (bodyEl) {
+          bodyEl.textContent = `با اختلال در سرویس پایه «مدیریت موجودی»، هم «نرم‌افزار انبارداری»، هم «سرویس مرکب سفارش و حمل»، هم «فرآیند لغو سفارش» و هم «سفارش آنلاین» مختل می‌شوند (مشابه خطای معروف «سرویس ثبت احوال قطع است»). راه‌حل استاد: طراحی استاندارد قرارداد سرویس از ابتدا + استقرار کپی‌ها و نسخه‌های پشتیبان توزیع‌شده.`;
+        }
+        if (tagsEl) {
+          tagsEl.innerHTML = `<span class="tag-chip">اثر دومینویی</span><span class="tag-chip teal">نیاز به نسخه پشتیبان توزیع‌شده</span>`;
+        }
+        return;
+      }
+
+      var info = ARCH_NODES[appState.selectedArchNode] || ARCH_NODES['atom-inventory'];
+      if (titleEl) titleEl.textContent = info.title;
+      if (bodyEl) bodyEl.textContent = info.body;
+      if (tagsEl) {
+        var tHtml = ``;
+        for (var j = 0; j < info.tags.length; j++) {
+          tHtml += `<span class="tag-chip ${j === 1 ? 'teal' : ''}">${info.tags[j]}</span>`;
+        }
+        tagsEl.innerHTML = tHtml;
+      }
+    }
+
+    /* ================================================================
+       MODULE 4: ORCHESTRATION VS CHOREOGRAPHY
+       ================================================================ */
+    function setPatternMode(mode) {
+      appState.patternMode = mode;
+      appState.patternStep = 0;
+      renderPatternSim();
+    }
+
+    function advancePatternStep() {
+      appState.patternStep = (appState.patternStep + 1) % 4;
+      renderPatternSim();
+    }
+
+    function resetPatternStep() {
+      appState.patternStep = 0;
+      renderPatternSim();
+    }
+
+    function renderPatternSim() {
+      var mode = appState.patternMode;
+      var step = appState.patternStep;
+      var btnOrch = document.getElementById('btn-sim-orch');
+      var btnChoreo = document.getElementById('btn-sim-choreo');
+      var badge = document.getElementById('pattern-step-badge');
+      var titleEl = document.getElementById('pattern-step-title');
+      var descEl = document.getElementById('pattern-step-desc');
+      var svg = document.getElementById('pattern-svg');
+
+      if (btnOrch) btnOrch.className = mode === 'orchestration' ? 'btn btn-active' : 'btn';
+      if (btnChoreo) btnChoreo.className = mode === 'choreography' ? 'btn btn-active' : 'btn';
+
+      var steps = PATTERN_STEPS[mode] || PATTERN_STEPS.orchestration;
+      var current = steps[step] || steps[0];
+
+      if (badge) {
+        badge.textContent = (mode === 'orchestration' ? `حالت: ارکستریشن` : `حالت: کوریوگرافی`) + ` · گام ` + toPersianDigits(step + 1) + ` از ۴`;
+      }
+      if (titleEl) titleEl.textContent = current.title;
+      if (descEl) descEl.textContent = current.desc;
+
+      if (!svg) return;
+      var nodes = [
+        { label: `۱. سفارش`, x: 75, y: 190 },
+        { label: `۲. موجودی`, x: 175, y: 190 },
+        { label: `۳. پرداخت`, x: 285, y: 190 },
+        { label: `۴. ارسال`, x: 385, y: 190 }
+      ];
+
+      var markup = ``;
+      if (mode === 'orchestration') {
+        var cx = 230;
+        var cy = 62;
+        for (var i = 0; i < nodes.length; i++) {
+          var activeLine = i === step;
+          var passedLine = i < step;
+          var strokeCol = activeLine ? 'var(--data-2)' : (passedLine ? 'var(--data-1)' : 'var(--data-context)');
+          var strokeW = activeLine ? '3' : '1.5';
+          markup += `<line x1="${cx}" y1="${cy + 22}" x2="${nodes[i].x}" y2="${nodes[i].y - 22}" stroke="${strokeCol}" stroke-width="${strokeW}" stroke-dasharray="${activeLine ? 'none' : '4 3'}" />`;
+        }
+        markup += `<rect x="${cx - 76}" y="${cy - 22}" width="152" height="44" rx="6" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5" />`;
+        markup += `<text x="${cx}" y="${cy + 4}" text-anchor="middle" fill="var(--on-primary-container)" font-family="Vazirmatn, sans-serif" font-size="13" font-weight="700">رهبر ارکستر (ESB)</text>`;
+      } else {
+        markup += `<text x="230" y="55" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Vazirmatn, sans-serif" font-size="12" font-weight="600">بدون رهبر مرکزی — هماهنگی هم‌تراز بر پایه رویدادها</text>`;
+        for (var k = 0; k < nodes.length - 1; k++) {
+          var activePeer = k === step - 1 || (step === 0 && k === 0);
+          var donePeer = k < step;
+          var col = donePeer ? 'var(--data-1)' : (activePeer ? 'var(--data-2)' : 'var(--data-context)');
+          markup += `<line x1="${nodes[k].x + 36}" y1="${nodes[k].y}" x2="${nodes[k + 1].x - 36}" y2="${nodes[k + 1].y}" stroke="${col}" stroke-width="${donePeer ? '2.5' : '1.5'}" />`;
+        }
+      }
+
+      for (var j = 0; j < nodes.length; j++) {
+        var isCurrent = j === step;
+        var isDone = j < step;
+        var fill = isCurrent ? 'var(--secondary)' : (isDone ? 'var(--secondary-soft)' : 'var(--surface-container-low)');
+        var textCol = isCurrent ? 'var(--on-primary)' : 'var(--on-surface)';
+        var borderCol = isCurrent ? 'var(--secondary)' : 'var(--outline)';
+        markup += `<rect x="${nodes[j].x - 38}" y="${nodes[j].y - 22}" width="76" height="44" rx="6" fill="${fill}" stroke="${borderCol}" stroke-width="1.5" />`;
+        markup += `<text x="${nodes[j].x}" y="${nodes[j].y + 4}" text-anchor="middle" fill="${textCol}" font-family="Vazirmatn, sans-serif" font-size="12" font-weight="700">${nodes[j].label}</text>`;
+      }
+
+      svg.innerHTML = markup;
+    }
+
+    /* ================================================================
+       MODULE 5: SELF-CHECK QUIZ & STUDY CHECKLIST
+       ================================================================ */
+    function answerQuiz(qid, optIdx) {
+      appState.quizAnswers[qid] = optIdx;
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      var qContainer = document.getElementById('quiz-container');
+
+      if (qContainer) {
+        var qHtml = ``;
+        for (var i = 0; i < QUIZ_DATA.length; i++) {
+          var q = QUIZ_DATA[i];
+          var chosen = appState.quizAnswers[q.id];
+          var hasAnswer = typeof chosen === 'number';
+
+          var optsHtml = ``;
+          for (var j = 0; j < q.options.length; j++) {
+            var cls = 'quiz-opt';
+            if (hasAnswer) {
+              if (j === q.correctIdx) cls += ' correct';
+              else if (j === chosen) cls += ' wrong';
+            }
+            optsHtml += `<button type="button" class="${cls}" onclick="answerQuiz('${q.id}', ${j})">
+              <span class="index-num">0${j + 1}</span>
+              <span>${q.options[j]}</span>
+            </button>`;
+          }
+
+          var fbCls = 'quiz-feedback';
+          var fbText = ``;
+          if (hasAnswer) {
+            fbCls += chosen === q.correctIdx ? ' visible correct' : ' visible wrong';
+            fbText = (chosen === q.correctIdx ? `پاسخ صحیح — ` : `نیاز به مرور — `) + q.explanation;
+          }
+
+          qHtml += `<article class="quiz-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+              <span class="index-num">پرسش 0${i + 1}</span>
+              <span class="kpi-note">${hasAnswer ? (chosen === q.correctIdx ? 'پاسخ درست' : 'نیاز به اصلاح') : 'در انتظار پاسخ'}</span>
+            </div>
+            <h3 style="margin:0; font-size:1.03rem;">${q.question}</h3>
+            <div class="quiz-options">${optsHtml}</div>
+            <div class="${fbCls}">${fbText}</div>
+          </article>`;
+        }
+        qContainer.innerHTML = qHtml;
+      }
+
+    }
+
+    /* ================================================================
+       INITIALIZATION
+       ================================================================ */
+    function initArtifact() {
+      renderTopology();
+      renderTaxonomy();
+      renderArchDiagram();
+      renderPatternSim();
+      renderQuiz();
+
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initArtifact);
+    } else {
+      initArtifact();
+    }
+  </script>
+</body>
+</html>

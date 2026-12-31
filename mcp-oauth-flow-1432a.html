@@ -1,0 +1,151 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body { margin: 0; font-family: var(--font-sans, system-ui, sans-serif); color: var(--foreground, #171717); background: var(--background, #fff); font-size: 14px; line-height: 1.45; }
+  h2 { font-size: 16px; margin: 22px 0 8px; }
+  h2:first-child { margin-top: 0; }
+  p { margin: 6px 0; }
+  .muted { color: var(--muted-foreground, #6b7280); }
+  svg { width: 100%; height: auto; display: block; }
+  table { border-collapse: collapse; width: 100%; margin-top: 6px; font-size: 13px; }
+  th, td { border: 1px solid var(--border, #e5e7eb); padding: 6px 8px; vertical-align: top; text-align: left; }
+  th { background: var(--muted, #f4f4f5); color: var(--foreground, #171717); }
+  code { font-family: var(--font-mono, ui-monospace, monospace); font-size: 12px; }
+  .gap { color: var(--destructive, #dc2626); font-weight: 600; }
+  .ok { color: var(--ok-local, #16a34a); font-weight: 600; }
+  .legend span { margin-right: 14px; }
+  .rec { font-weight: 600; }
+  .bottom { border-left: 3px solid var(--chart-1, #2563eb); padding: 4px 10px; margin: 10px 0; }
+</style>
+</head>
+<body>
+<h2>The MCP sign-in, end to end (card 1432, item 5)</h2>
+<p class="legend"><span class="ok">✓ checked today</span><span class="gap">✗ A–D gap</span><span class="muted">dashed arrow = an answer</span></p>
+<svg id="seq" role="img" aria-label="Sequence diagram of the MCP OAuth flow"></svg>
+
+<div class="bottom"><b>The bottom line:</b> to redeem a code, an attacker needs the <b>code</b> and the <b>code_verifier</b>. The verifier never leaves the real client, and only S256 is accepted (<code>oauth.service.ts</code> <code>verifyPKCE</code>). PKCE is the real lock. Gaps A to D are about following the OAuth spec, not open doors.</div>
+
+<h2>The four gaps</h2>
+<table>
+  <tr><th>Gap</th><th>What is missing</th><th>What an attacker would need</th><th>What already stops it</th></tr>
+  <tr><td class="gap">A</td><td>The token step does not compare <code>client_id</code> with the client the code was issued to</td><td>A stolen code <b>and</b> its code_verifier</td><td>PKCE. <code>client_id</code> is public (it was in the authorize address), so anyone holding the verifier could send the right one anyway</td></tr>
+  <tr><td class="gap">B</td><td>The token step does not compare <code>redirect_uri</code> with the code's</td><td>The same as A</td><td>PKCE, as for A. The OAuth 2.1 drafts drop this check from the token step because PKCE covers it</td></tr>
+  <tr><td class="gap">C</td><td>Registration hands out a <code>client_secret</code> that is never stored, and discovery advertises <code>client_secret_post</code></td><td>Nothing: no secret protects anything</td><td>Nothing depends on the secret, because every client is treated as public and must use PKCE. The cost is metadata that misleads: a client may think it is authenticated, and a directory reviewer may flag it</td></tr>
+  <tr><td class="gap">D</td><td>A refresh is not checked against the client the token was issued to</td><td>The refresh token itself</td><td>Rotation: each refresh token works once, and reusing an old one revokes the whole family, so the real client's next refresh cuts the thief off</td></tr>
+</table>
+
+<h2>Your options</h2>
+<table>
+  <tr><th>Option</th><th>What changes</th><th>Cost</th><th>Risk to live connectors</th><th>Gain</th></tr>
+  <tr><td>1. Leave it and record why</td><td>No code. <code>mcp-server.md</code> states that PKCE is the boundary and why A to D are left as they are</td><td>A doc paragraph</td><td>None</td><td>The question stops coming back. No security change</td></tr>
+  <tr><td class="rec">2. Tidy (recommended)</td><td>The token step refuses a <code>client_id</code> or <code>redirect_uri</code> that is sent and differs from the code's. A refresh refuses a <code>client_id</code> that is sent and differs from the token's. Registration stops returning a secret, and discovery lists only <code>none</code></td><td>Small: <code>oauth.service.ts</code>, <code>mcp.bootstrap.ts</code> and their unit tests</td><td>Very low: real clients send matching values, and a client that sends none still works</td><td>Follows the spec, and the misleading secret goes</td></tr>
+  <tr><td>3. Full client authentication</td><td>Option 2, plus <code>client_id</code> required at every token call and secrets stored hashed and required from clients that asked for <code>client_secret_post</code></td><td>Moderate</td><td>Real: a client registered before the change has a secret that was never stored, so it would be locked out. Any client that leaves out <code>client_id</code> breaks</td><td>Little beyond Option 2, since the clients we serve are public</td></tr>
+</table>
+<p class="muted">Registration does not record which auth method a client asked for, so the database cannot tell whether any live client uses <code>client_secret_post</code>.</p>
+
+<script>
+(function () {
+  const css = getComputedStyle(document.documentElement);
+  const v = (name, fb) => (css.getPropertyValue(name).trim() || fb);
+  const FG = v('--foreground', '#171717'), MUTED = v('--muted-foreground', '#6b7280'), BORDER = v('--border', '#e5e7eb');
+  const BG = v('--background', '#ffffff'), CARD = v('--muted', '#f4f4f5'), RED = v('--destructive', '#dc2626');
+  const GREEN = '#16a34a', BLUE = v('--chart-1', '#2563eb');
+
+  const lanes = {
+    client:  { x: 120, title: 'MCP client', sub: 'Claude.ai, ChatGPT, Claude Code' },
+    browser: { x: 360, title: "Person's browser", sub: '' },
+    auth:    { x: 610, title: 'Treescribe sign-in', sub: '/oauth/*, /.well-known/*' },
+    mcp:     { x: 850, title: 'Treescribe /mcp', sub: 'the MCP tools' }
+  };
+  const steps = [
+    { from: 'client', to: 'mcp', above: ['1. POST /mcp with no token'] },
+    { from: 'mcp', to: 'client', dashed: true, above: ['2. 401, and WWW-Authenticate points to the metadata'] },
+    { from: 'client', to: 'auth', above: ['3. GET /.well-known/oauth-protected-resource', 'and /.well-known/oauth-authorization-server'],
+      below: [['i', 'Answers: the endpoints, PKCE S256 only, auth methods "none" and "client_secret_post"'], ['x', 'C  "client_secret_post" is advertised, but no secret is ever checked']] },
+    { from: 'client', to: 'auth', above: ['4. Say who the client is, one of two ways:', 'a) POST /oauth/register {redirect_uris}   b) client_id = https address of its own metadata'],
+      below: [['i', 'a) answers a client_id and a client_secret'], ['x', 'C  the secret is never stored, so it can never be checked']] },
+    { self: 'client', lines: ['5. Makes a code_verifier and keeps it secret', 'code_challenge = SHA-256(code_verifier)'] },
+    { from: 'client', to: 'browser', above: ['6. Opens /oauth/authorize with client_id,', 'redirect_uri, code_challenge, state'] },
+    { from: 'browser', to: 'auth', above: ['7. GET /oauth/authorize'],
+      below: [['v', 'client_id is a known client (registered, or its metadata fetched)'], ['v', "redirect_uri is on that client's list"], ['v', 'code_challenge is present']] },
+    { from: 'browser', to: 'auth', above: ['8. The person signs in: email, then a 6-digit code (or a password)'],
+      below: [['v', 'forms accepted only from the same site'], ['v', 'sign-in rate limits']] },
+    { self: 'auth', lines: ['9. Stores the code for 10 minutes:', 'its hash, client_id, redirect_uri,', 'code_challenge and the user'] },
+    { from: 'auth', to: 'browser', dashed: true, above: ['10. 302 to redirect_uri with code, state, iss'] },
+    { from: 'browser', to: 'client', dashed: true, above: ['11. The client gets the code at its redirect address'],
+      below: [['i', 'The code passes through the browser: this is where a code can leak']] },
+    { from: 'client', to: 'auth', above: ['12. POST /oauth/token: code + code_verifier', '(clients usually also send client_id and redirect_uri)'],
+      below: [['v', 'the code exists and is used once (claimed atomically)'], ['v', 'not older than 10 minutes'], ['v', 'SHA-256(code_verifier) equals the stored code_challenge'],
+              ['x', 'A  client_id is not compared with the code\'s client'], ['x', 'B  redirect_uri is not compared with the code\'s'], ['x', 'C  a client_secret, if sent, is ignored']] },
+    { from: 'auth', to: 'client', dashed: true, above: ['13. Access token (1 hour) + refresh token (30 days)'] },
+    { from: 'client', to: 'mcp', above: ['14. POST /mcp with Authorization: Bearer <access token>'],
+      below: [['v', 'signature and expiry checked; the tools run as that user']] },
+    { from: 'client', to: 'auth', above: ['15. Later: POST /oauth/token, grant_type=refresh_token'],
+      below: [['v', 'each refresh token works once and is replaced'], ['v', 'reusing an old one revokes the whole family'], ['x', 'D  not compared with the client it was issued to']] }
+  ];
+
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.getElementById('seq');
+  const W = 980, LH = 17, top = 62;
+  const el = (tag, attrs, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text !== undefined) e.textContent = text; svg.appendChild(e); return e; };
+  const halo = { stroke: BG, 'stroke-width': 4, 'paint-order': 'stroke', 'stroke-linejoin': 'round' };
+
+  const defs = document.createElementNS(NS, 'defs'); svg.appendChild(defs);
+  [['arr', FG]].forEach(([id, c]) => {
+    const m = document.createElementNS(NS, 'marker');
+    Object.entries({ id, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' }).forEach(([k, val]) => m.setAttribute(k, val));
+    const p = document.createElementNS(NS, 'path'); p.setAttribute('d', 'M0,0 L10,5 L0,10 z'); p.setAttribute('fill', c); m.appendChild(p); defs.appendChild(m);
+  });
+
+  let y = top + 20;
+  const rows = [];
+  steps.forEach((s) => {
+    if (s.self) {
+      const h = s.lines.length * LH + 14;
+      rows.push({ s, y, h }); y += h + 18;
+    } else {
+      const aboveH = s.above.length * LH;
+      const belowH = (s.below || []).length * LH;
+      rows.push({ s, y: y + aboveH + 4, aboveH, belowH });
+      y += aboveH + 4 + belowH + 26;
+    }
+  });
+  const H = y + 10;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+
+  // lifelines and headers
+  Object.values(lanes).forEach((l) => {
+    el('line', { x1: l.x, y1: top - 4, x2: l.x, y2: H - 6, stroke: BORDER, 'stroke-width': 1.5, 'stroke-dasharray': '4 4' });
+    el('rect', { x: l.x - 100, y: 4, width: 200, height: 46, rx: 8, fill: CARD, stroke: BORDER });
+    el('text', { x: l.x, y: 24, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 600, fill: FG }, l.title);
+    if (l.sub) el('text', { x: l.x, y: 41, 'text-anchor': 'middle', 'font-size': 11, fill: MUTED }, l.sub);
+  });
+
+  const colour = (k) => (k === 'x' ? RED : k === 'v' ? GREEN : MUTED);
+  const mark = (k) => (k === 'x' ? '✗ ' : k === 'v' ? '✓ ' : '');
+
+  rows.forEach(({ s, y: ry }) => {
+    if (s.self) {
+      const l = lanes[s.self];
+      const w = 300, x = s.self === 'client' ? l.x - 90 : l.x - 150;
+      el('rect', { x, y: ry, width: w, height: s.lines.length * LH + 12, rx: 6, fill: CARD, stroke: BLUE });
+      s.lines.forEach((t, i) => el('text', { x: x + 10, y: ry + 17 + i * LH, 'font-size': 12.5, fill: FG }, t));
+      return;
+    }
+    const x1 = lanes[s.from].x, x2 = lanes[s.to].x;
+    const mid = (x1 + x2) / 2;
+    el('line', { x1, y1: ry, x2: x2 + (x2 > x1 ? -3 : 3), y2: ry, stroke: FG, 'stroke-width': 1.4, 'marker-end': 'url(#arr)', ...(s.dashed ? { 'stroke-dasharray': '6 4' } : {}) });
+    s.above.forEach((t, i) => {
+      const yy = ry - 6 - (s.above.length - 1 - i) * LH;
+      el('text', { x: mid, y: yy, 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': i === 0 ? 600 : 400, fill: FG, ...halo }, t);
+    });
+    (s.below || []).forEach(([k, t], i) => {
+      el('text', { x: mid, y: ry + 15 + i * LH, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': k === 'x' ? 600 : 400, fill: colour(k), ...halo }, mark(k) + t);
+    });
+  });
+})();
+</script>
+</body>
+</html>

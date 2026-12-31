@@ -1,0 +1,2261 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>جلسه ۶ — خلاصه جامع مهندسی نیازمندی‌ها — امکان‌سنجی، تحلیل اقتصادی، RFP و ارائه رسمی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;600;700&family=Vazirmatn:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: Editorial Warm Paper (Briefing) */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --border-subtle: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-tint: #eef5f7;
+      --tertiary: #785008;
+      --tag-warm-bg: #f5e6c4;
+      --error: #b42318;
+      --error-bg: #fdf1f0;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --positive-bg: #eef7f2;
+      --warning: #d99000;
+      --focus: #1f4e5f;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts (Persian RTL primary + Briefing editorial pair) */
+      --font-headline: 'Noto Naskh Arabic', 'Source Serif 4', serif;
+      --font-body: 'Vazirmatn', sans-serif;
+      --font-label: 'Vazirmatn', 'Geist Mono', monospace;
+      --font-mono: 'Geist Mono', 'Vazirmatn', monospace;
+
+      /* Type Scale (Narrative) */
+      --display-size: clamp(2rem, 1.4rem + 2.2vw, 3.15rem);
+      --headline-size: clamp(1.45rem, 1.15rem + 1.15vw, 2.05rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Shape & style effects */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: 0;
+      --label-tracking: 0;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; scroll-behavior: smooth; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    a {
+      color: var(--secondary);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-shell {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      max-width: 1160px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing Dossier Section Bar */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .dossier-bar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: var(--label-tracking);
+      padding: 0.25rem 0.625rem;
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    .index-num {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--badge-radius);
+      font-variant-numeric: tabular-nums;
+      display: inline-block;
+    }
+
+    /* Typography */
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.25;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.65;
+      color: var(--secondary);
+      max-width: 72ch;
+      margin: 0 0 var(--space-lg);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.3;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .section-deck {
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: 0 0 var(--space-lg);
+      max-width: 68ch;
+      line-height: 1.6;
+    }
+
+    .prose {
+      max-width: 65ch;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+    }
+
+    /* Section spacing */
+    .briefing-section {
+      margin-top: var(--space-2xl);
+    }
+
+    /* Figure cards & panels */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .highlight-band {
+      background: var(--surface-container);
+      border-right: 4px solid var(--primary-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .kpi-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .kpi-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+
+    .kpi-num {
+      font-family: var(--font-headline);
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-sub {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Adaptive card grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Section 1: 6 Feasibility Interactive Cards */
+    .feasibility-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .feasibility-cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .dim-btn {
+      text-align: right;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-height: 44px;
+      color: var(--on-surface);
+      transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .dim-btn:hover {
+      background: var(--surface-container);
+      transform: translateY(-2px);
+    }
+
+    .dim-btn.is-active {
+      background: var(--surface-container-low);
+      box-shadow: 0 0 0 2px var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .dim-btn-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      width: 100%;
+    }
+
+    .dim-title {
+      font-family: var(--font-headline);
+      font-size: 1.125rem;
+      font-weight: 700;
+      margin: var(--space-xs) 0 0;
+    }
+
+    .dim-short {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    .tag-chip {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--rounded);
+      background: var(--tag-warm-bg);
+      color: var(--tertiary);
+    }
+
+    .tag-chip.is-gold {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .tag-chip.is-teal {
+      background: var(--secondary-tint);
+      color: var(--secondary);
+    }
+
+    .tag-chip.is-positive {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+
+    .tag-chip.is-error {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    .detail-panel {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .detail-panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .detail-panel h3 {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+
+    .detail-list {
+      margin: var(--space-sm) 0 var(--space-md);
+      padding-right: 1.25rem;
+      color: var(--on-surface);
+    }
+
+    .detail-list li {
+      margin-bottom: var(--space-xs);
+    }
+
+    .example-callout {
+      background: var(--surface-container);
+      border-right: 4px solid var(--primary-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      margin-top: var(--space-md);
+    }
+
+    .example-callout-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+
+    /* Readiness Gate Bar */
+    .gate-bar {
+      margin-top: var(--space-lg);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .gate-checks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+
+    .gate-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .gate-toggle:hover {
+      background: var(--surface-container);
+    }
+
+    .gate-toggle[aria-pressed="true"] {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+
+    .gate-toggle[aria-pressed="false"] {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .gate-verdict {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    /* Buttons & Controls */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--secondary);
+    }
+
+    .btn-secondary {
+      background: var(--surface-container-low);
+      border-color: var(--border-subtle);
+      color: var(--on-surface);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-container);
+    }
+
+    .btn-preset {
+      background: var(--surface-container-low);
+      border: 1px solid var(--border-subtle);
+      color: var(--on-surface);
+      min-height: 44px;
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--rounded);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-preset:hover {
+      background: var(--surface-container);
+    }
+
+    .btn-preset.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--outline);
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    /* Inputs & Sliders */
+    .control-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+    }
+
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      display: block;
+    }
+
+    .field-row {
+      display: flex;
+      align-items: end;
+      gap: var(--space-sm);
+    }
+
+    .field-row input[type="range"] {
+      flex: 1 1 auto;
+      min-width: 0;
+      accent-color: var(--secondary);
+      height: 36px;
+      cursor: pointer;
+    }
+
+    .field-row input[type="number"] {
+      width: 96px;
+      height: 40px;
+      padding: 0.35rem 0.5rem;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      text-align: left;
+      direction: ltr;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    thead th {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-align: right;
+      padding: 0.75rem 0.85rem;
+      border-bottom: var(--section-rule);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 0.7rem 0.85rem;
+      border-bottom: 1px solid var(--outline-variant);
+      font-variant-numeric: tabular-nums;
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .num-cell {
+      font-family: var(--font-mono);
+      direction: ltr;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    .pos-text { color: var(--positive); font-weight: 700; }
+    .neg-text { color: var(--error); font-weight: 700; }
+
+    /* Chart containers */
+    .chart-box {
+      position: relative;
+      width: 100%;
+      min-height: 360px;
+      height: 360px;
+    }
+    #payback-chart-panel[hidden] { display: none; }
+    #payback-chart-panel[hidden] + .table-wrap { grid-column: 1 / -1; }
+
+    /* Benefits tags */
+    .benefits-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+
+    /* Candidate Matrix */
+    .weight-badge {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      background: var(--surface-container-high);
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+    }
+
+    .winner-row {
+      background: var(--secondary-tint);
+    }
+
+    /* Section 4: Executive Tiers */
+    .tier-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .tier-btn {
+      text-align: right;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .tier-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .tier-btn.is-active {
+      background: var(--surface-container-low);
+      box-shadow: 0 0 0 2px var(--outline);
+      border-color: var(--outline);
+    }
+
+    .tier-pages-bar {
+      height: 10px;
+      width: 100%;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+
+    .tier-pages-fill {
+      height: 100%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Section 5: Presentation Timeline */
+    .time-bar-container {
+      display: flex;
+      width: 100%;
+      min-height: 54px;
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin: var(--space-md) 0;
+    }
+
+    .time-seg-intro {
+      width: 16.67%;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-xs);
+      font-weight: 700;
+      font-size: 0.8rem;
+      border-left: 1.5px solid var(--outline);
+    }
+
+    .time-seg-body {
+      width: 66.66%;
+      background: var(--secondary);
+      color: var(--on-primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-xs);
+      font-weight: 700;
+      font-size: 0.88rem;
+      border-left: 1.5px solid var(--outline);
+    }
+
+    .time-seg-qa {
+      width: 16.67%;
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-xs);
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+
+    .etiquette-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .etiquette-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+    }
+
+    .etiquette-mark {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.1rem 0.45rem;
+      border-radius: var(--badge-radius);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .mark-do {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+
+    .mark-dont {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    /* Footer */
+    .briefing-footer {
+      margin-top: var(--space-3xl);
+      padding-top: var(--space-lg);
+      border-top: var(--section-rule);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .feasibility-layout,
+      .split-grid,
+      .two-col,
+      .three-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+      }
+      .feasibility-cards {
+        grid-template-columns: 1fr;
+      }
+      .time-bar-container {
+        flex-direction: column;
+      }
+      .time-seg-intro,
+      .time-seg-body,
+      .time-seg-qa {
+        width: 100%;
+        border-left: none;
+        border-bottom: 1px solid var(--outline);
+        padding: var(--space-sm);
+      }
+      .time-seg-qa {
+        border-bottom: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="../../session-note.css">
+  <script src="../../session-note.js" defer></script>
+</head>
+<body>
+  <div class="note-masthead">
+    <a href="index.html">فهرست جلسات</a>
+    <span>مهندسی نیازمندی‌ها</span>
+    <time datetime="2026-12-24">پنجشنبه، ۳ دی ۱۴۰۵ (۲۴ دسامبر ۲۰۲۶)</time>
+  </div>
+  <nav class="note-toc" aria-label="فهرست مطالب">
+    <div class="note-toc-list">
+      <a href="#sec-feasibility" class="toc-link">۱. امکان‌سنجی</a>
+      <a href="#sec-economic" class="toc-link">۲. تحلیل اقتصادی</a>
+      <a href="#sec-matrix" class="toc-link">۳. ماتریس انتخاب</a>
+      <a href="#sec-rfp" class="toc-link">۴. پیشنهاد پروژه</a>
+      <a href="#sec-presentation" class="toc-link">۵. ارائهٔ رسمی</a>
+    </div>
+  </nav>
+  <main class="page-shell">
+    <!-- HEADER / MASTHEAD -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-right">
+          <span class="dossier-pill">پرونده درس مهندسی نیازمندی‌ها · جلسه ۶</span>
+          <span class="dossier-meta">دانشگاه آزاد اسلامی واحد ساوه · مدرس: دکتر رضایی</span>
+        </div>
+        <span class="dossier-meta"><bdi dir="ltr">requirement-engineering-2026-12-24-part-1.mp3</bdi></span>
+      </div>
+
+      <h1 class="hero-title">از سنجش ۶گانه امکان‌سنجی تا تدوین پیشنهاد پروژه و آداب ارائه رسمی</h1>
+      <p class="standfirst">
+        دریافت سفارش ساخت نرم‌افزار به معنای شروع فوری کدنویسی نیست؛ پیش از هر گام باید توجیه عملیاتی، فرهنگی، فنی، زمانی، اقتصادی و قانونی پروژه آزموده شود، راه‌حل برتر در ماتریس انتخاب وزن‌دهی شود و خروجی آن در قالب گزارش <bdi dir="ltr">RFP</bdi> متناسب با سطح مدیران و یک ارائه رسمی صادقانه عرضه گردد.
+      </p>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">تست‌های امکان‌سنجی پیش از تولید</span>
+          <span class="kpi-num">۶ بُعد</span>
+          <span class="kpi-sub">عملیاتی، فرهنگی، فنی، زمانی، اقتصادی، قانونی</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">متدهای ارزیابی مالی و سودآوری</span>
+          <span class="kpi-num">۳ روش</span>
+          <span class="kpi-sub">برگشت سرمایه (<bdi dir="ltr">Payback</bdi>)، <bdi dir="ltr">ROI</bdi> و ارزش خالص کنونی (<bdi dir="ltr">NPV</bdi>)</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">سطوح مخاطب پیشنهاد پروژه (<bdi dir="ltr">RFP</bdi>)</span>
+          <span class="kpi-num">۱ تا ۵۰ ص</span>
+          <span class="kpi-sub">از خلاصه ۱–۲ صفحه‌ای مدیران عالی تا ۵۰ صفحه پرسنل فنی</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">تقسیم زمان ارائه رسمی</span>
+          <span class="kpi-num"><bdi dir="ltr">1/6 · 2/3 · 1/6</bdi></span>
+          <span class="kpi-sub">مقدمه و مشکل · تشریح راه‌حل · پرسش و نتایج</span>
+        </div>
+      </div>
+
+    </header>
+
+      <!-- SECTION 01: 6 FEASIBILITY DIMENSIONS -->
+      <section id="sec-feasibility" class="briefing-section reveal">
+        <div class="dossier-bar">
+          <div class="dossier-bar-right">
+            <span class="dossier-pill">بخش ۰۱</span>
+            <span class="dossier-meta">نقاط وارسی امکان‌سنجی در چرخه حیات سیستم</span>
+          </div>
+          <span class="index-num">01 / 05</span>
+        </div>
+
+        <h2 class="section-title">شش آزمون امکان‌سنجی پیش از بالازدن آستین توسعه</h2>
+        <p class="section-deck">
+          همان‌طور که سازنده ساختمان پیش از شروع ساخت‌وساز محدودیت‌های بودجه، زمان و مجوز را می‌سنجد، مهندس نیازمندی‌ها نیز باید راه‌حل پیشنهادی را از شش منظر زیر بسنجد. هر یک از کارت‌های زیر را انتخاب کنید تا معیارها و مثال کلاسی آن نمایش داده شود.
+        </p>
+
+        <div class="feasibility-layout">
+          <div class="feasibility-cards" id="feasibility-cards" role="tablist" aria-label="شش بعد امکان‌سنجی">
+            <!-- Populated by JS with clean static fallback structure via init -->
+          </div>
+
+          <aside class="detail-panel" id="feasibility-detail" aria-live="polite">
+            <!-- Populated by JS -->
+          </aside>
+        </div>
+
+        <div class="gate-bar">
+          <div class="dossier-bar-right" style="margin-bottom: var(--space-xs);">
+            <span class="tag-chip is-gold">آزمون سریع پروژه</span>
+            <strong>آیا سفارش دریافتی هر ۶ شرط امکان‌سنجی را پاس می‌کند؟</strong>
+          </div>
+          <p class="prose" style="margin-bottom: var(--space-sm); font-size: 0.92rem;">
+            هر یک از ۶ دروازه زیر را برای یک سناریوی فرضی پروژه روشن یا خاموش کنید تا وضعیت نهایی ورود به مرحله پیشنهاد (<bdi dir="ltr">RFP</bdi>) مشخص شود.
+          </p>
+          <div class="gate-checks" id="gate-checks"></div>
+          <div class="gate-verdict" id="gate-verdict"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 02: ECONOMIC FEASIBILITY & COST-BENEFIT -->
+      <section id="sec-economic" class="briefing-section reveal">
+        <div class="dossier-bar">
+          <div class="dossier-bar-right">
+            <span class="dossier-pill">بخش ۰۲</span>
+            <span class="dossier-meta">امکان‌سنجی اقتصادی، تحلیل هزینه–فایده و ارزش زمانی پول</span>
+          </div>
+          <span class="index-num">02 / 05</span>
+        </div>
+
+        <h2 class="section-title">ساختار هزینه‌ها، مزایای نامحسوس و شبیه‌ساز برگشت سرمایه</h2>
+        <p class="section-deck">
+          امکان‌سنجی اقتصادی در سه مقطع چرخه حیات ارزیابی می‌شود: در طول تعیین حیطه (<bdi dir="ltr">Scope</bdi>)، پس از مطالعه مشروح سیستم موجود و سیستم‌های موروثی (<bdi dir="ltr">Legacy</bdi>)، و در طول تحلیل تصمیمات.
+        </p>
+
+        <!-- Three checkpoints -->
+        <div class="three-col" style="margin-bottom: var(--space-lg);">
+          <div class="figure-card">
+            <span class="index-num">مقطع ۱</span>
+            <h3 style="font-family: var(--font-headline); margin: var(--space-xs) 0;">در طول تعیین حیطه (<bdi dir="ltr">Scope</bdi>)</h3>
+            <p style="font-size: 0.92rem; color: var(--on-surface-variant); margin: 0;">
+              آیا مشکلات یا فرصت‌ها، هزینه مطالعه و تحلیل سیستم موجود را توجیه می‌کنند؟ اگر سیستم فعلی با بهبود جزیی حل می‌شود، ساخت دوباره و اختراع چرخ از نو توجیه اقتصادی ندارد.
+            </p>
+          </div>
+          <div class="figure-card">
+            <span class="index-num">مقطع ۲</span>
+            <h3 style="font-family: var(--font-headline); margin: var(--space-xs) 0;">در طول تحلیل مشکل و سیستم موروثی</h3>
+            <p style="font-size: 0.92rem; color: var(--on-surface-variant); margin: 0;">
+              پس از مطالعه مشروح سیستم موجود و شناخت سیستم‌های موروثی (<bdi dir="ltr">Legacy Systems</bdi>) که فقط نیازمند بهبودند، می‌توان هزینه‌ها و فواید توسعه را بسیار دقیق‌تر تخمین زد.
+            </p>
+          </div>
+          <div class="figure-card">
+            <span class="index-num">مقطع ۳</span>
+            <h3 style="font-family: var(--font-headline); margin: var(--space-xs) 0;">در طول تحلیل تصمیمات</h3>
+            <p style="font-size: 0.92rem; color: var(--on-surface-variant); margin: 0;">
+              زمانی که راه‌حل‌ها انتخاب شدند و مطمئن شدیم نیازمندی‌های مشتری به‌درستی تعریف شده‌اند، برآورد نهایی قیمت تمام‌شده و هزینه–فایده انجام می‌شود.
+            </p>
+          </div>
+        </div>
+
+        <!-- Costs vs Benefits -->
+        <div class="two-col" style="margin-bottom: var(--space-lg);">
+          <div class="figure-card">
+            <div class="dossier-bar-right" style="margin-bottom: var(--space-sm);">
+              <span class="tag-chip is-teal">ساختار هزینه‌ها</span>
+              <strong>هزینه توسعه در برابر هزینه عملیاتی</strong>
+            </div>
+            <ul class="detail-list" style="margin-bottom: 0;">
+              <li>
+                <strong>هزینه‌های توسعه (<bdi dir="ltr">Development</bdi>):</strong> یک‌بار در طول ساخت پروژه رخ می‌دهند و پس از تحویل تکرار نمی‌شوند؛ شامل هزینه پرسنل، کامپیوترها، آموزش‌ها، لوازم مورد نیاز و نرم‌افزارهای مورداستفاده.
+              </li>
+              <li>
+                <strong>هزینه‌های عملیاتی ثابت (<bdi dir="ltr">Fixed Operational</bdi>):</strong> در سراسر عمر سیستم (تولید، تست، نگهداری و پشتیبانی) در فواصل زمانی معین تکرار می‌شوند و معمولاً سال‌به‌سال افزایش می‌یابند.
+              </li>
+              <li>
+                <strong>هزینه‌های عملیاتی متغیر (<bdi dir="ltr">Variable</bdi>):</strong> وابسته به رویدادها؛ مانند درخواست تغییر جدید از سوی مشتری که ممکن است رخ دهد یا ندهد.
+              </li>
+            </ul>
+          </div>
+
+          <div class="figure-card">
+            <div class="dossier-bar-right" style="margin-bottom: var(--space-sm);">
+              <span class="tag-chip is-gold">مزایای پروژه</span>
+              <strong>مزایای ملموس در برابر مزایای نامحسوس</strong>
+            </div>
+            <p style="font-size: 0.93rem; margin: 0 0 var(--space-sm);">
+              <strong>مزایای ملموس (<bdi dir="ltr">Tangible</bdi>):</strong> به‌راحتی عددی می‌شوند؛ مثل اینکه ۱ واحد هزینه کنیم و ۲ واحد سود مستقیم برداشت کنیم.
+            </p>
+            <p style="font-size: 0.93rem; margin: 0 0 var(--space-xs);">
+              <strong>مزایای نامحسوس (<bdi dir="ltr">Intangible</bdi>):</strong> عددی‌سازی آن‌ها دشوار یا غیرممکن است اما ارزش راهبردی دارند:
+            </p>
+            <div class="benefits-cloud">
+              <span class="tag-chip">خطای پردازشی کمتر</span>
+              <span class="tag-chip">خروجی بیشتر</span>
+              <span class="tag-chip">زمان پاسخ‌گویی کمتر</span>
+              <span class="tag-chip">حذف گام‌های اضافی</span>
+              <span class="tag-chip">افزایش فروش</span>
+              <span class="tag-chip">کاهش بی‌اعتباری</span>
+              <span class="tag-chip">کاهش هزینه‌های پنهان</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Three economic methods + TVM -->
+        <div class="aside-box" style="margin-bottom: var(--space-xl);">
+          <div class="two-col">
+            <div>
+              <h3 style="font-family: var(--font-headline); margin: 0 0 var(--space-xs);">سه روش کلیدی تحلیل اقتصادی + ارزش زمانی پول</h3>
+              <ul class="detail-list" style="margin-bottom: 0; font-size: 0.93rem;">
+                <li><strong>تحلیل برگشت سرمایه و <bdi dir="ltr">ROI</bdi>:</strong> مدت‌زمانی که سودهای آتی از هزینه‌های ثابت و متغیر پیشی می‌گیرند. در مدل سرویس‌محور (مانند اسنپ‌فود و ازکی) شرکت بدون دریافت هزینه تولید از مشتری، از محل کارکرد سیستم سرمایه را برمی‌گرداند.</li>
+                <li><strong>ارزش خالص کنونی (<bdi dir="ltr">NPV</bdi>):</strong> مقایسه هزینه و سودهای تنزیل‌شده سالانه راه‌حل‌های مختلف؛ مانند انتخاب بین اوراکل (شروع ارزان، نگهداری سنگین) و <bdi dir="ltr">SQL Server</bdi> (شروع گران‌تر، کاهش هزینه در گذر زمان)؛ یا درک تفاوت حکم حقوق ۵۰ میلیونی با دریافتی خالص (<bdi dir="ltr">Net</bdi>) ۴۰ میلیونی پس از کسر بیمه و مالیات.</li>
+                <li><strong>تله قیمت پایین اولیه (قفل‌شدگی داده):</strong> شرکتی سال اول قرارداد ۱ میلیاردی می‌بندد تا پروژه را بگیرد و داده‌های سازمان را وارد سیستم کند؛ از سال دوم که خروج داده دشوار شد، مبلغ نگهداری را به ۲ یا ۳ میلیارد افزایش می‌دهد.</li>
+              </ul>
+            </div>
+            <div>
+              <div class="figure-card" style="height: 100%;">
+                <span class="tag-chip is-teal">ارزش زمانی پول (<bdi dir="ltr">TVM</bdi>) و فرمول ارزش فعلی</span>
+                <p style="font-size: 0.92rem; margin: var(--space-sm) 0;">
+                  ۱۰۰ تومان امروز با ۱۰۰ تومان یک سال بعد برابر نیست. در کشورهایی با تورم نزدیک به صفر، قدرت خرید پول طی ۱۰ یا ۲۰ سال ثابت می‌ماند، اما در اقتصاد تورمی ایران، ارزش پول به‌طور مستمر کاهش می‌یابد و حتماً باید در قیمت تمام‌شده پروژه لحاظ شود.
+                </p>
+                <div style="background: var(--surface-container); padding: var(--space-sm) var(--space-md); border-radius: var(--rounded); font-family: var(--font-mono); direction: ltr; text-align: center; font-size: 0.95rem;">
+                  PV = 1 / (1 + i)<sup>n</sup>
+                </div>
+                <p style="font-size: 0.84rem; color: var(--on-surface-variant); margin: var(--space-xs) 0 0;">
+                  که در آن <bdi dir="ltr">i</bdi> نرخ کاهش (تنزیل/تورم) و <bdi dir="ltr">n</bdi> تعداد سال‌هاست. فرمول بازده دائمی نیز برابر است با: <strong>(سود تخمینی دائمی − هزینه تخمینی دائمی) ÷ هزینه تخمینی دائمی</strong>.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Simulator -->
+        <div class="figure-card">
+          <div class="dossier-bar">
+            <div class="dossier-bar-right">
+              <span class="dossier-pill">شبیه‌ساز فایل اکسل ۶ ساله</span>
+              <span class="dossier-meta">تحلیل تعاملی نقطه سربه‌سر (<bdi dir="ltr">Payback</bdi>) و <bdi dir="ltr">NPV</bdi></span>
+            </div>
+            <span class="tag-chip is-teal" id="sim-verdict-badge">توجیه اقتصادی مثبت</span>
+          </div>
+
+          <p style="font-size: 0.92rem; color: var(--on-surface-variant); margin: 0 0 var(--space-sm);">
+            یک سناریوی کلاسی را انتخاب کنید یا پارامترها را تغییر دهید. در پیش‌فرض نخست، ارقام جدول اکسل ذکرشده در کلاس (افزایش پلکانی هزینه نگهداری از ۱۵٬۰۰۰ تا ۲۰٬۰۰۰ دلار طی ۶ سال) بارگذاری شده است.
+          </p>
+
+          <div class="preset-row" id="sim-presets">
+            <button type="button" class="btn-preset is-active" onclick="applySimPreset('class_excel', this)">نمونه اکسل ۶ ساله کلاس</button>
+            <button type="button" class="btn-preset" onclick="applySimPreset('oracle_vs_sql', this)">مثال اوراکل (رشد هزینه نگهداری)</button>
+            <button type="button" class="btn-preset" onclick="applySimPreset('five_year_break', this)">پروژه ۱۰۰ واحدی (برگشت ۵ ساله)</button>
+            <button type="button" class="btn-preset" onclick="applySimPreset('vendor_lockin', this)">تله قیمت پایین و قفل‌شدگی داده</button>
+          </div>
+
+          <div class="control-grid">
+            <div class="field-group">
+              <label class="field-label" for="input-dev-cost">هزینه توسعه اولیه (سال ۱ · هزار واحد)</label>
+              <div class="field-row">
+                <input type="range" id="slider-dev-cost" min="10" max="200" step="5" value="55" oninput="syncDevFromSlider(this.value)">
+                <input type="number" id="input-dev-cost" min="10" max="200" step="5" value="55" oninput="syncDevFromNumber(this.value)">
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="input-annual-benefit">سود / درآمد سالانه پروژه (هزار واحد)</label>
+              <div class="field-row">
+                <input type="range" id="slider-annual-benefit" min="10" max="120" step="2" value="34" oninput="syncBenefitFromSlider(this.value)">
+                <input type="number" id="input-annual-benefit" min="10" max="120" step="2" value="34" oninput="syncBenefitFromNumber(this.value)">
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="input-maint-start">هزینه نگهداری پایه (هزار واحد)</label>
+              <div class="field-row">
+                <input type="range" id="slider-maint-start" min="2" max="40" step="1" value="15" oninput="syncMaintFromSlider(this.value)">
+                <input type="number" id="input-maint-start" min="2" max="40" step="1" value="15" oninput="syncMaintFromNumber(this.value)">
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="input-discount">نرخ تنزیل ارزش زمانی پول <bdi dir="ltr">i (%)</bdi></label>
+              <div class="field-row">
+                <input type="range" id="slider-discount" min="0" max="35" step="1" value="10" oninput="syncDiscountFromSlider(this.value)">
+                <input type="number" id="input-discount" min="0" max="35" step="1" value="10" oninput="syncDiscountFromNumber(this.value)">
+              </div>
+            </div>
+          </div>
+
+          <div class="kpi-grid" style="margin-bottom: var(--space-md);">
+            <div class="kpi-card" style="background: var(--surface-container);">
+              <span class="kpi-label">ارزش خالص کنونی (<bdi dir="ltr">6-Year NPV</bdi>)</span>
+              <span class="kpi-num" id="out-npv">—</span>
+              <span class="kpi-sub">جمع جریان‌های تنزیل‌شده</span>
+            </div>
+            <div class="kpi-card" style="background: var(--surface-container);">
+              <span class="kpi-label">زمان برگشت سرمایه (<bdi dir="ltr">Payback</bdi>)</span>
+              <span class="kpi-num" id="out-payback">—</span>
+              <span class="kpi-sub">نقطه سبقت سود از هزینه</span>
+            </div>
+            <div class="kpi-card" style="background: var(--surface-container);">
+              <span class="kpi-label">نرخ بازگشت سرمایه (<bdi dir="ltr">ROI</bdi>)</span>
+              <span class="kpi-num" id="out-roi">—</span>
+              <span class="kpi-sub">نسبت سود خالص به کل هزینه</span>
+            </div>
+          </div>
+
+          <div class="split-grid">
+            <div id="payback-chart-panel" hidden>
+              <div class="chart-box">
+                <canvas id="payback-chart" aria-label="نمودار جریان نقدی سالانه و تجمعی پروژه"></canvas>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <caption>مقادیر نمودار جریان نقدی سالانه و تجمعی پروژه</caption>
+                <thead>
+                  <tr>
+                    <th>سال</th>
+                    <th>توسعه</th>
+                    <th>نگهداری</th>
+                    <th>درآمد</th>
+                    <th>خالص تنزیل‌شده</th>
+                    <th>تجمعی</th>
+                  </tr>
+                </thead>
+                <tbody id="excel-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 03: CANDIDATE SYSTEMS MATRIX -->
+      <section id="sec-matrix" class="briefing-section reveal">
+        <div class="dossier-bar">
+          <div class="dossier-bar-right">
+            <span class="dossier-pill">بخش ۰۳</span>
+            <span class="dossier-meta">ماتریس سیستم‌های انتخابی (<bdi dir="ltr">Candidate Systems Matrix</bdi>)</span>
+          </div>
+          <span class="index-num">03 / 05</span>
+        </div>
+
+        <h2 class="section-title">رتبه‌بندی گزینه‌های نرم‌افزاری با ماتریس وزن‌دار</h2>
+        <p class="section-deck">
+          در انتخاب بستر پیاده‌سازی، یک گزینه ممکن است هزینه رابط کاربری را کاهش دهد اما هزینه بخش داده‌ها را بالا ببرد. ماتریس سیستم‌های انتخابی ابزار رتبه‌بندی گزینه‌ها بر اساس وزن بخش‌ها، هزینه، زمان و دانش فنی تیم است (نمونه اسلاید ۲۷ کلاس: مقایسه کاندیدها با معماری <bdi dir="ltr">Client-Server</bdi> و ابزارهایی مانند <bdi dir="ltr">Visual C++</bdi>، <bdi dir="ltr">Visual Basic</bdi> و <bdi dir="ltr">System Architect</bdi>).
+        </p>
+
+        <div class="figure-card">
+          <div class="control-grid" style="margin-bottom: var(--space-md);">
+            <div class="field-group">
+              <label class="field-label" for="w-ui">وزن رابط کاربری و توصیف سیستم (<span id="lbl-w-ui">25</span>٪)</label>
+              <div class="field-row">
+                <input type="range" id="w-ui" min="5" max="50" step="5" value="25" oninput="updateMatrixScores()">
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="w-data">وزن پردازش داده (<bdi dir="ltr">Client-Server</bdi>) (<span id="lbl-w-data">25</span>٪)</label>
+              <div class="field-row">
+                <input type="range" id="w-data" min="5" max="50" step="5" value="25" oninput="updateMatrixScores()">
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="w-cost">وزن توجیه اقتصادی و هزینه (<span id="lbl-w-cost">25</span>٪)</label>
+              <div class="field-row">
+                <input type="range" id="w-cost" min="5" max="50" step="5" value="25" oninput="updateMatrixScores()">
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="w-know">وزن زمان و دانش فنی تیم (<span id="lbl-w-know">25</span>٪)</label>
+              <div class="field-row">
+                <input type="range" id="w-know" min="5" max="50" step="5" value="25" oninput="updateMatrixScores()">
+              </div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>معیار ارزیابی</th>
+                  <th>وزن نرمال‌شده</th>
+                  <th>کاندید ۱: <bdi dir="ltr">Visual C++ / Client-Server</bdi></th>
+                  <th>کاندید ۲: <bdi dir="ltr">Visual Basic / Client-Server</bdi></th>
+                  <th>کاندید ۳: <bdi dir="ltr">System Architect / مشابه ۱</bdi></th>
+                </tr>
+              </thead>
+              <tbody id="matrix-table-body"></tbody>
+            </table>
+          </div>
+          <p id="matrix-summary" style="margin: var(--space-md) 0 0; font-weight: 600; color: var(--secondary);"></p>
+        </div>
+      </section>
+
+      <!-- SECTION 04: PROJECT PROPOSAL (RFP) & EXECUTIVE TIERS -->
+      <section id="sec-rfp" class="briefing-section reveal">
+        <div class="dossier-bar">
+          <div class="dossier-bar-right">
+            <span class="dossier-pill">بخش ۰۴</span>
+            <span class="dossier-meta">پیشنهاد پروژه (<bdi dir="ltr">RFP</bdi>) متناسب با سطوح سازمانی</span>
+          </div>
+          <span class="index-num">04 / 05</span>
+        </div>
+
+        <h2 class="section-title">گزارش پیشنهاد پروژه را متناسب با سطح مخاطب بنویسید</h2>
+        <p class="section-deck">
+          گزارش پیشنهاد پروژه (<bdi dir="ltr">Project Proposal / RFP</bdi>) راه‌حل پیشنهادی را در قالب رسمی یا ارائه حضوری به کاربران و مالکان سیستم عرضه می‌کند. به تعبیر دکتر رضایی، پیش از نگارش باید مخاطب را شناخت («رگ را نگاه کن و خون بکش»): مدیر عالی حوصله جزئیات دیتابیس ندارد و کارشناس <bdi dir="ltr">IT</bdi> به نسخه کامل فنی نیاز دارد.
+        </p>
+
+        <div class="tier-tabs" id="tier-tabs" role="tablist" aria-label="سطوح مدیریتی و پرسنلی پیشنهاد پروژه"></div>
+
+        <div class="figure-card" id="tier-detail" aria-live="polite" style="margin-bottom: var(--space-lg);"></div>
+
+        <div class="two-col">
+          <div class="figure-card">
+            <span class="tag-chip is-teal">دو قالب و دو دسته عناصر گزارش</span>
+            <h3 style="font-family: var(--font-headline); margin: var(--space-sm) 0;">ساختار <bdi dir="ltr">RFP</bdi>: عناصر فرعی در برابر عناصر اصلی</h3>
+            <ul class="detail-list" style="margin-bottom: 0; font-size: 0.93rem;">
+              <li><strong>قالب مدیریتی در برابر قالب حقیقی:</strong> در قالب مدیریتی ابتدا معرفی، سپس نتایج و توصیه‌ها و بعد خلاصه حقایق می‌آید؛ در قالب حقیقی (فنی) روش‌ها، رویه‌ها و شرح تفصیلی حقایق و جزئیات محور اصلی‌اند.</li>
+              <li><strong>عناصر فرعی (ساختار زونکن و صحافی):</strong> صفحه عنوان، فهرست عناوین، فهرست شکل‌ها، تصاویر و جداول، چکیده، مقدمه و ضمایم/پیوست‌ها که درک متن را ساده می‌کنند.</li>
+              <li><strong>عناصر اصلی (محتوای حقیقی):</strong> اطلاعات واقعی سیستم؛ مانند ماژول‌های ثبت‌نام، انتخاب واحد، حذف‌واضافه و فارغ‌التحصیلی در سیستم آموزش دانشگاه، همراه با جزئیات دیتابیس، اینترفیس‌ها، بکاپ‌گیری، بازیابی (<bdi dir="ltr">Recovery</bdi>) و نیروی تمام‌وقت یا پاره‌وقت.</li>
+            </ul>
+          </div>
+
+          <div class="figure-card">
+            <span class="tag-chip is-gold">استاندارد نگارش حرفه‌ای</span>
+            <h3 style="font-family: var(--font-headline); margin: var(--space-sm) 0;">چهار قانون طلایی نگارش متن پیشنهاد</h3>
+            <ul class="detail-list" style="margin-bottom: 0; font-size: 0.93rem;">
+              <li><strong>یک پاراگراف = یک ایده:</strong> هر پاراگراف تنها باید یک موضوع مشخص را مطرح کند.</li>
+              <li><strong>جملات کوتاه و روشن:</strong> از نوشتن جملاتی که سه صفحه طول می‌کشند و هنوز فعل آن‌ها نیامده بپرهیزید.</li>
+              <li><strong>پرهیز از جملات مجهول:</strong> به‌جای عبارت‌های مبهمی مثل «پیاده‌سازی خواهد شد» یا «انجام خواهد شد»، فاعل و زمان مسئولیت را دقیق بنویسید.</li>
+              <li><strong>پرهیز از واژگان بزرگ بیهوده:</strong> استفاده از اصطلاحات پرطمطراق اما تهی، شفافیت فنی و مدیریتی گزارش را از بین می‌برد.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 05: FORMAL PRESENTATION & ETIQUETTE -->
+      <section id="sec-presentation" class="briefing-section reveal">
+        <div class="dossier-bar">
+          <div class="dossier-bar-right">
+            <span class="dossier-pill">بخش ۰۵</span>
+            <span class="dossier-meta">ارائه رسمی (<bdi dir="ltr">Formal Presentation</bdi>) و قانون صداقت</span>
+          </div>
+          <span class="index-num">05 / 05</span>
+        </div>
+
+        <h2 class="section-title">زمان‌بندی سه‌بخشی ارائه رسمی و آداب جلسه فروش سیستم</h2>
+        <p class="section-deck">
+          بسیاری از شرکت‌های نرم‌افزاری منتظر مناقصه نمی‌مانند و خودشان برای فروش سیستم یا ایده‌های جدید (مانند امضای دیجیتال) پیش‌قدم می‌شوند. ارائه رسمی یک ملاقات ویژه برای عرضه ایده و تصویب سیستم جدید است که زمان‌بندی و رفتار حرفه‌ای دقیق می‌طلبد.
+        </p>
+
+        <div class="figure-card" style="margin-bottom: var(--space-lg);">
+          <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+            <div class="dossier-bar-right">
+              <span class="tag-chip is-gold">تنظیم‌گر زمان ارائه</span>
+              <strong>مدت کل جلسه ارائه چقدر است؟</strong>
+            </div>
+            <div class="preset-row" style="margin-bottom: 0;">
+              <button type="button" class="btn-preset" onclick="setPresentationMinutes(15, this)">۱۵ دقیقه</button>
+              <button type="button" class="btn-preset is-active" onclick="setPresentationMinutes(30, this)">۳۰ دقیقه</button>
+              <button type="button" class="btn-preset" onclick="setPresentationMinutes(45, this)">۴۵ دقیقه</button>
+              <button type="button" class="btn-preset" onclick="setPresentationMinutes(60, this)">۶۰ دقیقه</button>
+            </div>
+          </div>
+
+          <div class="time-bar-container" aria-label="نوار تقسیم‌بندی زمان ارائه رسمی">
+            <div class="time-seg-intro">
+              <span>معرفی و مشکل (<bdi dir="ltr">1/6</bdi>)</span>
+              <span id="seg-intro-min">۵ دقیقه</span>
+            </div>
+            <div class="time-seg-body">
+              <span>ارائه راه‌حل و امکان‌سنجی (<bdi dir="ltr">2/3</bdi>)</span>
+              <span id="seg-body-min">۲۰ دقیقه</span>
+            </div>
+            <div class="time-seg-qa">
+              <span>نتایج و پرسش (<bdi dir="ltr">1/6</bdi>)</span>
+              <span id="seg-qa-min">۵ دقیقه</span>
+            </div>
+          </div>
+
+          <div class="three-col" style="margin-top: var(--space-md);">
+            <div class="aside-box">
+              <span class="index-num">۱/۶ اول · <span id="card-intro-min">۵ دقیقه</span></span>
+              <h4 style="margin: var(--space-xs) 0;">معرفی، بیان مشکل و محدودیت‌ها</h4>
+              <p style="font-size: 0.88rem; margin: 0; color: var(--on-surface-variant);">
+                شرح کارهای انجام‌شده، خلاصه مشکلات و محدودیت‌ها و توصیف کلی سیستم پیشنهادی. <strong>نکته کلیدی:</strong> از سیستم فعلی سازمان به‌صورت مستقیم و تند انتقاد نکنید؛ انتقاد باید غیرمستقیم و سازنده باشد.
+              </p>
+            </div>
+            <div class="aside-box" style="border-top-color: var(--secondary);">
+              <span class="index-num">۲/۳ میانی · <span id="card-body-min">۲۰ دقیقه</span></span>
+              <h4 style="margin: var(--space-xs) 0;">ارائه راه‌حل پیشنهادی و تصویرسازی</h4>
+              <p style="font-size: 0.88rem; margin: 0; color: var(--on-surface-variant);">
+                تشریح کامل راه‌حل، مرور یافته‌های امکان‌سنجی و زمان‌بندی تکمیل پروژه. برای انتقال بهتر مفاهیم، توضیحات متنی را به یک <strong>راهنمای تصویری</strong> شفاف تبدیل کنید.
+              </p>
+            </div>
+            <div class="aside-box">
+              <span class="index-num">۱/۶ پایانی · <span id="card-qa-min">۵ دقیقه</span></span>
+              <h4 style="margin: var(--space-xs) 0;">نتایج، درخواست اختیارات و پرسش</h4>
+              <p style="font-size: 0.88rem; margin: 0; color: var(--on-surface-variant);">
+                خلاصه سیستم پیشنهادی، برنامه شروع عملیات و <strong>درخواست اختیارات و دسترسی‌ها</strong> (مثلاً دسترسی به کدام سامانه‌های موجود سازمان)، سپس پاسخ به سؤالات حضار.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="figure-card">
+            <h3 style="font-family: var(--font-headline); margin: 0 0 var(--space-sm); color: var(--positive);">بایدهای حرفه‌ای در جلسه ارائه</h3>
+            <ul class="etiquette-list">
+              <li class="etiquette-item">
+                <span class="etiquette-mark mark-do">باید</span>
+                <span><strong>پوشش رسمی و رفتار جدی:</strong> جلسه رسمی جای شوخی‌های بی‌مورد نیست؛ اعتمادبه‌نفس و تماس چشمی را حفظ کنید.</span>
+              </li>
+              <li class="etiquette-item">
+                <span class="etiquette-mark mark-do">باید</span>
+                <span><strong>احترام به هر پرسش:</strong> به هر سؤالی، حتی اگر ساده یا نامربوط به نظر برسد، با جدیت پاسخ دهید و هم‌زمان به پرسش‌گر و کل حضار نگاه کنید.</span>
+              </li>
+              <li class="etiquette-item">
+                <span class="etiquette-mark mark-do">باید</span>
+                <span><strong>پاسخ‌های کوتاه و متمرکز:</strong> توضیح هر پرسش را خلاصه نگه دارید و جلسه را با پاسخ‌های نیم‌ساعته فرسوده نکنید.</span>
+              </li>
+              <li class="etiquette-item">
+                <span class="etiquette-mark mark-do">باید</span>
+                <span><strong>صداقت مطلق درباره حدود سیستم:</strong> صادقانه بگویید سیستم کدام بخش‌ها را پوشش می‌دهد و کدام بخش‌ها در نسخه امسال نیست (و مثلاً سال بعد بررسی می‌شود).</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="figure-card">
+            <h3 style="font-family: var(--font-headline); margin: 0 0 var(--space-sm); color: var(--error);">خطاهایی که اعتبار شما را می‌سوزاند</h3>
+            <ul class="etiquette-list">
+              <li class="etiquette-item">
+                <span class="etiquette-mark mark-dont">نباید</span>
+                <span><strong>ظاهر غیررسمی:</strong> حضور با پوشش نامناسب (به مثال کلاس، با دمپایی!) باعث می‌شود مخاطب ارائه شما را جدی نگیرد.</span>
+              </li>
+              <li class="etiquette-item">
+                <span class="etiquette-mark mark-dont">نباید</span>
+                <span><strong>«من‌من کردن» و خودستایی:</strong> عباراتی مثل «من نفر اول ایرانم» و «فقط من این کار را بلدم» اعتماد سازمانی را از بین می‌برد.</span>
+              </li>
+              <li class="etiquette-item">
+                <span class="etiquette-mark mark-dont">نباید</span>
+                <span><strong>بله گفتن به همه خواسته‌ها:</strong> گفتن «بله، این هم انجام می‌شود، من کاره‌ام» برای گرفتن پروژه، در اجرا برای شما دردسر بزرگ قراردادی می‌سازد.</span>
+              </li>
+              <li class="etiquette-item">
+                <span class="etiquette-mark mark-dont">نباید</span>
+                <span><strong>آرمان‌گرایی و بالابردن غیرواقعی انتظار:</strong> ادعا نکنید ۱۰۰٪ مشکلات حل می‌شود؛ اگر از ۱۰ مشکل سازمان، سیستم امسال ۳ مورد را حل می‌کند، دقیقاً همان را تعهد دهید.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    <footer class="briefing-footer">
+      <div>
+        <strong>خلاصه تعاملی جلسه ۶ مهندسی نیازمندی‌ها</strong> — دانشگاه آزاد اسلامی واحد ساوه، تدریس دکتر رضایی
+      </div>
+      <div>
+        منبع: فایل صوتی <bdi dir="ltr">requirement-engineering-2026-12-24-part-1.mp3</bdi>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    /* ==========================================================
+       DATA DEFINITIONS (Using backtick literals per defensive JS)
+       ========================================================== */
+    const FEASIBILITY_DIMENSIONS = [
+      {
+        id: `operational`,
+        index: `۰۱`,
+        title: `امکان‌سنجی عملیاتی`,
+        en: `Operational`,
+        badge: `دانش و اجرا`,
+        short: `آیا تیم دانش و بستر لازم برای پیاده‌سازی و راه‌اندازی عملی راه‌حل انتخابی را دارد؟`,
+        question: `آیا ما دانش فنی و توان عملیاتی لازم برای تولید و بهره‌برداری از سیستم با ابزار انتخاب‌شده را داریم؟`,
+        points: [
+          `بررسی مهارت واقعی تیم در فناوری انتخابی (مثلاً تسلط بر پایگاه‌داده خاص)`,
+          `سنجش اینکه آیا راه‌حل انتخابی در محیط واقعی سازمان قابل اجرا و نگهداری است یا خیر`
+        ],
+        example: `اگر تیم توسعه تنها دانش کار با اوراکل (Oracle) را دارد، باید سنجید که آیا با همین دانش و بستر موجود امکان پیاده‌سازی کامل پروژه وجود دارد یا خیر.`
+      },
+      {
+        id: `cultural`,
+        index: `۰۲`,
+        title: `امکان‌سنجی فرهنگی و سیاسی`,
+        en: `Cultural / Political`,
+        badge: `پذیرش سازمان`,
+        short: `آیا مشتری، مدیران، کارمندان و اتحادیه‌ها بستر پیشنهادی را می‌پذیرند؟`,
+        question: `آیا کاربران، پرسنل و ذی‌نفعان سازمان با بستر نرم‌افزاری و تغییرات حاصل از این سیستم موافق‌اند؟`,
+        points: [
+          `توجه به ترجیحات فرهنگی، حساسیت‌های سیاسی درون‌سازمانی و مقاومت در برابر تغییر`,
+          `اطمینان از پذیرش بستر فنی از سوی پرسنل و کارمندان کارفرما`
+        ],
+        example: `اگر در سازمانی همه مدیران و پرسنل روی یک بستر خاص اصرار دارند و شما سیستم را روی بستر دیگری بسازید، حتی اگر ۱۰۰٪ کامل باشد مورد پذیرش قرار نخواهد گرفت.`
+      },
+      {
+        id: `technical`,
+        index: `۰۳`,
+        title: `امکان‌سنجی فنی`,
+        en: `Technical`,
+        badge: `پوشش نیازمندی‌ها`,
+        short: `آیا فناوری انتخاب‌شده همه نیازمندی‌های کارکردی و غیرکارکردی مشتری را پوشش می‌دهد؟`,
+        question: `آیا بستر فنی انتخاب‌شده می‌تواند تمام Functional و Non-Functional Requirementهای مشتری را محقق کند؟`,
+        points: [
+          `بررسی کامل نیازمندی‌های کارکردی (عملکردهای سیستم) و غیرکارکردی (امنیت، کارایی و...)`,
+          `پوشش ناقص نیازمندی‌ها به معنای ردشدن راه‌حل در آزمون فنی است`
+        ],
+        example: `بستری که از ۶ نیازمندی کلیدی مشتری فقط ۳ مورد را (حتی به‌صورت کامل) پوشش دهد، از نظر مشتری قابل قبول نیست.`
+      },
+      {
+        id: `schedule`,
+        index: `۰۴`,
+        title: `امکان‌سنجی زمانی`,
+        en: `Schedule / Time`,
+        badge: `ضرب‌الاجل`,
+        short: `آیا ضرب‌الاجل پروژه اختیاری است یا اجباری، و راه‌حل واقعی در این بازه شدنی است؟`,
+        question: `آیا بازه زمانی خواسته‌شده با راه‌حل واقعی پیشنهادی هم‌خوانی دارد؟`,
+        points: [
+          `تفکیک ضرب‌الاجل اختیاری (بدون مشکل بحرانی) از ضرب‌الاجل اجباری`,
+          `تطبیق انتظار واقعی مشتری با محدودیت زمانی ساخت محصول واقعی، نه راه‌حل صوری`
+        ],
+        example: `سفارش ساخت خانه ۴ یا ۵ طبقه تک‌واحدی با بودجه کافی در عرض ۱ ماه: اگرچه خانه پیش‌ساخته در ۱ ماه شدنی است، اما انتظار واقعی مشتری (ساختمان مسکونی واقعی) در این زمان قابل پیاده‌سازی نیست.`
+      },
+      {
+        id: `economic`,
+        index: `۰۵`,
+        title: `امکان‌سنجی اقتصادی`,
+        en: `Economic`,
+        badge: `هزینه–فایده`,
+        short: `آیا پروژه در سه مرحله تعیین حیطه، تحلیل مشکل و تحلیل تصمیمات توجیه مالی دارد؟`,
+        question: `آیا قیمت تمام‌شده پروژه با ارزش بازگشتی و سودآوری آن در بازه معقول هم‌خوانی دارد؟`,
+        points: [
+          `بررسی اقتصادی در تعیین حیطه (Scope)، پس از تحلیل سیستم موروثی (Legacy)، و در تحلیل تصمیمات`,
+          `محاسبه نرخ تورم، رشد حقوق پرسنل، اجاره، هزینه نگهداری و نقطه برگشت سرمایه`
+        ],
+        example: `مقایسه مدل دریافت هزینه پیش از ساخت (پروژه اختصاصی سازمان) با مدل سرویس‌محور مثل اسنپ‌فود و ازکی که برگشت سرمایه را پس از عملیاتی‌شدن به‌دست می‌آورند.`
+      },
+      {
+        id: `legal`,
+        index: `۰۶`,
+        title: `امکان‌سنجی قانونی`,
+        en: `Legal`,
+        badge: `قوانین و مجوز`,
+        short: `آیا حق چاپ، قراردادها، قوانین کار، داده ملی و اتحادیه‌ها اجازه اجرا می‌دهند؟`,
+        question: `آیا الزامات قانونی، مقررات صنفی و قوانین حاکمیتی از پیاده‌سازی این سیستم حمایت می‌کنند؟`,
+        points: [
+          `بررسی حق چاپ (Copyright)، یکپارچه‌سازی قراردادها، قوانین داده ملی و قوانین کار`,
+          `موافقت اتحادیه‌ها و وجود بستر قانونی برای امضای دیجیتال یا تراکنش‌ها`
+        ],
+        example: `تجربه «ازکی» (Azki.com): ایده مقایسه بیمه‌ها در دنیا موفق بود و سایت هم بالا آمد، اما ابتدا قانون بیمه در ایران چنین امکانی نمی‌داد تا اینکه با پیگیری و تدوین الزامات قانونی بهره‌برداری ممکن شد.`
+      }
+    ];
+
+    const GATE_STATES = {
+      operational: true,
+      cultural: true,
+      technical: true,
+      schedule: false,
+      economic: true,
+      legal: true
+    };
+
+    const SIM_PRESETS = {
+      class_excel: { dev: 55, benefit: 34, maint: 15, growth: 1, discount: 10 },
+      oracle_vs_sql: { dev: 25, benefit: 32, maint: 18, growth: 4, discount: 12 },
+      five_year_break: { dev: 100, benefit: 26, maint: 6, growth: 0, discount: 0 },
+      vendor_lockin: { dev: 20, benefit: 36, maint: 26, growth: 8, discount: 15 }
+    };
+
+    const MATRIX_CRITERIA = [
+      { id: `ui`, label: `رابط کاربری و توصیف سیستم`, scores: [82, 90, 74] },
+      { id: `data`, label: `پردازش داده (Client-Server)`, scores: [88, 88, 88] },
+      { id: `cost`, label: `توجیه هزینه و نگهداری`, scores: [78, 84, 70] },
+      { id: `know`, label: `زمان‌بندی و دانش فنی تیم`, scores: [86, 76, 92] }
+    ];
+
+    const EXEC_TIERS = [
+      {
+        id: `top`,
+        title: `مدیران سطوح عالی`,
+        pages: `۱ تا ۲ صفحه`,
+        pct: 12,
+        format: `قالب مدیریتی فشرده`,
+        audienceFocus: `تصمیم‌گیری کلان، مزایا و معایب راهبردی و بازگشت سرمایه بدون ورود به جزئیات فنی`,
+        include: [
+          `بیان کوتاه مسئله و ارزش پیشنهادی برای سازمان`,
+          `جمع‌بندی مزایا و معایب بستر پیشنهادی در سطح مدیریتی`,
+          `هزینه کل، زمان‌بندی کلان و توجیه اقتصادی پروژه`,
+          `نتیجه و درخواست تأیید نهایی`
+        ],
+        avoid: `جزئیات کدنویسی، ساختار جداول دیتابیس، پروتکل‌های بکاپ و پیکربندی سرور`
+      },
+      {
+        id: `mid`,
+        title: `مدیران سطوح میانی`,
+        pages: `۳ تا ۵ صفحه`,
+        pct: 25,
+        format: `قالب مدیریتی تحلیلی`,
+        audienceFocus: `هماهنگی بین واحدها، آثار عملیاتی بر فرآیندها، هزینه–فایده و نقاط کنترل پروژه`,
+        include: [
+          `معرفی و نتایج و توصیه‌های اجرایی`,
+          `خلاصه حقایق، محدودیت‌های سیستم فعلی و نحوه رفع آن‌ها`,
+          `زمان‌بندی فازهای پروژه و منابع انسانی مورد نیاز`,
+          `خلاصه روش‌ها و رویه‌های انتقال به سیستم جدید`
+        ],
+        avoid: `واردشدن به اسکریپت‌های فنی، طراحی سطح پایین رابط‌ها و دستورالعمل‌های اپراتوری`
+      },
+      {
+        id: `sup`,
+        title: `مدیران سطوح سرپرستی`,
+        pages: `کمتر از ۱۰ صفحه`,
+        pct: 45,
+        format: `قالب ترکیبی مدیریتی–عملیاتی`,
+        audienceFocus: `نحوه اجرای روزمره، تقسیم وظایف، رویه‌های نظارتی و پایداری سرویس`,
+        include: [
+          `شرح کامل روش‌ها و رویه‌های کاری سیستم جدید`,
+          `جزئیات جریان کار ماژول‌ها (مثلاً ثبت‌نام، انتخاب واحد، حذف‌واضافه)`,
+          `برنامه آموزش پرسنل، زمان‌بندی استقرار و برنامه پشتیبانی`,
+          `شاخص‌های ارزیابی عملکرد و ضمایم اجرایی`
+        ],
+        avoid: `زیاده‌گویی تئوریک بی‌ارتباط با اجرای عملیات یا کلی‌گویی بدون زمان‌بندی`
+      },
+      {
+        id: `staff`,
+        title: `سطوح پرسنلی و کارشناسان IT`,
+        pages: `کمتر از ۵۰ صفحه`,
+        pct: 100,
+        format: `قالب حقیقی و فنی کامل`,
+        audienceFocus: `معماری فنی دقیق، رابط‌ها، دیتابیس، بکاپ، بازیابی (Recovery) و ترکیب نیروی انسانی`,
+        include: [
+          `تشریح کامل رابطه‌ها، اینترفیس‌ها و ساختار پایگاه‌داده`,
+          `طرح دقیق پشتیبان‌گیری (Backup) و بازیابی پس از خطا (Recovery)`,
+          `جدول دقیق پرسنل فنی (تعداد افراد تمام‌وقت و پاره‌وقت)`,
+          `تمامی جزئیات حقایق، تست‌ها، ضمایم فنی و ماتریس‌های انتخاب`
+        ],
+        avoid: `مبهم‌گویی، افعال مجهول («انجام خواهد شد») و حذف مستندات معماری و نگهداری`
+      }
+    ];
+
+    let activeFeasibilityId = `operational`;
+    let activeTierId = `top`;
+    let currentMaintGrowth = 1;
+    let paybackChart = null;
+
+    /* ==========================================================
+       HELPERS (Read CSS tokens cleanly without hardcoding hex)
+       ========================================================== */
+    function getCssToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function formatFaNum(num) {
+      if (num === null || num === undefined || Number.isNaN(num)) return `—`;
+      return new Intl.NumberFormat(`fa-IR`, { maximumFractionDigits: 1 }).format(num);
+    }
+
+    /* ==========================================================
+       SECTION 01: 6 FEASIBILITY EXPLORER & GATE CHECKER
+       ========================================================== */
+    function renderFeasibilityCards() {
+      const container = document.getElementById(`feasibility-cards`);
+      if (!container) return;
+
+      container.innerHTML = FEASIBILITY_DIMENSIONS.map(function (dim) {
+        const isActive = dim.id === activeFeasibilityId;
+        return `
+          <button type="button"
+            class="dim-btn ${isActive ? `is-active` : ``}"
+            role="tab"
+            aria-selected="${isActive ? `true` : `false`}"
+            onclick="selectFeasibility('${dim.id}')">
+            <div class="dim-btn-top">
+              <span class="index-num">${dim.index}</span>
+              <span class="tag-chip ${isActive ? `is-gold` : ``}">${dim.badge}</span>
+            </div>
+            <h3 class="dim-title">${dim.title}</h3>
+            <p class="dim-short">${dim.short}</p>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    function renderFeasibilityDetail() {
+      const panel = document.getElementById(`feasibility-detail`);
+      if (!panel) return;
+      const dim = FEASIBILITY_DIMENSIONS.find(function (item) {
+        return item.id === activeFeasibilityId;
+      });
+      if (!dim) return;
+
+      const pointsHtml = dim.points.map(function (pt) {
+        return `<li>${pt}</li>`;
+      }).join(``);
+
+      panel.innerHTML = `
+        <div class="detail-panel-header">
+          <span class="index-num">بُعد ${dim.index} · <bdi dir="ltr">${dim.en}</bdi></span>
+          <span class="tag-chip is-teal">${dim.badge}</span>
+        </div>
+        <h3>${dim.title}</h3>
+        <p style="font-weight: 600; color: var(--secondary); margin: 0 0 var(--space-sm);">${dim.question}</p>
+        <ul class="detail-list">${pointsHtml}</ul>
+        <div class="example-callout">
+          <span class="example-callout-label">مثال واقعی از کلاس دکتر رضایی</span>
+          <p style="margin: 0; font-size: 0.93rem;">${dim.example}</p>
+        </div>
+      `;
+    }
+
+    function selectFeasibility(id) {
+      activeFeasibilityId = id;
+      renderFeasibilityCards();
+      renderFeasibilityDetail();
+    }
+
+    function renderGateChecker() {
+      const checksEl = document.getElementById(`gate-checks`);
+      const verdictEl = document.getElementById(`gate-verdict`);
+      if (!checksEl || !verdictEl) return;
+
+      checksEl.innerHTML = FEASIBILITY_DIMENSIONS.map(function (dim) {
+        const passed = Boolean(GATE_STATES[dim.id]);
+        return `
+          <button type="button"
+            class="gate-toggle"
+            aria-pressed="${passed ? `true` : `false`}"
+            onclick="toggleGate('${dim.id}')">
+            <span>${dim.index}. ${dim.title.replace(`امکان‌سنجی `, ``)}</span>
+            <span>${passed ? `تأیید ✓` : `رد ✕`}</span>
+          </button>
+        `;
+      }).join(``);
+
+      const failedDims = FEASIBILITY_DIMENSIONS.filter(function (dim) {
+        return !GATE_STATES[dim.id];
+      });
+
+      if (failedDims.length === 0) {
+        verdictEl.innerHTML = `
+          <div>
+            <span class="tag-chip is-positive">آماده تنظیم پیشنهاد پروژه (RFP)</span>
+            <p style="margin: var(--space-xs) 0 0; font-size: 0.92rem;">
+              تمامی ۶ بُعد امکان‌سنجی تأیید شدند. اکنون می‌توان راه‌حل‌ها را در ماتریس انتخاب رتبه‌بندی و پیشنهاد پروژه را تدوین کرد.
+            </p>
+          </div>
+          <span class="index-num">۶ / ۶ پاس</span>
+        `;
+      } else {
+        const failedNames = failedDims.map(function (d) { return d.title; }).join(`، `);
+        verdictEl.innerHTML = `
+          <div>
+            <span class="tag-chip is-error">توقف پیش از تعهد — نیازمند بازنگری</span>
+            <p style="margin: var(--space-xs) 0 0; font-size: 0.92rem;">
+              مانع در <strong>${failedNames}</strong>: طبق تأکید کلاس، حتی با وجود بودجه کافی، در صورت عدم تحقق یکی از شش بُعد (مثل ضرب‌الاجل غیرواقعی یا مانع قانونی) پروژه با شکل فعلی قابل اجرا نیست.
+            </p>
+          </div>
+          <span class="index-num">${formatFaNum(6 - failedDims.length)} / ۶ پاس</span>
+        `;
+      }
+    }
+
+    function toggleGate(id) {
+      GATE_STATES[id] = !GATE_STATES[id];
+      renderGateChecker();
+    }
+
+    /* ==========================================================
+       SECTION 02: ECONOMIC PAYBACK & NPV SIMULATOR
+       ========================================================== */
+    function syncDevFromSlider(val) {
+      const numEl = document.getElementById(`input-dev-cost`);
+      if (numEl) numEl.value = val;
+      clearPresetActive();
+      updateEconomicSimulator();
+    }
+
+    function syncDevFromNumber(val) {
+      const slEl = document.getElementById(`slider-dev-cost`);
+      if (slEl) slEl.value = val;
+      clearPresetActive();
+      updateEconomicSimulator();
+    }
+
+    function syncBenefitFromSlider(val) {
+      const numEl = document.getElementById(`input-annual-benefit`);
+      if (numEl) numEl.value = val;
+      clearPresetActive();
+      updateEconomicSimulator();
+    }
+
+    function syncBenefitFromNumber(val) {
+      const slEl = document.getElementById(`slider-annual-benefit`);
+      if (slEl) slEl.value = val;
+      clearPresetActive();
+      updateEconomicSimulator();
+    }
+
+    function syncMaintFromSlider(val) {
+      const numEl = document.getElementById(`input-maint-start`);
+      if (numEl) numEl.value = val;
+      clearPresetActive();
+      updateEconomicSimulator();
+    }
+
+    function syncMaintFromNumber(val) {
+      const slEl = document.getElementById(`slider-maint-start`);
+      if (slEl) slEl.value = val;
+      clearPresetActive();
+      updateEconomicSimulator();
+    }
+
+    function syncDiscountFromSlider(val) {
+      const numEl = document.getElementById(`input-discount`);
+      if (numEl) numEl.value = val;
+      clearPresetActive();
+      updateEconomicSimulator();
+    }
+
+    function syncDiscountFromNumber(val) {
+      const slEl = document.getElementById(`slider-discount`);
+      if (slEl) slEl.value = val;
+      clearPresetActive();
+      updateEconomicSimulator();
+    }
+
+    function clearPresetActive() {
+      const buttons = document.querySelectorAll(`#sim-presets .btn-preset`);
+      buttons.forEach(function (btn) {
+        btn.classList.remove(`is-active`);
+      });
+    }
+
+    function applySimPreset(key, btnEl) {
+      const preset = SIM_PRESETS[key];
+      if (!preset) return;
+
+      clearPresetActive();
+      if (btnEl) btnEl.classList.add(`is-active`);
+
+      currentMaintGrowth = preset.growth;
+
+      const pairs = [
+        [`slider-dev-cost`, `input-dev-cost`, preset.dev],
+        [`slider-annual-benefit`, `input-annual-benefit`, preset.benefit],
+        [`slider-maint-start`, `input-maint-start`, preset.maint],
+        [`slider-discount`, `input-discount`, preset.discount]
+      ];
+
+      pairs.forEach(function (pair) {
+        const s = document.getElementById(pair[0]);
+        const n = document.getElementById(pair[1]);
+        if (s) s.value = pair[2];
+        if (n) n.value = pair[2];
+      });
+
+      updateEconomicSimulator();
+    }
+
+    function updateEconomicSimulator() {
+      const devInput = document.getElementById(`input-dev-cost`);
+      const benInput = document.getElementById(`input-annual-benefit`);
+      const maintInput = document.getElementById(`input-maint-start`);
+      const discInput = document.getElementById(`input-discount`);
+
+      if (!devInput || !benInput || !maintInput || !discInput) return;
+
+      const devCost = Math.max(0, Number(devInput.value) || 0);
+      const annualBenefit = Math.max(0, Number(benInput.value) || 0);
+      const maintBase = Math.max(0, Number(maintInput.value) || 0);
+      const discountRate = Math.max(0, Number(discInput.value) || 0) / 100;
+
+      const rows = [];
+      let cumulative = 0;
+      let totalRawCost = 0;
+      let totalRawBenefit = 0;
+      let paybackYear = null;
+      let prevCum = 0;
+
+      for (let year = 1; year <= 6; year++) {
+        const dev = year === 1 ? devCost : 0;
+        const maint = year === 1 ? 0 : maintBase + (year - 2) * currentMaintGrowth;
+        const ben = year === 1 ? 0 : annualBenefit;
+
+        const netRaw = ben - (dev + maint);
+        const pvFactor = 1 / Math.pow(1 + discountRate, year - 1);
+        const netPV = netRaw * pvFactor;
+
+        prevCum = cumulative;
+        cumulative += netPV;
+
+        totalRawCost += (dev + maint);
+        totalRawBenefit += ben;
+
+        if (paybackYear === null && cumulative >= 0 && year > 1) {
+          const fraction = netPV > 0 ? Math.abs(prevCum) / netPV : 0;
+          paybackYear = (year - 1) + fraction;
+        }
+
+        rows.push({
+          year: year,
+          dev: dev,
+          maint: maint,
+          ben: ben,
+          netPV: netPV,
+          cumulative: cumulative
+        });
+      }
+
+      const npvEl = document.getElementById(`out-npv`);
+      const payEl = document.getElementById(`out-payback`);
+      const roiEl = document.getElementById(`out-roi`);
+      const badgeEl = document.getElementById(`sim-verdict-badge`);
+      const tbody = document.getElementById(`excel-table-body`);
+
+      if (npvEl) {
+        npvEl.textContent = `${formatFaNum(cumulative)} هزار`;
+        npvEl.style.color = cumulative >= 0 ? getCssToken(`--positive`) : getCssToken(`--error`);
+      }
+
+      if (payEl) {
+        payEl.textContent = paybackYear !== null ? `${formatFaNum(paybackYear)} سال` : `بیش از ۶ سال`;
+      }
+
+      const roiPct = totalRawCost > 0 ? ((totalRawBenefit - totalRawCost) / totalRawCost) * 100 : 0;
+      if (roiEl) {
+        roiEl.textContent = `${formatFaNum(roiPct)}٪`;
+        roiEl.style.color = roiPct >= 0 ? getCssToken(`--positive`) : getCssToken(`--error`);
+      }
+
+      if (badgeEl) {
+        if (cumulative > 0) {
+          badgeEl.textContent = `دارای توجیه اقتصادی (NPV مثبت)`;
+          badgeEl.className = `tag-chip is-positive`;
+        } else if (cumulative === 0) {
+          badgeEl.textContent = `نقطه سربه‌سر مرزی`;
+          badgeEl.className = `tag-chip is-gold`;
+        } else {
+          badgeEl.textContent = `فاقد توجیه اقتصادی (NPV منفی)`;
+          badgeEl.className = `tag-chip is-error`;
+        }
+      }
+
+      if (tbody) {
+        tbody.innerHTML = rows.map(function (r) {
+          const pvClass = r.netPV >= 0 ? `pos-text` : `neg-text`;
+          const cumClass = r.cumulative >= 0 ? `pos-text` : `neg-text`;
+          return `
+            <tr>
+              <td>سال ${formatFaNum(r.year)}</td>
+              <td class="num-cell">${formatFaNum(r.dev)}</td>
+              <td class="num-cell">${formatFaNum(r.maint)}</td>
+              <td class="num-cell">${formatFaNum(r.ben)}</td>
+              <td class="num-cell ${pvClass}">${formatFaNum(r.netPV)}</td>
+              <td class="num-cell ${cumClass}">${formatFaNum(r.cumulative)}</td>
+            </tr>
+          `;
+        }).join(``);
+      }
+
+      renderPaybackChart(rows);
+    }
+
+    function renderPaybackChart(rows) {
+      const canvas = document.getElementById(`payback-chart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+      document.getElementById(`payback-chart-panel`).hidden = false;
+
+      const labels = rows.map(function (r) { return `سال ${formatFaNum(r.year)}`; });
+      const annualNet = rows.map(function (r) { return Number(r.netPV.toFixed(1)); });
+      const cumData = rows.map(function (r) { return Number(r.cumulative.toFixed(1)); });
+
+      const cPrimary = getCssToken(`--data-1`);
+      const cGold = getCssToken(`--data-2`);
+      const cPos = getCssToken(`--data-3`);
+      const cErr = getCssToken(`--data-4`);
+      const cGrid = getCssToken(`--outline-variant`);
+      const cInk = getCssToken(`--on-surface`);
+
+      const barColors = annualNet.map(function (v) {
+        return v >= 0 ? cPos : cErr;
+      });
+
+      if (paybackChart) {
+        paybackChart.data.labels = labels;
+        paybackChart.data.datasets[0].data = annualNet;
+        paybackChart.data.datasets[0].backgroundColor = barColors;
+        paybackChart.data.datasets[1].data = cumData;
+        paybackChart.update();
+        return;
+      }
+
+      paybackChart = new Chart(canvas, {
+        type: `bar`,
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: `خالص سالانه تنزیل‌شده`,
+              data: annualNet,
+              backgroundColor: barColors,
+              borderRadius: 3,
+              order: 2
+            },
+            {
+              type: `line`,
+              label: `جریان تجمعی (نقطه سربه‌سر)`,
+              data: cumData,
+              borderColor: cPrimary,
+              backgroundColor: cGold,
+              borderWidth: 2.5,
+              pointRadius: 4,
+              tension: 0.25,
+              order: 1
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: `top`,
+              labels: {
+                color: cInk,
+                font: { family: `Vazirmatn`, size: 12 }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: cInk, font: { family: `Vazirmatn`, size: 11 } }
+            },
+            y: {
+              grid: { color: cGrid },
+              ticks: { color: cInk, font: { family: `Geist Mono`, size: 11 } }
+            }
+          }
+        }
+      });
+    }
+
+    /* ==========================================================
+       SECTION 03: CANDIDATE SYSTEMS MATRIX
+       ========================================================== */
+    function updateMatrixScores() {
+      const uiEl = document.getElementById(`w-ui`);
+      const dataEl = document.getElementById(`w-data`);
+      const costEl = document.getElementById(`w-cost`);
+      const knowEl = document.getElementById(`w-know`);
+      const tbody = document.getElementById(`matrix-table-body`);
+      const sumEl = document.getElementById(`matrix-summary`);
+
+      if (!uiEl || !dataEl || !costEl || !knowEl || !tbody || !sumEl) return;
+
+      const rawWeights = [
+        Number(uiEl.value) || 0,
+        Number(dataEl.value) || 0,
+        Number(costEl.value) || 0,
+        Number(knowEl.value) || 0
+      ];
+
+      const labelIds = [`lbl-w-ui`, `lbl-w-data`, `lbl-w-cost`, `lbl-w-know`];
+      labelIds.forEach(function (id, idx) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = formatFaNum(rawWeights[idx]);
+      });
+
+      const totalW = rawWeights.reduce(function (acc, val) { return acc + val; }, 0) || 1;
+      const normWeights = rawWeights.map(function (w) { return w / totalW; });
+
+      const totals = [0, 0, 0];
+      const rowsHtml = MATRIX_CRITERIA.map(function (crit, idx) {
+        const w = normWeights[idx];
+        crit.scores.forEach(function (sc, cIdx) {
+          totals[cIdx] += sc * w;
+        });
+        return `
+          <tr>
+            <td><strong>${crit.label}</strong></td>
+            <td><span class="weight-badge">${formatFaNum(w * 100)}٪</span></td>
+            <td class="num-cell">${formatFaNum(crit.scores[0])} / ۱۰۰</td>
+            <td class="num-cell">${formatFaNum(crit.scores[1])} / ۱۰۰</td>
+            <td class="num-cell">${formatFaNum(crit.scores[2])} / ۱۰۰</td>
+          </tr>
+        `;
+      }).join(``);
+
+      let winnerIdx = 0;
+      if (totals[1] > totals[winnerIdx]) winnerIdx = 1;
+      if (totals[2] > totals[winnerIdx]) winnerIdx = 2;
+
+      const names = [
+        `کاندید ۱ (Visual C++ / Client-Server)`,
+        `کاندید ۲ (Visual Basic / Client-Server)`,
+        `کاندید ۳ (System Architect / مشابه ۱)`
+      ];
+
+      const totalRow = `
+        <tr class="winner-row">
+          <td><strong>امتیاز کل وزن‌دار</strong></td>
+          <td><span class="weight-badge">۱۰۰٪</span></td>
+          <td class="num-cell"><strong>${formatFaNum(totals[0])}</strong> ${winnerIdx === 0 ? `<span class="tag-chip is-gold">برتر</span>` : ``}</td>
+          <td class="num-cell"><strong>${formatFaNum(totals[1])}</strong> ${winnerIdx === 1 ? `<span class="tag-chip is-gold">برتر</span>` : ``}</td>
+          <td class="num-cell"><strong>${formatFaNum(totals[2])}</strong> ${winnerIdx === 2 ? `<span class="tag-chip is-gold">برتر</span>` : ``}</td>
+        </tr>
+      `;
+
+      tbody.innerHTML = rowsHtml + totalRow;
+      sumEl.textContent = `بر اساس وزن‌دهی فعلی، گزینه «${names[winnerIdx]}» با امتیاز ${formatFaNum(totals[winnerIdx])} از ۱۰۰ بیشترین توجیه را برای انتخاب دارد.`;
+    }
+
+    /* ==========================================================
+       SECTION 04: PROJECT PROPOSAL (RFP) BY EXECUTIVE TIER
+       ========================================================== */
+    function renderTierTabs() {
+      const container = document.getElementById(`tier-tabs`);
+      if (!container) return;
+
+      container.innerHTML = EXEC_TIERS.map(function (tier, idx) {
+        const isActive = tier.id === activeTierId;
+        return `
+          <button type="button"
+            class="tier-btn ${isActive ? `is-active` : ``}"
+            role="tab"
+            aria-selected="${isActive ? `true` : `false`}"
+            onclick="selectTier('${tier.id}')">
+            <div style="display:flex; justify-content:space-between; align-items:center; width:100%;">
+              <span class="index-num">۰${formatFaNum(idx + 1)}</span>
+              <span class="tag-chip ${isActive ? `is-gold` : ``}">${tier.pages}</span>
+            </div>
+            <strong style="margin-top: var(--space-xs);">${tier.title}</strong>
+            <div class="tier-pages-bar" aria-hidden="true">
+              <div class="tier-pages-fill" style="width: ${tier.pct}%;"></div>
+            </div>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    function renderTierDetail() {
+      const detail = document.getElementById(`tier-detail`);
+      if (!detail) return;
+
+      const tier = EXEC_TIERS.find(function (t) { return t.id === activeTierId; });
+      if (!tier) return;
+
+      const includeList = tier.include.map(function (item) {
+        return `<li>${item}</li>`;
+      }).join(``);
+
+      detail.innerHTML = `
+        <div class="dossier-bar" style="margin-bottom: var(--space-md);">
+          <div class="dossier-bar-right">
+            <span class="tag-chip is-gold">${tier.pages}</span>
+            <strong style="font-family: var(--font-headline); font-size: 1.25rem;">${tier.title}</strong>
+          </div>
+          <span class="tag-chip is-teal">${tier.format}</span>
+        </div>
+        <p style="font-weight: 600; color: var(--secondary); margin: 0 0 var(--space-md);">
+          تمرکز اصلی مخاطب: ${tier.audienceFocus}
+        </p>
+        <div class="two-col">
+          <div>
+            <strong style="display:block; margin-bottom: var(--space-xs);">موارد ضروری در این سطح از گزارش:</strong>
+            <ul class="detail-list" style="margin-bottom: 0;">${includeList}</ul>
+          </div>
+          <div class="aside-box">
+            <strong style="display:block; margin-bottom: var(--space-xs); color: var(--error);">از چه مواردی باید پرهیز کرد؟</strong>
+            <p style="margin: 0; font-size: 0.92rem;">${tier.avoid}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectTier(id) {
+      activeTierId = id;
+      renderTierTabs();
+      renderTierDetail();
+    }
+
+    /* ==========================================================
+       SECTION 05: FORMAL PRESENTATION TIME ALLOCATOR
+       ========================================================== */
+    function setPresentationMinutes(totalMinutes, btnEl) {
+      const parent = btnEl ? btnEl.parentElement : null;
+      if (parent) {
+        parent.querySelectorAll(`.btn-preset`).forEach(function (b) {
+          b.classList.remove(`is-active`);
+        });
+      }
+      if (btnEl) btnEl.classList.add(`is-active`);
+
+      const introMin = totalMinutes / 6;
+      const bodyMin = (totalMinutes * 2) / 3;
+      const qaMin = totalMinutes / 6;
+
+      const targets = [
+        [`seg-intro-min`, `${formatFaNum(introMin)} دقیقه`],
+        [`seg-body-min`, `${formatFaNum(bodyMin)} دقیقه`],
+        [`seg-qa-min`, `${formatFaNum(qaMin)} دقیقه`],
+        [`card-intro-min`, `${formatFaNum(introMin)} دقیقه`],
+        [`card-body-min`, `${formatFaNum(bodyMin)} دقیقه`],
+        [`card-qa-min`, `${formatFaNum(qaMin)} دقیقه`]
+      ];
+
+      targets.forEach(function (pair) {
+        const el = document.getElementById(pair[0]);
+        if (el) el.textContent = pair[1];
+      });
+    }
+
+    /* ==========================================================
+       SCROLL REVEAL & INITIALIZATION
+       ========================================================== */
+    function initScrollReveal() {
+      const els = document.querySelectorAll(`.reveal`);
+      if (typeof IntersectionObserver === `undefined`) {
+        els.forEach(function (el) { el.classList.add(`is-visible`); });
+        return;
+      }
+
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      els.forEach(function (el) {
+        observer.observe(el);
+      });
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function () {
+      renderFeasibilityCards();
+      renderFeasibilityDetail();
+      renderGateChecker();
+      updateEconomicSimulator();
+      updateMatrixScores();
+      renderTierTabs();
+      renderTierDetail();
+      initScrollReveal();
+    });
+  </script>
+</body>
+</html>

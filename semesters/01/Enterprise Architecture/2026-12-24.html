@@ -1,0 +1,2223 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="broadsheet">
+  <title>جلسه ۶ — فرایند، چارچوب‌ها و ابزارهای معماری سازمانی — خلاصه تحلیلی جلسه درس</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500..800;1,400..700&family=Noto+Naskh+Arabic:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces — Broadsheet warm ivory newsprint */
+      --background: #f7f3eb;
+      --surface-container-low: #efe8da;
+      --surface-container: #e6ddcc;
+      --surface-container-high: #ddd2be;
+
+      /* Ink */
+      --on-surface: #1a1817;
+      --on-surface-variant: #4d4845;
+
+      /* Rules */
+      --outline: #33302e;
+      --outline-variant: #cdc3b2;
+
+      /* Accents */
+      --primary: #990f3d;
+      --on-primary: #ffffff;
+      --primary-container: #f4dce2;
+      --on-primary-container: #6b0a2a;
+      --secondary: #0d7680;
+      --tertiary: #0f5499;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #1f6f50;
+      --positive-container: #dcebe3;
+      --warning: #8f560a;
+      --warning-container: #f4e6cf;
+      --focus: #990f3d;
+
+      /* Data series */
+      --data-1: #990f3d;
+      --data-2: #0d7680;
+      --data-3: #0f5499;
+      --data-4: #9a6312;
+      --data-context: #bfb5a4;
+
+      /* Fonts */
+      --font-headline: 'Noto Naskh Arabic', 'Vazirmatn', 'Bitter', serif;
+      --font-body: 'Vazirmatn', 'Source Serif 4', sans-serif;
+      --font-label: 'Vazirmatn', 'Source Sans 3', sans-serif;
+      --font-latin: 'Source Sans 3', 'Bitter', sans-serif;
+
+      /* Shape — strictly square per Broadsheet */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --rule-masthead: 3px double var(--on-surface);
+      --rule-ink: 1px solid var(--on-surface);
+      --rule-section: 2px solid var(--outline);
+      --rule-column: 1px solid var(--outline-variant);
+      --rule-accent: 3px solid var(--primary);
+      --rule-dashed: 1px dashed var(--outline-variant);
+
+      /* Type scale — Narrative */
+      --display-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.1vw, 2.05rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.09rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.82rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg) var(--space-xl) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: 0;
+    }
+    h1 {
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.24;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.38;
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 68ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    .lede {
+      font-size: clamp(1.08rem, 1rem + 0.35vw, 1.25rem);
+      color: var(--on-surface-variant);
+      line-height: 1.7;
+      max-width: 64ch;
+      margin-top: var(--space-sm);
+    }
+
+    /* Bilingual English technical badge */
+    .en-badge {
+      display: inline-block;
+      font-family: var(--font-latin);
+      font-size: 0.84em;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--on-surface);
+      background-color: var(--surface-container-low);
+      border: var(--rule-column);
+      padding: 0 0.35em;
+      margin-inline: 0.15em;
+      line-height: 1.45;
+      vertical-align: baseline;
+      border-radius: var(--rounded);
+    }
+    .en-badge--bare {
+      background: transparent;
+      border: 0;
+      padding: 0;
+      margin-inline: 0.15em;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+
+    /* Masthead (Treatment 1) */
+    .masthead {
+      border-bottom: var(--rule-ink);
+      padding-bottom: var(--space-lg);
+    }
+    .masthead-line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm) var(--space-lg);
+      border-bottom: var(--rule-masthead);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .masthead-kicker {
+      color: var(--primary);
+    }
+    /* Section openers (Treatment 4) */
+    .section-block {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding-top: var(--space-sm);
+    }
+    .section-open {
+      border-top: var(--rule-section);
+      padding-top: var(--space-sm);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .section-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+
+    /* Bare teal tags (Treatment 5) */
+    .tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: transparent;
+      padding: 0;
+    }
+
+    /* Hairline columns (Treatment 3) */
+    .columns-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      border-bottom: var(--rule-column);
+      padding-bottom: var(--space-md);
+    }
+    .columns-4 > * {
+      border-inline-start: var(--rule-column);
+      padding: var(--space-xs) var(--space-lg);
+      background: transparent;
+    }
+    .columns-4 > :first-child {
+      border-inline-start: 0;
+      padding-inline-start: 0;
+    }
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .stat-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.85rem);
+      font-weight: 700;
+      color: var(--on-surface);
+      line-height: 1.25;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .stat-delta {
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 600;
+      margin-top: var(--space-xs);
+    }
+
+    .columns-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0;
+    }
+    .columns-2 > * {
+      border-inline-start: var(--rule-column);
+      padding-inline: var(--space-lg);
+    }
+    .columns-2 > :first-child {
+      border-inline-start: 0;
+      padding-inline-start: 0;
+    }
+
+    /* Two-column editorial split (text + interactive panel) */
+    .editorial-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .editorial-split--wide-visual {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.15fr);
+    }
+
+    /* Broadsheet interactive containers — ruled, rarely filled */
+    .ruled-panel {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-md);
+    }
+    .filled-aside {
+      background-color: var(--surface-container-low);
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .filled-aside .tag {
+      color: var(--primary);
+    }
+    .pull-quote {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-md);
+      margin-block: var(--space-md);
+      font-family: var(--font-headline);
+      font-size: clamp(1.12rem, 1.04rem + 0.35vw, 1.3rem);
+      font-weight: 600;
+      color: var(--on-surface);
+      line-height: 1.55;
+    }
+    .pull-quote cite {
+      display: block;
+      margin-top: var(--space-xs);
+      font-family: var(--font-label);
+      font-style: normal;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Buttons & Controls */
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background-color: var(--surface-container-low);
+    }
+    .btn.is-active, .btn--primary {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn--primary:hover, .btn.is-active:hover {
+      background-color: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+    .btn--secondary {
+      background-color: var(--surface-container-low);
+      border-color: var(--outline-variant);
+      color: var(--on-surface);
+    }
+    .btn--secondary.is-active {
+      background-color: var(--on-surface);
+      border-color: var(--on-surface);
+      color: var(--background);
+    }
+
+    /* Select & form fields */
+    .control-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .field-select {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md) var(--space-xs) var(--space-xl);
+      background-color: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .field-select:focus {
+      border-color: var(--primary);
+    }
+
+    /* Lists */
+    .editorial-list {
+      margin: 0;
+      padding-inline-start: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .editorial-list li::marker {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* Tables — Broadsheet style */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+    table.ea-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: start;
+      font-size: 0.94rem;
+    }
+    .ea-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule-ink);
+      background: transparent;
+      text-align: start;
+    }
+    .ea-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule-column);
+      vertical-align: top;
+    }
+    .ea-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+    .ea-table tbody tr.is-highlighted {
+      background-color: var(--primary-container);
+    }
+
+    /* Section 1: Circular EA Process SVG */
+    .svg-stage {
+      width: 100%;
+      border-top: var(--rule-column);
+      border-bottom: var(--rule-column);
+      padding-block: var(--space-md);
+    }
+    .phase-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      max-height: 390px;
+    }
+    .phase-node {
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+    .phase-node:hover {
+      opacity: 0.88;
+    }
+    .phase-node:focus-visible {
+      outline: 2px solid var(--focus);
+    }
+    .phase-arc-bg {
+      fill: var(--surface-container-low);
+      stroke: var(--outline);
+      stroke-width: 1.5;
+      transition: fill var(--dur-short) var(--ease-out), stroke var(--dur-short) var(--ease-out);
+    }
+    .phase-node.is-active .phase-arc-bg {
+      fill: var(--primary-container);
+      stroke: var(--primary);
+      stroke-width: 2.5;
+    }
+    .phase-overlap-bg {
+      fill: var(--background);
+      stroke: var(--secondary);
+      stroke-width: 1.5;
+      stroke-dasharray: 4 3;
+      cursor: pointer;
+    }
+    .phase-node.is-active .phase-overlap-bg {
+      fill: var(--surface-container);
+      stroke: var(--primary);
+      stroke-dasharray: none;
+      stroke-width: 2;
+    }
+
+    /* Section 2: 6-step approach list */
+    .step-strip {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+    .step-cell {
+      border-inline-start: var(--rule-column);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .step-cell:first-child {
+      border-inline-start: 0;
+      padding-inline-start: 0;
+    }
+    .step-num {
+      font-family: var(--font-latin);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Diagnostic status banner */
+    .status-note {
+      padding: var(--space-sm) var(--space-md);
+      border-inline-start: 3px solid var(--primary);
+      background-color: var(--surface-container-low);
+      font-size: 0.94rem;
+    }
+    .status-note--warn {
+      border-inline-start-color: var(--warning);
+      background-color: var(--warning-container);
+    }
+    .status-note--ok {
+      border-inline-start-color: var(--positive);
+      background-color: var(--positive-container);
+    }
+
+    /* Section 3: Rumi Elephant SVG */
+    .elephant-stage {
+      position: relative;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-md);
+    }
+    .elephant-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      max-height: 310px;
+    }
+    .elephant-part {
+      fill: var(--surface-container);
+      stroke: var(--outline);
+      stroke-width: 1.5;
+      cursor: pointer;
+      transition: fill var(--dur-short) var(--ease-out), stroke var(--dur-short) var(--ease-out);
+    }
+    .elephant-part:hover {
+      fill: var(--surface-container-high);
+    }
+    .elephant-part.is-active {
+      fill: var(--primary-container);
+      stroke: var(--primary);
+      stroke-width: 2.2;
+    }
+    .dark-room-frame {
+      fill: var(--on-surface);
+      opacity: 0.04;
+    }
+
+    /* Section 5: Zachman 6x6 Interactive Matrix */
+    .zachman-wrap {
+      overflow-x: auto;
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-ink);
+    }
+    .zachman-grid {
+      width: 100%;
+      min-width: 780px;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+    .zachman-grid th, .zachman-grid td {
+      border: var(--rule-column);
+      padding: var(--space-xs) var(--space-sm);
+      vertical-align: top;
+      text-align: start;
+    }
+    .zachman-grid thead th {
+      background-color: var(--surface-container-low);
+      border-bottom: var(--rule-ink);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .zachman-col-sub {
+      display: block;
+      font-family: var(--font-latin);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .zachman-row-head {
+      background-color: var(--surface-container-low);
+      font-weight: 700;
+      font-size: var(--label-size);
+      width: 145px;
+    }
+    .zachman-cell-btn {
+      width: 100%;
+      min-height: 54px;
+      background: transparent;
+      border: 0;
+      padding: var(--space-xs);
+      text-align: start;
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .zachman-cell-btn:hover {
+      background-color: var(--surface-container-low);
+    }
+    .zachman-cell-btn.is-selected {
+      background-color: var(--primary-container);
+      outline: 2px solid var(--primary);
+      outline-offset: -2px;
+    }
+    .zachman-cell-btn.is-eap-data {
+      background-color: var(--surface-container);
+      border-inline-start: 3px solid var(--tertiary);
+    }
+    .zachman-cell-btn.is-eap-process {
+      background-color: var(--primary-container);
+      border-inline-start: 3px solid var(--primary);
+    }
+    .zachman-cell-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      line-height: 1.35;
+    }
+    .zachman-cell-order {
+      font-family: var(--font-latin);
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Section 7: CRUD Matrix */
+    .crud-cell-btn {
+      width: 100%;
+      min-height: 44px;
+      background: transparent;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-family: var(--font-latin);
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .crud-cell-btn:hover {
+      background-color: var(--surface-container-low);
+    }
+    .crud-cell-btn.is-active {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+    .crud-badge {
+      display: inline-block;
+      font-family: var(--font-latin);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 0 0.35em;
+      border: var(--rule-column);
+      margin-inline-end: 0.25em;
+    }
+
+    /* Tourism Portal Map Grid */
+    .tourism-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+    .tourism-card {
+      padding: var(--space-md);
+      border-inline-start: var(--rule-column);
+      border-bottom: var(--rule-column);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+
+    /* Quiz / Knowledge Check */
+    .quiz-item {
+      border-top: var(--rule-column);
+      padding-block: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-item:first-child { border-top: var(--rule-ink); }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-opt {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      text-align: start;
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      cursor: pointer;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover {
+      background-color: var(--surface-container-low);
+      border-color: var(--outline);
+    }
+    .quiz-opt.is-correct {
+      background-color: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-surface);
+      font-weight: 700;
+    }
+    .quiz-opt.is-wrong {
+      background-color: var(--primary-container);
+      border-color: var(--error);
+      color: var(--on-primary-container);
+    }
+    .quiz-feedback {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      padding-inline-start: var(--space-sm);
+      border-inline-start: 2px solid var(--outline-variant);
+    }
+
+    /* Container query for adaptive internal panels */
+    .panel-container { container-type: inline-size; }
+    @container (max-width: 520px) {
+      .columns-2 { grid-template-columns: 1fr; }
+      .columns-2 > * {
+        border-inline-start: 0;
+        border-top: var(--rule-column);
+        padding-inline: 0;
+        padding-block: var(--space-md);
+      }
+      .columns-2 > :first-child { border-top: 0; padding-top: 0; }
+    }
+
+    /* Footer */
+    .colophon {
+      border-top: var(--rule-section);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 920px) {
+      .editorial-split,
+      .editorial-split--wide-visual {
+        grid-template-columns: 1fr;
+      }
+      .step-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .step-cell {
+        border-bottom: var(--rule-column);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .columns-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .columns-4 > * {
+        border-inline-start: 0;
+        border-top: var(--rule-column);
+        padding: var(--space-sm) 0;
+      }
+      .columns-4 > :nth-child(1),
+      .columns-4 > :nth-child(2) {
+        border-top: 0;
+      }
+      .columns-2 {
+        grid-template-columns: 1fr;
+      }
+      .columns-2 > * {
+        border-inline-start: 0;
+        border-top: var(--rule-column);
+        padding-inline: 0;
+        padding-block: var(--space-md);
+      }
+      .columns-2 > :first-child { border-top: 0; }
+      .step-strip {
+        grid-template-columns: 1fr;
+      }
+      .step-cell {
+        border-inline-start: 0;
+        padding-inline: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="../../session-note.css">
+  <script src="../../session-note.js" defer></script>
+</head>
+<body>
+  <div class="note-masthead">
+    <a href="index.html">فهرست جلسات</a>
+    <span>معماری سازمانی</span>
+    <time datetime="2026-12-24">پنجشنبه، ۳ دی ۱۴۰۵ (۲۴ دسامبر ۲۰۲۶)</time>
+  </div>
+  <nav class="note-toc" aria-label="فهرست مطالب">
+    <div class="note-toc-list">
+      <a href="#sec-phases" class="toc-link">۱. چرخهٔ معماری</a>
+      <a href="#sec-approach" class="toc-link">۲. تعریف رویکرد</a>
+      <a href="#sec-rumi" class="toc-link">۳. تمثیل فیل مولانا</a>
+      <a href="#sec-framework-method" class="toc-link">۴. چارچوب و متدولوژی</a>
+      <a href="#sec-zachman" class="toc-link">۵. ماتریس زکمن</a>
+      <a href="#sec-selection" class="toc-link">۶. معیارهای انتخاب</a>
+      <a href="#sec-tools-crud" class="toc-link">۷. ابزارها و ماتریس CRUD</a>
+      <a href="#sec-quiz" class="toc-link">۸. خودارزیابی</a>
+    </div>
+  </nav>
+  <main class="page-grid">
+
+    <!-- MASTHEAD -->
+    <header class="masthead">
+      <div class="masthead-line">
+        <span class="masthead-kicker">پرونده درسی معماری سازمانی</span>
+        <span>خلاصه تحلیلی جلسه ۶ · <bdi dir="ltr">enterprise-architecture-2026-12-24</bdi></span>
+      </div>
+
+      <h1>از تعریف منظور و عمق معماری تا انتخاب چارچوب، متدولوژی و ابزار</h1>
+      <p class="lede">
+        چگونه یک سازمان پیچیده می‌تواند از نگاه‌های پراکنده و جزیره‌ای عبور کند، فرایند معماری را به شکل یک چرخه دوّار و مستمر در سازمان جاری سازد، و بر اساس هدف خود، دقیقاً چه خروجی‌هایی را با چه متدولوژی و ابزاری تولید کند؟
+      </p>
+
+    </header>
+
+    <!-- KEY METRICS STRIP -->
+    <section class="columns-4" aria-label="چهار عدد کلیدی جلسه">
+      <div>
+        <div class="stat-label">ساختار کلان چرخه</div>
+        <div class="stat-value">۳ فاز دوّار</div>
+        <div class="stat-delta">برنامه‌ریزی فاوا تا اجرا و به‌روزرسانی</div>
+      </div>
+      <div>
+        <div class="stat-label">تعریف فرایند و رویکرد</div>
+        <div class="stat-value">۶ مرحله</div>
+        <div class="stat-delta">از منظور و حوزه تا ابزار معماری</div>
+      </div>
+      <div>
+        <div class="stat-label">ماتریس مرجع زکمن</div>
+        <div class="stat-value">۶ × ۶ سلول</div>
+        <div class="stat-delta">۶ جنبه در ۵+۱ دیدگاه سازمانی</div>
+      </div>
+      <div>
+        <div class="stat-label">تحلیل وضع موجود و مطلوب</div>
+        <div class="stat-value">۵ لایه</div>
+        <div class="stat-delta">فرایند، داده، اپلیکیشن، زیرساخت، امنیت</div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: EA PROCESS & PHASES -->
+    <section id="sec-phases" class="section-block">
+      <div class="section-open">
+        <span class="section-label">بخش اول · مرور و تداوم فرایند</span>
+        <h2>معماری سازمانی یک پروژه یک‌باره نیست؛ یک چرخه دوّار حاکمیتی است</h2>
+      </div>
+
+      <div class="editorial-split">
+        <div>
+          <p>
+            برای آنکه بتوانیم تمام بخش‌های سازمان را کنترل کنیم و نظارت مستمر بر اجزا داشته باشیم، فرایند معماری سازمانی به صورت <strong>دوّار</strong> تعریف می‌شود؛ یعنی همانند فرایندهای اداری و مالی، باید به عنوان یک جریان دائمی در سازمان حاکم و جاری باشد. این چرخه از سه فاز اصلی تشکیل شده که در نقاط گذار با یکدیگر هم‌پوشانی (<bdi dir="ltr" class="en-badge">Overlap</bdi>) دارند.
+          </p>
+          <p>
+            در این جلسه، پس از بحث پیرامون جلب نظر مساعد مدیریت عالی و سازماندهی مدیریتی و کنترلی، تمرکز اصلی بر گام بعدی یعنی <strong>تعریف فرایند و رویکرد معماری</strong> قرار می‌گیرد. روی هر یک از فازها یا نقاط هم‌پوشانی در نمودار روبه‌رو کلیک کنید تا جزئیات مراحل هر فاز را ببینید.
+          </p>
+
+          <div id="phase-detail-panel" class="filled-aside" aria-live="polite">
+            <div class="tag" id="phase-tag">فاز دوم · تمرکز جلسه</div>
+            <h3 id="phase-title" style="margin-top: var(--space-xs);">برنامه‌ریزی معماری سازمانی (<bdi dir="ltr">EA Planning</bdi>)</h3>
+            <p id="phase-desc" style="margin-top: var(--space-sm);">
+              پس از تدوین سند راهبردی، سازماندهی، جلب حمایت مدیریت عالی، ترسیم وضع موجود و وضع مطلوب و تدوین طرح‌های گذار در این فاز انجام می‌شود.
+            </p>
+            <ul id="phase-list" class="editorial-list" style="margin-top: var(--space-sm);">
+              <li>تعیین نیازمندی‌های راهبردی (هم‌پوشانی با فاز اول)</li>
+              <li>جلب نظر مساعد مدیریت عالی سازمان</li>
+              <li>سازماندهی مدیریتی و کنترلی و تعریف فرایند معماری سازمانی</li>
+              <li>ایجاد معماری وضع موجود (<bdi dir="ltr" class="en-badge">As-Is</bdi>) و معماری وضع مطلوب (<bdi dir="ltr" class="en-badge">To-Be</bdi>)</li>
+              <li>تدوین طرح یا طرح‌های گذار (<bdi dir="ltr" class="en-badge">Transition Plans</bdi>)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="svg-stage note-diagram-scroll" tabindex="0" role="region" aria-label="نمودار چرخهٔ سه‌فازی معماری سازمانی">
+          <div class="stat-label" style="margin-bottom: var(--space-sm);">نمودار تعاملی چرخه سه فازی (برای مشاهده جزئیات هر بخش کلیک کنید)</div>
+          <svg class="phase-svg" viewBox="0 0 520 390" role="img" aria-label="چرخه دوار سه فاز معماری سازمانی">
+            <!-- Circular flow connectors -->
+            <circle cx="260" cy="195" r="126" fill="none" stroke="var(--outline-variant)" stroke-width="2" stroke-dasharray="6 5"></circle>
+            <!-- Directional arrowheads around the circle -->
+            <polygon points="365,122 374,135 358,133" fill="var(--outline)"></polygon>
+            <polygon points="274,321 260,329 262,313" fill="var(--outline)"></polygon>
+            <polygon points="145,130 156,118 160,134" fill="var(--outline)"></polygon>
+
+            <!-- Center core label -->
+            <circle cx="260" cy="195" r="54" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1"></circle>
+            <text x="260" y="188" text-anchor="middle" font-family="var(--font-headline)" font-size="14" font-weight="700" fill="var(--on-surface)">فرایند دوّار</text>
+            <text x="260" y="209" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--primary)">جاری و مستمر</text>
+
+            <!-- Phase 1: Top -->
+            <g id="pnode-p1" class="phase-node" tabindex="0" role="button" aria-label="فاز اول: برنامه‌ریزی راهبردی فناوری اطلاعات" onclick="selectPhase('p1')" onkeydown="handlePhaseKey(event, 'p1')">
+              <rect class="phase-arc-bg" x="155" y="14" width="210" height="68"></rect>
+              <text x="260" y="38" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--primary)">فاز اول</text>
+              <text x="260" y="60" text-anchor="middle" font-family="var(--font-headline)" font-size="14" font-weight="700" fill="var(--on-surface)">برنامه‌ریزی راهبردی فاوا</text>
+            </g>
+
+            <!-- Overlap 1-2: Right-top -->
+            <g id="pnode-o12" class="phase-node" tabindex="0" role="button" aria-label="هم‌پوشانی فاز اول و دوم: تعیین نیازمندی‌های راهبردی" onclick="selectPhase('o12')" onkeydown="handlePhaseKey(event, 'o12')">
+              <rect class="phase-overlap-bg" x="358" y="106" width="148" height="52"></rect>
+              <text x="432" y="128" text-anchor="middle" font-family="var(--font-label)" font-size="10.5" font-weight="700" fill="var(--secondary)">هم‌پوشانی ۱ و ۲</text>
+              <text x="432" y="146" text-anchor="middle" font-family="var(--font-body)" font-size="11" font-weight="600" fill="var(--on-surface)">تعیین نیازمندی‌ها</text>
+            </g>
+
+            <!-- Phase 2: Bottom Right (Default active) -->
+            <g id="pnode-p2" class="phase-node is-active" tabindex="0" role="button" aria-label="فاز دوم: برنامه‌ریزی معماری سازمانی" onclick="selectPhase('p2')" onkeydown="handlePhaseKey(event, 'p2')">
+              <rect class="phase-arc-bg" x="305" y="255" width="202" height="72"></rect>
+              <text x="406" y="280" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--primary)">فاز دوم</text>
+              <text x="406" y="303" text-anchor="middle" font-family="var(--font-headline)" font-size="14" font-weight="700" fill="var(--on-surface)">برنامه‌ریزی معماری سازمانی</text>
+            </g>
+
+            <!-- Overlap 2-3: Bottom Center -->
+            <g id="pnode-o23" class="phase-node" tabindex="0" role="button" aria-label="هم‌پوشانی فاز دوم و سوم: وضعیت مطلوب و طرح گذار" onclick="selectPhase('o23')" onkeydown="handlePhaseKey(event, 'o23')">
+              <rect class="phase-overlap-bg" x="184" y="330" width="152" height="48"></rect>
+              <text x="260" y="350" text-anchor="middle" font-family="var(--font-label)" font-size="10.5" font-weight="700" fill="var(--secondary)">هم‌پوشانی ۲ و ۳</text>
+              <text x="260" y="367" text-anchor="middle" font-family="var(--font-body)" font-size="11" font-weight="600" fill="var(--on-surface)">وضع مطلوب و طرح گذار</text>
+            </g>
+
+            <!-- Phase 3: Bottom Left -->
+            <g id="pnode-p3" class="phase-node" tabindex="0" role="button" aria-label="فاز سوم: اجرای معماری سازمانی" onclick="selectPhase('p3')" onkeydown="handlePhaseKey(event, 'p3')">
+              <rect class="phase-arc-bg" x="13" y="255" width="202" height="72"></rect>
+              <text x="114" y="280" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--primary)">فاز سوم</text>
+              <text x="114" y="303" text-anchor="middle" font-family="var(--font-headline)" font-size="14" font-weight="700" fill="var(--on-surface)">اجرای معماری سازمانی</text>
+            </g>
+
+            <!-- Feedback Loop: Left-top -->
+            <g id="pnode-loop" class="phase-node" tabindex="0" role="button" aria-label="حلقه بازخورد: ارزیابی و به‌روزرسانی مستمر" onclick="selectPhase('loop')" onkeydown="handlePhaseKey(event, 'loop')">
+              <rect class="phase-overlap-bg" x="14" y="106" width="148" height="52"></rect>
+              <text x="88" y="128" text-anchor="middle" font-family="var(--font-label)" font-size="10.5" font-weight="700" fill="var(--secondary)">بازخورد مستمر</text>
+              <text x="88" y="146" text-anchor="middle" font-family="var(--font-body)" font-size="11" font-weight="600" fill="var(--on-surface)">ارزیابی و به‌روزرسانی</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: DEFINING EA PROCESS & APPROACH -->
+    <section id="sec-approach" class="section-block">
+      <div class="section-open">
+        <span class="section-label">بخش دوم · تعریف فرایند و رویکرد معماری</span>
+        <h2>شش گام پیش‌نیاز: پیش از مدل‌سازی، منظور، حوزه و عمق باید قفل شوند</h2>
+      </div>
+
+      <p>
+        تعریف فرایند و رویکرد معماری شامل <strong>شش گام متوالی</strong> است. خطای رایج سازمان‌ها آن است که بدون روشن کردن منظور، محدوده و عمق جزئیات، مستقیماً سراغ ابزار و رسم نمودار می‌روند؛ نتیجه‌ای که جز افزایش هزینه، اتلاف زمان و تولید مستندات حجیم و بلااستفاده به همراه ندارد.
+      </p>
+
+      <div class="step-strip" aria-label="شش مرحله تعریف فرایند و رویکرد معماری">
+        <div class="step-cell">
+          <span class="step-num">01</span>
+          <strong>تعریف منظور</strong>
+          <span style="font-size: 0.88rem; color: var(--on-surface-variant);">چرا معماری را انجام می‌دهیم؟ (بازمهندسی، تهیه سیستم، یکپارچه‌سازی، آموزش یا تعامل‌پذیری)</span>
+        </div>
+        <div class="step-cell">
+          <span class="step-num">02</span>
+          <strong>تعریف حوزه</strong>
+          <span style="font-size: 0.88rem; color: var(--on-surface-variant);">یک اداره، یک یا دو معاونت، یا کل سازمان؟ مبنای تخمین منابع موجود و مورد نیاز.</span>
+        </div>
+        <div class="step-cell">
+          <span class="step-num">03</span>
+          <strong>تعریف عمق</strong>
+          <span style="font-size: 0.88rem; color: var(--on-surface-variant);">تا چه سطحی از جزئیات وارد شویم؟ باید دقیقاً متناسب با اهداف سازمان باشد.</span>
+        </div>
+        <div class="step-cell">
+          <span class="step-num">04</span>
+          <strong>انتخاب محصولات</strong>
+          <span style="font-size: 0.88rem; color: var(--on-surface-variant);">توصیف مأموریت‌های سازمان + توصیف دارایی‌های فنی (شناسنامه فرایندها، سرویس‌ها و داده‌ها).</span>
+        </div>
+        <div class="step-cell">
+          <span class="step-num">05</span>
+          <strong>ارزیابی و انتخاب چارچوب</strong>
+          <span style="font-size: 0.88rem; color: var(--on-surface-variant);">سنجش هزینه، سود و ریسک انطباق چارچوب‌های موجود با ماهیت سازمان.</span>
+        </div>
+        <div class="step-cell">
+          <span class="step-num">06</span>
+          <strong>انتخاب ابزار مناسب</strong>
+          <span style="font-size: 0.88rem; color: var(--on-surface-variant);">متناسب با اندازه، پیچیدگی معماری، استانداردها و دانش فنی پرسنل.</span>
+        </div>
+      </div>
+
+      <!-- Interactive Purpose / Scope / Depth Explorer -->
+      <div class="ruled-panel">
+        <div class="tag" style="margin-bottom: var(--space-xs);">آزمایشگاه تنظیم رویکرد معماری</div>
+        <h3>تناسب منظور، حوزه و عمق معماری را بسنجید</h3>
+        <p style="font-size: 0.94rem; color: var(--on-surface-variant); margin-bottom: var(--space-md);">
+          یک سازمان می‌تواند در گذر زمان، معماری سازمانی را برای منظورهای متفاوتی اجرا کند تا به نیازهای جدید دست یابد. سناریوی زیر را تغییر دهید تا اثر آن بر عمق، محصولات و ریسک‌های اجرایی را ببینید.
+        </p>
+
+        <div class="control-grid">
+          <div class="field-group">
+            <label class="field-label" for="sel-purpose">۱. منظور معماری (<bdi dir="ltr">Purpose</bdi>)</label>
+            <select id="sel-purpose" class="field-select" onchange="updateApproachSim()">
+              <option value="bpr">مهندسی مجدد فرایندهای کسب‌وکار (BPR)</option>
+              <option value="org">بهینه‌سازی چارت سازمانی</option>
+              <option value="acquire">تهیه و تدارک سیستم‌های مورد نیاز</option>
+              <option value="integrate">یکپارچه‌سازی سیستم‌های جزیره‌ای</option>
+              <option value="training">برنامه‌ریزی و آموزش مفاهیم EA</option>
+              <option value="interop">ارزیابی میزان تعامل‌پذیری بین‌سازمانی</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="sel-scope">۲. حوزه پوشش (<bdi dir="ltr">Scope</bdi>)</label>
+            <select id="sel-scope" class="field-select" onchange="updateApproachSim()">
+              <option value="unit">یک اداره یا یک معاونت خاص</option>
+              <option value="multi">دو یا چند معاونت کلیدی</option>
+              <option value="org">کل سازمان</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="sel-depth">۳. عمق مدل‌سازی (<bdi dir="ltr">Depth</bdi>)</label>
+            <select id="sel-depth" class="field-select" onchange="updateApproachSim()">
+              <option value="deep">عمیق — مدل‌سازی فرایندها و سیستم‌ها تا پایین‌ترین سطح</option>
+              <option value="mid">متوسط — تعریف حوزه گروه و خود فرایندها</option>
+              <option value="high">کلان — دید کلی و مفهومی</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="approach-output" class="panel-container" style="margin-top: var(--space-lg); display: grid; gap: var(--space-md);" aria-live="polite">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: RUMI'S ELEPHANT ANALOGY -->
+    <section id="sec-rumi" class="section-block">
+      <div class="section-open">
+        <span class="section-label">بخش سوم · چرا به چارچوب نیاز داریم؟</span>
+        <h2>تمثیل فیل در اتاق تاریک مولانا: مشکل نگاه‌های جزیره‌ای در سازمان‌های بزرگ</h2>
+      </div>
+
+      <div class="editorial-split editorial-split--wide-visual">
+        <div>
+          <p>
+            در ادبیات معماری سازمانی، برای تبیین پیچیدگی سازمان‌های بزرگ و به‌ویژه سازمان‌های دولتی، اغلب به داستان معروف <strong>فیل در تاریکی</strong> مثنوی معنوی اشاره می‌شود. در اتاقی تاریک، هر فرد تنها بخشی از فیل را لمس می‌کند: یکی پایش را می‌گیرد و آن را «درخت» یا «ستون» می‌پندارد، دیگری خرطومش را لمس می‌کند و به «شلنگ» تشبیهش می‌کند.
+          </p>
+          <p>
+            در یک سازمان واقعی نیز وضعیت دقیقاً همین‌گونه است: مدیر ارشد به دنبال سوددهی است، مدیر معاونت فقط اداره خود را می‌بیند، مسئول پایگاه داده دنبال <bdi dir="ltr" class="en-badge">ERD</bdi> است، مسئول شبکه نمودار شبکه می‌خواهد و برنامه‌نویس درگیر <bdi dir="ltr" class="en-badge">Use Case</bdi> و <bdi dir="ltr" class="en-badge">Class Diagram</bdi> است. <strong>چارچوب معماری سازمانی</strong> نوری است که با سازماندهی این دیدگاه‌ها، مشخص می‌کند نگاه ما از بالا به پایین است یا پایین به بالا، تا یک بخش خاص باعث فراموشی کل سازمان نشود.
+          </p>
+
+          <div id="rumi-detail" class="filled-aside" aria-live="polite">
+            <div class="tag" id="rumi-role-tag">دیدگاه کارشناس پایگاه داده</div>
+            <h3 id="rumi-role-title" style="margin-top: var(--space-xs);">تمرکز انحصاری بر داده‌ها و نمودار <bdi dir="ltr">ERD</bdi></h3>
+            <p id="rumi-role-text" style="margin-top: var(--space-xs);">
+              مسئول پایگاه داده تنها موجودیت‌ها، جداول و روابط بین آن‌ها را می‌بیند و بدون چارچوب کلان، پیوند داده با فرایندهای کسب‌وکار، زیرساخت شبکه یا اهداف مأموریتی سازمان را در نظر نمی‌گیرد.
+            </p>
+          </div>
+        </div>
+
+        <div class="elephant-stage note-diagram-scroll" tabindex="0" role="region" aria-label="نمودار دیدگاه ذی‌نفعان">
+          <div class="stat-label" style="margin-bottom: var(--space-sm);">روی بخش‌های مختلف تصویر کلیک کنید تا نگاه هر ذی‌نفع را ببینید</div>
+          <svg class="elephant-svg" viewBox="0 0 540 310" role="img" aria-label="تمثیل فیل در اتاق تاریک برای دیدگاه‌های مختلف سازمانی">
+            <!-- Subtle dark room backdrop -->
+            <rect class="dark-room-frame" x="10" y="10" width="520" height="290"></rect>
+            <line x1="25" y1="265" x2="515" y2="265" stroke="var(--outline-variant)" stroke-width="1"></line>
+
+            <!-- Stylized geometric Broadsheet vector elephant split into 5 clickable zones -->
+            <!-- 1. Head & Ear: Top Executive -->
+            <g onclick="selectRumi('exec')" tabindex="0" role="button" aria-label="دیدگاه مدیر ارشد سازمان (سر و گوش فیل)" onkeydown="handleRumiKey(event, 'exec')">
+              <path id="rpart-exec" class="elephant-part" d="M315,72 C365,64 404,92 406,144 L362,158 C340,162 320,148 314,122 Z"></path>
+              <circle cx="378" cy="112" r="4" fill="var(--on-surface)"></circle>
+              <text x="358" y="54" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-surface-variant)">مدیر ارشد (سوددهی)</text>
+            </g>
+
+            <!-- 2. Trunk: Software Developer (Use Case / Class) -->
+            <g onclick="selectRumi('dev')" tabindex="0" role="button" aria-label="دیدگاه توسعه‌دهنده سیستم (خرطوم فیل)" onkeydown="handleRumiKey(event, 'dev')">
+              <path id="rpart-dev" class="elephant-part" d="M402,126 C446,132 472,162 468,210 C466,228 450,234 438,224 C432,218 442,204 440,188 C438,164 416,154 396,154 Z"></path>
+              <text x="466" y="122" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-surface-variant)">کارشناس نرم‌افزار</text>
+            </g>
+
+            <!-- 3. Back / Torso: Middle Manager / Department -->
+            <g onclick="selectRumi('dept')" tabindex="0" role="button" aria-label="دیدگاه مدیران میانی و معاونت‌ها (بدنه فیل)" onkeydown="handleRumiKey(event, 'dept')">
+              <path id="rpart-dept" class="elephant-part" d="M168,94 C216,74 282,76 318,98 L322,188 L156,188 C144,154 146,112 168,94 Z"></path>
+              <text x="238" y="64" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-surface-variant)">مدیر معاونت / اداره</text>
+            </g>
+
+            <!-- 4. Front Leg: DBA (ERD / Data) -->
+            <g onclick="selectRumi('dba')" tabindex="0" role="button" aria-label="دیدگاه مسئول پایگاه داده (پای جلوی فیل)" onkeydown="handleRumiKey(event, 'dba')">
+              <rect id="rpart-dba" class="elephant-part is-active" x="282" y="188" width="44" height="77"></rect>
+              <text x="304" y="286" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--primary)">مسئول داده (ERD)</text>
+            </g>
+
+            <!-- 5. Back Leg & Tail: Network Admin -->
+            <g onclick="selectRumi('net')" tabindex="0" role="button" aria-label="دیدگاه مسئول شبکه (پای عقب و دم فیل)" onkeydown="handleRumiKey(event, 'net')">
+              <path id="rpart-net" class="elephant-part" d="M156,188 L202,188 L202,265 L156,265 Z M152,130 L122,174 L130,180 L156,146 Z"></path>
+              <text x="166" y="286" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-surface-variant)">مسئول شبکه</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: FRAMEWORK VS METHODOLOGY & SPEWAK EAP -->
+    <section id="sec-framework-method" class="section-block">
+      <div class="section-open">
+        <span class="section-label">بخش چهارم · مرزبندی مفاهیم بنیادین</span>
+        <h2>تفاوت چارچوب و متدولوژی: «چه خروجی‌هایی» در برابر «چگونه تولید شوند»</h2>
+      </div>
+
+      <p>
+        در پرسش‌وپاسخ کلاسی پیرامون تفاوت <bdi dir="ltr" class="en-badge">Framework</bdi> و <bdi dir="ltr" class="en-badge">Methodology</bdi>، جمع‌بندی دقیق استاد بر دو محور کلیدی استوار شد: هر دو استاندارد و مرجع‌اند، اما نقش آن‌ها در فرایند تولید معماری کاملاً متمایز است.
+      </p>
+
+      <div class="columns-2" style="border-top: var(--rule-ink); border-bottom: var(--rule-ink); padding-block: var(--space-md);">
+        <div>
+          <span class="tag">WHAT — چیستی خروجی‌ها</span>
+          <h3 style="margin-top: var(--space-xs);">چارچوب (<bdi dir="ltr">Framework</bdi>)</h3>
+          <p style="margin-top: var(--space-sm);">
+            چارچوب اجزا، دیدگاه‌ها و اصول کلان را تعیین می‌کند و صراحتاً می‌گوید <strong>«چه خروجی‌ها و محصولاتی باید تولید شوند»</strong>؛ برای مثال، می‌گوید باید مدل <bdi dir="ltr" class="en-badge">BPMN</bdi>، چارت سازمانی یا مدل مرجع داده داشته باشید.
+          </p>
+          <p style="color: var(--on-surface-variant); font-size: 0.94rem;">
+            <strong>حدود اختیار چارچوب:</strong> درباره <em>نحوه استخراج</em> و <em>ترتیب روش تولید</em> آن خروجی‌ها صحبتی نمی‌کند (برای نمونه، زکمن می‌گوید در این سلول باید جدول پایگاه داده باشد، اما نمی‌گوید چگونه جدول را از دل سازمان استخراج کنید).
+          </p>
+        </div>
+        <div>
+          <span class="tag" style="color: var(--primary);">HOW — چگونگی و روش تولید</span>
+          <h3 style="margin-top: var(--space-xs);">متدولوژی (<bdi dir="ltr">Methodology</bdi>)</h3>
+          <p style="margin-top: var(--space-sm);">
+            متدولوژی مسیر گام‌به‌گام اجرایی را تعریف می‌کند و می‌گوید <strong>«هر یک از خروجی‌های مورد نیاز چارچوب، چگونه و با چه روش و ترتیبی باید تولید شوند»</strong> و بهترین رویه‌ها (<bdi dir="ltr" class="en-badge">Best Practices</bdi>) را برای استخراج آن‌ها ارائه می‌دهد.
+          </p>
+          <p style="color: var(--on-surface-variant); font-size: 0.94rem;">
+            <strong>قاعده انطباق:</strong> با توجه به چارچوبی که انتخاب می‌کنیم، باید متدولوژی متناظر آن را نیز به کار بگیریم؛ مانند متدولوژی <bdi dir="ltr" class="en-badge">EAP</bdi> اثر استیون اسپیواک برای چارچوب زکمن.
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive EAP Path Demonstration -->
+      <div class="filled-aside">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+          <div>
+            <div class="tag" style="color: var(--primary);">نمونه متدولوژی · <bdi dir="ltr">EAP (Enterprise Architecture Planning)</bdi></div>
+            <h3 style="margin-top: var(--space-xs);">دو مسیر حرکت استیون اسپیواک روی سلول‌های چارچوب زکمن</h3>
+          </div>
+          <div class="btn-group" role="group" aria-label="انتخاب رویکرد متدولوژی EAP">
+            <button type="button" id="btn-eap-none" class="btn btn--secondary is-active" onclick="setEapMode('none')">نمای عادی ماتریس</button>
+            <button type="button" id="btn-eap-data" class="btn btn--secondary" onclick="setEapMode('data')">رویکرد داده‌محور (آبی)</button>
+            <button type="button" id="btn-eap-process" class="btn btn--secondary" onclick="setEapMode('process')">رویکرد فرایندمحور (قرمز)</button>
+          </div>
+        </div>
+        <p id="eap-caption" style="margin-top: var(--space-sm); font-size: 0.94rem;">
+          دکمه‌های بالا را انتخاب کنید تا ترتیب استخراج سلول‌های بالا در متدولوژی <bdi dir="ltr" class="en-badge">EAP</bdi> مستقیماً روی ماتریس زکمن در بخش زیر نمایش داده شود.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 5: ZACHMAN 6x6 MATRIX & MAJOR FRAMEWORKS -->
+    <section id="sec-zachman" class="section-block">
+      <div class="section-open">
+        <span class="section-label">بخش پنجم · کاوشگر چارچوب‌ها</span>
+        <h2>ماتریس ۶×۶ جان زکمن و مقایسه چارچوب‌های مرجع (<bdi dir="ltr">FEAF, C4ISR, TOGAF</bdi>)</h2>
+      </div>
+
+      <p>
+        جان زکمن ابتدا ماتریس خود را با ۳ ستون معرفی کرد و سپس در گذر زمان آن را به <strong>۶ ستون (جنبه‌ها)</strong> و <strong>۵ دیدگاه اصلی + ۱ سازمان عملیاتی</strong> تکمیل نمود. هر چه از سطرهای بالایی (کلی و کلان) به سطرهای پایینی حرکت کنیم، میزان جزئیات فنی بیشتر می‌شود. روی هر سلول ماتریس زیر کلیک کنید تا خروجی متناظر آن را ببینید.
+      </p>
+
+      <div class="zachman-wrap" tabindex="0" role="region" aria-label="ماتریس زکمن">
+        <table class="zachman-grid" aria-label="ماتریس تعاملی زکمن">
+          <thead>
+            <tr>
+              <th>دیدگاه / سطر</th>
+              <th>۱. داده <span class="zachman-col-sub">What · موجودیت‌ها</span></th>
+              <th>۲. کارکرد <span class="zachman-col-sub">How · فرایندها</span></th>
+              <th>۳. شبکه <span class="zachman-col-sub">Where · مکان‌ها</span></th>
+              <th>۴. افراد <span class="zachman-col-sub">Who · نقش‌ها</span></th>
+              <th>۵. زمان <span class="zachman-col-sub">When · رویدادها</span></th>
+              <th>۶. انگیزه <span class="zachman-col-sub">Why · اهداف</span></th>
+            </tr>
+          </thead>
+          <tbody id="zachman-tbody">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <div id="zachman-inspector" class="filled-aside" aria-live="polite">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Other Major Frameworks Comparison -->
+      <div style="margin-top: var(--space-md);">
+        <h3>مروری بر چهار چارچوب کلان معرفی‌شده در جلسه</h3>
+        <p style="font-size: 0.94rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">
+          چرا چارچوب‌های متعددی وجود دارد؟ زیرا با تغییر ماهیت سازمان، خروجی‌هایی که باید تولید شوند نیز تغییر می‌کنند.
+        </p>
+
+        <div class="table-wrap" style="margin-top: var(--space-sm);">
+          <table class="ea-table">
+            <thead>
+              <tr>
+                <th>چارچوب</th>
+                <th>مخاطب و ماهیت سازمان</th>
+                <th>ساختار و خروجی‌های شاخص در جلسه</th>
+                <th>منطق حاکم</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>زکمن</strong><br><bdi dir="ltr" class="en-badge">Zachman</bdi></td>
+                <td>بیشتر برای کسب‌وکارها (<bdi dir="ltr">Business</bdi>)</td>
+                <td>ماتریس ۶×۶؛ از مدل‌های معنایی و مفهومی تا جداول فیزیکی و مؤلفه‌های پیمانکار</td>
+                <td>طبقه‌بندی کامل دیدگاه‌ها و جنبه‌ها بدون تجویز روش تولید</td>
+              </tr>
+              <tr>
+                <td><strong>فدرال</strong><br><bdi dir="ltr" class="en-badge">FEAF / FEA</bdi></td>
+                <td>سازمان‌های دولتی و عمومی</td>
+                <td>پیشران‌های کسب‌وکار و طراحی + ۶ مدل مرجع: عملکرد (<bdi dir="ltr">PRM</bdi>)، کسب‌وکار (<bdi dir="ltr">BRM</bdi>)، داده (<bdi dir="ltr">DRM</bdi>)، برنامه (<bdi dir="ltr">ARM</bdi>)، زیرساخت (<bdi dir="ltr">IRM</bdi>)، امنیت (<bdi dir="ltr">SRM</bdi>)</td>
+                <td>هماهنگی بین‌دستگاهی و هم‌ترازی با پیشران‌های معماری</td>
+              </tr>
+              <tr>
+                <td><strong>نظامی</strong><br><bdi dir="ltr" class="en-badge">C4ISR / DoDAF</bdi></td>
+                <td>سازمان‌های نظامی و دفاعی</td>
+                <td>دیدگاه‌های معماری مبتنی بر داده‌های عملیاتی، سامانه‌ها و ارتباطات فنی</td>
+                <td>برخلاف سازمان‌های فرایندمحور، در سازمان‌های نظامی محور اصلی «داده» است</td>
+              </tr>
+              <tr>
+                <td><strong>توگف</strong><br><bdi dir="ltr" class="en-badge">TOGAF</bdi></td>
+                <td>صنایع و سازمان‌های بزرگ (توسعه توسط <bdi dir="ltr">Open Group</bdi>)</td>
+                <td>ساختار منعطف و متفاوت از زکمن و فدرال؛ دارای چرخه توسعه معماری</td>
+                <td>قابل انطباق با صنایع و نیازمندی‌های گسترده سازمانی</td>
+              </tr>
+              <tr>
+                <td><strong>چارچوب‌های بومی و خاص</strong></td>
+                <td>دستگاه‌های دولتی ایران و سازمان‌های سرویس‌گرا</td>
+                <td>چهارچوب ملی معماری سازمانی ایران، چارچوب معماری سرویس‌گرا (<bdi dir="ltr">SOA</bdi>)، <bdi dir="ltr">TEAF</bdi></td>
+                <td>الزام قانونی برای تعامل‌پذیری یکپارچه میان سازمان‌های دولتی همکار</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: SELECTION CRITERIA FOR FRAMEWORKS & TOOLS -->
+    <section id="sec-selection" class="section-block">
+      <div class="section-open">
+        <span class="section-label">بخش ششم · تصمیم‌گیری مهندسی</span>
+        <h2>معیارهای انتخاب چارچوب و ابزار مناسب برای سازمان</h2>
+      </div>
+
+      <div class="columns-2" style="border-top: var(--rule-ink); border-bottom: var(--rule-ink); padding-block: var(--space-md);">
+        <div>
+          <span class="tag">معیارهای ارزیابی چارچوب</span>
+          <h3 style="margin-top: var(--space-xs);">پیش از توسعه چارچوب: سنجش هزینه، سود و ریسک</h3>
+          <ul class="editorial-list" style="margin-top: var(--space-sm);">
+            <li><strong>رهنمودهای حقوقی و قانونی:</strong> برای مثال در ایران، دستگاه‌های دولتی موظف به تبعیت از چهارچوب ملی معماری سازمانی هستند.</li>
+            <li><strong>سیاست‌های کلان سازمان:</strong> تبعیت معمار اصلی از جهت‌گیری‌های راهبردی سازمان.</li>
+            <li><strong>سازگاری با دیگر سازمان‌ها و سیاست‌های مشترک:</strong> اگر قرار است با ۱۰ سازمان دولتی دیگر تعامل داشته باشیم، استفاده از چارچوب مشترک ضروری است.</li>
+            <li><strong>ماهیت سازمان و پیشران‌های معماری:</strong> دولتی، تجاری، نظامی یا صنعتی بودن و فناوری‌های موجود.</li>
+            <li><strong>تجربه قبلی معمار:</strong> تسلط قبلی معمار سازمان بر یک چارچوب خاص، ریسک خطا را کاهش می‌دهد.</li>
+            <li><strong>محدودیت‌های زمان‌بندی، منابع و دسترسی:</strong> در دسترس بودن مستندات معماری‌های پیشین، اولویت‌ها و سطح جزئیات مدنظر.</li>
+          </ul>
+        </div>
+        <div>
+          <span class="tag" style="color: var(--primary);">معیارهای انتخاب ابزار</span>
+          <h3 style="margin-top: var(--space-xs);">قدرت ابزار در برابر آمادگی و دانش سازمان</h3>
+          <ul class="editorial-list" style="margin-top: var(--space-sm);">
+            <li><strong>نیازها، اندازه و پیچیدگی معماری:</strong> ابزار باید مقیاس و پیچیدگی مدل‌های سازمان را پوشش دهد.</li>
+            <li><strong>مهارت‌ها، تجارب و انتقال دانش:</strong> ابزارهای قدرتمند تنها زمانی کارآمدند که معمار و پرسنل دانش استفاده از آن را داشته باشند؛ در غیر این صورت انتقال دانش الزامی است یا باید سراغ ابزار ساده‌تر رفت.</li>
+            <li><strong>استانداردها و پشتیبانی از چارچوب:</strong> تطابق ابزار با چارچوب انتخابی (مثلاً پشتیبانی مستقیم <bdi dir="ltr" class="en-badge">System Architect</bdi> از <bdi dir="ltr" class="en-badge">DoDAF</bdi> یا پشتیبانی <bdi dir="ltr" class="en-badge">Sparx EA</bdi> از زکمن و توگف).</li>
+            <li><strong>مدیریت ارتباطات و مهندسی معکوس:</strong> نیاز به تغییر پویا در مدل‌ها، حفظ یکپارچگی اجزا یا مهندسی معکوس پایگاه داده.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Interactive Framework & Tool Recommender -->
+      <div class="ruled-panel">
+        <div class="tag">راهنمای تعاملی انتخاب</div>
+        <h3>پیشنهاد چارچوب، متدولوژی و ابزار متناسب با وضعیت سازمان شما</h3>
+        <div class="control-grid" style="margin-top: var(--space-md);">
+          <div class="field-group">
+            <label class="field-label" for="rec-nature">ماهیت و نوع سازمان</label>
+            <select id="rec-nature" class="field-select" onchange="updateRecommendation()">
+              <option value="iran-gov">سازمان دولتی در ایران (نیازمند تعامل بین‌دستگاهی)</option>
+              <option value="gov">سازمان دولتی / عمومی (الگوی فدرال)</option>
+              <option value="business">شرکت تجاری / کسب‌وکار</option>
+              <option value="military">سازمان نظامی / دفاعی</option>
+              <option value="industry">صنعت بزرگ / هلدینگ پیچیده</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="rec-maturity">سطح دانش و مهارت تیم در EA</label>
+            <select id="rec-maturity" class="field-select" onchange="updateRecommendation()">
+              <option value="basic">پایه — آشنایی کم سازمان با ابزارهای تخصصی</option>
+              <option value="advanced">تخصصی — تیم مسلط به استانداردها و مخازن مدل</option>
+            </select>
+          </div>
+        </div>
+        <div id="rec-output" class="filled-aside" style="margin-top: var(--space-md);" aria-live="polite">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: TOOLS IN PRACTICE, TOURISM CASE, CRUD MATRIX & 5-LAYER ANALYSIS -->
+    <section id="sec-tools-crud" class="section-block">
+      <div class="section-open">
+        <span class="section-label">بخش هفتم · از ابزار تا تحلیل وضع موجود</span>
+        <h2>ابزارهای معماری، نمونه درگاه ملی گردشگری و کالبدشکافی ماتریس <bdi dir="ltr">CRUD</bdi></h2>
+      </div>
+
+      <p>
+        طیف ابزارهای معماری از ابزارهای ساده مجموعه آفیس مانند <bdi dir="ltr" class="en-badge">Microsoft Visio</bdi> (که در بسیاری از سازمان‌های دولتی برای رسم مدل‌ها و فرایندها به کار می‌رود) تا ابزارهای تخصصی‌تری مانند <bdi dir="ltr" class="en-badge">System Architect</bdi>، <bdi dir="ltr" class="en-badge">Sparx Enterprise Architect</bdi> (با قابلیت مهندسی معکوس جداول و مدیریت پروژه)، <bdi dir="ltr" class="en-badge">ArchiMate</bdi>، <bdi dir="ltr" class="en-badge">BiZZdesign</bdi>، <bdi dir="ltr" class="en-badge">MEGA</bdi>، <bdi dir="ltr" class="en-badge">Alfabet</bdi>، <bdi dir="ltr" class="en-badge">ARIS</bdi>، <bdi dir="ltr" class="en-badge">Rational Rose</bdi> و <bdi dir="ltr" class="en-badge">Visual Paradigm</bdi> گسترده است. تفاوت کلیدی ابزارهای اختصاصی آن است که علاوه بر ترسیم، ارتباطات میان لایه‌ها (سرور، کلاینت، روتر، داده و فرایند) را به صورت پویا نگهداری می‌کنند.
+      </p>
+
+      <!-- Case 1: National Tourism Portal -->
+      <div class="filled-aside">
+        <div class="tag">مطالعه موردی کلاس · سازمان میراث فرهنگی و گردشگری</div>
+        <h3 style="margin-top: var(--space-xs);">نمونه خروجی ابزار برای «درگاه ملی گردشگری ایران»</h3>
+        <p style="font-size: 0.94rem; margin-top: var(--space-xs);">
+          در طراحی یکپارچه این درگاه، ابزار معماری مشخص می‌کند که کدام سازمان‌های بیرونی با کدام زیرسامانه‌های درگاه درگیرند تا خلأهای تعاملی و داده‌ای از بین برود:
+        </p>
+        <div class="tourism-grid" style="margin-top: var(--space-md); background: var(--background);">
+          <div class="tourism-card">
+            <span class="tag">زیرسامانه ۱</span>
+            <strong>برنامه‌ریزی سفر و رزرواسیون</strong>
+            <span style="font-size: 0.88rem; color: var(--on-surface-variant);">درگیر با: شرکت‌های مسافرتی، خطوط هوایی، خطوط کشتیرانی، شرکت‌های حمل‌ونقل ریلی</span>
+          </div>
+          <div class="tourism-card">
+            <span class="tag">زیرسامانه ۲</span>
+            <strong>اطلاعات پایانه‌های مسافرتی</strong>
+            <span style="font-size: 0.88rem; color: var(--on-surface-variant);">درگیر با: فرودگاه‌ها، ترمینال‌ها، ایستگاه‌های قطار</span>
+          </div>
+          <div class="tourism-card">
+            <span class="tag">زیرسامانه ۳</span>
+            <strong>پرداخت الکترونیک (<bdi dir="ltr">e-Payment</bdi>)</strong>
+            <span style="font-size: 0.88rem; color: var(--on-surface-variant);">درگیر با: بانک‌ها و مؤسسات اعتباری</span>
+          </div>
+          <div class="tourism-card">
+            <span class="tag">زیرسامانه ۴</span>
+            <strong>صدور روادید الکترونیک (<bdi dir="ltr">e-Visa</bdi>)</strong>
+            <span style="font-size: 0.88rem; color: var(--on-surface-variant);">درگیر با: وزارت امور خارجه و نیروی انتظامی</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive CRUD Matrix -->
+      <div class="ruled-panel">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--space-md);">
+          <div>
+            <div class="tag" style="color: var(--primary);">ماتریس فرایند به موجودیت داده</div>
+            <h3 style="margin-top: var(--space-xs);">تحلیل ماتریس <bdi dir="ltr">CRUD</bdi> روی مثال «تعمیرات اساسی پالایشگاه»</h3>
+          </div>
+          <div class="btn-group" role="group" aria-label="فیلتر عملیات CRUD">
+            <button type="button" class="btn btn--secondary is-active" onclick="filterCrud('ALL', this)">همه عملیات</button>
+            <button type="button" class="btn btn--secondary" onclick="filterCrud('C', this)">C (ایجاد)</button>
+            <button type="button" class="btn btn--secondary" onclick="filterCrud('R', this)">R (خواندن)</button>
+            <button type="button" class="btn btn--secondary" onclick="filterCrud('U', this)">U (به‌روزرسانی)</button>
+            <button type="button" class="btn btn--secondary" onclick="filterCrud('D', this)">D (حذف)</button>
+          </div>
+        </div>
+
+        <p style="font-size: 0.92rem; color: var(--on-surface-variant); margin-top: var(--space-sm);">
+          روی هر خانه از ماتریس کلیک کنید تا معنای عملیاتی آن را در تعامل فرایند و داده ببینید. سطر اول دقیقاً مطابق مثال مطرح‌شده در کلاس است.
+        </p>
+
+        <div class="table-wrap" style="margin-top: var(--space-sm);">
+          <table class="ea-table" aria-label="ماتریس فرایند به داده CRUD">
+            <thead>
+              <tr>
+                <th>فرایند / موجودیت داده</th>
+                <th>قانون و مقررات</th>
+                <th>مدرک فنی</th>
+                <th>تجهیزات پالایشگاه</th>
+                <th>تاریخچه تعمیرات</th>
+              </tr>
+            </thead>
+            <tbody id="crud-tbody">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+        <div id="crud-detail" class="status-note" style="margin-top: var(--space-md);" aria-live="polite">
+          روی یکی از خانه‌های ماتریس کلیک کنید؛ برای مثال در سطر «برنامه‌ریزی و اجرای تعمیرات اساسی پالایشگاه»، فرایند روی <strong>قانون</strong> فقط خواندن (<bdi dir="ltr">R</bdi>) انجام می‌دهد، <strong>مدرک فنی</strong> را ایجاد (<bdi dir="ltr">C</bdi>) می‌کند و روی <strong>تجهیزات</strong> عملیات ایجاد، خواندن و به‌روزرسانی (<bdi dir="ltr">C, R, U</bdi>) دارد.
+        </div>
+      </div>
+
+      <!-- 5-Layer As-Is to To-Be Analysis -->
+      <div>
+        <h3>گذار از تحلیل وضع موجود (<bdi dir="ltr">As-Is</bdi>) به استخراج نمودار وضع مطلوب (<bdi dir="ltr">To-Be</bdi>)</h3>
+        <p style="font-size: 0.94rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">
+          تحلیل وضع موجود در پنج لایه انجام می‌شود و برای هر لایه، هفت پرسش تشخیصی کلیدی بررسی می‌گردد تا پس از رفع اشکالات، نمودار وضع مطلوب استخراج شود. یک لایه را انتخاب کنید:
+        </p>
+
+        <div id="layer-btn-group" class="btn-group" style="margin-top: var(--space-sm);" role="group" aria-label="انتخاب لایه تحلیل وضع موجود">
+          <button type="button" class="btn is-active" onclick="selectLayer('process', this)">۱. لایه فرایند</button>
+          <button type="button" class="btn" onclick="selectLayer('data', this)">۲. لایه داده</button>
+          <button type="button" class="btn" onclick="selectLayer('app', this)">۳. لایه اپلیکیشن</button>
+          <button type="button" class="btn" onclick="selectLayer('infra', this)">۴. لایه زیرساخت</button>
+          <button type="button" class="btn" onclick="selectLayer('sec', this)">۵. لایه امنیت</button>
+        </div>
+
+        <div id="layer-panel" class="filled-aside" style="margin-top: var(--space-md);" aria-live="polite">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: SELF-CHECK QUIZ -->
+    <section id="sec-quiz" class="section-block">
+      <div class="section-open">
+        <span class="section-label">بخش هشتم · مرور و تثبیت مفاهیم</span>
+        <h2>خودارزیابی جلسه ۶</h2>
+      </div>
+      <details>
+        <summary>پرسش‌های خودارزیابی</summary>
+        <div id="quiz-container"></div>
+      </details>
+    </section>
+
+    <!-- COLOPHON -->
+    <footer class="colophon">
+      <span>منبع: فایل صوتی جلسه ۶ درس معماری سازمانی (<bdi dir="ltr">enterprise-architecture-2026-12-24.mp3</bdi>)</span>
+      <span>ساختار روایت و بصری‌سازی مفاهیم بر اساس مباحث ارائه‌شده در کلاس</span>
+    </footer>
+
+  </main>
+
+  <script>
+    // Data definitions using backtick template literals (defensive JS)
+    const phaseData = {
+      p1: {
+        tag: `فاز اول · شالوده راهبردی`,
+        title: `برنامه‌ریزی راهبردی فناوری اطلاعات (<bdi dir="ltr">Strategic IT Planning</bdi>)`,
+        desc: `پیش‌زمینه شروع معماری سازمانی که چشم‌انداز و جهت‌گیری کلان فناوری اطلاعات را متناسب با مأموریت سازمان روشن می‌کند.`,
+        items: [
+          `تبیین چشم‌انداز و اهداف مأموریتی سازمان`,
+          `انجام مطالعات تطبیقی (<bdi dir="ltr" class="en-badge">Benchmarking</bdi>)`,
+          `تعیین نیازمندی‌های راهبردی سازمان`,
+          `تهیه سند راهبردی فناوری اطلاعات`
+        ]
+      },
+      o12: {
+        tag: `نقطه هم‌پوشانی فاز اول و دوم`,
+        title: `تعیین نیازمندی‌های راهبردی`,
+        desc: `بخشی از تعیین نیازمندی‌های راهبردی میان فاز برنامه‌ریزی راهبردی فناوری اطلاعات و فاز برنامه‌ریزی معماری سازمانی مشترک است تا پیوند راهبرد با معماری حفظ شود.`,
+        items: [
+          `انتقال اهداف سند راهبردی به نیازمندی‌های معماری`,
+          `هم‌ترازی اولیه دامنه و انتظارات ذی‌نفعان`
+        ]
+      },
+      p2: {
+        tag: `فاز دوم · تمرکز جلسه`,
+        title: `برنامه‌ریزی معماری سازمانی (<bdi dir="ltr">EA Planning</bdi>)`,
+        desc: `هسته اصلی طراحی معماری؛ از جلب نظر مدیران عالی و تعریف فرایند و رویکرد (موضوع ۶ گام این جلسه) تا ترسیم وضع موجود، مطلوب و طرح‌های گذار.`,
+        items: [
+          `تعیین نیازمندی‌های راهبردی (هم‌پوشانی با فاز اول)`,
+          `جلب نظر مساعد مدیریت عالی سازمان`,
+          `سازماندهی مدیریتی و کنترلی و تعریف فرایند و رویکرد معماری`,
+          `ایجاد معماری وضع موجود (<bdi dir="ltr" class="en-badge">As-Is</bdi>) و وضع مطلوب (<bdi dir="ltr" class="en-badge">To-Be</bdi>)`,
+          `تدوین طرح یا طرح‌های گذار (<bdi dir="ltr" class="en-badge">Transition Plans</bdi>)`
+        ]
+      },
+      o23: {
+        tag: `نقطه هم‌پوشانی فاز دوم و سوم`,
+        title: `انتقال وضعیت مطلوب و برنامه‌های گذار به اجرا`,
+        desc: `معماری وضع مطلوب و طرح‌های گذار صرفاً روی کاغذ نمی‌مانند؛ بخشی از فاز اجرا مستقیماً در امتداد خروجی‌های فاز برنامه‌ریزی معماری تعریف می‌شود.`,
+        items: [
+          `تحویل نقشه‌های وضع مطلوب به تیم‌های پیاده‌سازی`,
+          `اولویت‌بندی پروژه‌ها بر مبنای طرح گذار`
+        ]
+      },
+      p3: {
+        tag: `فاز سوم · تحقق عملیاتی`,
+        title: `اجرای معماری سازمانی (<bdi dir="ltr">EA Implementation</bdi>)`,
+        desc: `پیاده‌سازی سیستم‌ها، فرایندهای بازمهندسی‌شده و طرح‌های گذار، همراه با استقرار حاکمیت مستمر معماری در سازمان.`,
+        items: [
+          `اجرای پروژه‌های مندرج در طرح‌های گذار`,
+          `پیاده‌سازی زیرساخت، نرم‌افزارها و فرایندهای مطلوب`,
+          `نظارت بر انطباق پروژه‌ها با معماری مصوب`
+        ]
+      },
+      loop: {
+        tag: `تضمین دوّار بودن چرخه`,
+        title: `ارزیابی و به‌روزرسانی مستمر معماری سازمانی`,
+        desc: `برای آنکه معماری همانند فرایند اداری و مالی همیشه در سازمان جاری و حاکم بماند، چرخه با ارزیابی و به‌روزرسانی به فازهای آغازین بازمی‌گردد.`,
+        items: [
+          `سنجش میزان تحقق اهداف و تعامل‌پذیری`,
+          `به‌روزرسانی مدل‌ها متناسب با نیازهای جدید سازمان`,
+          `تکرار هدفمند چرخه برای منظورهای تازه`
+        ]
+      }
+    };
+
+    function selectPhase(id) {
+      const data = phaseData[id];
+      if (!data) return;
+      document.querySelectorAll('.phase-node').forEach(function (el) {
+        el.classList.remove('is-active');
+      });
+      const target = document.getElementById('pnode-' + id);
+      if (target) target.classList.add('is-active');
+
+      const tagEl = document.getElementById('phase-tag');
+      const titleEl = document.getElementById('phase-title');
+      const descEl = document.getElementById('phase-desc');
+      const listEl = document.getElementById('phase-list');
+      if (tagEl) tagEl.innerHTML = data.tag;
+      if (titleEl) titleEl.innerHTML = data.title;
+      if (descEl) descEl.textContent = data.desc;
+      if (listEl) {
+        listEl.innerHTML = data.items.map(function (item) {
+          return `<li>${item}</li>`;
+        }).join('');
+      }
+    }
+
+    function handlePhaseKey(e, id) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        selectPhase(id);
+      }
+    }
+
+    // Section 2: Approach Simulator
+    const purposeMeta = {
+      bpr: {
+        label: `مهندسی مجدد فرایندهای کسب‌وکار (<bdi dir="ltr">BPR</bdi>)`,
+        idealDepth: `deep`,
+        missionFocus: `حذف بخش‌های زائد، ترکیب یا تجزیه فرایندها و اصلاح واحدهای درگیر برای رسیدن به فرایند مطلوب.`,
+        artifacts: `محصولات توصیف مأموریت‌های سازمان + شناسنامه فرایندها تا پایین‌ترین سطح جزئیات.`,
+        mismatchHigh: `برای BPR عمق کلان کافی نیست؛ اگر وارد جزئیات فرایندها نشوید، گلوگاه‌ها و بخش‌های زائد کشف نمی‌شوند.`,
+        mismatchDeep: `تناسب کامل: بازمهندسی نیازمند مدل‌سازی فرایندها تا پایین‌ترین سطح است، اما از ورود غیرضروری به جزئیات سیستم‌های نرم‌افزاری پرهیز کنید.`
+      },
+      org: {
+        label: `بهینه‌سازی چارت سازمانی`,
+        idealDepth: `mid`,
+        missionFocus: `بازآرایی واحدها و مسئولیت‌های سازمانی در سطح کلان و میانی.`,
+        artifacts: `محصولات توصیف مأموریت‌ها، چارت سازمانی و حوزه گروه و خود فرایندها.`,
+        mismatchDeep: `هشدار اتلاف هزینه و زمان: برای بهینه‌سازی چارت سازمانی نیازی به مدل‌سازی عمیق فرایندها تا پایین‌ترین سطح نیست؛ تعیین حوزه گروه و فرایند کفایت می‌کند.`,
+        mismatchDeepOk: `مناسب: تعیین حوزه گروه و فهرست فرایندها بدون غرق شدن در جزئیات بیش از حد، مستندات را قابل فهم و چابک نگه می‌دارد.`
+      },
+      acquire: {
+        label: `تهیه و تدارک سیستم‌های مورد نیاز`,
+        idealDepth: `deep`,
+        missionFocus: `شناسایی سیستم‌های ناموجود یا ناقص و تعیین نیازمندی‌های خرید یا تولید آن‌ها.`,
+        artifacts: `شناسنامه سرویس‌ها، شناسنامه داده‌ها و نیازمندی‌های دارایی‌های فنی.`,
+        mismatchHigh: `عمق کلان ریسک خرید سیستم نادرست را بالا می‌برد؛ باید نیازمندی سیستم‌ها و داده‌ها مشخص شود.`,
+        mismatchDeep: `تناسب بالا: دقت در نیازمندی سیستم‌های ناقص یا مفقود، از خریدهای تکراری جلوگیری می‌کند.`
+      },
+      integrate: {
+        label: `یکپارچه‌سازی سیستم‌های موجود`,
+        idealDepth: `deep`,
+        missionFocus: `سیستم‌ها به تنهایی درست کار می‌کنند، اما بین آن‌ها اتصال و یکپارچه‌سازی (<bdi dir="ltr">Integration</bdi>) برقرار نشده است.`,
+        artifacts: `شناسنامه سرویس‌ها، شناسنامه داده‌ها، ماتریس فرایند به سیستم‌ها و قراردادهای تبادل.`,
+        mismatchHigh: `برای یکپارچه‌سازی بدون شناخت دقیق رابط‌ها و داده‌ها نمی‌توان گره جزایر نرم‌افزاری را باز کرد.`,
+        mismatchDeep: `تناسب کامل: تمرکز بر نقاط اتصال، سرویس‌ها و کیفیت تبادل داده بین سیستم‌ها.`
+      },
+      training: {
+        label: `برنامه‌ریزی و آموزش مفاهیم <bdi dir="ltr">EA</bdi>`,
+        idealDepth: `high`,
+        missionFocus: `آشنا کردن مدیران و پرسنل با مفاهیم، زبان مشترک و فرهنگ معماری سازمانی.`,
+        artifacts: `محصولات توصیف مأموریت‌ها و مدل‌های مفهومی ساده و قابل فهم.`,
+        mismatchDeep: `هشدار گیج‌کنندگی: تولید حجم انبوه جزئیات فنی برای هدف آموزشی، پرسنل را سردرگم و از بهره‌برداری مستندات ناتوان می‌کند.`,
+        mismatchDeepOk: `انتخاب درست: سطح کلان و متوسط برای انتقال دانش و ایجاد زبان مشترک در سازمان بسیار مؤثر است.`
+      },
+      interop: {
+        label: `ارزیابی تعامل‌پذیری (<bdi dir="ltr">Interoperability</bdi>)`,
+        idealDepth: `mid`,
+        missionFocus: `بررسی و مقایسه میزان آمادگی سازمان برای تبادل داده و سرویس با سایر سازمان‌ها.`,
+        artifacts: `شناسنامه سرویس‌ها، استانداردهای تعامل، و هم‌ترازی با چارچوب مشترک (مانند چهارچوب ملی).`,
+        mismatchHigh: `ارزیابی سطحی بدون بررسی سرویس‌ها و داده‌های تبادلی دقت کافی نخواهد داشت.`,
+        mismatchDeep: `مناسب است، مشروط بر اینکه تنها بر نقاط تماس بین‌سازمانی تمرکز شود تا هزینه افزایش نیابد.`
+      }
+    };
+
+    const scopeMeta = {
+      unit: `یک اداره یا معاونت خاص: کنترل مدیریتی متمرکز، منابع مورد نیاز محدودتر و زمان اجرا سریع‌تر.`,
+      multi: `چند معاونت کلیدی: نیازمند هماهنگی بین‌بخشی و تخمین دقیق منابع مشترک در دسترس و مورد نیاز.`,
+      org: `کل سازمان: بیشترین نیاز به حمایت مدیریت عالی و مراقبت از حجم اطلاعات تولیدی تا مستندات برای پرسنل قابل استفاده باقی بماند.`
+    };
+
+    function updateApproachSim() {
+      const pEl = document.getElementById('sel-purpose');
+      const sEl = document.getElementById('sel-scope');
+      const dEl = document.getElementById('sel-depth');
+      const outEl = document.getElementById('approach-output');
+      if (!pEl || !sEl || !dEl || !outEl) return;
+
+      const p = purposeMeta[pEl.value];
+      const s = scopeMeta[sEl.value];
+      const d = dEl.value;
+      if (!p) return;
+
+      let statusClass = `status-note--ok`;
+      let depthVerdict = ``;
+
+      if (pEl.value === 'org' || pEl.value === 'training') {
+        if (d === 'deep') {
+          statusClass = `status-note--warn`;
+          depthVerdict = p.mismatchDeep;
+        } else {
+          depthVerdict = p.mismatchDeepOk;
+        }
+      } else {
+        if (d === 'high') {
+          statusClass = `status-note--warn`;
+          depthVerdict = p.mismatchHigh;
+        } else if (d === 'deep') {
+          depthVerdict = p.mismatchDeep;
+        } else {
+          depthVerdict = `عمق متوسط برای شروع و پایش متعادل مناسب است؛ در بخش‌های حساس می‌توان جزئیات را عمیق‌تر کرد.`;
+        }
+      }
+
+      if (sEl.value === 'org' && d === 'deep') {
+        depthVerdict += ` همچنین به دلیل گستردگی «کل سازمان» در عمق زیاد، ریسک تولید اطلاعات حجیم و گیج‌کننده بالاست؛ منابع و زمان‌بندی باید دقیق کنترل شود.`;
+        if (statusClass === `status-note--ok`) statusClass = `status-note--warn`;
+      }
+
+      outEl.innerHTML = `
+        <div class="${statusClass}">
+          <strong>ارزیابی تناسب عمق با هدف و حوزه:</strong> ${depthVerdict}
+        </div>
+        <div class="columns-2" style="border-top: var(--rule-column); padding-top: var(--space-md);">
+          <div>
+            <div class="stat-label">تمرکز اجرایی و حوزه</div>
+            <p style="font-size: 0.93rem;"><strong>منظور:</strong> ${p.missionFocus}</p>
+            <p style="font-size: 0.93rem; color: var(--on-surface-variant);"><strong>اثر حوزه:</strong> ${s}</p>
+          </div>
+          <div>
+            <div class="stat-label">محصولات پیشنهادی (گام ۴)</div>
+            <p style="font-size: 0.93rem;">${p.artifacts}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    // Section 3: Rumi's Elephant Explorer
+    const rumiData = {
+      exec: {
+        tag: `دیدگاه مدیریت ارشد (سر و گوش فیل)`,
+        title: `تمرکز بر سوددهی، بهره‌وری و نتایج کلان`,
+        text: `مدیر ارشد از منظر خود به سازمان نگاه می‌کند و تنها سوددهی یا تحقق اهداف کلان را می‌بیند. بدون چارچوب، ارتباط میان تصمیم‌های راهبردی بالا و زیرساخت‌های عملیاتی پایین مبهم می‌ماند.`
+      },
+      dept: {
+        tag: `دیدگاه مدیران میانی و معاونت‌ها (بدنه فیل)`,
+        title: `محدود شدن نگاه به یک اداره یا واحد (انبار، فروش، تولید)`,
+        text: `مدیر هر معاونت یا واحد (مثلاً انبار تولید، فروش یا نمایندگی‌ها) صرفاً به درستی کارکرد بخش خود می‌اندیشد و تعامل میان واحدها را نادیده می‌گیرد.`
+      },
+      dba: {
+        tag: `دیدگاه کارشناس پایگاه داده (پای فیل)`,
+        title: `تمرکز انحصاری بر داده‌ها و نمودار <bdi dir="ltr">ERD</bdi>`,
+        text: `مسئول داده تنها موجودیت‌ها، جداول و روابط بین آن‌ها را می‌بیند (به قول تمثیل، فیل را «ستون یا درخت» فرض می‌کند) و پیوند آن با فرایندها یا شبکه را نمی‌بیند.`
+      },
+      net: {
+        tag: `دیدگاه مسئول شبکه (پای عقب و دم فیل)`,
+        title: `تمرکز بر توپولوژی و نمودار شبکه (<bdi dir="ltr">Network Diagram</bdi>)`,
+        text: `مسئول شبکه به دنبال بسترهای ارتباطی، روترها و سرورهاست و سازمان را تنها در قالب گره‌ها و خطوط انتقال داده تصویر می‌کند.`
+      },
+      dev: {
+        tag: `دیدگاه کارشناس نرم‌افزار (خرطوم فیل)`,
+        title: `تمرکز بر سیستم خود و نمودارهای <bdi dir="ltr">Use Case</bdi> و <bdi dir="ltr">Class</bdi>`,
+        text: `کارشناس فناوری اطلاعات می‌خواهد نرم‌افزار خودش درست کار کند و دیگر سیستم‌ها یا تعامل با سایر سازمان‌ها برایش اولویت ندارد. چارچوب معماری این دیدگاه‌های جزئی را در یک کل واحد سازماندهی می‌کند.`
+      }
+    };
+
+    function selectRumi(key) {
+      const d = rumiData[key];
+      if (!d) return;
+      document.querySelectorAll('.elephant-part').forEach(function (el) {
+        el.classList.remove('is-active');
+      });
+      const part = document.getElementById('rpart-' + key);
+      if (part) part.classList.add('is-active');
+
+      const tagEl = document.getElementById('rumi-role-tag');
+      const titleEl = document.getElementById('rumi-role-title');
+      const textEl = document.getElementById('rumi-role-text');
+      if (tagEl) tagEl.innerHTML = d.tag;
+      if (titleEl) titleEl.innerHTML = d.title;
+      if (textEl) textEl.textContent = d.text;
+    }
+
+    function handleRumiKey(e, key) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        selectRumi(key);
+      }
+    }
+
+    // Section 4 & 5: Zachman 6x6 Matrix + EAP Overlay
+    const zachmanRows = [
+      { id: `r1`, name: `۱. برنامه‌ریز`, en: `Planner`, roleDesc: `مضمون و مأموریت سازمان (مدل‌های حوزه‌ای بسیار کلی)` },
+      { id: `r2`, name: `۲. مالک`, en: `Owner`, roleDesc: `مدل‌سازی کسب‌وکار / حرفه (مدل‌های مفهومی و معنایی)` },
+      { id: `r3`, name: `۳. طراح`, en: `Designer`, roleDesc: `مدل‌سازی سامانه‌های اطلاعاتی (مدل‌های منطقی)` },
+      { id: `r4`, name: `۴. سازنده`, en: `Builder`, roleDesc: `انتخاب و اعمال فناوری‌ها (مدل‌های فیزیکی وابسته به فناوری)` },
+      { id: `r5`, name: `۵. پیمانکار`, en: `Subcontractor`, roleDesc: `تولید، توسعه و پیکربندی دقیق سامانه‌ها (مدل‌های اجرایی)` },
+      { id: `r6`, name: `۶. سازمان عملیاتی`, en: `Functioning Enterprise`, roleDesc: `سازمان واقعی در حال بهره‌برداری از فناوری و فرایندها` }
+    ];
+
+    const zachmanCols = [`داده (What)`, `کارکرد (How)`, `شبکه (Where)`, `افراد (Who)`, `زمان (When)`, `انگیزه (Why)`];
+
+    const zachmanCells = {
+      'r1-c0': { title: `فهرست موجودیت‌های مهم`, desc: `فهرستی از داده‌ها و اشیایی که برای سازمان اهمیت دارند (سطح کلان بدون ورود به جزئیات فنی).` },
+      'r1-c1': { title: `فهرست فرایندهای اصلی`, desc: `فهرست کارکردها و فرایندهایی که سازمان برای تحقق مأموریت خود انجام می‌دهد.` },
+      'r1-c2': { title: `فهرست مکان‌های سازمانی`, desc: `محدوده جغرافیایی ارتباط سازمان: در سطح یک شهر، استان، کشور یا شعب متعدد.` },
+      'r1-c3': { title: `فهرست واحدها و افراد مهم`, desc: `واحدهای سازمانی و بازیگران کلیدی درگیر در کسب‌وکار.` },
+      'r1-c4': { title: `فهرست رویدادهای مهم`, desc: `رویدادها و بازه‌های زمانی کلیدی که سازمان با آن‌ها درگیر است.` },
+      'r1-c5': { title: `فهرست اهداف و انگیزه‌ها`, desc: `چشم‌انداز، اهداف کلان و انگیزه‌های راهبردی سازمان.` },
+
+      'r2-c0': { title: `مدل معنایی موجودیت‌ها (ERD کلان)`, desc: `مدل معنایی داده‌ها و موجودیت‌های سازمانی و روابط مفهومی میان آن‌ها.` },
+      'r2-c1': { title: `مدل فرایند کسب‌وکار`, desc: `ترسیم جریان فرایندهای کسب‌وکار و نحوه تعامل فعالیت‌ها از دید مالک سازمان.` },
+      'r2-c2': { title: `مدل لجستیک و ارتباط مکانی`, desc: `نحوه ارتباط میان مکان‌ها و مراکز کاری سازمان.` },
+      'r2-c3': { title: `مدل جریان کار و چارت سازمانی`, desc: `نقش‌ها، سلسله‌مراتب اختیار و تعامل افراد در جریان کار.` },
+      'r2-c4': { title: `زمان‌بندی کلان چرخه‌های کاری`, desc: `توالی زمانی و چرخه‌های تکرار فرایندهای کسب‌وکار.` },
+      'r2-c5': { title: `طرح و قواعد کسب‌وکار`, desc: `اهداف عملیاتی و سیاست‌های کسب‌وکار حاکم بر سازمان.` },
+
+      'r3-c0': { title: `مدل منطقی داده (موجودیت‌ها و روابط)`, desc: `مدل سیستمی موجودیت‌های داده‌ای، ویژگی‌ها و ارتباط منطقی بین داده‌ها.` },
+      'r3-c1': { title: `معماری برنامه‌های کاربردی`, desc: `تعریف توابع سیستمی، ورودی-خروجی‌ها و منطق نرم‌افزارها.` },
+      'r3-c2': { title: `معماری توزیع سیستم‌ها`, desc: `نحوه توزیع سامانه‌ها و گره‌های پردازشی بین مکان‌های مختلف.` },
+      'r3-c3': { title: `معماری رابط کاربری و دسترسی`, desc: `نحوه تعامل کاربران و نقش‌های انسانی با سامانه‌های اطلاعاتی.` },
+      'r3-c4': { title: `ساختار پردازش و رویدادهای سیستمی`, desc: `مدل‌سازی زمان‌بندی تراکنش‌ها و ساختار کنترلی سیستم.` },
+      'r3-c5': { title: `مدل قواعد سیستمی کسب‌وکار`, desc: `تبدیل سیاست‌های سازمان به قواعد منطقی قابل پیاده‌سازی در نرم‌افزار.` },
+
+      'r4-c0': { title: `مدل داده فیزیکی (جداول و کلیدها)`, desc: `مدل وابسته به فناوری شامل جداول پایگاه داده، روابط، کلید اصلی (<bdi dir="ltr">PK</bdi>) و کلید خارجی (<bdi dir="ltr">FK</bdi>).` },
+      'r4-c1': { title: `طراحی دقیق سیستم‌ها`, desc: `الگوریتم‌ها، ماژول‌ها و زبان‌های برنامه‌نویسی منتخب.` },
+      'r4-c2': { title: `معماری فناوری و شبکه`, desc: `سخت‌افزار، سرورها، روترها، پروتکل‌ها و بسترهای ارتباطی.` },
+      'r4-c3': { title: `معماری ارائه و کنترل دسترسی`, desc: `صفحات رابط کاربری و سطوح امنیتی دسترسی کاربران.` },
+      'r4-c4': { title: `ساختار زمان‌بندی اجرا`, desc: `زمان‌بندی پردازش‌های دسته‌ای و بلادرنگ در فناوری انتخابی.` },
+      'r4-c5': { title: `طراحی قواعد و محدودیت‌ها`, desc: `محدودیت‌ها و <bdi dir="ltr">Constraint</bdi>های پیاده‌سازی در پلتفرم فنی.` },
+
+      'r5-c0': { title: `تعریف دقیق فیلدها و جداول پایگاه داده`, desc: `جزئیات دقیق فیلدها، نوع داده‌ها، اسکریپت‌های <bdi dir="ltr">DDL</bdi> و جداول آماده ساخت.` },
+      'r5-c1': { title: `مؤلفه‌های برنامه‌نویسی‌شده`, desc: `کدهای اجرایی، <bdi dir="ltr">Interface Components</bdi> و ماژول‌های پیاده‌سازی‌شده.` },
+      'r5-c2': { title: `معماری دقیق شبکه‌ها`, desc: `پیکربندی آدرس‌ها، پورت‌ها و ارتباطات دقیق تجهیزات شبکه.` },
+      'r5-c3': { title: `پیاده‌سازی مسائل امنیتی`, desc: `تعریف دقیق کاربران، مجوزها و سیاست‌های امنیتی پیاده‌سازی‌شده.` },
+      'r5-c4': { title: `رویدادها و پاسخ‌های برنامه‌ریزی‌شده`, desc: `تعریف <bdi dir="ltr">Trigger</bdi>ها، وقفه‌ها و زمان‌بندی دقیق رخدادها.` },
+      'r5-c5': { title: `قواعد برنامه‌ریزی‌شده`, desc: `کدنویسی و پیاده‌سازی دقیق قوانین کسب‌وکار در لایه اجرا.` },
+
+      'r6-c0': { title: `داده‌های عملیاتی واقعی`, desc: `داده‌های زنده سازمان در حال ثبت و بهره‌برداری روزمره.` },
+      'r6-c1': { title: `فرایندها و سیستم‌های در حال کار`, desc: `نرم‌افزارها و فرایندهایی که توسط کارکنان اجرا می‌شوند.` },
+      'r6-c2': { title: `شبکه عملیاتی سازمان`, desc: `ارتباطات زنده میان شعب و مراکز سازمان.` },
+      'r6-c3': { title: `کاربران و مجریان فعال`, desc: `پرسنل سازمان که روزانه با سیستم‌ها کار می‌کنند.` },
+      'r6-c4': { title: `زمان‌بندی جاری سازمان`, desc: `رخدادهای واقعی زمانی در عملکرد روزانه سازمان.` },
+      'r6-c5': { title: `تحقق عملیاتی اهداف`, desc: `عملکرد واقعی سازمان در راستای چشم‌انداز و مأموریت.` }
+    };
+
+    let selectedZachman = `r4-c0`;
+    let currentEapMode = `none`;
+
+    function renderZachmanMatrix() {
+      const tbody = document.getElementById('zachman-tbody');
+      if (!tbody) return;
+
+      let html = ``;
+      zachmanRows.forEach(function (row) {
+        html += `<tr>`;
+        html += `<th scope="row" class="zachman-row-head">${row.name}<span class="zachman-col-sub">${row.en}</span></th>`;
+        for (let c = 0; c < 6; c++) {
+          const key = row.id + `-c` + c;
+          const cell = zachmanCells[key];
+          let cls = `zachman-cell-btn`;
+          let orderBadge = ``;
+
+          if (key === selectedZachman) {
+            cls += ` is-selected`;
+          }
+
+          // EAP visualization on top 3 cells of Data (c0) and Process (c1)
+          if (currentEapMode === 'data') {
+            if (c === 0 && (row.id === 'r1' || row.id === 'r2' || row.id === 'r3')) {
+              cls += ` is-eap-data`;
+              const step = row.id === 'r1' ? 'گام ۱' : row.id === 'r2' ? 'گام ۲' : 'گام ۳';
+              orderBadge = `<span class="zachman-cell-order" style="color: var(--tertiary);">${step} · داده</span>`;
+            } else if (c === 1 && (row.id === 'r1' || row.id === 'r2' || row.id === 'r3')) {
+              cls += ` is-eap-data`;
+              const step = row.id === 'r1' ? 'گام ۴' : row.id === 'r2' ? 'گام ۵' : 'گام ۶';
+              orderBadge = `<span class="zachman-cell-order" style="color: var(--tertiary);">${step} · فرایند</span>`;
+            }
+          } else if (currentEapMode === 'process') {
+            if (c === 1 && (row.id === 'r1' || row.id === 'r2' || row.id === 'r3')) {
+              cls += ` is-eap-process`;
+              const step = row.id === 'r1' ? 'گام ۱' : row.id === 'r2' ? 'گام ۲' : 'گام ۳';
+              orderBadge = `<span class="zachman-cell-order" style="color: var(--on-primary-container);">${step} · فرایند</span>`;
+            } else if (c === 0 && (row.id === 'r1' || row.id === 'r2' || row.id === 'r3')) {
+              cls += ` is-eap-process`;
+              const step = row.id === 'r1' ? 'گام ۴' : row.id === 'r2' ? 'گام ۵' : 'گام ۶';
+              orderBadge = `<span class="zachman-cell-order" style="color: var(--on-primary-container);">${step} · داده</span>`;
+            }
+          }
+
+          html += `<td>
+            <button type="button" class="${cls}" onclick="selectZachmanCell('${key}')" aria-label="${row.name} - ${zachmanCols[c]}: ${cell.title}">
+              ${orderBadge}
+              <span class="zachman-cell-title">${cell.title}</span>
+            </button>
+          </td>`;
+        }
+        html += `</tr>`;
+      });
+      tbody.innerHTML = html;
+      renderZachmanInspector();
+    }
+
+    function selectZachmanCell(key) {
+      selectedZachman = key;
+      renderZachmanMatrix();
+    }
+
+    function renderZachmanInspector() {
+      const insp = document.getElementById('zachman-inspector');
+      if (!insp) return;
+      const parts = selectedZachman.split('-');
+      const row = zachmanRows.find(function (r) { return r.id === parts[0]; });
+      const colIdx = parseInt(parts[1].replace('c', ''), 10);
+      const cell = zachmanCells[selectedZachman];
+      if (!row || !cell) return;
+
+      insp.innerHTML = `
+        <div class="tag">جزئیات سلول انتخابی · ${row.name} (<bdi dir="ltr">${row.en}</bdi>) × ${zachmanCols[colIdx]}</div>
+        <h3 style="margin-top: var(--space-xs);">${cell.title}</h3>
+        <p style="margin-top: var(--space-xs);">${cell.desc}</p>
+        <p style="font-size: 0.9rem; color: var(--on-surface-variant);">
+          <strong>سطح دیدگاه (${row.name}):</strong> ${row.roleDesc} — توجه کنید که چارچوب زکمن تنها «چیستی» خروجی این خانه را تعیین می‌کند و درباره نحوه استخراج آن سکوت می‌کند.
+        </p>
+      `;
+    }
+
+    function setEapMode(mode) {
+      currentEapMode = mode;
+      const btnNone = document.getElementById('btn-eap-none');
+      const btnData = document.getElementById('btn-eap-data');
+      const btnProc = document.getElementById('btn-eap-process');
+      const cap = document.getElementById('eap-caption');
+      [btnNone, btnData, btnProc].forEach(function (b) {
+        if (b) b.classList.remove('is-active');
+      });
+
+      if (mode === 'data') {
+        if (btnData) btnData.classList.add('is-active');
+        if (cap) cap.innerHTML = `<strong>مسیر داده‌محور (<bdi dir="ltr">Data-Oriented</bdi> · آبی):</strong> متدولوژی <bdi dir="ltr">EAP</bdi> ابتدا سه سلول نخست ستون <strong>داده</strong> را استخراج می‌کند و سپس به سراغ استخراج سه سلول ستون <strong>فرایند</strong> می‌رود (روی ماتریس زیر هایلایت شد).`;
+      } else if (mode === 'process') {
+        if (btnProc) btnProc.classList.add('is-active');
+        if (cap) cap.innerHTML = `<strong>مسیر فرایندمحور (<bdi dir="ltr">Process-Oriented</bdi> · قرمز):</strong> متدولوژی <bdi dir="ltr">EAP</bdi> ابتدا سه سلول ستون <strong>فرایندها</strong> را استخراج می‌کند و سپس وارد استخراج ستون <strong>داده‌ها</strong> می‌شود (روی ماتریس زیر هایلایت شد).`;
+      } else {
+        if (btnNone) btnNone.classList.add('is-active');
+        if (cap) cap.innerHTML = `دکمه‌های بالا را انتخاب کنید تا ترتیب استخراج سلول‌های بالا در متدولوژی <bdi dir="ltr" class="en-badge">EAP</bdi> مستقیماً روی ماتریس زکمن در بخش زیر نمایش داده شود.`;
+      }
+      renderZachmanMatrix();
+    }
+
+    // Section 6: Recommendation Engine
+    const recRules = {
+      'iran-gov': {
+        fw: `چهارچوب ملی معماری سازمانی ایران (با الگوبرداری ساختاری از <bdi dir="ltr">FEAF</bdi>)`,
+        reason: `بر اساس رهنمودهای قانونی و نیاز به سازگاری و تعامل‌پذیری با سایر دستگاه‌های دولتی کشور، استفاده از چهارچوب ملی معماری سازمانی الزامی و استاندارد مشترک است.`,
+        method: `متدولوژی بومی منطبق بر لایه‌های کسب‌وکار، داده، سیستم و زیرساخت همراه با طرح‌های گذار.`,
+        basicTool: `<bdi dir="ltr">Microsoft Visio</bdi> و مجموعه آفیس — برای شروع سریع مدل‌سازی فرایندها و چارت‌ها بدون نیاز به دانش پیچیده ابزارهای مخزن‌محور.`,
+        advTool: `<bdi dir="ltr">Sparx Enterprise Architect</bdi>، <bdi dir="ltr">Visual Paradigm</bdi> یا <bdi dir="ltr">MEGA / Alfabet</bdi> — برای مدیریت مخزن متمرکز، تحلیل ماتریس‌ها و ارتباط پویا میان لایه‌ها.`
+      },
+      'gov': {
+        fw: `<bdi dir="ltr">FEAF / FEA</bdi> (چارچوب معماری سازمانی فدرال)`,
+        reason: `مبتنی بر پیشران‌های کسب‌وکار و طراحی همراه با ۶ مدل مرجع (<bdi dir="ltr">PRM, BRM, DRM, ARM, IRM, SRM</bdi>) ویژه ساختارهای دولتی.`,
+        method: `متدولوژی‌های هم‌تراز با مدل‌های مرجع فدرال و چرخه‌های گذار.`,
+        basicTool: `<bdi dir="ltr">Microsoft Visio</bdi> — در سازمان‌های دولتی با دانش اولیه پایین، رسم مدل‌ها با ویزیو هزینه آموزش را کاهش می‌دهد.`,
+        advTool: `<bdi dir="ltr">System Architect</bdi> یا <bdi dir="ltr">ArchiMate / BiZZdesign</bdi> — برای مدیریت مدل‌های مرجع چندلایه.`
+      },
+      'business': {
+        fw: `چارچوب زکمن (<bdi dir="ltr">Zachman Framework</bdi>)`,
+        reason: `مناسب‌ترین ساختار برای طبقه‌بندی جامع دیدگاه‌ها (از برنامه‌ریز تا پیمانکار) در کسب‌وکارهای تجاری.`,
+        method: `متدولوژی <bdi dir="ltr">EAP</bdi> (استیون اسپیواک) با انتخاب مسیر داده‌محور یا فرایندمحور متناسب با سازمان.`,
+        basicTool: `<bdi dir="ltr">Microsoft Visio</bdi> یا <bdi dir="ltr">Visual Paradigm</bdi> — برای ترسیم <bdi dir="ltr">ERD</bdi>، <bdi dir="ltr">BPMN</bdi> و ماتریس‌های اولیه.`,
+        advTool: `<bdi dir="ltr">Sparx Enterprise Architect</bdi> — پشتیبانی مستقیم از ماتریس زکمن در هر سلول همراه با قابلیت مهندسی معکوس جداول پایگاه داده.`
+      },
+      'military': {
+        fw: `<bdi dir="ltr">C4ISR / DoDAF</bdi>`,
+        reason: `در سازمان‌های نظامی محور اصلی «داده» و ارتباطات عملیاتی سامانه‌هاست؛ این چارچوب دیدگاه‌های داده‌محور و نظامی را پوشش می‌دهد.`,
+        method: `فرایندهای استخراج دیدگاه‌های عملیاتی، سیستمی و فنی متناظر با <bdi dir="ltr">DoDAF</bdi>.`,
+        basicTool: `<bdi dir="ltr">Microsoft Visio</bdi> (فقط برای مستندسازی اولیه — در پروژه‌های نظامی واقعی ابزار تخصصی توصیه می‌شود).`,
+        advTool: `<bdi dir="ltr">System Architect</bdi> — پشتیبانی قدرتمند و بومی از خروجی‌های <bdi dir="ltr">DoDAF</bdi> و ترسیم ارتباطات سامانه‌های نظامی و زیرساختی.`
+      },
+      'industry': {
+        fw: `<bdi dir="ltr">TOGAF</bdi> (ارائه‌شده توسط <bdi dir="ltr">Open Group</bdi>)`,
+        reason: `ساختار منعطف و مناسب برای صنایع و سازمان‌های بزرگ با تغییرات مستمر فناوری.`,
+        method: `چرخه توسعه معماری <bdi dir="ltr">TOGAF ADM</bdi> به عنوان متدولوژی همراه.`,
+        basicTool: `<bdi dir="ltr">Microsoft Visio</bdi> همراه با الگوهای استاندارد برای آشنایی اولیه.`,
+        advTool: `<bdi dir="ltr">Sparx Enterprise Architect</bdi>، <bdi dir="ltr">ArchiMate</bdi> یا <bdi dir="ltr">Alfabet</bdi> — پشتیبانی کامل از <bdi dir="ltr">TOGAF</bdi> و مدیریت پورتفولیوی پروژه‌ها.`
+      }
+    };
+
+    function updateRecommendation() {
+      const natEl = document.getElementById('rec-nature');
+      const matEl = document.getElementById('rec-maturity');
+      const outEl = document.getElementById('rec-output');
+      if (!natEl || !matEl || !outEl) return;
+
+      const r = recRules[natEl.value];
+      if (!r) return;
+      const toolText = matEl.value === 'basic' ? r.basicTool : r.advTool;
+      const transferNote = matEl.value === 'basic'
+        ? `نکته کلاسی: تا زمانی که دانش معماری سازمانی به پرسنل منتقل نشده است، استفاده از ابزار ساده‌تر ریسک شکست پروژه را کاهش می‌دهد.`
+        : `نکته کلاسی: به دلیل وجود مهارت تخصصی، ابزار مخزن‌محور امکان نگهداری پویا، مهندسی معکوس و تحلیل ارتباطات بین مدل‌ها را فراهم می‌کند.`;
+
+      outEl.innerHTML = `
+        <div class="columns-2">
+          <div>
+            <div class="stat-label">چارچوب و متدولوژی پیشنهادی</div>
+            <p><strong>چارچوب:</strong> ${r.fw}</p>
+            <p style="font-size: 0.92rem; color: var(--on-surface-variant);">${r.reason}</p>
+            <p style="font-size: 0.92rem;"><strong>متدولوژی:</strong> ${r.method}</p>
+          </div>
+          <div>
+            <div class="stat-label">ابزار پیشنهادی</div>
+            <p><strong>ابزار:</strong> ${toolText}</p>
+            <p style="font-size: 0.9rem; color: var(--primary); font-weight: 600;">${transferNote}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    // Section 7: CRUD Matrix
+    const crudRows = [
+      {
+        process: `برنامه‌ریزی و اجرای تعمیرات اساسی پالایشگاه (مثال کلاس)`,
+        cells: [
+          { ops: `R`, detail: `فرایند برای رعایت استانداردها و ضوابط، «قانون و مقررات» را فقط <strong>می‌خواند (Read)</strong> و تغییری در آن ایجاد نمی‌کند.` },
+          { ops: `C`, detail: `در جریان تعمیرات اساسی، «مدرک فنی» جدید توسط این فرایند <strong>ایجاد (Create)</strong> و ثبت می‌شود.` },
+          { ops: `C, R, U`, detail: `این فرایند علاوه بر ثبت تجهیز جدید (<strong>C</strong>) و خواندن مشخصات (<strong>R</strong>)، وضعیت «تجهیزات» را نیز <strong>به‌روزرسانی (Update)</strong> می‌کند.` },
+          { ops: `C, R`, detail: `سابقه تعمیرات دوره‌ای را ایجاد (<strong>C</strong>) و گزارش‌های گذشته را بازیابی (<strong>R</strong>) می‌کند.` }
+        ]
+      },
+      {
+        process: `مدیریت اسناد و بایگانی فنی`,
+        cells: [
+          { ops: `R`, detail: `مطالعه آیین‌نامه‌های نگهداری اسناد (<strong>Read</strong>).` },
+          { ops: `R, U, D`, detail: `بازبینی (<strong>R</strong>)، ویرایش فراداده (<strong>U</strong>) و امحای اسناد منقضی (<strong>D</strong>).` },
+          { ops: `R`, detail: `استعلام شناسه تجهیز برای طبقه‌بندی مدرک (<strong>Read</strong>).` },
+          { ops: `R, U`, detail: `بایگانی و تکمیل پیوست‌های تاریخچه تعمیرات (<strong>R, U</strong>).` }
+        ]
+      },
+      {
+        process: `نظارت بر انطباق و بازرسی ایمنی`,
+        cells: [
+          { ops: `C, R, U`, detail: `ایجاد و به‌روزرسانی ضوابط بازرسی ایمنی (<strong>C, R, U</strong>).` },
+          { ops: `R`, detail: `بررسی مدارک فنی تولیدشده توسط واحد تعمیرات (<strong>Read</strong>).` },
+          { ops: `R`, detail: `مشاهده وضعیت تجهیزات پالایشگاه پیش از صدور مجوز بهره‌برداری (<strong>Read</strong>).` },
+          { ops: `R`, detail: `ممیزی سوابق تعمیراتی تجهیزات (<strong>Read</strong>).` }
+        ]
+      }
+    ];
+    const crudCols = [`قانون و مقررات`, `مدرک فنی`, `تجهیزات پالایشگاه`, `تاریخچه تعمیرات`];
+    let activeCrudFilter = `ALL`;
+    let activeCrudCoord = `0-2`;
+
+    function renderCrudMatrix() {
+      const tbody = document.getElementById('crud-tbody');
+      if (!tbody) return;
+      let html = ``;
+      crudRows.forEach(function (row, rIdx) {
+        html += `<tr class="${rIdx === 0 ? 'is-highlighted' : ''}">`;
+        html += `<th scope="row" style="font-weight: 700;">${row.process}</th>`;
+        row.cells.forEach(function (cell, cIdx) {
+          const coord = rIdx + `-` + cIdx;
+          const matchesFilter = activeCrudFilter === 'ALL' || cell.ops.indexOf(activeCrudFilter) !== -1;
+          const isSelected = coord === activeCrudCoord;
+          const opacityStyle = matchesFilter ? `opacity: 1;` : `opacity: 0.28;`;
+          html += `<td>
+            <button type="button" class="crud-cell-btn ${isSelected ? 'is-active' : ''}" style="${opacityStyle}" onclick="selectCrudCell(${rIdx}, ${cIdx})" aria-label="${row.process} بر ${crudCols[cIdx]}: ${cell.ops}">
+              <bdi dir="ltr">${cell.ops}</bdi>
+            </button>
+          </td>`;
+        });
+        html += `</tr>`;
+      });
+      tbody.innerHTML = html;
+    }
+
+    function selectCrudCell(rIdx, cIdx) {
+      activeCrudCoord = rIdx + `-` + cIdx;
+      const row = crudRows[rIdx];
+      const cell = row ? row.cells[cIdx] : null;
+      const detailEl = document.getElementById('crud-detail');
+      if (row && cell && detailEl) {
+        detailEl.innerHTML = `<strong>${row.process} ← ${crudCols[cIdx]} (<bdi dir="ltr">${cell.ops}</bdi>):</strong> ${cell.detail}`;
+      }
+      renderCrudMatrix();
+    }
+
+    function filterCrud(op, btn) {
+      activeCrudFilter = op;
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll('.btn').forEach(function (b) {
+          b.classList.remove('is-active');
+        });
+        btn.classList.add('is-active');
+      }
+      renderCrudMatrix();
+    }
+
+    // 5-Layer Analysis
+    const layerData = {
+      process: {
+        title: `۱. لایه فرایند (<bdi dir="ltr">Process / Business Layer</bdi>)`,
+        focus: `بررسی جریان کار، بخش‌های زائد و تکراری، مجریان فرایند و روش اجرایی کنونی.`,
+        checks: [
+          `آیا هم‌پوشانی و موازی‌کاری در اجرای فرایندها وجود دارد؟`,
+          `مجریان فرایند چه کسانی هستند و چه واحدهایی به اشتباه درگیر یا حذف شده‌اند؟`,
+          `روش اجرایی فرایند چگونه به سمت فرایند مطلوب (<bdi dir="ltr" class="en-badge">To-Be</bdi>) بازمهندسی می‌شود؟`
+        ]
+      },
+      data: {
+        title: `۲. لایه داده (<bdi dir="ltr">Data Layer</bdi>)`,
+        focus: `سنجش کیفیت اطلاعات، حذف افزونگی داده‌ها و کنترل ماتریس <bdi dir="ltr">CRUD</bdi>.`,
+        checks: [
+          `آیا هم‌پوشانی اطلاعات در پایگاه‌های داده مجزا رخ داده است؟`,
+          `کیفیت، صحت و به‌هنگام بودن اطلاعات در چه وضعیتی است؟`,
+          `دسترسی به اطلاعات بین واحدها و سامانه‌ها به چه صورت کنترل می‌شود؟`
+        ]
+      },
+      app: {
+        title: `۳. لایه برنامه کاربردی (<bdi dir="ltr">Application Layer</bdi>)`,
+        focus: `شناسایی سیستم‌های مفقود، سیستم‌های ناقص و گره‌های یکپارچه‌سازی.`,
+        checks: [
+          `ارتباط سامانه با سایر سیستم‌های داخلی و بیرونی چگونه است؟`,
+          `آیا یکپارچه‌سازی سازمانی (<bdi dir="ltr" class="en-badge">Integration</bdi>) اتفاق افتاده یا سیستم‌ها جزیره‌ای کار می‌کنند؟`,
+          `کدام کارکردها نیازمند تهیه یا جایگزینی در وضع مطلوب هستند؟`
+        ]
+      },
+      infra: {
+        title: `۴. لایه زیرساخت (<bdi dir="ltr">Infrastructure Layer</bdi>)`,
+        focus: `ارزیابی سخت‌افزار، سرورها، کلاینت‌ها، روترها و بسترهای ارتباطی شبکه.`,
+        checks: [
+          `تعداد سرورها، کلاینت‌ها و روترهای مورد نیاز در وضع مطلوب چه تغییری می‌کند؟`,
+          `بسترهای ارتباطی بین ستاد و شعب چه گلوگاه‌هایی در پهنای باند یا پایداری دارند؟`
+        ]
+      },
+      sec: {
+        title: `۵. لایه امنیت (<bdi dir="ltr">Security Layer</bdi>)`,
+        focus: `حاکمیت دسترسی‌ها، محرمانگی و یکپارچگی تبادلات میان همه لایه‌ها.`,
+        checks: [
+          `سیاست‌های دسترسی به اطلاعات و احراز هویت در تعاملات بین‌سیستمی چگونه اعمال می‌شود؟`,
+          `چه الزامات امنیتی باید از همان مرحله طراحی وضع مطلوب در معماری لحاظ شوند؟`
+        ]
+      }
+    };
+
+    function selectLayer(key, btn) {
+      const d = layerData[key];
+      const panel = document.getElementById('layer-panel');
+      if (!d || !panel) return;
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll('.btn').forEach(function (b) {
+          b.classList.remove('is-active');
+        });
+        btn.classList.add('is-active');
+      }
+      panel.innerHTML = `
+        <div class="tag">تحلیل وضع موجود تا استخراج نمودار مطلوب</div>
+        <h3 style="margin-top: var(--space-xs);">${d.title}</h3>
+        <p style="margin-top: var(--space-xs);">${d.focus}</p>
+        <ul class="editorial-list" style="margin-top: var(--space-sm);">
+          ${d.checks.map(function (c) { return `<li>${c}</li>`; }).join('')}
+        </ul>
+      `;
+    }
+
+    // Section 8: Quiz
+    const quizData = [
+      {
+        q: `۱. تفاوت اصلی «چارچوب» و «متدولوژی» در معماری سازمانی چیست؟`,
+        opts: [
+          `چارچوب فقط برای بخش خصوصی و متدولوژی فقط برای دولت است`,
+          `چارچوب می‌گوید «چه خروجی‌هایی» باید تولید شود؛ متدولوژی می‌گوید «چگونه و با چه روشی» آن‌ها را تولید کنیم`,
+          `متدولوژی یک ابزار نرم‌افزاری است ولی چارچوب یک نمودار است`
+        ],
+        ans: 1,
+        exp: `دقیقاً مطابق جمع‌بندی کلاس: چارچوب اجزا، اصول و خروجی‌های لازم را مشخص می‌کند (What) و متدولوژی روش گام‌به‌گام تولید آن خروجی‌ها را ارائه می‌دهد (How).`
+      },
+      {
+        q: `۲. اگر هدف سازمان از معماری صرفاً «بهینه‌سازی چارت سازمانی» باشد، چه تصمیمی درباره عمق معماری درست‌تر است؟`,
+        opts: [
+          `مدل‌سازی فرایندها تا پایین‌ترین سطح جزئیات فنی و پایگاه داده`,
+          `تعیین حوزه گروه و خود فرایندها کفایت می‌کند و نیاز به ورود به جزئیات عمیق نیست`,
+          `نصب ابزار System Architect و مهندسی معکوس تمام جداول`
+        ],
+        ans: 1,
+        exp: `عمق معماری باید متناسب با هدف سازمان باشد. ورود غیرضروری به جزئیات برای بهینه‌سازی چارت، فقط هزینه و زمان را بالا می‌برد و مستندات را گیج‌کننده می‌کند.`
+      },
+      {
+        q: `۳. در مثال کلاس برای ماتریس CRUD («تعمیرات اساسی پالایشگاه»)، علامت U روی موجودیت «تجهیزات» به چه معناست؟`,
+        opts: [
+          `فرایند به این موجودیت دسترسی ندارد`,
+          `فرایند داده‌های مربوط به تجهیزات را به‌روزرسانی (Update) می‌کند`,
+          `فرایند فقط قوانین تجهیزات را حذف می‌کند`
+        ],
+        ans: 1,
+        exp: `در ماتریس CRUD، حروف به ترتیب نشان‌دهنده Create (ایجاد)، Read (خواندن)، Update (به‌روزرسانی) و Delete (حذف) هستند.`
+      },
+      {
+        q: `۴. تمثیل «فیل در اتاق تاریک» مولانا در این جلسه برای توضیح کدام چالش سازمانی بیان شد؟`,
+        opts: [
+          `کمبود بودجه برای خرید سرورهای جدید`,
+          `نگاه‌های جزیره‌ای ذی‌نفعان (داده، شبکه، نرم‌افزار، مدیریت) که نیازمند چارچوب برای یکپارچه‌سازی است`,
+          `تفاوت متدولوژی داده‌محور و فرایندمحور در EAP`
+        ],
+        ans: 1,
+        exp: `هر ذی‌نفع در سازمان پیچیده تنها بخش مرتبط با خودش را می‌بیند (ERD، نمودار شبکه، Use Case یا سوددهی) و چارچوب معماری این نگاه‌های پراکنده را در یک کل واحد سازماندهی می‌کند.`
+      }
+    ];
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      if (!container) return;
+      let html = ``;
+      quizData.forEach(function (item, qIdx) {
+        html += `<div class="quiz-item">
+          <strong>${item.q}</strong>
+          <div class="quiz-options">
+            ${item.opts.map(function (opt, oIdx) {
+              return `<button type="button" class="quiz-opt" onclick="answerQuiz(${qIdx}, ${oIdx}, this)">${opt}</button>`;
+            }).join('')}
+          </div>
+          <div id="quiz-fb-${qIdx}" class="quiz-feedback" style="display: none;"></div>
+        </div>`;
+      });
+      container.innerHTML = html;
+    }
+
+    function answerQuiz(qIdx, oIdx, btn) {
+      const item = quizData[qIdx];
+      const fb = document.getElementById('quiz-fb-' + qIdx);
+      if (!item || !btn || !btn.parentElement) return;
+
+      const siblings = btn.parentElement.querySelectorAll('.quiz-opt');
+      siblings.forEach(function (b, idx) {
+        b.classList.remove('is-correct', 'is-wrong');
+        if (idx === item.ans) {
+          b.classList.add('is-correct');
+        }
+      });
+
+      if (oIdx !== item.ans) {
+        btn.classList.add('is-wrong');
+      }
+
+      if (fb) {
+        fb.style.display = 'block';
+        fb.textContent = (oIdx === item.ans ? 'پاسخ درست: ' : 'نکته اصلاحی: ') + item.exp;
+      }
+    }
+
+    // Initialize interactive sections on load
+    document.addEventListener('DOMContentLoaded', function () {
+      updateApproachSim();
+      renderZachmanMatrix();
+      updateRecommendation();
+      renderCrudMatrix();
+      const firstLayerBtn = document.querySelector('#layer-btn-group .btn');
+      selectLayer('process', firstLayerBtn);
+      renderQuiz();
+    });
+  </script>
+</body>
+</html>
