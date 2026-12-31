@@ -1,0 +1,1947 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>از نگارش مقاله مروری تا حاکمیت معماری سازمانی — جلسه ۵ معماری سازمانی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing / Editorial Warm Paper tokens */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Extended semantic & surface tokens */
+      --positive: #2b6e52;
+      --warning: #d99000;
+      --focus: #1f4e5f;
+      --tag-bg: #f5e6c4;
+      --border-subtle: #c8c4b8;
+      --callout-teal-tint: #eef4f6;
+      --callout-gold-tint: #fdf7e3;
+      --callout-error-tint: #fdf2f1;
+      --shadow-sticky: 0 2px 10px rgba(23, 24, 26, 0.06);
+
+      /* Fonts (Persian-first + Latin editorial pair) */
+      --font-headline: 'Noto Naskh Arabic', 'Source Serif 4', serif;
+      --font-body: 'Vazirmatn', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Vazirmatn', 'Geist Mono', monospace;
+      --font-mono-ltr: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+      --badge-radius: 2px;
+
+      /* Rules */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --control-border: 1px solid var(--border-subtle);
+      --heading-tracking: 0;
+      --label-tracking: 0;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(1.95rem, 1.35rem + 2.4vw, 3.1rem);
+      --headline-size: clamp(1.45rem, 1.15rem + 1.2vw, 2.05rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.08rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.75;
+      letter-spacing: 0;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Main Container */
+    .page-shell {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+    }
+    .page-shell * { min-width: 0; }
+
+    /* Briefing Dossier Bars & Pills */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+
+    /* Bilingual Tag Pills */
+    .term-pill {
+      display: inline-flex;
+      align-items: center;
+      background-color: var(--tag-bg);
+      color: var(--tertiary);
+      font-family: var(--font-mono-ltr);
+      font-size: 0.78em;
+      font-weight: 600;
+      padding: 0.1em 0.45em;
+      border-radius: var(--rounded);
+      margin: 0 0.15em;
+      vertical-align: baseline;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    .term-pill-teal {
+      background-color: var(--callout-teal-tint);
+      color: var(--secondary);
+    }
+
+    /* Masthead */
+    .masthead {
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--card-border);
+    }
+    .masthead-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+    }
+    .masthead-standfirst {
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--secondary);
+      line-height: 1.65;
+      max-width: 68ch;
+      margin: 0 0 var(--space-xl) 0;
+    }
+
+    /* KPI Metrics Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .kpi-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      border-top: 3px solid var(--secondary);
+    }
+    .kpi-card.kpi-gold {
+      border-top-color: var(--primary-container);
+    }
+    .kpi-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.75rem, 1.35rem + 1.2vw, 2.35rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .kpi-note {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+      margin-top: var(--space-xs);
+    }
+
+    /* Section Headers */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      scroll-margin-top: 4.5rem;
+    }
+    .part-banner {
+      background-color: var(--surface-container);
+      border-top: 3px solid var(--outline);
+      border-bottom: var(--card-border);
+      padding: var(--space-lg);
+      border-radius: var(--rounded-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .part-banner-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      margin: var(--space-xs) 0 0 0;
+      color: var(--on-surface);
+    }
+    .part-banner-sub {
+      color: var(--secondary);
+      font-weight: 600;
+      margin: var(--space-xs) 0 0 0;
+      max-width: 65ch;
+    }
+
+    .sec-heading {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.3;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .sec-deck {
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0 0;
+      max-width: 65ch;
+    }
+    .prose {
+      max-width: 68ch;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .index-num {
+      font-family: var(--font-mono-ltr);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background-color: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      direction: ltr;
+      display: inline-block;
+    }
+
+    /* Split Editorial Grids */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Case Study Callouts */
+    .callout-box {
+      background-color: var(--callout-gold-tint);
+      border: var(--card-border);
+      border-right: 4px solid var(--primary-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .callout-box.callout-teal {
+      background-color: var(--callout-teal-tint);
+      border-right-color: var(--secondary);
+    }
+    .callout-box.callout-stone {
+      background-color: var(--surface-container);
+      border-right-color: var(--outline);
+    }
+    .callout-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .callout-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    /* Interactive 6-Step Review Paper Blueprint */
+    .stepper-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .stepper-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .step-btn {
+      width: 100%;
+      text-align: right;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      min-height: 48px;
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      color: var(--on-surface);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .step-btn:hover {
+      background-color: var(--surface-container);
+    }
+    .step-btn.active {
+      background-color: var(--secondary);
+      color: var(--on-primary);
+      box-shadow: 0 0 0 2px var(--secondary);
+    }
+    .step-btn.active .index-num {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .step-detail-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--primary-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .step-bullets {
+      margin: 0;
+      padding-right: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .step-tip {
+      background-color: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.95rem;
+    }
+
+    /* Interactive Filter Controls */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-sm);
+    }
+    .filter-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--control-border);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .filter-btn:hover {
+      background-color: var(--surface-container-high);
+    }
+    .filter-btn.active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Structured Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table.briefing-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+      font-size: 0.95rem;
+    }
+    table.briefing-table thead th {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      padding: var(--space-md);
+      border-bottom: var(--section-rule);
+      white-space: nowrap;
+    }
+    table.briefing-table tbody td {
+      padding: var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+    }
+    table.briefing-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    table.briefing-table tbody tr:hover {
+      background-color: var(--background);
+    }
+
+    /* Matrix Status Marks */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-width: 78px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: transform var(--dur-micro) var(--ease-out);
+    }
+    .status-badge:hover {
+      transform: translateY(-1px);
+    }
+    .status-yes {
+      background-color: var(--callout-teal-tint);
+      color: var(--positive);
+    }
+    .status-no {
+      background-color: var(--callout-error-tint);
+      color: var(--error);
+    }
+    .status-unk {
+      background-color: var(--tag-bg);
+      color: var(--tertiary);
+    }
+
+    /* Chart Card */
+    .chart-container-wrap {
+      position: relative;
+      min-height: 290px;
+      width: 100%;
+    }
+
+    .chart-container-wrap[hidden] { display: none; }
+
+    /* 7-Step Lifecycle Strip */
+    .lifecycle-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(145px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .lifecycle-node {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .lifecycle-node.is-current {
+      background-color: var(--callout-gold-tint);
+      border-top: 3px solid var(--primary-container);
+    }
+    .lifecycle-node.is-next {
+      background-color: var(--callout-teal-tint);
+      border-top: 3px solid var(--secondary);
+    }
+
+    /* Interactive SVG Org Chart Container */
+    .org-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .org-svg-box {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      overflow-x: auto;
+    }
+    .org-svg {
+      width: 100%;
+      min-width: 560px;
+      height: auto;
+      display: block;
+    }
+    .org-node-group {
+      cursor: pointer;
+    }
+    .org-node-rect {
+      fill: var(--surface-container-low);
+      stroke: var(--outline-variant);
+      stroke-width: 1.5;
+      transition: fill var(--dur-micro) var(--ease-out), stroke var(--dur-micro) var(--ease-out);
+    }
+    .org-node-group:hover .org-node-rect {
+      fill: var(--surface-container);
+      stroke: var(--secondary);
+    }
+    .org-node-group.active .org-node-rect {
+      fill: var(--secondary);
+      stroke: var(--outline);
+    }
+    .org-node-group.active .org-node-text {
+      fill: var(--on-primary);
+    }
+    .org-node-group.node-gold .org-node-rect {
+      fill: var(--callout-gold-tint);
+      stroke: var(--primary-container);
+      stroke-width: 2;
+    }
+    .org-node-group.node-gold.active .org-node-rect {
+      fill: var(--primary-container);
+      stroke: var(--outline);
+    }
+    .org-node-group.node-gold.active .org-node-text {
+      fill: var(--on-primary-container);
+    }
+    .org-node-text {
+      font-family: var(--font-body);
+      font-size: 12.5px;
+      font-weight: 700;
+      fill: var(--on-surface);
+      pointer-events: none;
+    }
+    .org-node-sub {
+      font-family: var(--font-body);
+      font-size: 10.5px;
+      font-weight: 500;
+      fill: var(--on-surface-variant);
+      pointer-events: none;
+    }
+    .org-node-group.active .org-node-sub {
+      fill: var(--on-primary);
+    }
+    .org-node-group.node-gold.active .org-node-sub {
+      fill: var(--on-primary-container);
+    }
+
+    .btn-primary {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: none;
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary:hover {
+      background-color: var(--secondary);
+    }
+    .btn-secondary {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--control-border);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-container);
+    }
+    .btn-danger-armed {
+      background-color: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Container Queries for Adaptive Cards */
+    .card-wrapper { container-type: inline-size; }
+    @container (min-width: 520px) {
+      .adaptive-pair {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+    }
+    @container (max-width: 519px) {
+      .adaptive-pair {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+    }
+
+    /* Footer */
+    .dossier-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 920px) {
+      .split-grid,
+      .stepper-shell,
+      .org-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .step-detail-card,
+      .callout-box,
+      .figure-card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="../../session-note.css">
+  <script src="../../session-note.js" defer></script>
+</head>
+<body>
+
+  <div class="note-masthead">
+    <a href="index.html">فهرست جلسات</a>
+    <span>معماری سازمانی</span>
+    <time datetime="2026-12-17">پنجشنبه، ۲۶ آذر ۱۴۰۵ (۱۷ دسامبر ۲۰۲۶)</time>
+  </div>
+  <nav class="note-toc" aria-label="فهرست مطالب">
+    <div class="note-toc-list">
+      <a href="#sec-overview" class="toc-link">۱. نمای کلی</a>
+      <a href="#sec-part1-review" class="toc-link">۲. مقالهٔ مروری</a>
+      <a href="#sec-part1-matrix" class="toc-link">۳. ماتریس و استنادها</a>
+      <a href="#sec-part1-original" class="toc-link">۴. مقالهٔ اصیل و ارسال</a>
+      <a href="#sec-part2-buyin" class="toc-link">۵. حمایت مدیریت عالی</a>
+      <a href="#sec-part2-governance" class="toc-link">۶. ساختار حاکمیتی</a>
+      <a href="#sec-checklist" class="toc-link">۷. اقدامات پیشنهادی</a>
+    </div>
+  </nav>
+
+  <main class="page-shell">
+
+    <!-- HERO / MASTHEAD -->
+    <header class="masthead" id="sec-overview">
+      <div class="dossier-bar">
+        <div class="dossier-bar-group">
+          <span class="dossier-pill">خلاصه تحلیلی جلسه ۵</span>
+          <span class="dossier-meta">کارشناسی ارشد • بخش اول و دوم به ترتیب توالی ارائه</span>
+        </div>
+        <span class="dossier-meta">منبع: فایل‌های صوتی کلاس معماری سازمانی (بخش ۱ و ۲)</span>
+      </div>
+
+      <h1 class="masthead-title">از کالبدشکافی مقاله مروری تا استقرار ساختار حاکمیتی معماری سازمانی</h1>
+      <p class="masthead-standfirst">
+        این پرونده آموزشی دو بخش پیوسته از جلسه ۵ در ۲۶ آذر ۱۴۰۵ (۱۷ دسامبر ۲۰۲۶) را به ترتیب دقیق ارائه ترکیب می‌کند: در بخش نخست، نقشه راه نگارش مقاله مروری، تفاوت آن با مقاله اصیل و ضوابط ثبت در مجلات داخلی تشریح می‌شود؛ و در بخش دوم، دو گام بنیادین اجرای معماری سازمانی — جلب نظر مدیریت عالی و سازماندهی مدیریتی و کنترلی — کالبدشکافی می‌گردد.
+      </p>
+
+      <!-- KPI Metrics -->
+      <div class="kpi-grid">
+        <article class="figure-card kpi-card kpi-gold">
+          <span class="kpi-label">چارچوب‌های کلیدی مقاله مروری</span>
+          <span class="kpi-value">۴ چارچوب</span>
+          <span class="kpi-note">محدودسازی عنوان به <span class="term-pill"><bdi dir="ltr">E-Business Interoperability Frameworks</bdi></span> و استخراج زنجیره‌ای ۸۰ تا بیش از ۱۰۰ مرجع علمی.</span>
+        </article>
+
+        <article class="figure-card kpi-card">
+          <span class="kpi-label">نسبت استناد علمی در گوگل اسکالر</span>
+          <span class="kpi-value">۲۵۴ در برابر ۲۷</span>
+          <span class="kpi-note">مقاله‌های مروری با ۲۵۴ و ۱۰۴ استناد (<span class="term-pill"><bdi dir="ltr">Citations</bdi></span>) در مقایسه با ۲۷ استناد برای یک مقاله اصیل دارای راهکار جدید.</span>
+        </article>
+
+        <article class="figure-card kpi-card kpi-gold">
+          <span class="kpi-label">مهلت ارسال مقاله و شرط نمره</span>
+          <span class="kpi-value">۱ تا ۲ هفته</span>
+          <span class="kpi-note">فرصت پس از پایان امتحانات تا پیش از ثبت نمرات کلاسی؛ معیار قبولی، رسیدن وضعیت مقاله به مرحله ارسال برای ۳ داور در سامانه مجله است.</span>
+        </article>
+
+        <article class="figure-card kpi-card">
+          <span class="kpi-label">ارکان ساختار مدیریتی و کنترلی</span>
+          <span class="kpi-value">۵ نهاد کلیدی</span>
+          <span class="kpi-note">شامل کمیته ارزیابی فنی، کمیسیون مالی، کمیته عالی هدایت، معمار ارشد و اداره مدیریت برنامه معماری سازمانی.</span>
+        </article>
+      </div>
+    </header>
+
+    <!-- ================================================================== -->
+    <!-- PART 1: SCIENTIFIC RESEARCH, REVIEW PAPER & SUBMISSION RULES       -->
+    <!-- ================================================================== -->
+    <section class="section-block" id="sec-part1-review">
+      <div class="part-banner">
+        <div>
+          <span class="dossier-pill">بخش اول جلسه • پژوهش علمی و مقاله‌نویسی</span>
+          <h2 class="part-banner-title">۱.۱ انتخاب عنوان متمرکز و معماری ۶ مرحله‌ای مقاله مروری</h2>
+          <p class="part-banner-sub">چگونه از انبوه ادبیات پراکنده به یک مقاله مروری (<span class="term-pill"><bdi dir="ltr">Review Paper</bdi></span>) ساختارمند و قابل اتکا برای صورت‌مسئله پایان‌نامه برسیم؟</p>
+        </div>
+        <span class="index-num">PART 01 / 02</span>
+      </div>
+
+      <div class="split-grid">
+        <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <p class="prose">
+            نخستین خطای پژوهشگران تازه‌کار، انتخاب عنوان‌های بیش از حد کلی است. هرچه عنوان پژوهش خاص‌تر (<span class="term-pill"><bdi dir="ltr">Specific</bdi></span>) و سفارشی‌سازی‌شده‌تر (<span class="term-pill"><bdi dir="ltr">Customized</bdi></span>) باشد، تعداد روش‌ها و مقالات پیشینی که باید بررسی شوند کمتر و عمق تحلیل بیشتر می‌شود. به بیان استاد، اگر پژوهشگر به جای بررسی تمام متدولوژی‌های تعامل‌پذیری کسب‌وکار الکترونیک، موضوع را به «چارچوب‌های تعامل‌پذیری کسب‌وکار الکترونیک» محدود کند، دامنه بررسی به ۴ چارچوب اصلی تقلیل می‌یابد و در عین حال با مطالعه دقیق این منابع، تخصص پژوهشگر در آن زیرشاخه خاص شکل می‌گیرد.
+          </p>
+          <p class="prose">
+            ارزش علمی مقاله مروری در مقطع کارشناسی ارشد دوگانه است: از یک سو، دانشجو در دوران تحصیل و هم‌زمان با اجبار پژوهشی دانشگاه، نگارش علمی را فرا می‌گیرد (کاری که پس از فارغ‌التحصیلی و خروج از فضای آکادمیک به‌شدت دشوار می‌شود)؛ و از سوی دیگر، با استخراج شکاف‌های پژوهشی از دل مقالات پیشین، <strong>صورت‌مسئله پایان‌نامه</strong> و حتی ایده راهکار پیشنهادی برای مقاله اصیل بعدی از دل همین بررسی بیرون می‌آید.
+          </p>
+        </div>
+
+        <!-- Case Study Callout 1: Domestic Cars > 2000cc -->
+        <aside class="callout-box">
+          <div class="callout-header">
+            <span class="dossier-pill">مطالعه موردی کلاسی</span>
+            <h3 class="callout-title">قیاس خودروهای سواری تولید داخل بالای ۲۰۰۰ سی‌سی</h3>
+          </div>
+          <p style="margin: 0;">
+            فرض کنید بخواهید «همه خودروهای دنیا» را بررسی کنید؛ این کار عملاً بی‌پایان است. اما وقتی دامنه را به <strong>«خودروهای سواری تولید داخل کشور بالای ۲۰۰۰ سی‌سی»</strong> محدود می‌کنید، فهرست گزینه‌ها کوچک و مشخص می‌شود. سپس پارامترهایی مانند <strong>استحکام، شتاب و امنیت</strong> را نه از سلیقه شخصی، بلکه از منابع معتبر استخراج می‌کنید و حتی می‌توانید بنا بر هدف پژوهش یا نبود داده، یکی از پارامترها (مثلاً امنیت) را حذف کنید.
+          </p>
+          <p style="margin: 0; color: var(--on-surface-variant); font-size: 0.92rem;">
+            <strong>ارزش کاربردی:</strong> همان‌طور که این گزارش به خریدار خودرو کمک می‌کند مدل مناسب را بیابد، مقاله مروری نیز به جامعه علمی نشان می‌دهد کدام چارچوب در چه ابعادی قوی یا ناتوان است.
+          </p>
+        </aside>
+      </div>
+
+      <!-- Interactive 6-Step Review Paper Blueprint -->
+      <div class="figure-card" style="padding: var(--space-lg);">
+        <div class="dossier-bar">
+          <div class="dossier-bar-group">
+            <span class="dossier-pill">ساختار تعاملی مقاله مروری</span>
+            <span class="dossier-meta">برای مشاهده جزئیات نگارشی، هر بخش را انتخاب کنید</span>
+          </div>
+          <span class="dossier-meta">۶ بخش متوالی</span>
+        </div>
+
+        <div class="stepper-shell">
+          <div class="stepper-list" role="tablist" aria-label="بخش‌های مقاله مروری">
+            <button type="button" class="step-btn active" data-step="0" onclick="selectReviewStep(0)">
+              <span class="index-num">01</span>
+              <span>مقدمه و تعاریف کلیدی (<bdi dir="ltr">Introduction</bdi>)</span>
+            </button>
+            <button type="button" class="step-btn" data-step="1" onclick="selectReviewStep(1)">
+              <span class="index-num">02</span>
+              <span>مسائل و پارامترهای تعامل‌پذیری (<bdi dir="ltr">Issues</bdi>)</span>
+            </button>
+            <button type="button" class="step-btn" data-step="2" onclick="selectReviewStep(2)">
+              <span class="index-num">03</span>
+              <span>تشریح چارچوب‌های پیشین (<bdi dir="ltr">Frameworks</bdi>)</span>
+            </button>
+            <button type="button" class="step-btn" data-step="3" onclick="selectReviewStep(3)">
+              <span class="index-num">04</span>
+              <span>جدول تطبیق و مقایسه (<bdi dir="ltr">Comparison Table</bdi>)</span>
+            </button>
+            <button type="button" class="step-btn" data-step="4" onclick="selectReviewStep(4)">
+              <span class="index-num">05</span>
+              <span>بحث و تحلیل شکاف (<bdi dir="ltr">Discussion</bdi>)</span>
+            </button>
+            <button type="button" class="step-btn" data-step="5" onclick="selectReviewStep(5)">
+              <span class="index-num">06</span>
+              <span>مراجع و ارجاعات زنجیره‌ای (<bdi dir="ltr">References</bdi>)</span>
+            </button>
+          </div>
+
+          <div class="step-detail-card" id="review-step-detail">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Custom SVG Diagram: 4 Levels of Interoperability Issues -->
+      <div class="figure-card">
+        <div class="dossier-bar">
+          <div class="dossier-bar-group">
+            <span class="dossier-pill">مدل مفهومی بخش ۲ مقاله</span>
+            <span class="dossier-meta">طراحی شکل اختصاصی برای ارتقای خوانایی مسائل تعامل‌پذیری</span>
+          </div>
+          <span class="term-pill term-pill-teal"><bdi dir="ltr">Levels 1–4 + Cross-Cutting</bdi></span>
+        </div>
+        <div class="split-grid" style="align-items: center;">
+          <div>
+            <p class="prose" style="margin-bottom: var(--space-md);">
+              در بخش دوم مقاله مروری، به جای فهرست کردن خشک و طولانی پارامترها، استاد توصیه می‌کند یک شکل ساختارمند برای نمایش سطوح مسائل طراحی شود. مسائل از دل مقالات پیشین استخراج می‌شوند؛ نویسنده حق دارد پارامتر کم‌اهمیت یا فاقد اطلاعات را حذف کند، اما هر پارامتری که باقی می‌ماند باید مستقیماً به رفرنس علمی معتبر متصل باشد.
+            </p>
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs);">
+              <span class="term-pill"><bdi dir="ltr">Assessment Interoperability</bdi></span>
+              <span class="term-pill"><bdi dir="ltr">Cultural Interoperability</bdi></span>
+              <span class="term-pill"><bdi dir="ltr">Cloud Interoperability</bdi></span>
+              <span class="term-pill"><bdi dir="ltr">Semantic &amp; Technical Levels</bdi></span>
+            </div>
+          </div>
+          <div class="note-diagram-scroll" tabindex="0" role="region" aria-label="سطوح تعامل‌پذیری"
+               style="background-color: var(--background); border: var(--card-border); border-radius: var(--rounded-lg); padding: var(--space-md);">
+            <p>نمودار چهار سطح تعامل‌پذیری را از زیرساخت و داده تا هم‌راستایی کسب‌وکار نشان می‌دهد. ارزیابی، فرهنگ و ابر در همهٔ این سطوح بررسی می‌شوند.</p>
+            <svg viewBox="0 0 460 225" width="100%" height="auto" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+              <!-- Outer Conceptual Frame -->
+              <rect x="8" y="8" width="444" height="209" rx="6" style="fill: var(--surface-container-low); stroke: var(--outline-variant); stroke-width: 1.5;" />
+              <!-- 4 Stacked Levels on Right -->
+              <rect x="200" y="22" width="236" height="36" rx="4" style="fill: var(--secondary);" />
+              <text x="318" y="45" text-anchor="middle" style="fill: var(--on-primary); font-family: var(--font-body); font-size: 12px; font-weight: 700;">سطح ۴: هم‌راستایی کسب‌وکار و اکوسیستم</text>
+
+              <rect x="200" y="66" width="236" height="36" rx="4" style="fill: var(--callout-teal-tint); stroke: var(--secondary); stroke-width: 1.2;" />
+              <text x="318" y="89" text-anchor="middle" style="fill: var(--on-surface); font-family: var(--font-body); font-size: 12px; font-weight: 700;">سطح ۳: معنایی و سازمانی (Semantic)</text>
+
+              <rect x="200" y="110" width="236" height="36" rx="4" style="fill: var(--callout-teal-tint); stroke: var(--secondary); stroke-width: 1.2;" />
+              <text x="318" y="133" text-anchor="middle" style="fill: var(--on-surface); font-family: var(--font-body); font-size: 12px; font-weight: 700;">سطح ۲: فرآیندی و خدماتی (Service)</text>
+
+              <rect x="200" y="154" width="236" height="36" rx="4" style="fill: var(--surface-container); stroke: var(--outline); stroke-width: 1.2;" />
+              <text x="318" y="177" text-anchor="middle" style="fill: var(--on-surface); font-family: var(--font-body); font-size: 12px; font-weight: 700;">سطح ۱: زیرساخت فنی و داده (Technical)</text>
+
+              <!-- Cross-cutting pillar on Left -->
+              <rect x="22" y="22" width="160" height="168" rx="4" style="fill: var(--callout-gold-tint); stroke: var(--primary-container); stroke-width: 1.8;" />
+              <text x="102" y="48" text-anchor="middle" style="fill: var(--on-surface); font-family: var(--font-body); font-size: 12px; font-weight: 700;">ابعاد فرابخشی کلیدی</text>
+              <line x1="36" y1="58" x2="168" y2="58" style="stroke: var(--primary-container); stroke-width: 1.5;" />
+              <text x="102" y="84" text-anchor="middle" style="fill: var(--tertiary); font-family: var(--font-body); font-size: 11px; font-weight: 600;">تعامل‌پذیری ارزیابی</text>
+              <text x="102" y="100" text-anchor="middle" style="fill: var(--on-surface-variant); font-family: var(--font-mono-ltr); font-size: 10px;">Assessment</text>
+              <text x="102" y="126" text-anchor="middle" style="fill: var(--tertiary); font-family: var(--font-body); font-size: 11px; font-weight: 600;">تعامل‌پذیری فرهنگی</text>
+              <text x="102" y="142" text-anchor="middle" style="fill: var(--on-surface-variant); font-family: var(--font-mono-ltr); font-size: 10px;">Cultural</text>
+              <text x="102" y="168" text-anchor="middle" style="fill: var(--tertiary); font-family: var(--font-body); font-size: 11px; font-weight: 600;">تعامل‌پذیری ابری</text>
+              <text x="102" y="184" text-anchor="middle" style="fill: var(--on-surface-variant); font-family: var(--font-mono-ltr); font-size: 10px;">Cloud Interop</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- PART 1.2: COMPARISON MATRIX & CITATION IMPACT                      -->
+    <!-- ================================================================== -->
+    <section class="section-block" id="sec-part1-matrix">
+      <div>
+        <div class="dossier-bar">
+          <div class="dossier-bar-group">
+            <span class="dossier-pill">بخش اول • تحلیل تطبیقی</span>
+            <span class="dossier-meta">بخش‌های ۳، ۴ و ۵ مقاله مروری</span>
+          </div>
+          <span class="index-num">1.2</span>
+        </div>
+        <h2 class="sec-heading">۱.۲ ماتریس تطبیق چارچوب‌ها و منطق داوری در مجلات معتبر</h2>
+        <p class="sec-deck">چرا در مقایسه ۴ چارچوب، روش‌ها در ستون و پارامترها در سطر قرار می‌گیرند، و علامت سؤال (؟) چه پیامی برای بخش بحث دارد؟</p>
+      </div>
+
+      <p class="prose">
+        در بخش سوم مقاله مروری، هر یک از ۴ چارچوب اصلی در زیربخش‌های جداگانه (مثلاً ۳.۱ تا ۳.۴، شامل <span class="term-pill"><bdi dir="ltr">ATHENA Interoperability Framework</bdi></span> و <span class="term-pill"><bdi dir="ltr">Enterprise Interoperability Framework</bdi></span>) معرفی می‌شوند؛ به گونه‌ای که متن ۱۰ صفحه‌ای هر منبع اصلی در چند پاراگراف منسجم همراه با اشکال کلیدی خلاصه گردد. سپس در بخش چهارم، به دلیل کم بودن تعداد چارچوب‌ها (۴ مورد) و زیاد بودن مسائل استخراج‌شده، استاد کارهای پیشین را در <strong>ستون‌ها</strong> و پارامترها را در <strong>سطرها</strong> چیدمان کرده است. برای مجلاتی مانند <span class="term-pill"><bdi dir="ltr">Elsevier</bdi></span> این تطبیق می‌تواند در قالب یک یا چند جدول تفصیلی (ارزیابی، فرهنگی، ابری) ارائه شود.
+      </p>
+
+      <!-- Interactive Comparison Matrix -->
+      <div class="figure-card" style="display: flex; flex-direction: column; gap: var(--space-md);">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md);">
+          <div>
+            <h3 style="margin: 0; font-family: var(--font-headline); font-size: var(--subhead-size);">کاوشگر تعاملی جدول تطبیق چارچوب‌ها</h3>
+            <p style="margin: var(--space-xs) 0 0 0; font-size: 0.9rem; color: var(--on-surface-variant);">
+              روی هر نشانگر (<bdi dir="ltr">✓ / ✗ / ؟</bdi>) یا فیلتر موضوعی کلیک کنید تا تحلیل متناظر آن در کادر بحث نمایش داده شود.
+            </p>
+          </div>
+          <div class="filter-bar" role="group" aria-label="فیلتر دسته مسائل">
+            <button type="button" class="filter-btn active" data-cat="all" onclick="filterMatrix('all')">همه مسائل (۸)</button>
+            <button type="button" class="filter-btn" data-cat="assessment" onclick="filterMatrix('assessment')">ارزیابی و سطوح پایه</button>
+            <button type="button" class="filter-btn" data-cat="cultural" onclick="filterMatrix('cultural')">تعامل‌پذیری فرهنگی</button>
+            <button type="button" class="filter-btn" data-cat="cloud" onclick="filterMatrix('cloud')">تعامل‌پذیری ابری</button>
+          </div>
+        </div>
+
+        <div class="table-wrap" tabindex="0" role="region" aria-label="ماتریس تطبیق چارچوب‌ها">
+          <table class="briefing-table" id="matrix-table">
+            <thead>
+              <tr>
+                <th>مسئله / پارامتر تعامل‌پذیری</th>
+                <th>دسته</th>
+                <th>چارچوب ۱ (۳.۱)</th>
+                <th>چارچوب ۲: <bdi dir="ltr">ATHENA</bdi> (۳.۲)</th>
+                <th>چارچوب ۳: <bdi dir="ltr">EIF</bdi> (۳.۳)</th>
+                <th>چارچوب ۴ (۳.۴)</th>
+              </tr>
+            </thead>
+            <tbody id="matrix-tbody">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout-box callout-teal" id="matrix-inspector" style="margin-top: var(--space-xs);">
+          <div class="callout-header">
+            <span class="dossier-pill">خروجی بخش بحث (<bdi dir="ltr">Discussion</bdi>)</span>
+            <strong id="inspector-title">جمع‌بندی تطبیق: نبود چارچوب جامع برای همه پارامترها</strong>
+          </div>
+          <p id="inspector-body" style="margin: 0;">
+            بررسی ماتریس نشان می‌دهد در حالی که «ارزیابی تعامل‌پذیری» توسط هر ۴ چارچوب پوشش داده شده، مسائل پیشرفته‌تر نظیر «تعامل‌پذیری فرهنگی» یا «تعامل‌پذیری ابری» تنها توسط یک چارچوب پوشش داده شده یا با علامت سؤال (؟) مواجه است — یعنی نویسندگان ادعای پوشش کرده‌اند اما هیچ راهکار اجرایی ارائه نداده‌اند. همین شکاف، ضرورت طراحی یک چارچوب یکپارچه جدید را در ادامه پژوهش توجیه می‌کند.
+          </p>
+        </div>
+      </div>
+
+      <!-- Chart.js Citations Comparison + Discussion Narrative -->
+      <div class="split-grid">
+        <div class="figure-card">
+          <div class="dossier-bar">
+            <div class="dossier-bar-group">
+              <span class="dossier-pill">شواهد گوگل اسکالر</span>
+              <span class="dossier-meta">مقایسه استنادات مقالات استاد</span>
+            </div>
+            <span class="term-pill"><bdi dir="ltr">Citations</bdi></span>
+          </div>
+          <div class="chart-container-wrap" id="citations-chart-panel" hidden>
+            <canvas id="citationsChart" role="img" aria-label="نمودار مقایسه تعداد استناد مقاله مروری و مقاله اصیل"></canvas>
+          </div>
+          <p style="margin: var(--space-sm) 0 0 0; font-size: var(--label-size); color: var(--on-surface-variant);">
+            منبع داده‌ها: نمایش پروفایل گوگل اسکالر استاد در بخش اول جلسه (مقاله مروری چارچوب‌ها: ۱۰۴ استناد؛ مقاله مروری دوم: ۲۵۴ استناد؛ مقاله اصیل با راهکار جدید: ۲۷ استناد).
+          </p>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <div class="callout-box callout-stone">
+            <div class="callout-header">
+              <span class="index-num">نکته کلیدی</span>
+              <h3 class="callout-title">چرا مقاله مروری بیشترین استناد علمی را جذب می‌کند؟</h3>
+            </div>
+            <p style="margin: 0;">
+              در دنیای آکادمیک، اعتبار پژوهشگر با تعداد ارجاع‌ها (<span class="term-pill"><bdi dir="ltr">Citations</bdi></span>) سنجیده می‌شود. یک مقاله اصیل با وجود ارائه راهکار مهم ممکن است ۲۷ بار مورد استناد قرار گیرد، در حالی که مقالات مروری استاد به ترتیب <strong>۱۰۴</strong> و <strong>۲۵۴</strong> بار توسط دیگر پژوهشگران ارجاع داده شده‌اند؛ زیرا سایر محققان برای شناخت نقشه راه یک حوزه، به جمع‌بندی منسجم مقاله مروری تکیه می‌کنند.
+            </p>
+          </div>
+
+          <div class="figure-card">
+            <h3 style="margin: 0 0 var(--space-xs) 0; font-family: var(--font-headline); font-size: var(--subhead-size);">نگارش نقد مستند در بخش بحث (<bdi dir="ltr">Discussion</bdi>)</h3>
+            <p style="margin: 0; font-size: 0.95rem;">
+              در بخش بحث، به صورت دقیق ادعای مقالات را با واقعیت جدول تطبیق مقایسه می‌کنیم: برای نمونه، «پژوهشگر الف و همکاران ادعا کرده‌اند این پارامترها را پوشش داده‌اند، اما بررسی ما نشان می‌دهد از ۱۰ مسئله تنها ۲ یا ۳ مورد را پوشش داده‌اند.» اگر روشی همه ۱۰ مورد را پوشش داده باشد به عنوان بهترین معرفی می‌شود؛ و اگر هیچ روشی همه موارد را پوشش نداده باشد — که اغلب چنین است — بستر علمی برای پیشنهاد یک روش جامع در پایان‌نامه فراهم می‌شود.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- PART 1.3: ORIGINAL PAPER VS REVIEW PAPER & SUBMISSION RULES        -->
+    <!-- ================================================================== -->
+    <section class="section-block" id="sec-part1-original">
+      <div>
+        <div class="dossier-bar">
+          <div class="dossier-bar-group">
+            <span class="dossier-pill">بخش اول و آغاز بخش دوم • مقایسه و ضوابط</span>
+            <span class="dossier-meta">تفاوت دو نوع مقاله و مقررات تحویل تکلیف ترم</span>
+          </div>
+          <span class="index-num">1.3</span>
+        </div>
+        <h2 class="sec-heading">۱.۳ مقاله اصیل (<bdi dir="ltr">Original Paper</bdi>) و ضوابط ارسال مقاله دانشجویی</h2>
+        <p class="sec-deck">تلفیق راهنمای فنی مقاله اصیل با پاسخ استاد به پرسش‌های دانشجویان درباره زبان، مجلات داخلی، ترتیب نویسندگان و مهلت ارسال.</p>
+      </div>
+
+      <!-- Case Study Callout 2: Cloud Semantic Interoperability -->
+      <aside class="callout-box callout-teal">
+        <div class="callout-header">
+          <span class="dossier-pill">مطالعه موردی مقاله اصیل</span>
+          <h3 class="callout-title">تعامل‌پذیری معنایی در لایه <bdi dir="ltr">SaaS</bdi> (انتشارات الزویر، سال ۲۰۱۴)</h3>
+        </div>
+        <p style="margin: 0;">
+          استاد با تکیه بر دانش به‌دست‌آمده از مقاله مروری، یک مقاله اصیل (<span class="term-pill"><bdi dir="ltr">Original Paper</bdi></span>) در مجله <span class="term-pill"><bdi dir="ltr">Expert Systems with Applications</bdi></span> (مجموعه مجلات <span class="term-pill"><bdi dir="ltr">Elsevier</bdi></span>) در سال ۲۰۱۴ منتشر کردند. در بخش مرور کوتاه کارهای قبلی مشخص شد پژوهش‌های پیشین لایه‌های <span class="term-pill"><bdi dir="ltr">PaaS</bdi></span> و <span class="term-pill"><bdi dir="ltr">IaaS</bdi></span> را پوشش داده‌اند اما لایه <span class="term-pill"><bdi dir="ltr">SaaS</bdi></span> (<bdi dir="ltr">Software as a Service</bdi>) را پوشش نداده‌اند. در نتیجه، کل بخش میانی مقاله به ارائه <strong>راهکار پیشنهادی خود نویسنده</strong> اختصاص یافت؛ بخشی که در هر صفحه آن شاید تنها یک رفرنس دیده می‌شود، چون صحبت‌های اصلی متعلق به خود پژوهشگر است.
+        </p>
+      </aside>
+
+      <!-- Structured Comparison Table: Review vs Original -->
+      <div class="table-wrap" tabindex="0" role="region" aria-label="مقایسهٔ مقالهٔ مروری و مقالهٔ اصیل">
+        <table class="briefing-table">
+          <thead>
+            <tr>
+              <th>شاخص مقایسه</th>
+              <th>مقاله مروری (<bdi dir="ltr">Review Paper</bdi>)</th>
+              <th>مقاله اصیل (<bdi dir="ltr">Original Paper</bdi>)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>هدف و محور محتوایی</strong></td>
+              <td>بررسی، طبقه‌بندی و مقایسه نظام‌مند کارهای پیشین بدون ارائه راهکار جدید از سوی نویسنده.</td>
+              <td>مرور بسیار خلاصه کارهای پیشین جهت اثبات صورت‌مسئله + ارائه روش یا معماری پیشنهادی خود نویسنده.</td>
+            </tr>
+            <tr>
+              <td><strong>تراکم ارجاعات (<bdi dir="ltr">References</bdi>)</strong></td>
+              <td>بسیار بالا (۸۰ تا بیش از ۱۰۰ منبع؛ تمام ادعاها و تعاریف باید مستند به منابع دیگران باشد).</td>
+              <td>پایین در بخش راهکار (در بخش روش پیشنهادی، بیان متعلق به نویسنده است و تنها در صورت نیاز ارجاع داده می‌شود).</td>
+            </tr>
+            <tr>
+              <td><strong>تناسب با وضعیت دانشجو</strong></td>
+              <td>مناسب دانشجویانی که هنوز پایان‌نامه را ننوشته‌اند و معادل درس سمینار؛ برای تدوین صورت‌مسئله تحقیق عالی است.</td>
+              <td>مناسب دانشجویانی که پایان‌نامه را انجام داده‌اند یا راهکاری طراحی کرده‌اند (کپی‌پیست هدفمند از فصول پایان‌نامه).</td>
+            </tr>
+            <tr>
+              <td><strong>سرعت نگارش و منحنی یادگیری</strong></td>
+              <td>برای تجربه اول کمی گنگ و زمان‌بر است (نیاز به حوصله و ساعت مطالعه بالا) اما پایه پژوهش را می‌سازد.</td>
+              <td>پس از آماده بودن پایان‌نامه و تسلط به ساختار مقاله، نگارش آن در چند روز تا یک ماه انجام می‌شود.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Submission Rules Card Grid -->
+      <div class="card-grid">
+        <article class="figure-card">
+          <div class="dossier-bar">
+            <span class="index-num">ضابطه ۰۱</span>
+            <span class="term-pill"><bdi dir="ltr">Corresponding Author ★</bdi></span>
+          </div>
+          <h3 style="margin: 0 0 var(--space-xs) 0; font-family: var(--font-headline); font-size: var(--subhead-size);">ترتیب نویسندگان و نقش ستاره</h3>
+          <p style="margin: 0; font-size: 0.95rem;">
+            دانشجو به عنوان <strong>نویسنده اول (<bdi dir="ltr">First Author</bdi>)</strong> و استاد به عنوان <strong>نویسنده دوم</strong> ثبت می‌شوند. با این حال، علامت ستاره (<bdi dir="ltr">★</bdi>) به نشانه <strong>نویسنده مسئول</strong> باید کنار نام و ایمیل استاد قرار گیرد تا هنگام ثبت مقاله در سامانه مجله، ایمیل‌های تأیید دریافت و ارسال به داوری برای استاد نیز ارسال شود.
+          </p>
+        </article>
+
+        <article class="figure-card">
+          <div class="dossier-bar">
+            <span class="index-num">ضابطه ۰۲</span>
+            <span class="term-pill"><bdi dir="ltr">Scope &amp; Rejection</bdi></span>
+          </div>
+          <h3 style="margin: 0 0 var(--space-xs) 0; font-family: var(--font-headline); font-size: var(--subhead-size);">مجلات داخلی، زبان فارسی و دامنه موضوع</h3>
+          <p style="margin: 0; font-size: 0.95rem;">
+            امکان نگارش به زبان <strong>فارسی</strong> برای مجلات علمی–پژوهشی داخلی (دانشگاه آزاد و وزارت علوم در شاخه فنی–مهندسی/کامپیوتر) فراهم است. پیش از ارسال، اسکوپ هر مجله را دقیق بخوانید تا با برچسب <span class="term-pill"><bdi dir="ltr">Out of Scope</bdi></span> رد نشود. رد شدن مقاله در ۶ یا ۷ مجله اول طبیعی است و نباید باعث ناامیدی شود. همچنین موضوع مقاله از حصر معماری سازمانی خارج شده و در حوزه تخصص دلخواه دانشجو قابل انتخاب است.
+          </p>
+        </article>
+
+        <article class="figure-card">
+          <div class="dossier-bar">
+            <span class="index-num">ضابطه ۰۳</span>
+            <span class="term-pill"><bdi dir="ltr">Sent to Reviewers</bdi></span>
+          </div>
+          <h3 style="margin: 0 0 var(--space-xs) 0; font-family: var(--font-headline); font-size: var(--subhead-size);">مهلت تحویل و معیار قبولی نمره</h3>
+          <p style="margin: 0; font-size: 0.95rem;">
+            ارسال فایل به صورت مستقیم برای استاد کافی نیست؛ مقاله باید در سامانه مجله <span class="term-pill"><bdi dir="ltr">Submit</bdi></span> شود. <strong>پذیرش نهایی یا چاپ الزامی نیست</strong>؛ رسیدن ایمیل رسمی از سردبیر/مسئول مجله مبنی بر «ارسال مقاله برای بررسی توسط ۳ داور» حداکثر تا <strong>۱ تا ۲ هفته پس از پایان امتحانات</strong> (پیش از ثبت نهایی نمرات کلاسی) کفایت می‌کند.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- PART 2.1: EA LIFECYCLE & EXECUTIVE BUY-IN                          -->
+    <!-- ================================================================== -->
+    <section class="section-block" id="sec-part2-buyin">
+      <div class="part-banner">
+        <div>
+          <span class="dossier-pill">بخش دوم جلسه • اجرای معماری سازمانی</span>
+          <h2 class="part-banner-title">۲.۱ جایگاه گام‌های آغازین در چرخه معماری و جلب نظر مدیریت عالی</h2>
+          <p class="part-banner-sub">پیش از ترسیم وضع موجود و وضع مطلوب، چگونه پروژه معماری سازمانی را در سازمان صاحب اعتبار، بودجه و حامی کنیم؟</p>
+        </div>
+        <span class="index-num">PART 02 / 02</span>
+      </div>
+
+      <!-- 7-Step Lifecycle Strip -->
+      <div class="figure-card">
+        <div class="dossier-bar">
+          <div class="dossier-bar-group">
+            <span class="dossier-pill">چرخه ۷ گام معماری سازمانی</span>
+            <span class="dossier-meta">نوار زرد: محورهای تدریس‌شده در بخش دوم این جلسه</span>
+          </div>
+          <span class="term-pill term-pill-teal"><bdi dir="ltr">EA Lifecycle</bdi></span>
+        </div>
+        <div class="lifecycle-strip">
+          <div class="lifecycle-node is-current">
+            <span class="index-num">گام ۰۱</span>
+            <strong>جلب نظر مساعد مدیریت عالی</strong>
+            <span style="font-size: 0.82rem; color: var(--tertiary);">پوشش کامل در بخش ۲.۱</span>
+          </div>
+          <div class="lifecycle-node is-current">
+            <span class="index-num">گام ۰۲</span>
+            <strong>سازماندهی مدیریتی و کنترلی</strong>
+            <span style="font-size: 0.82rem; color: var(--tertiary);">پوشش کامل در بخش ۲.۲</span>
+          </div>
+          <div class="lifecycle-node is-next">
+            <span class="index-num">گام ۰۳</span>
+            <strong>تعریف فرآیند و رویکرد معماری</strong>
+            <span style="font-size: 0.82rem; color: var(--secondary);">نقطه ورود جلسه آینده</span>
+          </div>
+          <div class="lifecycle-node">
+            <span class="index-num">گام ۰۴</span>
+            <strong>شناسایی وضع موجود (<bdi dir="ltr">As-Is</bdi>)</strong>
+            <span style="font-size: 0.82rem; color: var(--on-surface-variant);">مراحل اصلی آتی</span>
+          </div>
+          <div class="lifecycle-node">
+            <span class="index-num">گام ۰۵</span>
+            <strong>تعریف وضع مطلوب (<bdi dir="ltr">To-Be</bdi>)</strong>
+            <span style="font-size: 0.82rem; color: var(--on-surface-variant);">مراحل اصلی آتی</span>
+          </div>
+          <div class="lifecycle-node">
+            <span class="index-num">گام ۰۶</span>
+            <strong>تدوین طرح گذار (<bdi dir="ltr">Transition</bdi>)</strong>
+            <span style="font-size: 0.82rem; color: var(--on-surface-variant);">برنامه انتقال</span>
+          </div>
+          <div class="lifecycle-node">
+            <span class="index-num">گام ۰۷</span>
+            <strong>اجرا و نگهداری معماری</strong>
+            <span style="font-size: 0.82rem; color: var(--on-surface-variant);">تداوم حاکمیت</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Pillars of Executive Buy-In -->
+      <div class="card-grid">
+        <article class="figure-card" style="border-top: 3px solid var(--primary-container);">
+          <div class="dossier-bar">
+            <span class="index-num">محور الف</span>
+            <span class="term-pill"><bdi dir="ltr">Official Charter / RFP</bdi></span>
+          </div>
+          <h3 style="margin: 0 0 var(--space-sm) 0; font-family: var(--font-headline); font-size: var(--subhead-size);">اخذ موافقت رسمی ریاست سازمان</h3>
+          <ul class="step-bullets" style="font-size: 0.95rem;">
+            <li>ارائه یک <strong>طرح توجیهی</strong> دقیق (یا <span class="term-pill"><bdi dir="ltr">RFP</bdi></span> طرح معماری سازمانی) به مدیریت عالی، چرا که پروژه ماهیت پیاده‌سازی صرف ندارد و نیازمند توجیه راهبردی است.</li>
+            <li>شفاف‌سازی اهداف، دورنما (<span class="term-pill"><bdi dir="ltr">Vision</bdi></span>) و اصول معماری سازمانی در متن طرح.</li>
+            <li>دریافت <strong>موافقت کتبی ریاست سازمان</strong> و صدور ابلاغیه رسمی در سطح کل سازمان.</li>
+          </ul>
+        </article>
+
+        <article class="figure-card" style="border-top: 3px solid var(--secondary);">
+          <div class="dossier-bar">
+            <span class="index-num">محور ب</span>
+            <span class="term-pill term-pill-teal"><bdi dir="ltr">EA Policy &amp; Budget</bdi></span>
+          </div>
+          <h3 style="margin: 0 0 var(--space-sm) 0; font-family: var(--font-headline); font-size: var(--subhead-size);">تنظیم و ابلاغ خط‌مشی اجرایی معماری</h3>
+          <ul class="step-bullets" style="font-size: 0.95rem;">
+            <li>تعیین نقطه شروع، نحوه اجرا، پایان و <strong>محدوده (<bdi dir="ltr">Scope</bdi>)</strong>: کل سازمان، یک معاونت یا یک سیستم خاص.</li>
+            <li>تبیین ارزش‌ها، اهداف و نگاشت مستقیم هر هدف معماری به راهبردها و مأموریت‌های سازمان.</li>
+            <li>موافقت‌نامه ایجاد و نگهداری، <strong>حفاظت و حراست مستندات</strong> (تعیین سطوح دسترسی) و <strong>گشایش سرفصل هزینه و ردیف بودجه مستقل</strong> (اجرا با بودجه صفر ممکن نیست).</li>
+            <li>صدور حکم معمار ارشد و تیم اصلی، و تشکیل جلسات هفتگی کمیته عالی هدایت (یا قرارگاه معماری).</li>
+          </ul>
+        </article>
+
+        <article class="figure-card" style="border-top: 3px solid var(--outline);">
+          <div class="dossier-bar">
+            <span class="index-num">محور ج</span>
+            <span class="term-pill"><bdi dir="ltr">Stakeholder Alignment</bdi></span>
+          </div>
+          <h3 style="margin: 0 0 var(--space-sm) 0; font-family: var(--font-headline); font-size: var(--subhead-size);">جلب حمایت مدیران میانی و کسب‌وکار</h3>
+          <ul class="step-bullets" style="font-size: 0.95rem;">
+            <li>مدیران میانی معمولاً هم‌راستا با نظر ریاست سازمان حرکت می‌کنند، اما باید زمان و انرژی مشخصی برای آشنا کردن آن‌ها با مفاهیم معماری سازمانی صرف کرد.</li>
+            <li>واحدهای سازمانی هم <strong>ذی‌نفع</strong> و هم <strong>کاربر</strong> معماری هستند؛ سرپرستان، کارشناسان کلیدی و متخصصان امور باید در جریان کامل کار باشند.</li>
+            <li>برگزاری جلسات توجیهی و آموزشی مستمر: بدون همکاری مدیران میانی و ارشد، پروژه با مشکلات جدی مواجه شده و به سرانجام نمی‌رسد.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- PART 2.2: GOVERNANCE & CONTROL ARCHITECTURE                        -->
+    <!-- ================================================================== -->
+    <section class="section-block" id="sec-part2-governance">
+      <div>
+        <div class="dossier-bar">
+          <div class="dossier-bar-group">
+            <span class="dossier-pill">بخش دوم • معماری نهادی و کنترلی</span>
+            <span class="dossier-meta">چارت سازمانی، تفکیک اختیارات و مطالعات موردی اجرایی</span>
+          </div>
+          <span class="index-num">2.2</span>
+        </div>
+        <h2 class="sec-heading">۲.۲ سازماندهی مدیریتی و کنترلی در ساختار سازمانی</h2>
+        <p class="sec-deck">برای آنکه خروجی‌های معماری روی کاغذ نماند، اداره مدیریت برنامه معماری سازمانی باید در چارت رسمی فناوری اطلاعات نهادینه شود و تحت نظارت کمیته عالی هدایت و کمیسیون مالی عمل کند.</p>
+      </div>
+
+      <!-- Interactive SVG Org Chart + Role Inspector -->
+      <div class="org-layout">
+        <div class="org-svg-box" tabindex="0" role="region" aria-label="چارت سازمانی تعاملی">
+          <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+            <span class="dossier-pill">نمودار تعاملی چارت سازمانی</span>
+            <span class="dossier-meta">روی هر نهاد کلیک کنید تا شرح وظایف و اختیارات آن نمایش داده شود</span>
+          </div>
+          <svg class="org-svg" viewBox="0 0 680 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ساختار سازمانی نمونه برای معماری سازمانی">
+            <!-- Connector Lines -->
+            <line x1="340" y1="54" x2="340" y2="95" style="stroke: var(--outline); stroke-width: 1.5;" />
+            <line x1="100" y1="95" x2="580" y2="95" style="stroke: var(--outline); stroke-width: 1.5;" />
+            <line x1="580" y1="95" x2="580" y2="115" style="stroke: var(--outline); stroke-width: 1.5;" />
+            <line x1="420" y1="95" x2="420" y2="115" style="stroke: var(--outline); stroke-width: 1.5;" />
+            <line x1="250" y1="95" x2="250" y2="115" style="stroke: var(--outline); stroke-width: 1.5;" />
+            <line x1="100" y1="95" x2="100" y2="115" style="stroke: var(--outline); stroke-width: 1.5;" />
+
+            <!-- Line from Steering Committee (100) to 5 sub-bodies -->
+            <line x1="100" y1="170" x2="100" y2="352" style="stroke: var(--secondary); stroke-width: 1.5;" />
+            <line x1="100" y1="212" x2="132" y2="212" style="stroke: var(--secondary); stroke-width: 1.5;" />
+            <line x1="100" y1="247" x2="132" y2="247" style="stroke: var(--secondary); stroke-width: 1.5;" />
+            <line x1="100" y1="282" x2="132" y2="282" style="stroke: var(--secondary); stroke-width: 1.5;" />
+            <line x1="100" y1="317" x2="132" y2="317" style="stroke: var(--secondary); stroke-width: 1.5;" />
+            <line x1="100" y1="352" x2="132" y2="352" style="stroke: var(--secondary); stroke-width: 1.5;" />
+
+            <!-- Line from CIO (250) to IT Departments + EA PMO -->
+            <line x1="350" y1="170" x2="350" y2="205" style="stroke: var(--outline); stroke-width: 1.5;" />
+            <line x1="350" y1="205" x2="570" y2="205" style="stroke: var(--outline); stroke-width: 1.5;" />
+            <line x1="350" y1="205" x2="350" y2="228" style="stroke: var(--outline); stroke-width: 1.5;" />
+            <line x1="465" y1="205" x2="465" y2="228" style="stroke: var(--outline); stroke-width: 1.5;" />
+            <line x1="570" y1="205" x2="570" y2="228" style="stroke: var(--outline); stroke-width: 1.5;" />
+
+            <!-- Line from EA PMO (350) to Chief Architect & Core Team -->
+            <line x1="350" y1="282" x2="350" y2="312" style="stroke: var(--primary-container); stroke-width: 2;" />
+
+            <!-- Coordination dashed line between Finance Commission (420) & Technical Eval (205) -->
+            <path d="M 420 170 L 420 188 L 205 188 L 205 196" fill="none" style="stroke: var(--tertiary); stroke-width: 1.4; stroke-dasharray: 4 3;" />
+
+            <!-- TOP NODE: Presidency -->
+            <g class="org-node-group" data-node="presidency" onclick="selectOrgNode('presidency')">
+              <rect class="org-node-rect" x="240" y="10" width="200" height="44" rx="5" />
+              <text class="org-node-text" x="340" y="30" text-anchor="middle">ریاست سازمان</text>
+              <text class="org-node-sub" x="340" y="45" text-anchor="middle">تأیید رسمی، ابلاغ و حمایت کلان</text>
+            </g>
+
+            <!-- LEVEL 2 NODES (Right to Left in RTL visual flow) -->
+            <g class="org-node-group" data-node="staff" onclick="selectOrgNode('staff')">
+              <rect class="org-node-rect" x="515" y="115" width="130" height="54" rx="5" />
+              <text class="org-node-text" x="580" y="139" text-anchor="middle">بخش‌های ستادی</text>
+              <text class="org-node-sub" x="580" y="156" text-anchor="middle">پشتیبانی و هم‌راستایی</text>
+            </g>
+
+            <g class="org-node-group" data-node="finance" onclick="selectOrgNode('finance')">
+              <rect class="org-node-rect" x="360" y="115" width="130" height="54" rx="5" />
+              <text class="org-node-text" x="425" y="139" text-anchor="middle">کمیسیون مالی</text>
+              <text class="org-node-sub" x="425" y="156" text-anchor="middle">امکان‌سنجی و اولویت بودجه</text>
+            </g>
+
+            <g class="org-node-group" data-node="cio" onclick="selectOrgNode('cio')">
+              <rect class="org-node-rect" x="200" y="115" width="145" height="54" rx="5" />
+              <text class="org-node-text" x="272" y="139" text-anchor="middle">مدیر ارشد فناوری اطلاعات</text>
+              <text class="org-node-sub" x="272" y="156" text-anchor="middle">CIO • متولی ستادی IT</text>
+            </g>
+
+            <g class="org-node-group active" data-node="steering" onclick="selectOrgNode('steering')">
+              <rect class="org-node-rect" x="20" y="115" width="165" height="54" rx="5" />
+              <text class="org-node-text" x="102" y="139" text-anchor="middle">کمیته عالی هدایت</text>
+              <text class="org-node-sub" x="102" y="156" text-anchor="middle">هدایت، نظارت و تصویب EA</text>
+            </g>
+
+            <!-- SUB-BODIES OF STEERING COMMITTEE -->
+            <g class="org-node-group" data-node="tech_eval" onclick="selectOrgNode('tech_eval')">
+              <rect class="org-node-rect" x="132" y="196" width="150" height="30" rx="4" />
+              <text class="org-node-text" x="207" y="215" text-anchor="middle" style="font-size: 11.5px;">کمیته ارزیابی فنی</text>
+            </g>
+            <g class="org-node-group" data-node="control_pillars" onclick="selectOrgNode('control_pillars')">
+              <rect class="org-node-rect" x="132" y="232" width="150" height="28" rx="4" />
+              <text class="org-node-text" x="207" y="250" text-anchor="middle" style="font-size: 11.5px;">تضمین کیفیت</text>
+            </g>
+            <g class="org-node-group" data-node="control_pillars" onclick="selectOrgNode('control_pillars')">
+              <rect class="org-node-rect" x="132" y="267" width="150" height="28" rx="4" />
+              <text class="org-node-text" x="207" y="285" text-anchor="middle" style="font-size: 11.5px;">ارزیابی عملکرد</text>
+            </g>
+            <g class="org-node-group" data-node="control_pillars" onclick="selectOrgNode('control_pillars')">
+              <rect class="org-node-rect" x="132" y="302" width="150" height="28" rx="4" />
+              <text class="org-node-text" x="207" y="320" text-anchor="middle" style="font-size: 11.5px;">مدیریت پیکربندی</text>
+            </g>
+            <g class="org-node-group" data-node="control_pillars" onclick="selectOrgNode('control_pillars')">
+              <rect class="org-node-rect" x="132" y="337" width="150" height="28" rx="4" />
+              <text class="org-node-text" x="207" y="355" text-anchor="middle" style="font-size: 11.5px;">مدیریت ریسک</text>
+            </g>
+
+            <!-- UNDER CIO: EA PMO & PEER IT OFFICES -->
+            <g class="org-node-group node-gold" data-node="ea_pmo" onclick="selectOrgNode('ea_pmo')">
+              <rect class="org-node-rect" x="295" y="228" width="155" height="54" rx="5" />
+              <text class="org-node-text" x="372" y="251" text-anchor="middle" style="font-size: 11.5px;">اداره مدیریت برنامه EA</text>
+              <text class="org-node-sub" x="372" y="268" text-anchor="middle">توسعه، نگهداری و مستندسازی</text>
+            </g>
+
+            <g class="org-node-group" data-node="it_offices" onclick="selectOrgNode('it_offices')">
+              <rect class="org-node-rect" x="462" y="228" width="96" height="54" rx="5" />
+              <text class="org-node-text" x="510" y="251" text-anchor="middle" style="font-size: 11px;">اداره نرم‌افزار</text>
+              <text class="org-node-sub" x="510" y="267" text-anchor="middle">و فرآیند</text>
+            </g>
+
+            <g class="org-node-group" data-node="it_offices" onclick="selectOrgNode('it_offices')">
+              <rect class="org-node-rect" x="568" y="228" width="96" height="54" rx="5" />
+              <text class="org-node-text" x="616" y="251" text-anchor="middle" style="font-size: 11px;">اداره زیرساخت</text>
+              <text class="org-node-sub" x="616" y="267" text-anchor="middle">و سخت‌افزار</text>
+            </g>
+
+            <!-- CHIEF ARCHITECT & CORE TEAM -->
+            <g class="org-node-group node-gold" data-node="chief_arch" onclick="selectOrgNode('chief_arch')">
+              <rect class="org-node-rect" x="295" y="312" width="155" height="56" rx="5" />
+              <text class="org-node-text" x="372" y="336" text-anchor="middle" style="font-size: 11.5px;">معمار ارشد و تیم اصلی</text>
+              <text class="org-node-sub" x="372" y="353" text-anchor="middle">معماران و تحلیل‌گران باسابقه</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Inspector Panel -->
+        <aside class="figure-card" id="org-inspector" style="border-top: 3px solid var(--secondary); display: flex; flex-direction: column; gap: var(--space-md);">
+          <!-- Populated by JS -->
+        </aside>
+      </div>
+
+      <!-- Structured Table of the 5 Governance & Control Bodies -->
+      <div class="table-wrap" tabindex="0" role="region" aria-label="وظایف نهادهای معماری سازمانی">
+        <table class="briefing-table">
+          <thead>
+            <tr>
+              <th>رکن مدیریتی / کنترلی</th>
+              <th>جایگاه و نحوه انتصاب</th>
+              <th>وظایف و اختیارات کلیدی</th>
+              <th>خروجی و اثر اجرایی</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>۱. کمیته ارزیابی فنی</strong></td>
+              <td>زیرمجموعه کمیته عالی هدایت (فرد یا تیم فنی متخصص) در ارتباط نزدیک با کمیسیون مالی</td>
+              <td>بررسی فنی پروژه‌های فناوری اطلاعات و سنجش میزان همخوانی آن‌ها با معماری سازمانی مصوب</td>
+              <td>تأیید یا رد تطابق فنی پروژه‌ها پیش از تخصیص بودجه در کمیسیون مالی</td>
+            </tr>
+            <tr>
+              <td><strong>۲. کمیسیون مالی</strong></td>
+              <td>رکن مالی تصمیم‌گیر در سطح مدیریت عالی سازمان</td>
+              <td>امکان‌سنجی پروژه‌های <bdi dir="ltr">ICT</bdi> از منظر هزینه، منفعت و بازگشت سرمایه (<span class="term-pill"><bdi dir="ltr">ROI</bdi></span>)؛ تطبیق با سقف بودجه سازمان</td>
+              <td>اولویت‌بندی سالانه پروژه‌ها و <strong>به‌روزرسانی برنامه گذار</strong> معماری سازمانی</td>
+            </tr>
+            <tr>
+              <td><strong>۳. کمیته عالی هدایت</strong></td>
+              <td>نهاد رسمی دارای پست‌های مصوب سازمانی، رئیس و جانشین مشخص (گاهی با عنوان قرارگاه معماری)</td>
+              <td>هدایت، نظارت و تصویب برنامه معماری سازمانی؛ حمایت و اعتباربخشی به کل برنامه در سازمان</td>
+              <td>مصوبات لازم‌الاجرا برای کنترل کیفیت و تداوم حیات پروژه معماری</td>
+            </tr>
+            <tr>
+              <td><strong>۴. معمار ارشد (<bdi dir="ltr">Chief Architect</bdi>)</strong></td>
+              <td>انتخاب از میان مدیران ارشد توسط <span class="term-pill term-pill-teal"><bdi dir="ltr">CIO</bdi></span> و با تأیید ریاست سازمان</td>
+              <td>هدایت تولید محصولات معماری، اطمینان از صحت فرآیند توسعه و بررسی هم‌راستایی پروژه‌های کلان با راهبرد سازمان</td>
+              <td>تضمین کیفیت محتوایی محصولات و تأیید راهبردی پروژه‌ها</td>
+            </tr>
+            <tr>
+              <td><strong>۵. اداره مدیریت برنامه و طرح مدیریت برنامه</strong></td>
+              <td>اداره‌ای رسمی در چارت مدیریت فناوری اطلاعات با حضور معماران و تحلیل‌گران باسابقه ستادی</td>
+              <td>توسعه و نگهداری مستمر معماری؛ تعیین جزئیات خروجی‌ها و <span class="term-pill"><bdi dir="ltr">RFP</bdi></span>ها؛ تدوین سند راهبردی، جدول هزینه و تبلیغ و اطلاع‌رسانی</td>
+              <td>انتشار مستمر اهداف (نظیر پوسترهای سازمانی)، جدول زمان‌بندی و سبد پروژه‌های مصوب (۱۰ تا ۵۰ پروژه)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Two Case Studies from Part 2 -->
+      <div class="card-wrapper">
+        <div class="adaptive-pair">
+          <aside class="callout-box callout-teal">
+            <div class="callout-header">
+              <span class="dossier-pill">تجربه میدانی • سال ۱۳۸۵</span>
+              <h3 class="callout-title">کمیته ارزیابی فنی در سازمان جهاد کشاورزی</h3>
+            </div>
+            <p style="margin: 0; font-size: 0.95rem;">
+              استاد به عنوان نمونه واقعی به پروژه معماری سازمانی در <strong>سازمان جهاد کشاورزی در سال ۱۳۸۵</strong> اشاره کردند؛ جایی که برای کنترل پروژه‌های جاری فناوری اطلاعات، یک کمیته ارزیابی فنی تشکیل شد تا پیش از ادامه یا شروع هر پروژه، همخوانی فنی آن با نقشه معماری سازمانی سنجیده شود.
+            </p>
+          </aside>
+
+          <aside class="callout-box">
+            <div class="callout-header">
+              <span class="dossier-pill">مثال عددی اولویت‌بندی مالی</span>
+              <h3 class="callout-title">تنظیم برنامه گذار با بودجه ۵ تا ۱۰ میلیاردی</h3>
+            </div>
+            <p style="margin: 0; font-size: 0.95rem;">
+              فرض کنید معماری سازمانی <strong>۵ پروژه</strong> تعریف کرده که هر یک <strong>۵ میلیارد تومان</strong> هزینه دارد (جمعاً ۲۵ میلیارد تومان)، اما سازمان سالانه فقط <strong>۵ تا ۱۰ میلیارد تومان</strong> بودجه دارد. کمیسیون مالی با اولویت‌بندی، اجرای هر پروژه را در یک سال زمان‌بندی می‌کند (سال اول پروژه ۱، سال دوم پروژه ۲ تا افق ۵ ساله) و بدین‌ترتیب برنامه گذار را واقع‌بینانه به‌روزرسانی می‌نماید.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- INTERACTIVE CHECKLIST WITH STATE PERSISTENCE                       -->
+    <!-- ================================================================== -->
+    <section class="section-block" id="sec-checklist">
+      <h2 class="sec-heading">اقدامات پیشنهادی جلسه ۵</h2>
+      <div class="split-grid">
+      <div class="figure-card">
+        <h3>بخش اول · نگارش و ارسال مقاله</h3>
+        <ul class="step-bullets">
+          <li>تحدید و خاص‌سازی عنوان مقاله برای محدود کردن تعداد چارچوب‌ها یا روش‌های مورد بررسی</li>
+          <li>استخراج تعاریف تمام واژگان عنوان به همراه ارجاع دقیق در بخش مقدمه (بدون زیرعنوان)</li>
+          <li>ترسیم شکل اختصاصی مسائل/پارامترها و تنظیم جدول تطبیق (✓ / ✗ / ؟) با بیش از ۸۰ تا ۱۰۰ مرجع</li>
+          <li>بررسی اسکوپ مجله داخلی (دانشگاه آزاد یا وزارت علوم) و ثبت استاد به عنوان نویسنده دوم و مسئول (★)</li>
+          <li>ارسال مقاله در سامانه و دریافت ایمیل ارسال برای ۳ داور حداکثر تا ۲ هفته بعد از امتحانات</li>
+        </ul>
+      </div>
+      <div class="figure-card">
+        <h3>بخش دوم · استقرار حاکمیت معماری</h3>
+        <ul class="step-bullets">
+          <li>تهیه طرح توجیهی شامل اهداف، دورنما و اصول و اخذ موافقت کتبی و ابلاغیه رسمی ریاست سازمان</li>
+          <li>ابلاغ خط‌مشی اجرایی: تعیین محدوده (Scope)، دسترسی اسناد، ردیف بودجه مستقل و احکام تیم اصلی</li>
+          <li>برگزاری جلسات توجیهی و آموزشی برای جلب حمایت مدیران میانی، سرپرستان و کارشناسان کلیدی</li>
+          <li>تشکیل کمیته عالی هدایت، کمیته ارزیابی فنی، کمیسیون مالی و انتصاب معمار ارشد</li>
+          <li>ایجاد اداره مدیریت برنامه EA در چارت IT و تدوین سند راهبردی، برنامه گذار و اطلاع‌رسانی سازمانی</li>
+        </ul>
+      </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="dossier-footer">
+      <div>
+        <strong>منبع علمی پرونده:</strong> دو بخش ضبط صوتی جلسه ۵ درس معماری سازمانی (۱۷ دسامبر ۲۰۲۶ / ۲۶ آذر ۱۴۰۵).
+      </div>
+      <div>
+        <span>چهارچوب طراحی:</span> <span class="term-pill term-pill-teal"><bdi dir="ltr">Editorial Warm Paper • RTL Dossier</bdi></span>
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    /* =====================================================================
+       DATA DEFINITIONS (Using backtick literals for defensive string safety)
+       ===================================================================== */
+
+    const REVIEW_STEPS = [
+      {
+        num: `01`,
+        title: `بخش ۱: مقدمه و تعاریف بنیادین (<bdi dir="ltr">Introduction</bdi>)`,
+        summary: `بدون شکستن بخش اول به زیرعنوان‌های جداگانه (<bdi dir="ltr">Subtitle</bdi>)، تمام واژگان کلیدی مندرج در عنوان مقاله را به‌صورت پیوسته و مستند در بخش ۱ تعریف کنید.`,
+        bullets: [
+          `استخراج تعریف دقیق تک‌تک مفاهیم عنوان؛ برای مثال: کسب‌وکار الکترونیک (<bdi dir="ltr">E-Business</bdi>)، تعامل‌پذیری (<bdi dir="ltr">Interoperability</bdi>)، چارچوب (<bdi dir="ltr">Framework</bdi>) و چارچوب تعامل‌پذیری کسب‌وکار الکترونیک.`,
+          `هر تعریف باید دقیقاً به نویسنده و منبع اصلی ارجاع (<bdi dir="ltr">Reference</bdi>) داده شود («فلان پژوهشگر در سال … این مفهوم را چنین تعریف کرده است»).`,
+          `تبیین اهمیت و دلیل محدودسازی دامنه عنوان در همین بخش آغاز می‌شود تا داور علت انتخاب دقیق منابع بعدی را درک کند.`
+        ],
+        tip: `نکته استاد: در مقدمه مقاله مروری، صحبتی از راهکار شخصی یا نظر بدون رفرنس نیست؛ همه تعاریف باید مستقیماً از ادبیات علمی استخراج شوند.`
+      },
+      {
+        num: `02`,
+        title: `بخش ۲: مسائل و پارامترهای کلیدی (<bdi dir="ltr">Interoperability Issues</bdi>)`,
+        summary: `معیارها و خصوصیاتی که یک چارچوب معتبر باید پوشش دهد از دل مقالات استخراج می‌شوند و ترجیحاً با یک شکل اختصاصی برای خوانایی بیشتر نمایش داده می‌شوند.`,
+        bullets: [
+          `دسته‌بندی مسائل در ۴ سطح (سطح ۱ تا سطح ۴) به همراه ابعاد فرابخشی نظیر تعامل‌پذیری فرهنگی (<bdi dir="ltr">Cultural</bdi>)، ابری (<bdi dir="ltr">Cloud</bdi>) و ارزیابی (<bdi dir="ltr">Assessment</bdi>).`,
+          `اختیار پژوهشگر: نویسنده مجاز است پارامترهایی را که اهمیت کمتری دارند یا داده‌ای درباره آن‌ها در دسترس نیست حذف کند.`,
+          `منشأ پارامترها: با وجود آزادی در گزینش معیارها، تعریف و ماهیت هر پارامتر نباید سلیقه‌ای باشد بلکه باید برگرفته از مقالات معتبر باشد.`
+        ],
+        tip: `نکته استاد: با ترسیم یک شکل تجمیعی توسط خودتان در بخش ۲، داور در یک نگاه معماری معیارهای ارزیابی شما را درک می‌کند.`
+      },
+      {
+        num: `03`,
+        title: `بخش ۳: تشریح کارهای پیشین (<bdi dir="ltr">Existing Frameworks 3.1–3.4</bdi>)`,
+        summary: `معرفی دقیق و جداگانه هر یک از چارچوب‌های اصلی استخراج‌شده در زیربخش‌های مستقل ۳.۱، ۳.۲، ۳.۳ و ۳.۴ برای جلوگیری از اختلاط مطالب.`,
+        bullets: [
+          `پوشش ۴ چارچوب محوری (از جمله <bdi dir="ltr">ATHENA Interoperability Framework</bdi> و <bdi dir="ltr">Enterprise Interoperability Framework</bdi>) یا بیشتر در صورت گسترده‌تر بودن دامنه.`,
+          `خلاصه‌سازی دقیق: یک مقاله ۱۰ صفحه‌ای را باید در حد چند پاراگراف کلیدی به همراه اشکال اصلی (بالایی یا پایینی) آن چارچوب خلاصه کرد.`,
+          `جدا کردن زیربخش‌ها باعث می‌شود خواننده به جای گم شدن در متن طولانی، نام و ساختار هر چارچوب را به‌روشنی تفکیک کند.`
+        ],
+        tip: `نکته استاد: حتماً بیش از دو یا سه منبع محوری را بررسی کنید؛ هرچه تعداد چارچوب‌های بررسی‌شده در محدوده مشخص کامل‌تر باشد، اعتبار مرور بالاتر می‌رود.`
+      },
+      {
+        num: `04`,
+        title: `بخش ۴: جدول تطبیق و مقایسه (<bdi dir="ltr">Comparison Matrix</bdi>)`,
+        summary: `تقاطع چارچوب‌های بخش ۳ با مسائل بخش ۲ با سه وضعیت صریح: پوشش کامل (✓)، عدم پوشش (✗) و نامشخص یا صرفاً ادعا (؟).`,
+        bullets: [
+          `جهت چیدمان جدول: وقتی تعداد کارهای قبلی کم (مثلاً ۴ مورد) و تعداد پارامترها زیاد است، کارهای قبلی را در ستون‌ها و پارامترها را در سطرها قرار دهید.`,
+          `معنای علامت سؤال (؟): نویسنده مقاله اصلی ادعا کرده فلان مسئله را پوشش می‌دهد، اما در متن هیچ راهکار عملی یا مکانیزمی برای آن ارائه نکرده است.`,
+          `در مجلات سخت‌گیر مانند <bdi dir="ltr">Elsevier</bdi> می‌توان به جای یک جدول کلی، چند جدول مجزا برای دسته‌های تخصصی (ارزیابی، فرهنگی، ابری) تنظیم کرد.`
+        ],
+        tip: `نکته استاد: دقیقاً همین جدول، ارزش عملی مقاله شما را می‌سازد و مثل راهنمای خرید خودرو، نقاط قوت و ضعف هر روش را آشکار می‌کند.`
+      },
+      {
+        num: `05`,
+        title: `بخش ۵: بحث و تحلیل شکاف (<bdi dir="ltr">Discussion &amp; Research Gap</bdi>)`,
+        summary: `کالبدشکافی انتقادی نتایج جدول تطبیق، مقایسه ادعاها با شواهد و اثبات نیاز به یک روش یا چارچوب کامل‌تر.`,
+        bullets: [
+          `بررسی آماری پوشش هر مقاله: برای نمونه «پژوهشگر الف از ۱۰ مسئله ادعایی تنها ۲ مورد و پژوهشگر ب تنها ۳ مورد را واقعاً پوشش داده‌اند.»`,
+          `جمع‌بندی وضعیت حوزه: یا بهترین روش موجود معرفی می‌شود، یا ثابت می‌گردد هنوز هیچ روشی تمام پارامترهای کلیدی را هم‌زمان پوشش نداده است.`,
+          `پایه‌گذاری گام بعدی: شکاف اثبات‌شده در این بخش، مستقیماً به عنوان مسئله پایان‌نامه یا انگیزه مقاله اصیل بعدی معرفی می‌شود.`
+        ],
+        tip: `نکته استاد: در این بخش نیز ادعاها باید متکی بر شواهد بخش‌های ۳ و ۴ باشد تا داور نقد شما را منصفانه و دقیق ببیند.`
+      },
+      {
+        num: `06`,
+        title: `بخش ۶: مراجع و استنادهای زنجیره‌ای (<bdi dir="ltr">References: 80 to 100+</bdi>)`,
+        summary: `بهره‌گیری هوشمند از منابع استخراج‌شده از دل مقالات پایه؛ داوران مجلات معتبر معمولاً تعداد بالای مراجع را در مقاله مروری مطالبه می‌کنند.`,
+        bullets: [
+          `آیا لازم است تمام ۱۰۰ مقاله را خط به خط خواند؟ خیر؛ بخش عمده مراجع از دل ارجاعات موجود در همان ۴ مقاله اصلی استخراج و راستی‌آزمایی می‌شوند.`,
+          `تجربه داوری استاد: در یکی از مقالات مروری با ۸۰ منبع، داور مجله ایراد گرفت که تعداد مراجع برای یک کار مروری کم است و باید بالای ۱۰۰ مرجع باشد.`,
+          `رعایت کامل فرمت ارجاع‌دهی (<bdi dir="ltr">Citation Style</bdi>) مجله مقصد و افزودن بخش نتیجه‌گیری و اطلاعات نویسندگان در انتهای مقاله مطابق قالب ژورنال.`
+        ],
+        tip: `نکته استاد: غنای مراجع و پیوستگی آن‌ها با تعاریف بخش اول، شانس پذیرش مقاله مروری را به‌طور چشمگیری بالا می‌برد.`
+      }
+    ];
+
+    const MATRIX_ROWS = [
+      {
+        id: `m1`,
+        issue: `تعامل‌پذیری ارزیابی (<bdi dir="ltr">Assessment Interoperability</bdi>)`,
+        cat: `assessment`,
+        catLabel: `ارزیابی`,
+        f1: `yes`, f2: `yes`, f3: `yes`, f4: `yes`,
+        note: `همه چارچوب‌های بررسی‌شده این بُعد پایه را پوشش داده‌اند؛ بنابراین وجه تمایز روش‌ها در این پارامتر نیست بلکه در مسائل پیشرفته‌تر است.`
+      },
+      {
+        id: `m2`,
+        issue: `سطح ۱: تعامل‌پذیری فنی و زیرساخت داده`,
+        cat: `assessment`,
+        catLabel: `سطوح پایه`,
+        f1: `yes`, f2: `yes`, f3: `yes`, f4: `yes`,
+        note: `تبادل فنی داده و پروتکل‌های ارتباطی هسته مشترک تمام ۴ چارچوب است و شواهد پیاده‌سازی آن در هر چهار مرجع وجود دارد.`
+      },
+      {
+        id: `m3`,
+        issue: `سطح ۲: هم‌ترازی فرآیندهای کسب‌وکار (<bdi dir="ltr">Process Alignment</bdi>)`,
+        cat: `assessment`,
+        catLabel: `سطوح پایه`,
+        f1: `yes`, f2: `yes`, f3: `yes`, f4: `unk`,
+        note: `سه چارچوب نخست مکانیزم نگاشت فرآیند دارند، اما چارچوب چهارم در این زمینه تنها به کلی‌گویی بسنده کرده و راه‌حل صریح ارائه نداده است.`
+      },
+      {
+        id: `m4`,
+        issue: `سطح ۳: تعامل‌پذیری معنایی (<bdi dir="ltr">Semantic Interoperability</bdi>)`,
+        cat: `assessment`,
+        catLabel: `سطوح پایه`,
+        f1: `no`, f2: `yes`, f3: `yes`, f4: `unk`,
+        note: `تنها چارچوب آتنا (<bdi dir="ltr">ATHENA</bdi>) و <bdi dir="ltr">EIF</bdi> مدل معنایی مشخص دارند؛ چارچوب ۱ فاقد پوشش معنایی است و چارچوب ۴ صرفاً ادعای پوشش کرده است.`
+      },
+      {
+        id: `m5`,
+        issue: `سطح ۴: حاکمیت و مدل کسب‌وکار بین‌سازمانی`,
+        cat: `assessment`,
+        catLabel: `سطوح پایه`,
+        f1: `no`, f2: `yes`, f3: `no`, f4: `no`,
+        note: `فقط یکی از چارچوب‌ها (آتنا) به سطح چهارم و الزامات حاکمیتی بین‌سازمانی پرداخته و سه روش دیگر این لایه را رها کرده‌اند.`
+      },
+      {
+        id: `m6`,
+        issue: `تعامل‌پذیری فرهنگی (<bdi dir="ltr">Cultural Interoperability</bdi>)`,
+        cat: `cultural`,
+        catLabel: `فرهنگی`,
+        f1: `no`, f2: `unk`, f3: `no`, f4: `no`,
+        note: `در بحث تعامل‌پذیری فرهنگی (زبان، هنجارهای سازمانی و تفاوت‌های مدیریتی)، اکثر چارچوب‌ها هیچ راهکاری ندارند یا فقط در حد عنوان به آن اشاره کرده‌اند.`
+      },
+      {
+        id: `m7`,
+        issue: `تعامل‌پذیری در محیط ابری (<bdi dir="ltr">Cloud Interoperability</bdi>)`,
+        cat: `cloud`,
+        catLabel: `ابری`,
+        f1: `no`, f2: `no`, f3: `no`, f4: `yes`,
+        note: `این پارامتر تنها توسط یک چارچوب پوشش داده شده است؛ از همین شکاف بعدها مقاله اصیل سال ۲۰۱۴ استاد در لایه <bdi dir="ltr">SaaS</bdi> متولد شد.`
+      },
+      {
+        id: `m8`,
+        issue: `معیار پوشش کامل هم‌زمان لایه‌های ابری (<bdi dir="ltr">SaaS / PaaS / IaaS</bdi>)`,
+        cat: `cloud`,
+        catLabel: `ابری`,
+        f1: `no`, f2: `yes`, f3: `no`, f4: `unk`,
+        note: `همان‌طور که در بخش بحث تشریح شد، روش اول پوشش نداده، روش دوم پوشش جزئی داده، روش سوم پوشش نداده و روش چهارم ادعا کرده اما راهکار پیشنهاد نداده است.`
+      }
+    ];
+
+    const ORG_NODES = {
+      steering: {
+        badge: `رکن حاکمیتی عالی`,
+        title: `کمیته عالی هدایت معماری سازمانی`,
+        subtitle: `یا «قرارگاه معماری سازمانی» — بالاترین مرجع تصمیم‌گیری و اعتباربخشی`,
+        points: [
+          `مسئولیت مستقیم <strong>هدایت، نظارت و تصویب</strong> برنامه معماری سازمانی و محصولات آن.`,
+          `دارای جایگاه رسمی در ساختار سازمان با پست‌های مصوب سازمانی، رئیس و جانشینان مشخص.`,
+          `برگزاری جلسات منظم هفتگی با حضور مدیران اصلی، مدیران میانی و جلسات کارشناسی جهت جلب نقطه‌نظرات و اعتباربخشی به پروژه.`,
+          `نظارت مستقیم بر ۵ حوزه کنترلی: کمیته ارزیابی فنی، تضمین کیفیت، ارزیابی عملکرد، مدیریت پیکربندی و مدیریت ریسک.`
+        ]
+      },
+      ea_pmo: {
+        badge: `نهاد اجرایی در چارت IT`,
+        title: `اداره مدیریت برنامه معماری سازمانی`,
+        subtitle: `هم‌تراز با ادارات زیرساخت، نرم‌افزار و فرآیند زیر نظر مدیریت فناوری اطلاعات`,
+        points: [
+          `در چارت رسمی سازمان باید در کنار ادارات زیرساخت، نرم‌افزار، سخت‌افزار و فرآیند، یک اداره مستقل برای معماری سازمانی ایجاد شود.`,
+          `توسعه و نگهداری مستمر معماری سازمانی در تمام مراحل بر عهده این اداره و با بهره‌گیری از معماران باتجربه و تحلیل‌گران باسابقه ستادی است.`,
+          `تدوین طرح مدیریت برنامه و تعیین محصولات: مشخص کردن حجم جزئیات خروجی‌ها و <bdi dir="ltr">RFP</bdi>ها (مثلاً خروجی ۱۰ پروژه یا ۵۰ پروژه).`,
+          `تدوین سند راهبردی، جدول‌های هزینه، برنامه کاری، فرآیند تصویب پروژه‌ها و <strong>تبلیغ و اطلاع‌رسانی پیوسته</strong> (نظیر نصب پوسترهای دورنما و گام‌های اجرایی در سازمان).`
+        ]
+      },
+      chief_arch: {
+        badge: `انتصاب کلیدی`,
+        title: `معمار ارشد و تیم اصلی معماری سازمانی`,
+        subtitle: `انتخاب از میان مدیران ارشد توسط CIO و تأیید ریاست سازمان`,
+        points: [
+          `یکی از مدیران ارشد سازمان با حکم رسمی (و پرداخت حق‌الزحمه یا قرارداد برون‌سازمانی در صورت تأمین از خارج) به عنوان معمار ارشد منصوب می‌شود.`,
+          `مسئول هدایت فعالیت‌های تولید محصولات معماری سازمانی و تضمین صحت فرآیندهای توسعه و محتوای خروجی‌ها.`,
+          `وظیفه اولیه و حیاتی: بررسی اینکه آیا سبد پروژه‌های تعریف‌شده (مثلاً ۵ پروژه با هزینه مجموع ۲۵ میلیارد تومان) دقیقاً در راستای اهداف و راهبردهای سازمان هست یا خیر.`
+        ]
+      },
+      finance: {
+        badge: `رکن تصمیم‌گیری بودجه`,
+        title: `کمیسیون مالی`,
+        subtitle: `امکان‌سنجی اقتصادی و زمان‌بندی برنامه گذار`,
+        points: [
+          `امکان‌سنجی پروژه‌های پیشنهادی حوزه فناوری اطلاعات و ارتباطات (<bdi dir="ltr">ICT</bdi>) از ابعاد هزینه‌ها، منافع و بازگشت سرمایه (<bdi dir="ltr">ROI</bdi>).`,
+          `تطبیق پروژه‌های تأییدشده توسط کمیته ارزیابی فنی با اهداف بودجه و سرمایه‌گذاری سازمان.`,
+          `اولویت‌بندی سالانه پروژه‌ها بر اساس محدودیت نقدینگی (مثلاً توزیع ۲۵ میلیارد تومان پروژه در افق ۵ ساله با بودجه سالانه ۵ میلیارد) و <strong>به‌روزرسانی برنامه گذار</strong>.`
+        ]
+      },
+      tech_eval: {
+        badge: `رکن کنترل فنی`,
+        title: `کمیته ارزیابی فنی`,
+        subtitle: `بازوی فنی کمیته عالی هدایت در ارتباط تنگاتنگ با کمیسیون مالی`,
+        points: [
+          `بررسی فنی تمام پروژه‌های فناوری اطلاعات سازمان و سنجش میزان همخوانی آن‌ها با معماری سازمانی.`,
+          `می‌تواند متشکل از یک فرد متخصص یا یک تیم/کمیته کارشناسی باشد.`,
+          `تجربه میدانی استاد: در پروژه معماری سازمانی <strong>سازمان جهاد کشاورزی در سال ۱۳۸۵</strong> این کمیته برای هم‌سویی پروژه‌ها با معماری تشکیل شد.`
+        ]
+      },
+      control_pillars: {
+        badge: `حوزه‌های کنترلی کمیته هدایت`,
+        title: `تضمین کیفیت، عملکرد، پیکربندی و ریسک`,
+        subtitle: `چهار ستون کنترلی زیرمجموعه کمیته عالی هدایت معماری سازمانی`,
+        points: [
+          `<strong>تضمین کیفیت:</strong> حصول اطمینان از انطباق مستندات و مدل‌های معماری با استانداردها و خط‌مشی مصوب.`,
+          `<strong>ارزیابی عملکرد:</strong> پایش تحقق اهداف معماری و میزان پیشرفت پروژه‌های گذار.`,
+          `<strong>مدیریت پیکربندی:</strong> کنترل نسخه‌ها، مستندات، تغییرات و سطوح دسترسی و حفاظت اسناد معماری.`,
+          `<strong>مدیریت ریسک:</strong> شناسایی موانع سازمانی، مقاومت مدیران میانی یا کسری بودجه پیش از توقف پروژه.`
+        ]
+      },
+      presidency: {
+        badge: `حمایت عالی`,
+        title: `ریاست سازمان`,
+        subtitle: `صادرکننده ابلاغیه رسمی، خط‌مشی و احکام انتصاب`,
+        points: [
+          `اخذ موافقت کتبی ریاست سازمان بر پایه طرح توجیهی / <bdi dir="ltr">RFP</bdi> نخستین شرط آغاز پروژه است.`,
+          `تأیید نهایی انتصاب معمار ارشد و ابلاغ رسمی خط‌مشی اجرایی و اسکوپ معماری در کل سازمان.`,
+          `حمایت صریح ریاست سازمان، هم‌سویی مدیران میانی و واحدهای کسب‌وکار را به دنبال می‌آورد.`
+        ]
+      },
+      cio: {
+        badge: `متولی ستادی فناوری اطلاعات`,
+        title: `مدیر ارشد فناوری اطلاعات (CIO)`,
+        subtitle: `پیشنهاددهنده معمار ارشد و ناظر مستقیم اداره مدیریت برنامه EA`,
+        points: [
+          `اداره مدیریت برنامه معماری سازمانی در چارت سازمانی زیرمجموعه مدیریت فناوری اطلاعات قرار می‌گیرد.`,
+          `معرفی یکی از مدیران ارشد به عنوان معمار ارشد برای تأیید توسط ریاست سازمان.`
+        ]
+      },
+      staff: {
+        badge: `پشتیبانی سازمانی`,
+        title: `بخش‌های ستادی`,
+        subtitle: `هماهنگی اداری، منابع انسانی و بودجه‌ریزی`,
+        points: [
+          `ایجاد ردیف بودجه و سرفصل هزینه مستقل برای برنامه معماری سازمانی.`,
+          `تأمین زیرساخت‌های اداری، حقوقی و حراستی برای حفاظت از مستندات و تشکیل جلسات کمیته‌ها.`
+        ]
+      },
+      it_offices: {
+        badge: `واحدهای هم‌تراز در مدیریت IT`,
+        title: `ادارات زیرساخت، نرم‌افزار و فرآیند`,
+        subtitle: `همکاران اجرایی اداره مدیریت برنامه معماری سازمانی`,
+        points: [
+          `در ساختار مدیریت فناوری اطلاعات، اداره معماری سازمانی در کنار ادارات زیرساخت، نرم‌افزار، سخت‌افزار و فرآیند فعالیت می‌کند.`,
+          `پروژه‌های خروجی معماری از طریق هماهنگی با این ادارات وارد فاز اجرا می‌شوند.`
+        ]
+      }
+    };
+
+
+    /* =====================================================================
+       APPLICATION STATE
+       ===================================================================== */
+    let activeMatrixFilter = `all`;
+    let citationsChartInstance = null;
+
+    /* =====================================================================
+       PART 1: INTERACTIVE REVIEW STEPPER
+       ===================================================================== */
+    function selectReviewStep(idx) {
+      const step = REVIEW_STEPS[idx];
+      if (!step) return;
+
+      const btns = document.querySelectorAll(`.step-btn`);
+      btns.forEach(function (b) {
+        b.classList.toggle(`active`, Number(b.dataset.step) === idx);
+      });
+
+      const container = document.getElementById(`review-step-detail`);
+      if (!container) return;
+
+      const bulletsHtml = step.bullets.map(function (item) {
+        return `<li>${item}</li>`;
+      }).join(``);
+
+      container.innerHTML = `
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); flex-wrap: wrap;">
+          <span class="dossier-pill">گام ${step.num} از ۰۶</span>
+          <span class="dossier-meta">الگوی پیشنهادی استاد برای مقاله مروری</span>
+        </div>
+        <h3 style="margin: 0; font-family: var(--font-headline); font-size: var(--subhead-size); color: var(--on-surface);">${step.title}</h3>
+        <p style="margin: 0; color: var(--secondary); font-weight: 600;">${step.summary}</p>
+        <ul class="step-bullets">${bulletsHtml}</ul>
+        <div class="step-tip">${step.tip}</div>
+      `;
+    }
+
+    /* =====================================================================
+       PART 1.2: INTERACTIVE COMPARISON MATRIX & INSPECTOR
+       ===================================================================== */
+    function renderStatusBadge(rowId, fwName, status) {
+      let cls = `status-unk`;
+      let label = `؟ نامشخص`;
+      if (status === `yes`) {
+        cls = `status-yes`;
+        label = `✓ پوشش`;
+      } else if (status === `no`) {
+        cls = `status-no`;
+        label = `✗ عدم پوشش`;
+      }
+      return `<button type="button" class="status-badge ${cls}" onclick="inspectMatrixRow('${rowId}', '${fwName}')">${label}</button>`;
+    }
+
+    function filterMatrix(cat) {
+      activeMatrixFilter = cat;
+      const btns = document.querySelectorAll(`[data-cat]`);
+      btns.forEach(function (b) {
+        b.classList.toggle(`active`, b.dataset.cat === cat);
+      });
+      renderMatrixTable();
+    }
+
+    function renderMatrixTable() {
+      const tbody = document.getElementById(`matrix-tbody`);
+      if (!tbody) return;
+
+      const rows = MATRIX_ROWS.filter(function (r) {
+        return activeMatrixFilter === `all` || r.cat === activeMatrixFilter;
+      });
+
+      tbody.innerHTML = rows.map(function (r) {
+        return `
+          <tr>
+            <td><strong>${r.issue}</strong></td>
+            <td><span class="term-pill term-pill-teal">${r.catLabel}</span></td>
+            <td>${renderStatusBadge(r.id, `چارچوب ۱ (۳.۱)`, r.f1)}</td>
+            <td>${renderStatusBadge(r.id, `چارچوب ۲: ATHENA (۳.۲)`, r.f2)}</td>
+            <td>${renderStatusBadge(r.id, `چارچوب ۳: EIF (۳.۳)`, r.f3)}</td>
+            <td>${renderStatusBadge(r.id, `چارچوب ۴ (۳.۴)`, r.f4)}</td>
+          </tr>
+        `;
+      }).join(``);
+    }
+
+    function inspectMatrixRow(rowId, fwName) {
+      const row = MATRIX_ROWS.find(function (r) { return r.id === rowId; });
+      if (!row) return;
+      const titleEl = document.getElementById(`inspector-title`);
+      const bodyEl = document.getElementById(`inspector-body`);
+      if (titleEl) {
+        titleEl.innerHTML = `تحلیل تطبیق: ${row.issue} — ${fwName}`;
+      }
+      if (bodyEl) {
+        bodyEl.innerHTML = `${row.note} <br><span style="font-size: 0.88rem; color: var(--on-surface-variant);">راهنمای نمادها: <strong>✓</strong> پوشش کامل و دارای راهکار اجرایی · <strong>✗</strong> پوشش داده نشده · <strong>؟</strong> نویسنده ادعای پوشش کرده اما راهکاری ارائه نداده است.</span>`;
+      }
+    }
+
+    /* =====================================================================
+       CHART.JS: CITATIONS COMPARISON
+       ===================================================================== */
+    function initCitationsChart() {
+      const canvas = document.getElementById(`citationsChart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+      document.getElementById(`citations-chart-panel`).hidden = false;
+
+      const styles = getComputedStyle(document.documentElement);
+      const cData1 = styles.getPropertyValue(`--data-1`).trim();
+      const cData2 = styles.getPropertyValue(`--data-2`).trim();
+      const cData4 = styles.getPropertyValue(`--data-4`).trim();
+      const cText = styles.getPropertyValue(`--on-surface`).trim();
+      const cGrid = styles.getPropertyValue(`--outline-variant`).trim();
+
+      if (citationsChartInstance) {
+        citationsChartInstance.destroy();
+      }
+
+      citationsChartInstance = new Chart(canvas, {
+        type: `bar`,
+        data: {
+          labels: [
+            `مقاله مروری شاخص`,
+            `مقاله مروری E-Business`,
+            `مقاله اصیل (راهکار جدید)`
+          ],
+          datasets: [{
+            label: `تعداد استناد علمی (Citations)`,
+            data: [254, 104, 27],
+            backgroundColor: [cData1, cData2, cData4],
+            borderRadius: 4,
+            barThickness: 32
+          }]
+        },
+        options: {
+          indexAxis: `y`,
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              rtl: true,
+              textDirection: `rtl`,
+              callbacks: {
+                label: function (ctx) {
+                  return ` ${ctx.parsed.x} استناد در گوگل اسکالر`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              grid: { color: cGrid },
+              ticks: { color: cText }
+            },
+            y: {
+              grid: { display: false },
+              ticks: {
+                color: cText,
+                font: { family: `Vazirmatn`, size: 12, weight: `600` }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    /* =====================================================================
+       PART 2.2: INTERACTIVE ORG CHART INSPECTOR
+       ===================================================================== */
+    function selectOrgNode(nodeKey) {
+      const info = ORG_NODES[nodeKey];
+      if (!info) return;
+
+      const groups = document.querySelectorAll(`.org-node-group`);
+      groups.forEach(function (g) {
+        g.classList.toggle(`active`, g.dataset.node === nodeKey);
+      });
+
+      const panel = document.getElementById(`org-inspector`);
+      if (!panel) return;
+
+      const pts = info.points.map(function (p) {
+        return `<li>${p}</li>`;
+      }).join(``);
+
+      panel.innerHTML = `
+        <div class="dossier-bar" style="margin-bottom: 0;">
+          <span class="dossier-pill">${info.badge}</span>
+          <span class="dossier-meta">نهاد انتخاب‌شده</span>
+        </div>
+        <div>
+          <h3 style="margin: 0; font-family: var(--font-headline); font-size: var(--subhead-size);">${info.title}</h3>
+          <p style="margin: var(--space-xs) 0 0 0; font-size: 0.9rem; font-weight: 600; color: var(--secondary);">${info.subtitle}</p>
+        </div>
+        <ul class="step-bullets" style="font-size: 0.94rem;">${pts}</ul>
+      `;
+    }
+
+    function initApp() {
+      selectReviewStep(0);
+      renderMatrixTable();
+      selectOrgNode(`steering`);
+      initCitationsChart();
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
